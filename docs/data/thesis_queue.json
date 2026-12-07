@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T21:46:24Z",
-  "updated_utc": "2026-12-07T21:46:34Z",
+  "updated_utc": "2026-12-07T21:53:49Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 5579,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 95,
-    "temp_c": 56.2,
-    "power_w": 151.4
+    "gpu_util_pct": 96,
+    "temp_c": 55.6,
+    "power_w": 145.9
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 3,
-    "overall_pct": 46.4
+    "overall_pct": 51.1
   },
   "runs": [
     {
@@ -586,21 +586,21 @@
           "id": "t5_eeg_fem_bem",
           "label": "2. EEG leadfields: 6c-FEM, 3c-FEM & OpenMEEG 3-Shell BEM",
           "detail": "Compute SI V/(A*m) leadfields via pure-Rust GPU AMGX (6c & 3c) and nested OpenMEEG 2.6.0 symmetric BEM",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T21:46:34Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T21:53:49Z",
+          "duration_s": 435,
           "note": null
         },
         {
           "id": "t5_meg_fem",
           "label": "3. 271-ch CTF MEG leadfields: 6c-FEM & 3c-FEM",
           "detail": "Compute 542-coil axial gradiometer leadfields on 5.34M WWU-6c via pure-Rust GPU AMGX",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T21:53:49Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "OpenMEEG 3-shell BEM built (nested=True, med RDM vs 6c=22.84%)"
         },
         {
           "id": "t5_dipole_shifts",
@@ -627,7 +627,9 @@
         "Dataset": "Real human median-nerve SEP (73 EEG) + SEF (271 CTF MEG), 1,198 trials @ 1200 Hz",
         "ICP electrode alignment": "med 1.693 mm (n=73)",
         "CTF min scalp clearance": "17.37 mm (271 axial grads)",
-        "Cortical GM grid": "10,000 RT-core GM locations"
+        "Cortical GM grid": "10,000 RT-core GM locations",
+        "OpenMEEG 3-shell BEM": "nested=True, verts={'inner_skull': 1402, 'outer_skull': 2253, 'outer_scalp': 2390}, solve=351.1s",
+        "6c vs 3c EEG GPU time": "41.8s / 36.8s"
       },
       "stage_history": [
         {
@@ -639,15 +641,20 @@
           "utc": "2026-12-07T21:46:34Z",
           "pct": 25.0,
           "stage": "Computing EEG leadfields (10,000 cortical GM locs): 6c-FEM, identical-mesh 3c-FEM & OpenMEEG 2.6.0 3-Shell BEM"
+        },
+        {
+          "utc": "2026-12-07T21:53:49Z",
+          "pct": 58.0,
+          "stage": "Computing 271-ch CTF MEG leadfields (10,000 cortical GM locs): 6c-FEM (LSUB2, PI) & 3c-FEM (LSUB2)"
         }
       ],
       "status": "running",
-      "stage": "Computing EEG leadfields (10,000 cortical GM locs): 6c-FEM, identical-mesh 3c-FEM & OpenMEEG 2.6.0 3-Shell BEM",
-      "progress_pct": 25.0,
+      "stage": "Computing 271-ch CTF MEG leadfields (10,000 cortical GM locs): 6c-FEM (LSUB2, PI) & 3c-FEM (LSUB2)",
+      "progress_pct": 58.0,
       "started_utc": "2026-12-07T21:46:25Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T21:46:34Z",
-      "elapsed_s": 9,
+      "updated_utc": "2026-12-07T21:53:49Z",
+      "elapsed_s": 444,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
