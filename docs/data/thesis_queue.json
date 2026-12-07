@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T21:46:24Z",
-  "updated_utc": "2026-12-07T22:04:38Z",
+  "updated_utc": "2026-12-07T22:12:45Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 5579,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 84,
-    "temp_c": 59.5,
-    "power_w": 149.6
+    "gpu_util_pct": 88,
+    "temp_c": 59.2,
+    "power_w": 154.2
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 2,
-    "overall_pct": 61.1
+    "overall_pct": 66.0
   },
   "runs": [
     {
@@ -705,21 +705,21 @@
           "id": "t6_eeg_bem",
           "label": "2. EEG inverse: 6c-FEM, 3c-FEM & 3-Shell OpenMEEG BEM",
           "detail": "Evaluate LSUB3 truth vs. 6c LSUB2, 6c PI, 3c-FEM, and nested OpenMEEG 2.6.0 BEM with paired TOST",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T22:04:38Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T22:12:45Z",
+          "duration_s": 487,
           "note": null
         },
         {
           "id": "t6_opm_normals",
           "label": "3. OPM/SQUID inverse by exact cortical CSF surface normal",
           "detail": "Compare 6 mm triaxial OPM, radial OPM, and 25 mm SQUID across normal-radial, oblique, and sulcal-tangential dipoles",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T22:12:45Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "EEG oracle LE: 6c=2.57, 3c=4.46, BEM=8.17 mm"
         },
         {
           "id": "t6_fig",
@@ -735,7 +735,9 @@
       "live_details": {
         "Orientation definition": "Exact local CSF boundary normal (n_csf) from Vulkan 1.4 RT cores",
         "Cortical test dipoles": "90 (3 d_csf bands x 3 exact CSF-normal angles)",
-        "Inverse GM grid": "13,910 cortical GM points (>=1.5 mm exclusion)"
+        "Inverse GM grid": "13,910 cortical GM points (>=1.5 mm exclusion)",
+        "OpenMEEG 3-shell BEM": "nested=True, EEG fwd RDM=23.57%",
+        "EEG oracle (6c / 3c / BEM)": "2.57 / 4.46 / 8.17 mm"
       },
       "stage_history": [
         {
@@ -747,15 +749,20 @@
           "utc": "2026-12-07T22:04:38Z",
           "pct": 28.0,
           "stage": "EEG CSF-normal inverse (90 dipoles x 3 SNRs): 6c-FEM, 3c-FEM & 3-Shell OpenMEEG BEM"
+        },
+        {
+          "utc": "2026-12-07T22:12:45Z",
+          "pct": 62.0,
+          "stage": "OPM/SQUID exact CSF-normal inverse (72x3 OPM + 72 SQUID): 6c-FEM (LSUB2, PI) & 3c-FEM (LSUB2)"
         }
       ],
       "status": "running",
-      "stage": "EEG CSF-normal inverse (90 dipoles x 3 SNRs): 6c-FEM, 3c-FEM & 3-Shell OpenMEEG BEM",
-      "progress_pct": 28.0,
+      "stage": "OPM/SQUID exact CSF-normal inverse (72x3 OPM + 72 SQUID): 6c-FEM (LSUB2, PI) & 3c-FEM (LSUB2)",
+      "progress_pct": 62.0,
       "started_utc": "2026-12-07T22:04:28Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T22:04:38Z",
-      "elapsed_s": 10,
+      "updated_utc": "2026-12-07T22:12:45Z",
+      "elapsed_s": 497,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
