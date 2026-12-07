@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T19:59:47Z",
+  "updated_utc": "2026-12-07T20:02:43Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 1250,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 56.5,
-    "power_w": 59.5
+    "temp_c": 37.8,
+    "power_w": 17.1
   },
   "summary": {
     "total": 5,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 2,
-    "overall_pct": 44.0
+    "overall_pct": 45.7
   },
   "runs": [
     {
@@ -408,21 +408,21 @@
           "id": "t3_gold_gk",
           "label": "3. High-order subtraction gold truth & order-4 Full-Sub gatekeep",
           "detail": "Evaluate LSUB N=4 (order=20) target observations and gatekeep parity against order-4 Full Analytical Subtraction",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T19:59:47Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T20:02:43Z",
+          "duration_s": 176,
           "note": "GPU 6c MEG transfer residual = 1.0e-12"
         },
         {
           "id": "t3_inv_6c",
           "label": "4. 6c OPM/SQUID inverse fits (Venant, PI, LSUB N=2, LSUB N=3)",
           "detail": "Fit triaxial OPM, radial OPM, and 25 mm SQUID across oracle / 20 dB / 10 dB stratified by dipole radiality",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T20:02:43Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "Active model: 6c_venant (1/6)"
         },
         {
           "id": "t3_bug_autopsy",
@@ -460,7 +460,9 @@
         "Sensor arrays": "72x3 OPM (6 mm) + 72 SQUID (25 mm)",
         "Stratified dipoles": "90 GM dipoles (quasi-radial / oblique / quasi-tangential)",
         "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)",
-        "GPU AMGX 6c MEG residual": "1.0e-12 (< 1e-11 PASS)"
+        "GPU AMGX 6c MEG residual": "1.0e-12 (< 1e-11 PASS)",
+        "LSUB4 vs. Full-Sub (ord=4) gatekeep": "0.139% RDM",
+        "Active phase": "6c OPM-MEG \u2014 6c_venant"
       },
       "stage_history": [
         {
@@ -477,15 +479,20 @@
           "utc": "2026-12-07T19:59:47Z",
           "pct": 20.0,
           "stage": "Generating 6c-FEM LSUB N=4 (order=20) gold truth (90 dipoles) & order-4 Full-Sub gatekeep (n=6)"
+        },
+        {
+          "utc": "2026-12-07T20:02:43Z",
+          "pct": 28.3,
+          "stage": "6c OPM-MEG inverse (1/6): 6c_venant across 90 dipoles x 3 SNRs"
         }
       ],
       "status": "running",
-      "stage": "Generating 6c-FEM LSUB N=4 (order=20) gold truth (90 dipoles) & order-4 Full-Sub gatekeep (n=6)",
-      "progress_pct": 20.0,
+      "stage": "6c OPM-MEG inverse (1/6): 6c_venant across 90 dipoles x 3 SNRs",
+      "progress_pct": 28.3,
       "started_utc": "2026-12-07T19:50:42Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T19:59:47Z",
-      "elapsed_s": 545,
+      "updated_utc": "2026-12-07T20:02:43Z",
+      "elapsed_s": 721,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
