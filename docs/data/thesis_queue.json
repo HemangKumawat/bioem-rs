@@ -1,0 +1,15 @@
+{
+  "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
+  "mode": "full",
+  "updated_utc": "",
+  "gpu": {},
+  "summary": {
+    "total": 5,
+    "completed": 0,
+    "running": 0,
+    "failed": 0,
+    "queued": 5,
+    "overall_pct": 0.0
+  },
+  "runs": []
+}

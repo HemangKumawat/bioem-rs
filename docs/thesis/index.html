@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BioEM-RS — Live M.Sc. Thesis Validation Queue</title>
+<link rel="icon" href="../bioem.svg" type="image/svg+xml" />
+<style>
+:root {
+  --bg: #0A1017;
+  --panel: #101822;
+  --well: #0C131C;
+  --hover: #162231;
+  --active: #142A3E;
+  --border: #1E2D3E;
+  --border-hi: #2E4660;
+  --ink: #EAF0F6;
+  --muted: #93A7BC;
+  --dim: #647B93;
+  --teal: #2DD4BF;
+  --cyan: #38BDF8;
+  --amber: #F59E0B;
+  --coral: #FB7185;
+  --green: #4ADE80;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.tnum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(16, 24, 34, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 11px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+.brand-sub { font-size: 12.5px; color: var(--muted); }
+.nav-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 6px;
+  background: var(--well); border: 1px solid var(--border);
+  font-size: 12.5px; font-weight: 550; color: var(--muted);
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+.nav-link:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
+.nav-link.current { background: var(--active); border-color: rgba(45, 212, 191, 0.45); color: var(--teal); }
+
+.shell { max-width: 1380px; margin: 0 auto; padding: 22px 22px 54px; display: flex; flex-direction: column; gap: 20px; }
+
+.masthead {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--border);
+}
+.masthead h1 { margin: 0 0 8px; font-size: 25px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; }
+.masthead p { margin: 0; color: var(--muted); max-width: 68ch; font-size: 14px; }
+
+.status-panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.status-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.live-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 650;
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(45, 212, 191, 0.12); color: var(--teal); border: 1px solid rgba(45, 212, 191, 0.35);
+}
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+.live-dot.pulse { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .live-dot.pulse { animation: none; } }
+
+.bar-track { width: 100%; height: 8px; background: var(--well); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--cyan)); border-radius: 999px; transition: width 300ms ease; }
+.bar-fill.done { background: var(--green); }
+.bar-fill.fail { background: var(--coral); }
+
+.meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.meta-cell { background: var(--well); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; }
+.meta-k { font-size: 11px; color: var(--dim); display: block; }
+.meta-v { font-size: 13px; font-weight: 650; color: var(--ink); }
+
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.theme-toggle { display: inline-flex; background: var(--well); border: 1px solid var(--border); border-radius: 6px; padding: 2px; gap: 2px; }
+.theme-btn { border: 0; background: transparent; color: var(--muted); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 550; }
+.theme-btn.active { background: var(--active); color: var(--teal); }
+
+.run-list { display: flex; flex-direction: column; gap: 14px; }
+.run-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+}
+.run-card.running { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18); }
+.run-card.completed { border-color: rgba(74, 222, 128, 0.35); }
+.run-card.failed { border-color: rgba(251, 113, 133, 0.55); }
+
+.run-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.run-id { font-family: var(--font-mono); font-size: 11.5px; color: var(--cyan); font-weight: 650; margin-right: 8px; }
+.run-title { font-size: 16px; font-weight: 700; margin: 0; }
+.run-sub { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; max-width: 82ch; }
+
+.badge {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+  padding: 4px 10px; border-radius: 6px; text-transform: uppercase; white-space: nowrap;
+}
+.badge.queued { background: rgba(147, 167, 188, 0.10); color: var(--muted); border: 1px solid var(--border-hi); }
+.badge.running { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.45); }
+.badge.completed { background: rgba(74, 222, 128, 0.12); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.4); }
+.badge.failed { background: rgba(251, 113, 133, 0.14); color: var(--coral); border: 1px solid rgba(251, 113, 133, 0.45); }
+
+.stage-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); }
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+.m-cell { background: var(--well); border: 1px solid var(--border); border-radius: 7px; padding: 9px 12px; }
+.m-k { font-size: 11px; color: var(--muted); display: block; }
+.m-v { font-size: 14px; font-weight: 700; color: var(--teal); margin-top: 2px; display: block; }
+
+.fig-box { background: var(--well); border: 1px solid var(--border); border-radius: 8px; padding: 10px; overflow-x: auto; }
+.fig-box img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.err-box {
+  background: rgba(251, 113, 133, 0.08); border: 1px solid rgba(251, 113, 133, 0.35);
+  border-radius: 6px; padding: 10px 12px; font-family: var(--font-mono); font-size: 11.5px; color: var(--coral);
+  white-space: pre-wrap; overflow-x: auto;
+}
+
+.skel {
+  background: linear-gradient(90deg, #131E2B 25%, #1B2A3C 50%, #131E2B 75%);
+  background-size: 200% 100%; animation: shimmer 1.3s ease-in-out infinite; border-radius: 8px;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+@media (max-width: 920px) {
+  .masthead { grid-template-columns: 1fr; }
+  .meta-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-wrap">
+    <span class="brand-title">M.Sc. Thesis Validation Queue</span>
+    <span class="brand-sub">Local Subtraction FEM · Inverse Dipole Fitting · EEG &amp; Triaxial OPM-MEG</span>
+  </div>
+  <nav class="nav-row" aria-label="Primary views">
+    <a class="nav-link" href="../">Overview</a>
+    <a class="nav-link current" href="./" aria-current="page">Live Thesis Queue</a>
+    <a class="nav-link" href="../results/">10-Pillar Results</a>
+    <a class="nav-link" href="../explorer/">3D Brain &amp; SEP</a>
+    <a class="nav-link" href="../explorer/#hardware">4 Hz Telemetry</a>
+    <a class="nav-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub &nearr;</a>
+  </nav>
+</header>
+
+<main class="shell">
+  <section class="masthead">
+    <div>
+      <h1>Validation of the Local Subtraction Approach in Inverse Dipole Fitting for EEG and OPM-MEG</h1>
+      <p>Live status of the GPU validation queue covering the analytical 4-sphere inverse benchmarks (De Munck &amp; Sarvas), full 5.34M-tet 6c-FEM vs. 3c-FEM EEG &amp; triaxial OPM-MEG inverse dipole fitting, paired TOST equivalence testing, and cross-anatomy mesh convergence. Completed runs unlock verified tables and dual-theme vector figures automatically.</p>
+    </div>
+    <div class="status-panel" id="status-panel">
+      <div class="skel" style="height:108px"></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <span class="tnum" style="font-size:12px;color:var(--muted)" id="poll-note">Auto-refreshing every 30 s while runs are active</span>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button type="button" class="nav-link" id="refresh-now">Refresh now</button>
+      <div class="theme-toggle" role="group" aria-label="Figure theme">
+        <button type="button" class="theme-btn active" id="btn-dark">Screen dark</button>
+        <button type="button" class="theme-btn" id="btn-pub">Print light (LaTeX)</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="run-list" id="run-list" aria-label="Queued and completed thesis runs">
+    <div class="skel" style="height:110px"></div>
+    <div class="skel" style="height:110px"></div>
+    <div class="skel" style="height:110px"></div>
+  </section>
+</main>
+
+<script>
+const RAW_QUEUE_URL = "https://raw.githubusercontent.com/HemangKumawat/bioem-rs/main/docs/data/thesis_queue.json";
+const RAW_FIG_BASE = "https://raw.githubusercontent.com/HemangKumawat/bioem-rs/main/docs/figures";
+const LOCAL_QUEUE_URL = "../data/thesis_queue.json";
+let QUEUE = null;
+let FIG_THEME = "dark";
+let USED_RAW = false;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+}
+
+function fmtElapsed(sec) {
+  if (sec === null || sec === undefined) return "—";
+  const s = Number(sec);
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60), r = s % 60;
+  return m < 60 ? `${m}m ${r}s` : `${Math.floor(m / 60)}h ${m % 60}m`;
+}
+
+function figSrc(stem) {
+  const base = USED_RAW ? RAW_FIG_BASE : "../figures";
+  return `${base}/${stem}_${FIG_THEME}.svg?t=${encodeURIComponent(QUEUE?.updated_utc || "")}`;
+}
+
+function render() {
+  if (!QUEUE) return;
+  const s = QUEUE.summary || {};
+  const g = QUEUE.gpu || {};
+  const isActive = (s.running || 0) > 0 || (s.queued || 0) > 0;
+  const label = (s.running || 0) > 0
+    ? `RUNNING · ${s.completed || 0}/${s.total || 0} DONE`
+    : (s.failed || 0) > 0
+      ? `ATTENTION · ${s.failed} FAILED`
+      : (s.completed || 0) === (s.total || 0) && (s.total || 0) > 0
+        ? `ALL ${s.total}/${s.total} VERIFIED`
+        : `QUEUED · ${s.queued || 0} PENDING`;
+
+  document.getElementById("status-panel").innerHTML = `
+    <div class="status-row">
+      <span class="live-pill"><span class="live-dot ${isActive ? "pulse" : ""}"></span>${esc(label)}</span>
+      <span class="tnum" style="font-size:12px;color:var(--muted)">${esc(QUEUE.updated_utc || "—")}</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill ${(s.completed === s.total && s.total > 0) ? "done" : ""}" style="width:${Math.min(100, Math.max(0, s.overall_pct || 0))}%"></div></div>
+    <div class="meta-grid">
+      <div class="meta-cell"><span class="meta-k">Overall Progress</span><span class="meta-v tnum">${s.overall_pct ?? 0}% (${s.completed ?? 0}/${s.total ?? 0})</span></div>
+      <div class="meta-cell"><span class="meta-k">GPU VRAM / Util</span><span class="meta-v tnum">${g.vram_used_mib != null ? `${g.vram_used_mib} / ${g.vram_total_mib} MiB (${g.gpu_util_pct}%)` : "Idle"}</span></div>
+      <div class="meta-cell"><span class="meta-k">Thermal / Power</span><span class="meta-v tnum">${g.temp_c != null ? `${g.temp_c}°C · ${g.power_w} W` : "—"}</span></div>
+    </div>
+  `;
+
+  const list = document.getElementById("run-list");
+  list.innerHTML = (QUEUE.runs || []).map(r => {
+    const st = r.status || "queued";
+    const mEntries = Object.entries(r.metrics || {});
+    const metricsHtml = mEntries.length ? `
+      <div class="metrics-grid">
+        ${mEntries.map(([k, v]) => `<div class="m-cell"><span class="m-k">${esc(k)}</span><span class="m-v tnum">${esc(v)}</span></div>`).join("")}
+      </div>` : "";
+    const figHtml = (st === "completed" && r.figure_stem) ? `
+      <div class="fig-box">
+        <img src="${figSrc(r.figure_stem)}" alt="${esc(r.title)} vector figure" loading="lazy" />
+      </div>` : "";
+    const errHtml = r.error ? `<div class="err-box">${esc(r.error)}</div>` : "";
+    const pct = Math.min(100, Math.max(0, Number(r.progress_pct || 0)));
+    return `
+      <article class="run-card ${esc(st)}" id="${esc(r.id)}">
+        <div class="run-head">
+          <div>
+            <h2 class="run-title"><span class="run-id">${esc(r.key)}</span>${esc(r.title)}</h2>
+            <p class="run-sub">${esc(r.subtitle)}</p>
+          </div>
+          <span class="badge ${esc(st)}">${esc(st)}</span>
+        </div>
+        <div class="stage-line">
+          <span>${esc(r.stage || "Queued")}</span>
+          <span class="tnum">${pct.toFixed(0)}% · ${r.elapsed_s != null ? `elapsed ${fmtElapsed(r.elapsed_s)}` : (r.started_utc ? `started ${esc(r.started_utc)}` : "waiting")}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill ${st === "completed" ? "done" : (st === "failed" ? "fail" : "")}" style="width:${pct}%"></div></div>
+        ${metricsHtml}
+        ${figHtml}
+        ${errHtml}
+      </article>
+    `;
+  }).join("");
+}
+
+async function fetchQueue() {
+  const bust = `?t=${Date.now()}`;
+  try {
+    const r = await fetch(RAW_QUEUE_URL + bust, { cache: "no-store" });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    QUEUE = await r.json();
+    USED_RAW = true;
+    document.getElementById("poll-note").textContent = `Live feed (GitHub raw) · last polled ${new Date().toLocaleTimeString()} · auto-refresh 30 s`;
+    render();
+    return;
+  } catch (_) {}
+  try {
+    const r2 = await fetch(LOCAL_QUEUE_URL + bust, { cache: "no-store" });
+    if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
+    QUEUE = await r2.json();
+    USED_RAW = false;
+    document.getElementById("poll-note").textContent = `Static bundle feed · last polled ${new Date().toLocaleTimeString()} · auto-refresh 30 s`;
+    render();
+  } catch (err) {
+    document.getElementById("run-list").innerHTML = `<div class="err-box">Could not load thesis queue status: ${esc(err)}</div>`;
+  }
+}
+
+document.getElementById("btn-dark").addEventListener("click", () => {
+  FIG_THEME = "dark";
+  document.getElementById("btn-dark").classList.add("active");
+  document.getElementById("btn-pub").classList.remove("active");
+  render();
+});
+document.getElementById("btn-pub").addEventListener("click", () => {
+  FIG_THEME = "pub";
+  document.getElementById("btn-pub").classList.add("active");
+  document.getElementById("btn-dark").classList.remove("active");
+  render();
+});
+document.getElementById("refresh-now").addEventListener("click", fetchQueue);
+
+fetchQueue();
+setInterval(() => {
+  const s = QUEUE?.summary;
+  if (!s || (s.running || 0) > 0 || (s.queued || 0) > 0) fetchQueue();
+}, 30000);
+</script>
+</body>
+</html>
