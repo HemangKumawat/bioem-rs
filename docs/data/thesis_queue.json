@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T20:17:07Z",
+  "updated_utc": "2026-12-07T20:20:37Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 1250,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 49.8,
-    "power_w": 17.0
+    "temp_c": 50.5,
+    "power_w": 16.5
   },
   "summary": {
     "total": 5,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 2,
-    "overall_pct": 54.3
+    "overall_pct": 56.0
   },
   "runs": [
     {
@@ -428,21 +428,21 @@
           "id": "t3_bug_autopsy",
           "label": "5. DUNEuro MEG Bug #1 & Bug #2 inverse autopsy",
           "detail": "Run unpatched post_process_meg=False (Bug #1) and fixed order=8 (Bug #2) inverse fits on 6 mm triaxial OPM",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T20:15:55Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T20:20:37Z",
+          "duration_s": 282,
           "note": "Active model: 6c_lsub_n2_bug2_ord8 (6/6)"
         },
         {
           "id": "t3_sub_3c",
           "label": "6. Paired high-order Sub reference & 3c-FEM OPM control (216 ch)",
           "detail": "Compute paired LSUB N=4 reference (n=18) for TOST, then rebuild identical-mesh 3c-FEM GPU transfer for OPM control",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T20:20:37Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "6c LSUB2 oracle LE = 0.27 mm vs Bug#1 3.20 mm"
         },
         {
           "id": "t3_tost_fig",
@@ -462,7 +462,8 @@
         "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)",
         "GPU AMGX 6c MEG residual": "1.0e-12 (< 1e-11 PASS)",
         "LSUB4 vs. Full-Sub (ord=4) gatekeep": "0.139% RDM",
-        "Active phase": "6c OPM-MEG \u2014 6c_lsub_n2_bug2_ord8"
+        "Active phase": "Paired LSUB N=4 reference (n=18)",
+        "6c LSUB2 vs. Bug#1 oracle": "0.27 mm vs 3.20 mm"
       },
       "stage_history": [
         {
@@ -509,15 +510,20 @@
           "utc": "2026-12-07T20:17:07Z",
           "pct": 71.7,
           "stage": "6c OPM-MEG inverse (6/6): 6c_lsub_n2_bug2_ord8 across 90 dipoles x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T20:20:37Z",
+          "pct": 80.0,
+          "stage": "6c OPM High-Order Subtraction (N=4) paired TOST reference (n=18 dipoles x 3 SNRs)"
         }
       ],
       "status": "running",
-      "stage": "6c OPM-MEG inverse (6/6): 6c_lsub_n2_bug2_ord8 across 90 dipoles x 3 SNRs",
-      "progress_pct": 71.7,
+      "stage": "6c OPM High-Order Subtraction (N=4) paired TOST reference (n=18 dipoles x 3 SNRs)",
+      "progress_pct": 80.0,
       "started_utc": "2026-12-07T19:50:42Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T20:17:07Z",
-      "elapsed_s": 1585,
+      "updated_utc": "2026-12-07T20:20:37Z",
+      "elapsed_s": 1795,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
