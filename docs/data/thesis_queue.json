@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T20:15:55Z",
+  "updated_utc": "2026-12-07T20:17:07Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 1250,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 49.5,
-    "power_w": 16.1
+    "temp_c": 49.8,
+    "power_w": 17.0
   },
   "summary": {
     "total": 5,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 2,
-    "overall_pct": 52.6
+    "overall_pct": 54.3
   },
   "runs": [
     {
@@ -432,7 +432,7 @@
           "started_utc": "2026-12-07T20:15:55Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": "Active model: 6c_lsub_n2_bug1_nopost (5/6)"
+          "note": "Active model: 6c_lsub_n2_bug2_ord8 (6/6)"
         },
         {
           "id": "t3_sub_3c",
@@ -462,7 +462,7 @@
         "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)",
         "GPU AMGX 6c MEG residual": "1.0e-12 (< 1e-11 PASS)",
         "LSUB4 vs. Full-Sub (ord=4) gatekeep": "0.139% RDM",
-        "Active phase": "6c OPM-MEG \u2014 6c_lsub_n2_bug1_nopost"
+        "Active phase": "6c OPM-MEG \u2014 6c_lsub_n2_bug2_ord8"
       },
       "stage_history": [
         {
@@ -504,15 +504,20 @@
           "utc": "2026-12-07T20:15:55Z",
           "pct": 63.0,
           "stage": "6c OPM-MEG inverse (5/6): 6c_lsub_n2_bug1_nopost across 90 dipoles x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T20:17:07Z",
+          "pct": 71.7,
+          "stage": "6c OPM-MEG inverse (6/6): 6c_lsub_n2_bug2_ord8 across 90 dipoles x 3 SNRs"
         }
       ],
       "status": "running",
-      "stage": "6c OPM-MEG inverse (5/6): 6c_lsub_n2_bug1_nopost across 90 dipoles x 3 SNRs",
-      "progress_pct": 63.0,
+      "stage": "6c OPM-MEG inverse (6/6): 6c_lsub_n2_bug2_ord8 across 90 dipoles x 3 SNRs",
+      "progress_pct": 71.7,
       "started_utc": "2026-12-07T19:50:42Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T20:15:55Z",
-      "elapsed_s": 1513,
+      "updated_utc": "2026-12-07T20:17:07Z",
+      "elapsed_s": 1585,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
