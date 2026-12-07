@@ -2,22 +2,22 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T18:03:58Z",
+  "updated_utc": "2026-12-07T18:59:47Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 1593,
+    "vram_used_mib": 1250,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 48.5,
-    "power_w": 17.8
+    "temp_c": 38.9,
+    "power_w": 15.7
   },
   "summary": {
     "total": 5,
-    "completed": 0,
+    "completed": 1,
     "running": 1,
     "failed": 0,
-    "queued": 4,
-    "overall_pct": 8.5
+    "queued": 3,
+    "overall_pct": 33.6
   },
   "runs": [
     {
@@ -70,31 +70,31 @@
           "id": "t1_eeg_inv",
           "label": "4. EEG inverse dipole fits (6 models x 3 SNRs)",
           "detail": "Sub-mm VarPro fits across all 14 CSF depths (77 -> 1 mm), radial & tangential, for LSUB N=2..4, Full Sub, Venant, PI",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T18:01:50Z",
-          "finished_utc": null,
-          "duration_s": null,
-          "note": "Active EEG model: subtraction (4/6 EEG models)"
+          "finished_utc": "2026-12-07T18:15:25Z",
+          "duration_s": 815,
+          "note": "Active EEG model: partial_integration (6/6 EEG models)"
         },
         {
           "id": "t1_meg_inv",
           "label": "5. OPM/SQUID MEG inverse fits (5 models x 3 arrays x 3 SNRs)",
           "detail": "Compare 6 mm triaxial OPM, 6 mm radial OPM, and 25 mm SQUID across LSUB N=2..3, Full Sub, Venant, PI",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
-          "note": null
+          "status": "completed",
+          "started_utc": "2026-12-07T18:15:25Z",
+          "finished_utc": "2026-12-07T18:53:38Z",
+          "duration_s": 2293,
+          "note": "Active MEG model: subtraction (5/5 MEG models)"
         },
         {
           "id": "t1_tost_fig",
           "label": "6. Paired TOST equivalence & Slide 48/51 vector figure",
           "detail": "Compute paired TOST (LSUB N=2 vs. Full Sub at delta = 0.5 / 1.0 mm), export dual-theme SVG & JSON",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
-          "note": null
+          "status": "completed",
+          "started_utc": "2026-12-07T18:53:38Z",
+          "finished_utc": "2026-12-07T18:53:38Z",
+          "duration_s": 0,
+          "note": "TOST delta=0.5mm p=3.32e-31"
         }
       ],
       "live_details": {
@@ -105,7 +105,8 @@
         "GPU AMGX EEG / MEG residual": "1.0e-12 / 1.0e-12",
         "Sarvas MEG gatekeep": "med RDM = 0.34% (< 3% PASS)",
         "Coarse inverse grid": "5261 brain voxels (spacing 7.5 mm)",
-        "Active phase": "EEG inverse \u2014 subtraction"
+        "Active phase": "MEG/OPM inverse \u2014 subtraction",
+        "EEG LSUB2 oracle LE (done)": "1.86 mm"
       },
       "stage_history": [
         {
@@ -142,18 +143,63 @@
           "utc": "2026-12-07T18:03:58Z",
           "pct": 42.3,
           "stage": "EEG 4-sphere inverse (4/11): subtraction across 14 CSF depths x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T18:15:23Z",
+          "pct": 48.6,
+          "stage": "EEG 4-sphere inverse (5/11): venant across 14 CSF depths x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T18:15:24Z",
+          "pct": 55.0,
+          "stage": "EEG 4-sphere inverse (6/11): partial_integration across 14 CSF depths x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T18:15:25Z",
+          "pct": 61.4,
+          "stage": "OPM/SQUID 4-sphere inverse (7/11): venant across 6mm Tri / 6mm Rad / 25mm SQUID"
+        },
+        {
+          "utc": "2026-12-07T18:15:33Z",
+          "pct": 67.7,
+          "stage": "OPM/SQUID 4-sphere inverse (8/11): partial_integration across 6mm Tri / 6mm Rad / 25mm SQUID"
+        },
+        {
+          "utc": "2026-12-07T18:15:41Z",
+          "pct": 74.1,
+          "stage": "OPM/SQUID 4-sphere inverse (9/11): lsub_n2 across 6mm Tri / 6mm Rad / 25mm SQUID"
+        },
+        {
+          "utc": "2026-12-07T18:20:41Z",
+          "pct": 80.5,
+          "stage": "OPM/SQUID 4-sphere inverse (10/11): lsub_n3 across 6mm Tri / 6mm Rad / 25mm SQUID"
+        },
+        {
+          "utc": "2026-12-07T18:23:06Z",
+          "pct": 86.8,
+          "stage": "OPM/SQUID 4-sphere inverse (11/11): subtraction across 6mm Tri / 6mm Rad / 25mm SQUID"
+        },
+        {
+          "utc": "2026-12-07T18:53:38Z",
+          "pct": 100.0,
+          "stage": "Verified: paired TOST & Slide 48/51 vector figure published"
         }
       ],
-      "status": "running",
-      "stage": "EEG 4-sphere inverse (4/11): subtraction across 14 CSF depths x 3 SNRs",
-      "progress_pct": 42.3,
+      "status": "completed",
+      "stage": "Verified: paired TOST & Slide 48/51 vector figure published",
+      "progress_pct": 100.0,
       "started_utc": "2026-12-07T18:01:27Z",
-      "finished_utc": null,
-      "updated_utc": "2026-12-07T18:03:58Z",
-      "elapsed_s": 151,
-      "metrics": {},
-      "figure_stem": null,
-      "report_name": null,
+      "finished_utc": "2026-12-07T18:53:38Z",
+      "updated_utc": "2026-12-07T18:53:38Z",
+      "elapsed_s": 3131,
+      "metrics": {
+        "EEG oracle LSUB2 / Sub / Venant / PI (mm)": "1.86 / 1.84 / 2.55 / 3.92",
+        "OPM 6mm oracle LSUB2 / Sub / Venant / PI (mm)": "0.93 / 0.85 / 1.38 / 2.56",
+        "TOST (LSUB2 vs Sub, 0.5mm oracle)": "mean diff +0.005 mm, p=3.32e-31 (EQUIV)",
+        "Wall time": "3130.3 s"
+      },
+      "figure_stem": "fig_t1_sphere4_slide48_inverse",
+      "report_name": "thesis_t1_sphere4_inverse.json",
       "error": null
     },
     {
@@ -176,41 +222,41 @@
           "id": "t2_mesh_dips",
           "label": "1. Load 5.34M WWU-6c mesh & sample 90 stratified GM dipoles",
           "detail": "Partition cortical GM into gyral crown, sulcal wall, and deep smooth strata with d_CSF >= 0.8 mm",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-07T18:53:39Z",
+          "finished_utc": "2026-12-07T18:54:11Z",
+          "duration_s": 32,
           "note": null
         },
         {
           "id": "t2_gpu_6c",
           "label": "2. Phase A: 6c-FEM GPU AMGX transfer & Full-Sub gold truth",
           "detail": "Solve 73-ch EEG stiffness system on GPU (true rel. res. < 1e-11) and generate Full Subtraction observations",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-07T18:54:11Z",
+          "finished_utc": "2026-12-07T18:57:13Z",
+          "duration_s": 182,
           "note": null
         },
         {
           "id": "t2_inv_6c",
           "label": "3. 6c-FEM EEG inverse fits (LSUB N=2..4, Venant, PI)",
           "detail": "Fit all 90 dipoles x 3 SNRs with ray-clamped parabolic sub-mm VarPro and record forward RDM/MAG",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
-          "note": null
+          "status": "completed",
+          "started_utc": "2026-12-07T18:57:13Z",
+          "finished_utc": "2026-12-07T18:59:47Z",
+          "duration_s": 154,
+          "note": "Active 6c model: partial_integration (5/5)"
         },
         {
           "id": "t2_sub_ref",
           "label": "4. 6c Full-Subtraction paired inverse reference (n=15)",
           "detail": "Direct Full Analytical Subtraction inverse optimization for formal paired TOST vs. LSUB N=2",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T18:59:47Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "6c LSUB2 oracle LE = 0.31 mm; refining Full Sub ref (n=15)"
         },
         {
           "id": "t2_gpu_3c",
@@ -233,15 +279,64 @@
           "note": null
         }
       ],
-      "live_details": {},
-      "stage_history": [],
-      "status": "queued",
-      "stage": "Queued on RTX 5070 Ti",
-      "progress_pct": 0.0,
-      "started_utc": null,
+      "live_details": {
+        "Mesh": "5.34M tets (WWU-6c, identical mesh for 6c & 3c)",
+        "Stratified dipoles": "90 GM dipoles (gyral / sulcal / deep, d_CSF >= 0.8 mm)",
+        "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)",
+        "SNRs (paired noise)": "oracle, 20dB, 10dB",
+        "GPU AMGX 6c residual": "1.0e-12 (< 1e-11 PASS)",
+        "Active phase": "6c Full-Sub paired reference (n=15)",
+        "6c LSUB2 oracle LE / ori": "0.31 mm / 1.05 deg"
+      },
+      "stage_history": [
+        {
+          "utc": "2026-12-07T18:53:39Z",
+          "pct": 5.0,
+          "stage": "Loading uncropped 5.34M-tet WWU-6c mesh & sampling stratified cortical GM dipoles"
+        },
+        {
+          "utc": "2026-12-07T18:54:11Z",
+          "pct": 12.0,
+          "stage": "Phase A: Solving 6c-FEM GPU AMGX transfer (73 EEG ch) & Full-Subtraction gold truth (90 dipoles)"
+        },
+        {
+          "utc": "2026-12-07T18:57:13Z",
+          "pct": 24.5,
+          "stage": "6c-FEM EEG inverse (1/5): lsub_n2 across 90 dipoles x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T18:58:28Z",
+          "pct": 33.5,
+          "stage": "6c-FEM EEG inverse (2/5): lsub_n3 across 90 dipoles x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T18:58:55Z",
+          "pct": 42.5,
+          "stage": "6c-FEM EEG inverse (3/5): lsub_n4 across 90 dipoles x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T18:59:42Z",
+          "pct": 51.5,
+          "stage": "6c-FEM EEG inverse (4/5): venant across 90 dipoles x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T18:59:45Z",
+          "pct": 60.5,
+          "stage": "6c-FEM EEG inverse (5/5): partial_integration across 90 dipoles x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T18:59:47Z",
+          "pct": 68.0,
+          "stage": "6c-FEM Full Analytical Subtraction paired inverse reference (n=15 dipoles x 3 SNRs)"
+        }
+      ],
+      "status": "running",
+      "stage": "6c-FEM Full Analytical Subtraction paired inverse reference (n=15 dipoles x 3 SNRs)",
+      "progress_pct": 68.0,
+      "started_utc": "2026-12-07T18:53:39Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T18:01:27Z",
-      "elapsed_s": null,
+      "updated_utc": "2026-12-07T18:59:47Z",
+      "elapsed_s": 368,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
