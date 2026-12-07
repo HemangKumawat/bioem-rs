@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T19:50:42Z",
+  "updated_utc": "2026-12-07T19:51:14Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 997,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 41.0,
-    "power_w": 17.2
+    "temp_c": 39.3,
+    "power_w": 17.1
   },
   "summary": {
     "total": 5,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 2,
-    "overall_pct": 41.0
+    "overall_pct": 42.4
   },
   "runs": [
     {
@@ -388,18 +388,18 @@
           "id": "t3_helmets",
           "label": "1. Build 6 mm triaxial OPM (216 ch) & 25 mm SQUID (72 ch) helmets",
           "detail": "Construct scalp-conformal sensor arrays on 5.34M WWU-6c and sample 90 radiality-stratified GM dipoles",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T19:50:42Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T19:51:14Z",
+          "duration_s": 32,
           "note": null
         },
         {
           "id": "t3_gpu_6c",
           "label": "2. 6c-FEM physical MEG RHS & GPU AMGX transfer (288 coils)",
           "detail": "Integrate Biot-Savart secondary RHS over 5.34M tets and solve 288 transfer vectors on GPU (< 1e-11)",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T19:51:14Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -456,22 +456,30 @@
         }
       ],
       "live_details": {
-        "Mesh": "5.34M tets (WWU-6c 6c vs. 3c identical mesh)"
+        "Mesh": "5.34M tets (WWU-6c 6c vs. 3c identical mesh)",
+        "Sensor arrays": "72x3 OPM (6 mm) + 72 SQUID (25 mm)",
+        "Stratified dipoles": "90 GM dipoles (quasi-radial / oblique / quasi-tangential)",
+        "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)"
       },
       "stage_history": [
         {
           "utc": "2026-12-07T19:50:42Z",
           "pct": 5.0,
           "stage": "Building 6mm triaxial OPM (216 ch) & 25mm SQUID (72 ch) helmets on 5.34M WWU-6c"
+        },
+        {
+          "utc": "2026-12-07T19:51:14Z",
+          "pct": 12.0,
+          "stage": "Assembling 6c-FEM Biot-Savart MEG RHS & solving GPU AMGX transfer (288 total coils)"
         }
       ],
       "status": "running",
-      "stage": "Building 6mm triaxial OPM (216 ch) & 25mm SQUID (72 ch) helmets on 5.34M WWU-6c",
-      "progress_pct": 5.0,
+      "stage": "Assembling 6c-FEM Biot-Savart MEG RHS & solving GPU AMGX transfer (288 total coils)",
+      "progress_pct": 12.0,
       "started_utc": "2026-12-07T19:50:42Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T19:50:42Z",
-      "elapsed_s": 0,
+      "updated_utc": "2026-12-07T19:51:14Z",
+      "elapsed_s": 32,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
