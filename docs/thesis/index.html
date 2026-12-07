@@ -58,14 +58,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav-link:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
 .nav-link.current { background: var(--active); border-color: rgba(45, 212, 191, 0.45); color: var(--teal); }
 
-.shell { max-width: 1380px; margin: 0 auto; padding: 22px 22px 54px; display: flex; flex-direction: column; gap: 20px; }
+.shell { max-width: 1380px; margin: 0 auto; padding: 22px 22px 54px; display: flex; flex-direction: column; gap: 18px; }
 
 .masthead {
   display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px;
-  padding-bottom: 18px; border-bottom: 1px solid var(--border);
+  padding-bottom: 16px; border-bottom: 1px solid var(--border);
 }
-.masthead h1 { margin: 0 0 8px; font-size: 25px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; }
-.masthead p { margin: 0; color: var(--muted); max-width: 68ch; font-size: 14px; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--teal);
+  letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; display: block;
+}
+.masthead h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+.masthead p { margin: 0; color: var(--muted); max-width: 72ch; font-size: 13.5px; }
 
 .status-panel {
   background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
@@ -78,7 +82,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 3px 9px; border-radius: 999px;
   background: rgba(45, 212, 191, 0.12); color: var(--teal); border: 1px solid rgba(45, 212, 191, 0.35);
 }
-.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+.live-dot.cyan { background: var(--cyan); }
+.live-dot.green { background: var(--green); }
+.live-dot.dim { background: var(--dim); }
+.live-dot.coral { background: var(--coral); }
 .live-dot.pulse { animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) { .live-dot.pulse { animation: none; } }
@@ -91,26 +99,52 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .meta-cell { background: var(--well); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; }
 .meta-k { font-size: 11px; color: var(--dim); display: block; }
-.meta-v { font-size: 13px; font-weight: 650; color: var(--ink); }
+.meta-v { font-size: 12.5px; font-weight: 650; color: var(--ink); }
+
+.pipeline-strip {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+}
+.pipe-pill {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 9px 11px; border-radius: 8px;
+  background: var(--panel); border: 1px solid var(--border);
+  transition: border-color 140ms, background 140ms;
+}
+.pipe-pill:hover { background: var(--hover); border-color: var(--border-hi); }
+.pipe-pill.running { border-color: rgba(56, 189, 248, 0.55); background: rgba(20, 42, 62, 0.55); }
+.pipe-pill.completed { border-color: rgba(74, 222, 128, 0.4); }
+.pipe-pill.failed { border-color: rgba(251, 113, 133, 0.55); }
+.pipe-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; }
+.pipe-name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .theme-toggle { display: inline-flex; background: var(--well); border: 1px solid var(--border); border-radius: 6px; padding: 2px; gap: 2px; }
 .theme-btn { border: 0; background: transparent; color: var(--muted); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 550; }
 .theme-btn.active { background: var(--active); color: var(--teal); }
 
-.run-list { display: flex; flex-direction: column; gap: 14px; }
+.run-list { display: flex; flex-direction: column; gap: 16px; }
 .run-card {
   background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-  padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 20px; display: flex; flex-direction: column; gap: 13px;
 }
-.run-card.running { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18); }
+.run-card.running { border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22); }
 .run-card.completed { border-color: rgba(74, 222, 128, 0.35); }
 .run-card.failed { border-color: rgba(251, 113, 133, 0.55); }
 
 .run-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-.run-id { font-family: var(--font-mono); font-size: 11.5px; color: var(--cyan); font-weight: 650; margin-right: 8px; }
-.run-title { font-size: 16px; font-weight: 700; margin: 0; }
-.run-sub { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; max-width: 82ch; }
+.chapter-tag {
+  display: inline-block; font-family: var(--font-mono); font-size: 11px; color: var(--teal);
+  background: rgba(45, 212, 191, 0.09); border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 5px; padding: 2px 8px; margin-bottom: 6px;
+}
+.run-id { font-family: var(--font-mono); font-size: 12px; color: var(--cyan); font-weight: 700; margin-right: 8px; }
+.run-title { font-size: 16.5px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.thesis-q {
+  margin: 6px 0 0; padding: 8px 11px;
+  background: var(--well); border-left: 3px solid var(--teal); border-radius: 0 6px 6px 0;
+  font-size: 12.8px; color: var(--ink); max-width: 96ch;
+}
+.thesis-q strong { color: var(--teal); font-weight: 650; }
 
 .badge {
   font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
@@ -121,11 +155,77 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .badge.completed { background: rgba(74, 222, 128, 0.12); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.4); }
 .badge.failed { background: rgba(251, 113, 133, 0.14); color: var(--coral); border: 1px solid rgba(251, 113, 133, 0.45); }
 
-.stage-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); }
+.stage-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.8px; color: var(--ink); flex-wrap: wrap; }
+.stage-text { font-weight: 550; }
+.stage-meta { color: var(--muted); font-size: 12px; }
+
+.live-strip { display: flex; flex-wrap: wrap; gap: 7px; }
+.live-chip {
+  background: var(--well); border: 1px solid var(--border); border-radius: 6px;
+  padding: 5px 9px; font-size: 11.8px; display: inline-flex; align-items: baseline; gap: 6px;
+}
+.live-chip-k { color: var(--dim); }
+.live-chip-v { color: var(--cyan); font-family: var(--font-mono); font-weight: 600; }
+
+.stepper {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px;
+}
+.step-item {
+  background: var(--well); border: 1px solid var(--border); border-radius: 7px;
+  padding: 9px 11px; display: flex; flex-direction: column; gap: 3px;
+}
+.step-item.running { border-color: rgba(56, 189, 248, 0.55); background: rgba(20, 42, 62, 0.45); }
+.step-item.completed { border-color: rgba(74, 222, 128, 0.28); }
+.step-item.failed { border-color: rgba(251, 113, 133, 0.5); }
+.step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.step-title { font-size: 12.2px; font-weight: 650; display: flex; align-items: center; gap: 7px; color: var(--ink); }
+.step-item.pending .step-title { color: var(--muted); }
+.step-dur { font-family: var(--font-mono); font-size: 11px; color: var(--dim); white-space: nowrap; }
+.step-detail { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.step-note { font-family: var(--font-mono); font-size: 11px; color: var(--teal); margin-top: 2px; }
+
+details.spec-box {
+  background: var(--well); border: 1px solid var(--border); border-radius: 8px; padding: 0;
+}
+details.spec-box summary {
+  cursor: pointer; list-style: none; padding: 9px 13px;
+  font-size: 12.2px; font-weight: 650; color: var(--muted);
+  display: flex; align-items: center; justify-content: space-between;
+}
+details.spec-box summary::-webkit-details-marker { display: none; }
+details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var(--border); }
+.spec-body { padding: 11px 13px; display: flex; flex-direction: column; gap: 12px; }
+.proto-table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+.proto-table th {
+  text-align: left; vertical-align: top; width: 185px; padding: 5px 10px 5px 0;
+  color: var(--dim); font-weight: 600; border-bottom: 1px solid rgba(30, 45, 62, 0.6);
+}
+.proto-table td {
+  padding: 5px 0; color: var(--ink); border-bottom: 1px solid rgba(30, 45, 62, 0.6);
+}
+.proto-table tr:last-child th, .proto-table tr:last-child td { border-bottom: 0; }
+
+.hist-list {
+  display: flex; flex-direction: column; gap: 4px;
+  font-family: var(--font-mono); font-size: 11.3px; max-height: 180px; overflow-y: auto;
+}
+.hist-row { display: grid; grid-template-columns: 74px 48px minmax(0, 1fr); gap: 8px; color: var(--muted); }
+.hist-row .ht { color: var(--dim); }
+.hist-row .hp { color: var(--cyan); text-align: right; }
+
 .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
 .m-cell { background: var(--well); border: 1px solid var(--border); border-radius: 7px; padding: 9px 12px; }
 .m-k { font-size: 11px; color: var(--muted); display: block; }
-.m-v { font-size: 14px; font-weight: 700; color: var(--teal); margin-top: 2px; display: block; }
+.m-v { font-size: 13.8px; font-weight: 700; color: var(--teal); margin-top: 2px; display: block; }
+
+.artifact-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.art-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 6px;
+  background: var(--well); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--cyan);
+}
+.art-link:hover { background: var(--hover); border-color: var(--border-hi); }
 
 .fig-box { background: var(--well); border: 1px solid var(--border); border-radius: 8px; padding: 10px; overflow-x: auto; }
 .fig-box img { display: block; width: 100%; height: auto; border-radius: 4px; }
@@ -141,9 +241,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-@media (max-width: 920px) {
+@media (max-width: 960px) {
   .masthead { grid-template-columns: 1fr; }
+  .pipeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .meta-grid { grid-template-columns: 1fr 1fr; }
+  .proto-table th { width: 130px; }
 }
 </style>
 </head>
@@ -166,17 +268,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
 <main class="shell">
   <section class="masthead">
     <div>
-      <h1>Validation of the Local Subtraction Approach in Inverse Dipole Fitting for EEG and OPM-MEG</h1>
-      <p>Live status of the GPU validation queue covering the analytical 4-sphere inverse benchmarks (De Munck &amp; Sarvas), full 5.34M-tet 6c-FEM vs. 3c-FEM EEG &amp; triaxial OPM-MEG inverse dipole fitting, paired TOST equivalence testing, and cross-anatomy mesh convergence. Completed runs unlock verified tables and dual-theme vector figures automatically.</p>
+      <span class="eyebrow">University of M&uuml;nster &middot; M.Sc. Physics Thesis Compute Monitor</span>
+      <h1>Validation of the Local Subtraction Approach in Inverse Dipole Fitting for EEG and OPM-MEG Source Analysis</h1>
+      <p>Live telemetry and methodological breakdown of the sequential GPU validation pipeline (T1&ndash;T5). Every experiment specifies its exact volume conductor, ground-truth forward model, sensor array geometry, inverse VarPro solver, paired statistical equivalence protocol (TOST &amp; BCa CI), and live compute stage so each phase can be inspected in real time as it completes.</p>
     </div>
     <div class="status-panel" id="status-panel">
-      <div class="skel" style="height:108px"></div>
+      <div class="skel" style="height:112px"></div>
     </div>
   </section>
 
+  <nav class="pipeline-strip" id="pipeline-strip" aria-label="Thesis pipeline stages">
+    <div class="skel" style="height:54px"></div>
+    <div class="skel" style="height:54px"></div>
+    <div class="skel" style="height:54px"></div>
+    <div class="skel" style="height:54px"></div>
+    <div class="skel" style="height:54px"></div>
+  </nav>
+
   <div class="toolbar">
     <span class="tnum" style="font-size:12px;color:var(--muted)" id="poll-note">Auto-refreshing every 30 s while runs are active</span>
-    <div style="display:flex;align-items:center;gap:8px">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
       <button type="button" class="nav-link" id="refresh-now">Refresh now</button>
       <div class="theme-toggle" role="group" aria-label="Figure theme">
         <button type="button" class="theme-btn active" id="btn-dark">Screen dark</button>
@@ -186,19 +297,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
   </div>
 
   <section class="run-list" id="run-list" aria-label="Queued and completed thesis runs">
-    <div class="skel" style="height:110px"></div>
-    <div class="skel" style="height:110px"></div>
-    <div class="skel" style="height:110px"></div>
+    <div class="skel" style="height:180px"></div>
+    <div class="skel" style="height:180px"></div>
+    <div class="skel" style="height:180px"></div>
   </section>
 </main>
 
 <script>
 const RAW_QUEUE_URL = "https://raw.githubusercontent.com/HemangKumawat/bioem-rs/main/docs/data/thesis_queue.json";
-const RAW_FIG_BASE = "https://raw.githubusercontent.com/HemangKumawat/bioem-rs/main/docs/figures";
+const RAW_RESULTS_BASE = "https://raw.githubusercontent.com/HemangKumawat/bioem-rs/main/results";
 const LOCAL_QUEUE_URL = "../data/thesis_queue.json";
 let QUEUE = null;
 let FIG_THEME = "dark";
-let USED_RAW = false;
+const OPEN_SPECS = new Set();
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
@@ -212,70 +323,192 @@ function fmtElapsed(sec) {
   return m < 60 ? `${m}m ${r}s` : `${Math.floor(m / 60)}h ${m % 60}m`;
 }
 
+function fmtUtcTime(ts) {
+  if (!ts) return "—";
+  const m = String(ts).match(/T(\d{2}:\d{2}:\d{2})Z/);
+  return m ? `${m[1]}Z` : ts;
+}
+
 function figSrc(stem) {
   return `../figures/${stem}_${FIG_THEME}.svg?t=${encodeURIComponent(QUEUE?.updated_utc || "")}`;
+}
+
+function stepIcon(st) {
+  if (st === "completed") return `<span class="live-dot green" aria-label="completed"></span>`;
+  if (st === "running") return `<span class="live-dot cyan pulse" aria-label="running"></span>`;
+  if (st === "failed") return `<span class="live-dot coral" aria-label="failed"></span>`;
+  return `<span class="live-dot dim" aria-label="pending"></span>`;
 }
 
 function render() {
   if (!QUEUE) return;
   const s = QUEUE.summary || {};
   const g = QUEUE.gpu || {};
+  const runs = QUEUE.runs || [];
+  const activeRun = runs.find(r => r.status === "running");
   const isActive = (s.running || 0) > 0 || (s.queued || 0) > 0;
+  const modeTag = QUEUE.mode ? ` · ${String(QUEUE.mode).toUpperCase()} RUN` : "";
   const label = (s.running || 0) > 0
-    ? `RUNNING · ${s.completed || 0}/${s.total || 0} DONE`
+    ? `RUNNING ${activeRun ? activeRun.key : ""} · ${s.completed || 0}/${s.total || 0} DONE${modeTag}`
     : (s.failed || 0) > 0
       ? `ATTENTION · ${s.failed} FAILED`
       : (s.completed || 0) === (s.total || 0) && (s.total || 0) > 0
-        ? `ALL ${s.total}/${s.total} VERIFIED`
+        ? `ALL ${s.total}/${s.total} VERIFIED${modeTag}`
         : `QUEUED · ${s.queued || 0} PENDING`;
 
   document.getElementById("status-panel").innerHTML = `
     <div class="status-row">
       <span class="live-pill"><span class="live-dot ${isActive ? "pulse" : ""}"></span>${esc(label)}</span>
-      <span class="tnum" style="font-size:12px;color:var(--muted)">${esc(QUEUE.updated_utc || "—")}</span>
+      <span class="tnum" style="font-size:11.5px;color:var(--muted)">Updated ${esc(QUEUE.updated_utc || "—")}</span>
     </div>
     <div class="bar-track"><div class="bar-fill ${(s.completed === s.total && s.total > 0) ? "done" : ""}" style="width:${Math.min(100, Math.max(0, s.overall_pct || 0))}%"></div></div>
     <div class="meta-grid">
-      <div class="meta-cell"><span class="meta-k">Overall Progress</span><span class="meta-v tnum">${s.overall_pct ?? 0}% (${s.completed ?? 0}/${s.total ?? 0})</span></div>
-      <div class="meta-cell"><span class="meta-k">GPU VRAM / Util</span><span class="meta-v tnum">${g.vram_used_mib != null ? `${g.vram_used_mib} / ${g.vram_total_mib} MiB (${g.gpu_util_pct}%)` : "Idle"}</span></div>
-      <div class="meta-cell"><span class="meta-k">Thermal / Power</span><span class="meta-v tnum">${g.temp_c != null ? `${g.temp_c}°C · ${g.power_w} W` : "—"}</span></div>
+      <div class="meta-cell"><span class="meta-k">Queue Progress</span><span class="meta-v tnum">${s.overall_pct ?? 0}% (${s.completed ?? 0}/${s.total ?? 0})</span></div>
+      <div class="meta-cell"><span class="meta-k">${esc(g.gpu_name ? g.gpu_name.replace("NVIDIA GeForce ", "") : "GPU VRAM / Util")}</span><span class="meta-v tnum">${g.vram_used_mib != null ? `${g.vram_used_mib}/${g.vram_total_mib} MiB (${g.gpu_util_pct}%)` : "Idle"}</span></div>
+      <div class="meta-cell"><span class="meta-k">Thermal / Power</span><span class="meta-v tnum">${g.temp_c != null ? `${g.temp_c}&deg;C &middot; ${g.power_w} W` : "—"}</span></div>
     </div>
   `;
 
-  const list = document.getElementById("run-list");
-  list.innerHTML = (QUEUE.runs || []).map(r => {
+  document.getElementById("pipeline-strip").innerHTML = runs.map(r => {
     const st = r.status || "queued";
+    const pct = Math.min(100, Math.max(0, Number(r.progress_pct || 0)));
+    return `
+      <a class="pipe-pill ${esc(st)}" href="#${esc(r.id)}">
+        <div class="pipe-top">
+          <span style="display:inline-flex;align-items:center;gap:6px">${stepIcon(st)}${esc(r.key)}</span>
+          <span style="color:var(--muted)">${st === "completed" ? "100%" : (st === "running" ? `${pct.toFixed(0)}%` : st.toUpperCase())}</span>
+        </div>
+        <div class="pipe-name" title="${esc(r.title)}">${esc(r.title)}</div>
+      </a>
+    `;
+  }).join("");
+
+  const list = document.getElementById("run-list");
+  list.innerHTML = runs.map(r => {
+    const st = r.status || "queued";
+    const pct = Math.min(100, Math.max(0, Number(r.progress_pct || 0)));
+    const liveEntries = Object.entries(r.live_details || {});
+    const liveHtml = liveEntries.length ? `
+      <div class="live-strip">
+        ${liveEntries.map(([k, v]) => `<span class="live-chip"><span class="live-chip-k">${esc(k)}:</span><span class="live-chip-v">${esc(v)}</span></span>`).join("")}
+      </div>` : "";
+
+    const steps = r.compute_steps || [];
+    const stepsHtml = steps.length ? `
+      <div class="stepper" aria-label="Compute stages for ${esc(r.key)}">
+        ${steps.map(sp => {
+          const sst = sp.status || "pending";
+          const durTxt = sp.duration_s != null ? fmtElapsed(sp.duration_s) : (sst === "running" ? "active" : (sst === "completed" ? "done" : "pending"));
+          return `
+            <div class="step-item ${esc(sst)}">
+              <div class="step-head">
+                <span class="step-title">${stepIcon(sst)}${esc(sp.label)}</span>
+                <span class="step-dur">${esc(durTxt)}</span>
+              </div>
+              <div class="step-detail">${esc(sp.detail)}</div>
+              ${sp.note ? `<div class="step-note">&rarr; ${esc(sp.note)}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>` : "";
+
+    const protoEntries = Object.entries(r.protocol || {});
+    const hist = r.stage_history || [];
+    const isSpecOpen = OPEN_SPECS.has(r.id) || (st === "running" && !OPEN_SPECS.has(`closed:${r.id}`));
+    const specHtml = (protoEntries.length || hist.length) ? `
+      <details class="spec-box" data-run-id="${esc(r.id)}" ${isSpecOpen ? "open" : ""}>
+        <summary>
+          <span>Experimental Protocol &amp; Timestamped Compute Log (${protoEntries.length} specs &middot; ${hist.length} stage events)</span>
+          <span class="tnum" style="font-size:11px;color:var(--dim)">toggle details</span>
+        </summary>
+        <div class="spec-body">
+          ${protoEntries.length ? `
+            <table class="proto-table">
+              <tbody>
+                ${protoEntries.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
+              </tbody>
+            </table>` : ""}
+          ${hist.length ? `
+            <div>
+              <div style="font-size:11.5px;color:var(--dim);font-weight:650;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.03em">Timestamped Compute Log (UTC)</div>
+              <div class="hist-list">
+                ${hist.slice().reverse().map(h => `
+                  <div class="hist-row">
+                    <span class="ht">${esc(fmtUtcTime(h.utc))}</span>
+                    <span class="hp">${Number(h.pct ?? 0).toFixed(0)}%</span>
+                    <span>${esc(h.stage)}</span>
+                  </div>`).join("")}
+              </div>
+            </div>` : ""}
+        </div>
+      </details>` : "";
+
     const mEntries = Object.entries(r.metrics || {});
     const metricsHtml = mEntries.length ? `
       <div class="metrics-grid">
         ${mEntries.map(([k, v]) => `<div class="m-cell"><span class="m-k">${esc(k)}</span><span class="m-v tnum">${esc(v)}</span></div>`).join("")}
       </div>` : "";
+
+    const artLinks = [];
+    if (st === "completed" && r.report_name) {
+      artLinks.push(`<a class="art-link" href="${RAW_RESULTS_BASE}/${encodeURIComponent(r.report_name)}" target="_blank" rel="noopener noreferrer">JSON Report &nearr;</a>`);
+    }
+    if (st === "completed" && r.figure_stem) {
+      artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_pub.svg" target="_blank" rel="noopener noreferrer">Print SVG (LaTeX) &nearr;</a>`);
+      artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_dark.svg" target="_blank" rel="noopener noreferrer">Dark SVG &nearr;</a>`);
+    }
+    if (st === "completed" && r.key === "T5") {
+      artLinks.push(`<a class="art-link" href="${RAW_RESULTS_BASE}/thesis_tables.tex" target="_blank" rel="noopener noreferrer">thesis_tables.tex &nearr;</a>`);
+    }
+    const artHtml = artLinks.length ? `<div class="artifact-row">${artLinks.join("")}</div>` : "";
+
     const figHtml = (st === "completed" && r.figure_stem) ? `
       <div class="fig-box">
         <img src="${figSrc(r.figure_stem)}" alt="${esc(r.title)} vector figure" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;setTimeout(()=>{this.src=this.src.split('?')[0]+'?r='+Date.now();},20000);}" />
       </div>` : "";
     const errHtml = r.error ? `<div class="err-box">${esc(r.error)}</div>` : "";
-    const pct = Math.min(100, Math.max(0, Number(r.progress_pct || 0)));
+
     return `
       <article class="run-card ${esc(st)}" id="${esc(r.id)}">
         <div class="run-head">
           <div>
+            ${r.thesis_chapter ? `<span class="chapter-tag">${esc(r.thesis_chapter)}</span>` : ""}
             <h2 class="run-title"><span class="run-id">${esc(r.key)}</span>${esc(r.title)}</h2>
-            <p class="run-sub">${esc(r.subtitle)}</p>
+            ${r.thesis_question ? `<p class="thesis-q"><strong>Thesis question:</strong> ${esc(r.thesis_question)}</p>` : `<p style="margin:4px 0 0;color:var(--muted);font-size:12.5px">${esc(r.subtitle)}</p>`}
           </div>
           <span class="badge ${esc(st)}">${esc(st)}</span>
         </div>
+
         <div class="stage-line">
-          <span>${esc(r.stage || "Queued")}</span>
-          <span class="tnum">${pct.toFixed(0)}% · ${r.elapsed_s != null ? `elapsed ${fmtElapsed(r.elapsed_s)}` : (r.started_utc ? `started ${esc(r.started_utc)}` : "waiting")}</span>
+          <span class="stage-text">${esc(r.stage || "Queued")}</span>
+          <span class="tnum stage-meta">${pct.toFixed(0)}% &middot; ${r.elapsed_s != null ? `elapsed ${fmtElapsed(r.elapsed_s)}` : (r.started_utc ? `started ${esc(fmtUtcTime(r.started_utc))}` : "waiting in queue")}</span>
         </div>
         <div class="bar-track"><div class="bar-fill ${st === "completed" ? "done" : (st === "failed" ? "fail" : "")}" style="width:${pct}%"></div></div>
+
+        ${liveHtml}
+        ${stepsHtml}
         ${metricsHtml}
+        ${artHtml}
         ${figHtml}
+        ${specHtml}
         ${errHtml}
       </article>
     `;
   }).join("");
+
+  document.querySelectorAll("details.spec-box").forEach(el => {
+    el.addEventListener("toggle", () => {
+      const id = el.dataset.runId;
+      if (!id) return;
+      if (el.open) {
+        OPEN_SPECS.add(id);
+        OPEN_SPECS.delete(`closed:${id}`);
+      } else {
+        OPEN_SPECS.delete(id);
+        OPEN_SPECS.add(`closed:${id}`);
+      }
+    });
+  });
 }
 
 async function fetchQueue() {
@@ -284,7 +517,6 @@ async function fetchQueue() {
     const r = await fetch(RAW_QUEUE_URL + bust, { cache: "no-store" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     QUEUE = await r.json();
-    USED_RAW = true;
     document.getElementById("poll-note").textContent = `Live feed (GitHub raw) · last polled ${new Date().toLocaleTimeString()} · auto-refresh 30 s`;
     render();
     return;
@@ -293,7 +525,6 @@ async function fetchQueue() {
     const r2 = await fetch(LOCAL_QUEUE_URL + bust, { cache: "no-store" });
     if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
     QUEUE = await r2.json();
-    USED_RAW = false;
     document.getElementById("poll-note").textContent = `Static bundle feed · last polled ${new Date().toLocaleTimeString()} · auto-refresh 30 s`;
     render();
   } catch (err) {
