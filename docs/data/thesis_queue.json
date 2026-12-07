@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T21:46:24Z",
-  "updated_utc": "2026-12-07T22:19:31Z",
+  "updated_utc": "2026-12-07T22:20:51Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 5610,
+    "vram_used_mib": 5834,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 84,
-    "temp_c": 54.6,
-    "power_w": 97.0
+    "gpu_util_pct": 46,
+    "temp_c": 49.2,
+    "power_w": 112.6
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 1,
-    "overall_pct": 74.7
+    "overall_pct": 76.6
   },
   "runs": [
     {
@@ -74,7 +74,7 @@
           "started_utc": "2026-12-07T22:19:31Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": "Active EEG model: lsub_n2 (1/6 EEG models)"
+          "note": "Active EEG model: lsub_n4 (3/6 EEG models)"
         },
         {
           "id": "t1_meg_inv",
@@ -105,7 +105,7 @@
         "GPU AMGX EEG / MEG residual": "1.0e-12 / 1.0e-12",
         "Sarvas MEG gatekeep": "med RDM = 0.34% (< 3% PASS)",
         "Coarse inverse grid": "5261 brain voxels (spacing 7.5 mm)",
-        "Active phase": "EEG inverse \u2014 lsub_n2"
+        "Active phase": "EEG inverse \u2014 lsub_n4"
       },
       "stage_history": [
         {
@@ -127,15 +127,25 @@
           "utc": "2026-12-07T22:19:31Z",
           "pct": 23.2,
           "stage": "EEG 4-sphere inverse (1/11): lsub_n2 across 14 CSF depths x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T22:20:23Z",
+          "pct": 29.5,
+          "stage": "EEG 4-sphere inverse (2/11): lsub_n3 across 14 CSF depths x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T22:20:51Z",
+          "pct": 35.9,
+          "stage": "EEG 4-sphere inverse (3/11): lsub_n4 across 14 CSF depths x 3 SNRs"
         }
       ],
       "status": "running",
-      "stage": "EEG 4-sphere inverse (1/11): lsub_n2 across 14 CSF depths x 3 SNRs",
-      "progress_pct": 23.2,
+      "stage": "EEG 4-sphere inverse (3/11): lsub_n4 across 14 CSF depths x 3 SNRs",
+      "progress_pct": 35.9,
       "started_utc": "2026-12-07T22:19:07Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T22:19:31Z",
-      "elapsed_s": 24,
+      "updated_utc": "2026-12-07T22:20:51Z",
+      "elapsed_s": 104,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
