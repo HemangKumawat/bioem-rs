@@ -2,22 +2,22 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T21:46:24Z",
-  "updated_utc": "2026-12-07T21:53:49Z",
+  "updated_utc": "2026-12-07T22:04:28Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 5579,
+    "vram_used_mib": 5355,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 96,
-    "temp_c": 55.6,
-    "power_w": 145.9
+    "gpu_util_pct": 0,
+    "temp_c": 56.1,
+    "power_w": 47.6
   },
   "summary": {
     "total": 7,
-    "completed": 3,
+    "completed": 4,
     "running": 1,
     "failed": 0,
-    "queued": 3,
-    "overall_pct": 51.1
+    "queued": 2,
+    "overall_pct": 58.3
   },
   "runs": [
     {
@@ -596,31 +596,31 @@
           "id": "t5_meg_fem",
           "label": "3. 271-ch CTF MEG leadfields: 6c-FEM & 3c-FEM",
           "detail": "Compute 542-coil axial gradiometer leadfields on 5.34M WWU-6c via pure-Rust GPU AMGX",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T21:53:49Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T22:04:27Z",
+          "duration_s": 638,
           "note": "OpenMEEG 3-shell BEM built (nested=True, med RDM vs 6c=22.84%)"
         },
         {
           "id": "t5_dipole_shifts",
           "label": "4. Real SEP/SEF dipole fits & N20-N20m colocalization",
           "detail": "Measure model-induced dipole/orientation shifts and cross-modal EEG-N20 vs. MEG-N20m colocalization",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-07T22:04:27Z",
+          "finished_utc": "2026-12-07T22:04:27Z",
+          "duration_s": 0,
           "note": null
         },
         {
           "id": "t5_fig",
           "label": "5. Real human SEP/SEF shift figure & JSON report",
           "detail": "Render dual-theme SVG comparing 6c-FEM, 3c-FEM, and 3-Shell OpenMEEG BEM and seal JSON",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
-          "note": null
+          "status": "completed",
+          "started_utc": "2026-12-07T22:04:27Z",
+          "finished_utc": "2026-12-07T22:04:27Z",
+          "duration_s": 0,
+          "note": "SEP N20 shift: 3c=7.95 mm, BEM=7.95 mm; P22 GoF=97.1%, N20m GoF=95.8%"
         }
       ],
       "live_details": {
@@ -629,7 +629,8 @@
         "CTF min scalp clearance": "17.37 mm (271 axial grads)",
         "Cortical GM grid": "10,000 RT-core GM locations",
         "OpenMEEG 3-shell BEM": "nested=True, verts={'inner_skull': 1402, 'outer_skull': 2253, 'outer_scalp': 2390}, solve=351.1s",
-        "6c vs 3c EEG GPU time": "41.8s / 36.8s"
+        "6c vs 3c EEG GPU time": "41.8s / 36.8s",
+        "CTF MEG GPU time (6c / 3c)": "320.7s / 317.3s"
       },
       "stage_history": [
         {
@@ -646,18 +647,33 @@
           "utc": "2026-12-07T21:53:49Z",
           "pct": 58.0,
           "stage": "Computing 271-ch CTF MEG leadfields (10,000 cortical GM locs): 6c-FEM (LSUB2, PI) & 3c-FEM (LSUB2)"
+        },
+        {
+          "utc": "2026-12-07T22:04:27Z",
+          "pct": 86.0,
+          "stage": "Fitting real human SEP (N20, N20/P22, P22/N25, P30) & 271-ch CTF SEF (N20m, P30m) across 6c-FEM, 3c-FEM & 3-Shell BEM"
+        },
+        {
+          "utc": "2026-12-07T22:04:27Z",
+          "pct": 100.0,
+          "stage": "Verified: real human SEP & 271-ch CTF SEF 6c/3c/BEM shift figure published"
         }
       ],
-      "status": "running",
-      "stage": "Computing 271-ch CTF MEG leadfields (10,000 cortical GM locs): 6c-FEM (LSUB2, PI) & 3c-FEM (LSUB2)",
-      "progress_pct": 58.0,
+      "status": "completed",
+      "stage": "Verified: real human SEP & 271-ch CTF SEF 6c/3c/BEM shift figure published",
+      "progress_pct": 100.0,
       "started_utc": "2026-12-07T21:46:25Z",
-      "finished_utc": null,
-      "updated_utc": "2026-12-07T21:53:49Z",
-      "elapsed_s": 444,
-      "metrics": {},
-      "figure_stem": null,
-      "report_name": null,
+      "finished_utc": "2026-12-07T22:04:27Z",
+      "updated_utc": "2026-12-07T22:04:27Z",
+      "elapsed_s": 1082,
+      "metrics": {
+        "Real SEP N20 onset shift (3c-FEM / 3-Shell BEM vs 6c)": "7.95 mm / 7.95 mm",
+        "Real SEP P22/N25 (BEM shift / 3c ori shift)": "10.56 mm / 22.9 deg",
+        "Real P22/N25 SEP / N20m SEF GoF (6c LSUB2)": "97.1% / 95.8%",
+        "Wall time": "1082.2 s"
+      },
+      "figure_stem": "fig_t5_real_sep_sef_6c_3c_bem",
+      "report_name": "thesis_t5_real_sep_sef_6c_3c_bem.json",
       "error": null
     },
     {
@@ -679,8 +695,8 @@
           "id": "t6_rt_normals",
           "label": "1. Vulkan RT-core CSF normals & depth-band stratification",
           "detail": "Sample 8,000 cortical GM sites via bioem-rt and stratify 90 test dipoles across d_csf bands x exact n_csf angles",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T22:04:28Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -716,15 +732,23 @@
           "note": null
         }
       ],
-      "live_details": {},
-      "stage_history": [],
-      "status": "queued",
-      "stage": "Queued on RTX 5070 Ti",
-      "progress_pct": 0.0,
-      "started_utc": null,
+      "live_details": {
+        "Orientation definition": "Exact local CSF boundary normal (n_csf) from Vulkan 1.4 RT cores"
+      },
+      "stage_history": [
+        {
+          "utc": "2026-12-07T22:04:28Z",
+          "pct": 8.0,
+          "stage": "Extracting exact cortical CSF surface normals via RTX 5070 Ti Vulkan RT cores (bioem-rt)"
+        }
+      ],
+      "status": "running",
+      "stage": "Extracting exact cortical CSF surface normals via RTX 5070 Ti Vulkan RT cores (bioem-rt)",
+      "progress_pct": 8.0,
+      "started_utc": "2026-12-07T22:04:28Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T21:46:24Z",
-      "elapsed_s": null,
+      "updated_utc": "2026-12-07T22:04:28Z",
+      "elapsed_s": 0,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
