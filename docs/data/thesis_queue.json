@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T21:46:24Z",
-  "updated_utc": "2026-12-07T22:04:28Z",
+  "updated_utc": "2026-12-07T22:04:38Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 5355,
+    "vram_used_mib": 5579,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 0,
-    "temp_c": 56.1,
-    "power_w": 47.6
+    "gpu_util_pct": 84,
+    "temp_c": 59.5,
+    "power_w": 149.6
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 2,
-    "overall_pct": 58.3
+    "overall_pct": 61.1
   },
   "runs": [
     {
@@ -695,18 +695,18 @@
           "id": "t6_rt_normals",
           "label": "1. Vulkan RT-core CSF normals & depth-band stratification",
           "detail": "Sample 8,000 cortical GM sites via bioem-rt and stratify 90 test dipoles across d_csf bands x exact n_csf angles",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T22:04:28Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T22:04:38Z",
+          "duration_s": 10,
           "note": null
         },
         {
           "id": "t6_eeg_bem",
           "label": "2. EEG inverse: 6c-FEM, 3c-FEM & 3-Shell OpenMEEG BEM",
           "detail": "Evaluate LSUB3 truth vs. 6c LSUB2, 6c PI, 3c-FEM, and nested OpenMEEG 2.6.0 BEM with paired TOST",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T22:04:38Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -733,22 +733,29 @@
         }
       ],
       "live_details": {
-        "Orientation definition": "Exact local CSF boundary normal (n_csf) from Vulkan 1.4 RT cores"
+        "Orientation definition": "Exact local CSF boundary normal (n_csf) from Vulkan 1.4 RT cores",
+        "Cortical test dipoles": "90 (3 d_csf bands x 3 exact CSF-normal angles)",
+        "Inverse GM grid": "13,910 cortical GM points (>=1.5 mm exclusion)"
       },
       "stage_history": [
         {
           "utc": "2026-12-07T22:04:28Z",
           "pct": 8.0,
           "stage": "Extracting exact cortical CSF surface normals via RTX 5070 Ti Vulkan RT cores (bioem-rt)"
+        },
+        {
+          "utc": "2026-12-07T22:04:38Z",
+          "pct": 28.0,
+          "stage": "EEG CSF-normal inverse (90 dipoles x 3 SNRs): 6c-FEM, 3c-FEM & 3-Shell OpenMEEG BEM"
         }
       ],
       "status": "running",
-      "stage": "Extracting exact cortical CSF surface normals via RTX 5070 Ti Vulkan RT cores (bioem-rt)",
-      "progress_pct": 8.0,
+      "stage": "EEG CSF-normal inverse (90 dipoles x 3 SNRs): 6c-FEM, 3c-FEM & 3-Shell OpenMEEG BEM",
+      "progress_pct": 28.0,
       "started_utc": "2026-12-07T22:04:28Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T22:04:28Z",
-      "elapsed_s": 0,
+      "updated_utc": "2026-12-07T22:04:38Z",
+      "elapsed_s": 10,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
