@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T18:59:47Z",
+  "updated_utc": "2026-12-07T19:47:57Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 1250,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 38.9,
-    "power_w": 15.7
+    "temp_c": 48.0,
+    "power_w": 15.9
   },
   "summary": {
     "total": 5,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 3,
-    "overall_pct": 33.6
+    "overall_pct": 34.8
   },
   "runs": [
     {
@@ -252,21 +252,21 @@
           "id": "t2_sub_ref",
           "label": "4. 6c Full-Subtraction paired inverse reference (n=15)",
           "detail": "Direct Full Analytical Subtraction inverse optimization for formal paired TOST vs. LSUB N=2",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T18:59:47Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T19:47:57Z",
+          "duration_s": 2890,
           "note": "6c LSUB2 oracle LE = 0.31 mm; refining Full Sub ref (n=15)"
         },
         {
           "id": "t2_gpu_3c",
           "label": "5. Phase B: 3c-FEM GPU transfer & inverse on identical 5.34M mesh",
           "detail": "Free 6c driver, rebuild 3c stiffness on identical mesh (merged skull & brain+CSF), fit LSUB N=2 & Venant against 6c truth",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T19:47:57Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "Freeing 6c driver -> building 3c-FEM on identical 5.34M mesh (zero mesh confound)"
         },
         {
           "id": "t2_tost_fig",
@@ -285,7 +285,7 @@
         "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)",
         "SNRs (paired noise)": "oracle, 20dB, 10dB",
         "GPU AMGX 6c residual": "1.0e-12 (< 1e-11 PASS)",
-        "Active phase": "6c Full-Sub paired reference (n=15)",
+        "Active phase": "Phase B \u2014 3c-FEM GPU transfer solve",
         "6c LSUB2 oracle LE / ori": "0.31 mm / 1.05 deg"
       },
       "stage_history": [
@@ -328,15 +328,20 @@
           "utc": "2026-12-07T18:59:47Z",
           "pct": 68.0,
           "stage": "6c-FEM Full Analytical Subtraction paired inverse reference (n=15 dipoles x 3 SNRs)"
+        },
+        {
+          "utc": "2026-12-07T19:47:57Z",
+          "pct": 74.0,
+          "stage": "Phase B: Building 3c-FEM stiffness on identical 5.34M mesh & solving GPU AMGX transfer (merged skull & CSF+GM+WM)"
         }
       ],
       "status": "running",
-      "stage": "6c-FEM Full Analytical Subtraction paired inverse reference (n=15 dipoles x 3 SNRs)",
-      "progress_pct": 68.0,
+      "stage": "Phase B: Building 3c-FEM stiffness on identical 5.34M mesh & solving GPU AMGX transfer (merged skull & CSF+GM+WM)",
+      "progress_pct": 74.0,
       "started_utc": "2026-12-07T18:53:39Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T18:59:47Z",
-      "elapsed_s": 368,
+      "updated_utc": "2026-12-07T19:47:57Z",
+      "elapsed_s": 3258,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
