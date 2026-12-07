@@ -213,8 +213,7 @@ function fmtElapsed(sec) {
 }
 
 function figSrc(stem) {
-  const base = USED_RAW ? RAW_FIG_BASE : "../figures";
-  return `${base}/${stem}_${FIG_THEME}.svg?t=${encodeURIComponent(QUEUE?.updated_utc || "")}`;
+  return `../figures/${stem}_${FIG_THEME}.svg?t=${encodeURIComponent(QUEUE?.updated_utc || "")}`;
 }
 
 function render() {
@@ -253,7 +252,7 @@ function render() {
       </div>` : "";
     const figHtml = (st === "completed" && r.figure_stem) ? `
       <div class="fig-box">
-        <img src="${figSrc(r.figure_stem)}" alt="${esc(r.title)} vector figure" loading="lazy" />
+        <img src="${figSrc(r.figure_stem)}" alt="${esc(r.title)} vector figure" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;setTimeout(()=>{this.src=this.src.split('?')[0]+'?r='+Date.now();},20000);}" />
       </div>` : "";
     const errHtml = r.error ? `<div class="err-box">${esc(r.error)}</div>` : "";
     const pct = Math.min(100, Math.max(0, Number(r.progress_pct || 0)));
