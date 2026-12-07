@@ -2,7 +2,7 @@
 
 Pure-Rust GPU Local Subtraction FEM, Vulkan ray-traced cortical geometry, exact invariant-subspace Kalman smoothing, delta-calibrated confidence ellipsoids, and a 107-theorem Lean 4 verification suite for EEG, MEG, and OPM-MEG bioelectromagnetism.
 
-**Interactive Showcase:** `https://hemangkumawat.github.io/bioem-rs/` (built from [`docs/index.html`](docs/index.html))
+**Interactive Showcase:** `https://hemang.science/bioem-rs/` (built from [`docs/index.html`](docs/index.html))
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/figures/fig10_population_tetmesheads_9c_dark.svg">

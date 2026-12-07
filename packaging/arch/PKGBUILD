@@ -8,7 +8,7 @@ arch=('x86_64')
 url="https://github.com/HemangKumawat/bioem-rs"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'python' 'python-numpy' 'python-scipy')
-makedepends=('cargo' 'rust')
+makedepends=('cargo' 'rust' 'shaderc' 'vulkan-headers')
 checkdepends=('python' 'python-numpy' 'python-scipy')
 optdepends=(
   'cuda: NVIDIA CUDA / AMGX GPU solver acceleration for duneuro-amgx'

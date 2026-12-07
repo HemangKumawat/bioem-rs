@@ -19,6 +19,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install system Vulkan build dependencies (for bioem-rt)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends glslc libvulkan-dev
+
       - name: Install Python test dependencies
         run: python3 -m pip install --upgrade pip numpy scipy
 
