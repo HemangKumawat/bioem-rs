@@ -2,13 +2,13 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T21:46:24Z",
-  "updated_utc": "2026-12-07T22:35:44Z",
+  "updated_utc": "2026-12-07T22:41:17Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 5610,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 50.2,
+    "temp_c": 50.4,
     "power_w": 46.2
   },
   "summary": {
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 1,
-    "overall_pct": 82.0
+    "overall_pct": 82.9
   },
   "runs": [
     {
@@ -84,7 +84,7 @@
           "started_utc": "2026-12-07T22:35:28Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": "Active MEG model: lsub_n2 (3/5 MEG models)"
+          "note": "Active MEG model: lsub_n3 (4/5 MEG models)"
         },
         {
           "id": "t1_tost_fig",
@@ -105,7 +105,7 @@
         "GPU AMGX EEG / MEG residual": "1.0e-12 / 1.0e-12",
         "Sarvas MEG gatekeep": "med RDM = 0.34% (< 3% PASS)",
         "Coarse inverse grid": "5261 brain voxels (spacing 7.5 mm)",
-        "Active phase": "MEG/OPM inverse \u2014 lsub_n2",
+        "Active phase": "MEG/OPM inverse \u2014 lsub_n3",
         "EEG LSUB2 oracle LE (done)": "0.79 mm"
       },
       "stage_history": [
@@ -168,15 +168,20 @@
           "utc": "2026-12-07T22:35:44Z",
           "pct": 74.1,
           "stage": "OPM/SQUID 4-sphere inverse (9/11): lsub_n2 across 6mm Tri / 6mm Rad / 25mm SQUID"
+        },
+        {
+          "utc": "2026-12-07T22:41:17Z",
+          "pct": 80.5,
+          "stage": "OPM/SQUID 4-sphere inverse (10/11): lsub_n3 across 6mm Tri / 6mm Rad / 25mm SQUID"
         }
       ],
       "status": "running",
-      "stage": "OPM/SQUID 4-sphere inverse (9/11): lsub_n2 across 6mm Tri / 6mm Rad / 25mm SQUID",
-      "progress_pct": 74.1,
+      "stage": "OPM/SQUID 4-sphere inverse (10/11): lsub_n3 across 6mm Tri / 6mm Rad / 25mm SQUID",
+      "progress_pct": 80.5,
       "started_utc": "2026-12-07T22:19:07Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T22:35:44Z",
-      "elapsed_s": 997,
+      "updated_utc": "2026-12-07T22:41:17Z",
+      "elapsed_s": 1330,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
