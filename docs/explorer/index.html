@@ -1,0 +1,2624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BioEM-RS — 3D Head, SEP &amp; Hardware Telemetry Explorer</title>
+<link rel="icon" href="../bioem.svg" type="image/svg+xml" />
+<style>
+:root {
+  --bg: #0A1017;
+  --panel: #101822;
+  --well: #0C131C;
+  --hover: #172332;
+  --active: #142A3E;
+  --border: #1E2D3E;
+  --border-hi: #2E4660;
+  --ink: #EAF0F6;
+  --muted: #93A7BC;
+  --dim: #5F758C;
+  --teal: #2DD4BF;
+  --cyan: #38BDF8;
+  --teal-deep: #14B8A6;
+  --amber: #F59E0B;
+  --violet: #A78BFA;
+  --coral: #FB7185;
+  --white: #F8FAFC;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans); font-size: 13.5px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+a { color: inherit; text-decoration: none; }
+.tnum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Top instrument bar */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(16, 24, 34, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand-title { font-size: 15px; font-weight: 650; letter-spacing: -0.015em; color: var(--ink); }
+.brand-sub { font-size: 12px; color: var(--muted); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 6px;
+  background: var(--well); border: 1px solid var(--border);
+  font-size: 12px; color: var(--muted);
+}
+.pill-teal { background: rgba(45, 212, 191, 0.11); border-color: rgba(45, 212, 191, 0.4); color: var(--teal); }
+.pill-coral { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.45); color: var(--coral); }
+.nav-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 6px;
+  background: var(--well); border: 1px solid var(--border);
+  font-size: 12.5px; font-weight: 500; color: var(--muted);
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+.nav-link:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
+
+/* Page shell */
+.page { max-width: 1620px; margin: 0 auto; padding: 16px 20px 36px; display: flex; flex-direction: column; gap: 16px; }
+
+/* Summary metric ribbon */
+.ribbon {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+}
+.metric-tile {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 9px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 3px;
+}
+.metric-label { font-size: 12px; color: var(--muted); }
+.metric-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.metric-note { font-size: 11.5px; color: var(--dim); }
+
+/* Hero 3D Stage + Right Inspector */
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(360px, 1fr); gap: 14px;
+  align-items: stretch;
+}
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.panel-head {
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.panel-title { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0; }
+.panel-sub { font-size: 12px; color: var(--muted); }
+
+/* Segmented controls & buttons */
+.seg {
+  display: inline-flex; background: var(--well); border: 1px solid var(--border);
+  border-radius: 7px; padding: 2px; gap: 2px;
+}
+.seg-btn {
+  border: 0; background: transparent; color: var(--muted);
+  padding: 5px 11px; border-radius: 5px; font-size: 12.5px; font-weight: 550; cursor: pointer;
+  transition: background 140ms, color 140ms;
+}
+.seg-btn:hover { color: var(--ink); background: rgba(255,255,255,0.04); }
+.seg-btn.active { background: var(--active); color: var(--teal); box-shadow: inset 0 0 0 1px rgba(45,212,191,0.45); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 5px 10px; border-radius: 6px;
+  background: var(--well); border: 1px solid var(--border);
+  color: var(--muted); font-size: 12px; font-weight: 550; cursor: pointer;
+  transition: background 130ms, border-color 130ms, color 130ms;
+}
+.btn:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
+.btn.active { background: var(--active); border-color: rgba(45,212,191,0.6); color: var(--teal); }
+.btn.primary { background: rgba(45,212,191,0.16); border-color: rgba(45,212,191,0.6); color: var(--teal); }
+.btn.primary:hover { background: rgba(45,212,191,0.24); color: var(--white); }
+
+/* 3D Viewport */
+.stage-wrap {
+  position: relative; flex: 1 1 auto; min-height: 465px;
+  background: radial-gradient(circle at 48% 45%, #121F2E 0%, #0A1119 72%);
+  overflow: hidden; user-select: none; touch-action: none;
+}
+#head-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+#head-canvas.dragging { cursor: grabbing; }
+
+.overlay-tl {
+  position: absolute; top: 12px; left: 12px; z-index: 5;
+  display: flex; flex-wrap: wrap; gap: 5px; max-width: 72%;
+}
+.overlay-tr {
+  position: absolute; top: 12px; right: 12px; z-index: 5;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+}
+.overlay-bl {
+  position: absolute; bottom: 12px; left: 12px; z-index: 5;
+  background: rgba(11, 17, 24, 0.84); backdrop-filter: blur(6px);
+  border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px;
+  display: flex; flex-direction: column; gap: 4px; pointer-events: none;
+}
+.overlay-br {
+  position: absolute; bottom: 12px; right: 12px; z-index: 5;
+  background: rgba(11, 17, 24, 0.82); backdrop-filter: blur(6px);
+  border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px;
+  font-size: 11.5px; color: var(--muted); pointer-events: none;
+}
+.colorbar {
+  width: 152px; height: 8px; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.cb-ticks { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+.chip-overlay {
+  padding: 4px 8px; border-radius: 5px;
+  background: rgba(12, 19, 28, 0.82); backdrop-filter: blur(6px);
+  border: 1px solid var(--border); color: var(--muted);
+  font-size: 11.5px; font-weight: 500; cursor: pointer;
+  transition: border-color 120ms, color 120ms, background 120ms;
+}
+.chip-overlay:hover { border-color: var(--border-hi); color: var(--ink); }
+.chip-overlay.active { border-color: rgba(45,212,191,0.65); color: var(--teal); background: rgba(20, 42, 62, 0.88); }
+
+/* Playback bar under 3D viewport */
+.playback-bar {
+  padding: 10px 14px; border-top: 1px solid var(--border); background: var(--well);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.scrubber { flex: 1 1 200px; accent-color: var(--teal); cursor: pointer; height: 6px; }
+.time-readout {
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-size: 13px; font-weight: 650; color: var(--teal); min-width: 78px; text-align: right;
+}
+
+/* Right Inspector */
+.inspector-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 9px; flex: 1 1 auto; overflow-y: auto; }
+.wave-box {
+  position: relative; background: var(--well); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden; height: 148px; cursor: ew-resize;
+}
+#wave-canvas { display: block; width: 100%; height: 100%; }
+
+.model-list { display: flex; flex-direction: column; gap: 4px; }
+.model-row {
+  display: grid; grid-template-columns: 10px minmax(0, 1.3fr) auto auto; align-items: center; gap: 8px;
+  padding: 5px 9px; border-radius: 6px;
+  background: var(--well); border: 1px solid var(--border);
+  cursor: pointer; transition: background 120ms, border-color 120ms;
+}
+.model-row:hover { background: var(--hover); border-color: var(--border-hi); }
+.model-row.active { background: var(--active); border-color: var(--teal); }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.model-name { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.model-pos { font-family: var(--font-mono); font-size: 11px; color: var(--dim); }
+.model-delta { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 700; text-align: right; }
+.model-gof { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--muted); text-align: right; min-width: 52px; }
+
+.callout-box {
+  background: rgba(45, 212, 191, 0.06); border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 8px; padding: 9px 11px; font-size: 12px; color: var(--muted); line-height: 1.48;
+}
+.callout-box strong { color: var(--ink); }
+
+/* Lower analytics 2-column deck */
+.deck-grid {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px;
+}
+.chart-wrap {
+  position: relative; padding: 12px 14px 14px; flex: 1 1 auto;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.chart-canvas-box {
+  position: relative; background: var(--well); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden; height: 320px;
+}
+.chart-canvas-box.tall { height: 245px; }
+.chart-canvas-box canvas { display: block; width: 100%; height: 100%; }
+
+/* CPU vs GPU speed strip */
+.speed-bars { display: flex; flex-direction: column; gap: 7px; padding-top: 2px; }
+.speed-row { display: grid; grid-template-columns: 165px minmax(0, 1fr) 122px; align-items: center; gap: 10px; font-size: 12px; }
+.speed-track { height: 12px; background: var(--well); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.speed-fill { height: 100%; border-radius: 5px; transition: width 450ms ease; }
+.speed-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; font-weight: 650; }
+
+/* Hover tooltip */
+.tip {
+  position: fixed; pointer-events: none; z-index: 100;
+  background: rgba(10, 16, 23, 0.96); border: 1px solid var(--teal);
+  border-radius: 7px; padding: 7px 10px;
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--ink);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.55); display: none; max-width: 300px; line-height: 1.45;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--panel) 25%, #182536 50%, var(--panel) 75%);
+  background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 10px;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* Legend strip */
+.legend { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+
+.control-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.sub-label { font-size: 11.5px; color: var(--dim); margin-bottom: 4px; }
+
+/* Hardware & Thermals tab */
+.hw-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(350px, 1fr); gap: 14px; align-items: start; }
+.hw-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+}
+.tel-canvas-box {
+  position: relative; background: var(--well); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden; height: 610px; cursor: crosshair;
+}
+.tel-canvas-box canvas { display: block; width: 100%; height: 100%; }
+.svg-preview-box {
+  background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px; overflow: auto; display: none;
+}
+.svg-preview-box img { display: block; width: 100%; height: auto; }
+.spec-list { display: flex; flex-direction: column; }
+.spec-row {
+  display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 10px;
+  padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 12px; align-items: baseline;
+}
+.spec-row:last-child { border-bottom: 0; }
+.spec-k { color: var(--dim); font-weight: 550; }
+.spec-v { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink); word-break: break-word; }
+.run-select {
+  background: var(--well); border: 1px solid var(--border); border-radius: 6px;
+  padding: 5px 10px; font-family: var(--font-mono); font-size: 12px; color: var(--ink); cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .hero-grid, .deck-grid, .hw-grid { grid-template-columns: 1fr; }
+  .ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-wrap { min-height: 460px; }
+}
+@media (max-width: 640px) {
+  .ribbon { grid-template-columns: 1fr; }
+  .page { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-wrap">
+    <span class="brand-title">WWU-6c Full Head 3D Explorer</span>
+    <span class="pill pill-teal tnum" id="head-status">5.34M tets · 73 ch · 3,780 fits</span>
+    <span class="brand-sub" id="gpu-badge">RTX 5070 Ti Rust AMGX GPU · 1,198-trial Real SEP</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <div class="seg" role="tablist" aria-label="Explorer section">
+      <button type="button" class="seg-btn active" id="view-brain-btn">3D Brain &amp; SEP</button>
+      <button type="button" class="seg-btn" id="view-hw-btn">Hardware &amp; Thermals</button>
+    </div>
+    <a class="nav-link" href="../results/" style="border-color:rgba(245,158,11,0.45);color:var(--amber)">Results Summary</a>
+    <a class="nav-link" href="../">&larr; BioEM-RS Overview</a>
+    <a class="nav-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub &nearr;</a>
+  </div>
+</header>
+
+<main class="page" id="app-root">
+  <!-- Loading skeleton (replaced on fetch) -->
+  <div id="loading-skeleton" style="display:flex;flex-direction:column;gap:14px">
+    <div class="ribbon">
+      <div class="skeleton" style="height:82px"></div>
+      <div class="skeleton" style="height:82px"></div>
+      <div class="skeleton" style="height:82px"></div>
+      <div class="skeleton" style="height:82px"></div>
+    </div>
+    <div class="hero-grid">
+      <div class="skeleton" style="height:590px"></div>
+      <div class="skeleton" style="height:590px"></div>
+    </div>
+  </div>
+
+  <!-- Live UI (hidden until bundle loads) -->
+  <div id="live-ui" style="display:none;flex-direction:column;gap:16px">
+
+    <!-- 4 Key Headline Tiles -->
+    <section class="ribbon" aria-label="Headline benchmark numbers">
+      <div class="metric-tile">
+        <span class="metric-label">LSUB N=2 Speedup vs Full Subtraction</span>
+        <span class="metric-val" style="color:var(--teal)">740&times; faster</span>
+        <span class="metric-note">1.52 ms vs 1,110 ms per dipole on 5.34M-tet 6c head</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Real Human SEP Agreement (P22/N25)</span>
+        <span class="metric-val" style="color:var(--teal)">0.00 mm delta</span>
+        <span class="metric-note">LSUB N=2/3/4 match Full Subtraction at 97.01% GOF</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">6c FEM vs 3-Shell OpenMEEG BEM</span>
+        <span class="metric-val" style="color:var(--coral)">9.6 mm BEM cliff</span>
+        <span class="metric-note">vs 0.15&ndash;0.36 mm LSUB N=2 (Oracle) &amp; 2.5&ndash;3.1 mm (20 dB)</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Total GPU Run Time (Uncropped 6c)</span>
+        <span class="metric-val" style="color:var(--cyan)">45 min total</span>
+        <span class="metric-note">9 min initial pass + 36 min for all 3,780 sub-mm fits</span>
+      </div>
+    </section>
+
+    <!-- Hero Interactive 3D Stage + Synced Inspector -->
+    <section class="hero-grid">
+      <!-- 3D Viewport Panel -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h1 class="panel-title" id="stage-title">Interactive 3D WWU-6c Head &amp; Live Human SEP</h1>
+          </div>
+          <div class="seg" role="tablist" aria-label="3D visualization mode">
+            <button type="button" class="seg-btn active" id="mode-sep-btn">Real Human SEP (1,198 trials)</button>
+            <button type="button" class="seg-btn" id="mode-dip-btn">90 Stratified Dipoles (FEM vs BEM)</button>
+          </div>
+        </div>
+
+        <div class="stage-wrap" id="stage-wrap">
+          <canvas id="head-canvas"></canvas>
+
+          <!-- Camera presets (top-left) -->
+          <div class="overlay-tl" id="cam-presets">
+            <button type="button" class="chip-overlay active" data-cam="s1">Left S1 Zoom</button>
+            <button type="button" class="chip-overlay" data-cam="left">Left Lateral</button>
+            <button type="button" class="chip-overlay" data-cam="top">Top</button>
+            <button type="button" class="chip-overlay" data-cam="front">Front</button>
+            <button type="button" class="chip-overlay" data-cam="iso">3/4 Overview</button>
+          </div>
+
+          <!-- Layer toggles (top-right) -->
+          <div class="overlay-tr">
+            <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">
+              <button type="button" class="chip-overlay active" id="lyr-scalp">Scalp</button>
+              <button type="button" class="chip-overlay" id="lyr-skull">Skull</button>
+              <button type="button" class="chip-overlay active" id="lyr-cortex">Cortex</button>
+              <button type="button" class="chip-overlay active" id="lyr-elec">Electrodes</button>
+              <button type="button" class="chip-overlay active" id="lyr-labels">Labels</button>
+              <button type="button" class="chip-overlay" id="lyr-spin">Spin</button>
+            </div>
+          </div>
+
+          <!-- Colorbar (bottom-left) -->
+          <div class="overlay-bl" id="stage-colorbar">
+            <span style="font-size:11px;color:var(--ink);font-weight:550" id="cb-title">Live Scalp Potential (&mu;V)</span>
+            <div class="colorbar" id="cb-bar" style="background:linear-gradient(90deg,#1D4ED8,#3B82F6,#DCE7F3,#FB7185,#E11D48)"></div>
+            <div class="cb-ticks"><span id="cb-min">-2.4 &mu;V</span><span id="cb-mid">0</span><span id="cb-max">+2.4 &mu;V</span></div>
+          </div>
+
+          <!-- Interaction hint (bottom-right) -->
+          <div class="overlay-br" id="stage-hint">Drag to orbit &middot; Scroll to zoom &middot; Space to play</div>
+        </div>
+
+        <!-- SEP Playback Bar (shown in SEP mode) -->
+        <div class="playback-bar" id="sep-playback-bar">
+          <button type="button" class="btn primary" id="play-btn">&#9654; Play SEP</button>
+          <input type="range" class="scrubber" id="time-slider" min="0" max="71" step="0.1" value="42" aria-label="SEP latency in milliseconds" />
+          <span class="time-readout" id="time-readout">25.83 ms</span>
+          <button type="button" class="btn" id="jump-n20">N20/P22 &middot; 22.5 ms</button>
+          <button type="button" class="btn active" id="jump-p22">P22/N25 &middot; 25.8 ms</button>
+          <button type="button" class="btn" id="speed-btn" title="Animation speed">0.5&times;</button>
+        </div>
+
+        <!-- 90-Dipole Quick Bar (shown in Dipole mode) -->
+        <div class="playback-bar" id="dip-quick-bar" style="display:none;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span style="font-size:12px;color:var(--muted)">Color 90 cortical dipoles by:</span>
+            <div class="seg" id="dip-metric-seg">
+              <button type="button" class="seg-btn active" data-metric="oracle">Oracle LE (mm)</button>
+              <button type="button" class="seg-btn" data-metric="20dB">20 dB LE (mm)</button>
+              <button type="button" class="seg-btn" data-metric="10dB">10 dB LE (mm)</button>
+              <button type="button" class="seg-btn" data-metric="rdm">Forward RDM (%)</button>
+            </div>
+          </div>
+          <span class="tnum" id="dip-summary-pill" style="font-size:12px;color:var(--teal)">Median: 0.25 mm</span>
+        </div>
+      </div>
+
+      <!-- Right Synced Inspector Panel -->
+      <aside class="panel" id="inspector-panel">
+        <!-- SEP Mode Inspector -->
+        <div id="insp-sep" style="display:flex;flex-direction:column;height:100%">
+          <div class="panel-head">
+            <h2 class="panel-title">73-Channel SEP Butterfly &amp; Fitted Dipoles</h2>
+            <span class="tnum panel-sub" id="gfp-readout">GFP 0.94 &mu;V</span>
+          </div>
+          <div class="inspector-body">
+            <div>
+              <div class="sub-label">Drag anywhere on waveform to scrub the 3D scalp movie (CP3 highlighted in teal)</div>
+              <div class="wave-box" id="wave-box">
+                <canvas id="wave-canvas"></canvas>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <span class="panel-title" style="font-size:13px">7 Models Inside Left S1 Cortex</span>
+              <div class="seg">
+                <button type="button" class="seg-btn active" id="peak-p22-btn">P22/N25 (17.7 dB)</button>
+                <button type="button" class="seg-btn" id="peak-n20-btn">N20/P22 (7.6 dB)</button>
+              </div>
+            </div>
+
+            <div class="model-list" id="sep-model-list"></div>
+
+            <div class="callout-box" id="sep-callout"></div>
+          </div>
+        </div>
+
+        <!-- 90-Dipoles Mode Inspector -->
+        <div id="insp-dip" style="display:none;flex-direction:column;height:100%">
+          <div class="panel-head">
+            <h2 class="panel-title">90 Stratified Cortical Dipoles</h2>
+            <span class="panel-sub" id="dip-stratum-count">30 Gyral &middot; 30 Sulcal &middot; 30 Deep</span>
+          </div>
+          <div class="inspector-body">
+            <div>
+              <div class="sub-label">Choose forward/inverse model to map onto the 3D brain</div>
+              <div class="control-grid" id="dip-model-btns"></div>
+            </div>
+
+            <div>
+              <div class="sub-label">Filter cortical depth stratum</div>
+              <div class="seg" id="dip-stratum-seg">
+                <button type="button" class="seg-btn active" data-stratum="all">All 90</button>
+                <button type="button" class="seg-btn" data-stratum="gyral_crown">Gyral (30)</button>
+                <button type="button" class="seg-btn" data-stratum="sulcal">Sulcal (30)</button>
+                <button type="button" class="seg-btn" data-stratum="deep_smooth">Deep (30)</button>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span class="panel-title" style="font-size:13px" id="selected-dip-title">Selected Dipole #0</span>
+              <span class="tnum panel-sub" id="selected-dip-meta">Gyral Crown</span>
+            </div>
+
+            <div class="model-list" id="dip-compare-list"></div>
+
+            <div class="callout-box">
+              <strong>Watch the BEM cliff in 3D:</strong> click <strong>LSUB N=2</strong> (tiny calm teal points across the entire cortex, median 0.15&ndash;0.36 mm) and then click <strong>OpenMEEG BEM</strong> &mdash; the entire brain flips coral-red (8.8&ndash;10.0 mm systematic error from collapsing 6 tissues into 3 shells).
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Lower Analytical Deck -->
+    <section class="deck-grid">
+      <!-- Panel A: 9-Cell Localization Error Explorer -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Zero-Inverse-Crime 9-Cell Accuracy (3,780 Sub-mm Fits)</h2>
+            <span class="panel-sub">Click SNR tiers to animate how noise washes out FEM nuances while 3-shell BEM stays stuck at ~9&ndash;12 mm</span>
+          </div>
+          <div class="seg" id="cell-snr-seg">
+            <button type="button" class="seg-btn active" data-snr="oracle">Oracle</button>
+            <button type="button" class="seg-btn" data-snr="20dB">20 dB</button>
+            <button type="button" class="seg-btn" data-snr="10dB">10 dB</button>
+            <button type="button" class="seg-btn" data-snr="rdm">Fwd RDM%</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <div class="legend" id="model-legend"></div>
+          <div class="chart-canvas-box">
+            <canvas id="cell-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel B: Speed vs Accuracy Pareto + CPU-to-GPU Reality Check -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Speed vs Accuracy Pareto &amp; CPU &rarr; GPU Wall-Clock</h2>
+            <span class="panel-sub">Why a multi-day CPU grind now finishes in minutes on RTX 5070 Ti</span>
+          </div>
+          <div class="seg" id="pareto-y-seg">
+            <button type="button" class="seg-btn active" data-py="le">Gyral LE (mm)</button>
+            <button type="button" class="seg-btn" data-py="rdm">Gyral RDM (%)</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-canvas-box tall">
+            <canvas id="pareto-canvas"></canvas>
+          </div>
+
+          <div class="speed-bars">
+            <div class="sub-label" style="margin-bottom:0">Full 5.34M-tet 6c benchmark wall-clock (log visual scale)</div>
+            <div class="speed-row">
+              <span style="color:var(--muted)">Old cropped 80k 3c CPU</span>
+              <div class="speed-track"><div class="speed-fill" style="width:76%;background:var(--amber)"></div></div>
+              <span class="speed-val" style="color:var(--amber)">Days (4/9 inc.)</span>
+            </div>
+            <div class="speed-row">
+              <span style="color:var(--muted)">Full 5.34M 6c CPU est.</span>
+              <div class="speed-track"><div class="speed-fill" style="width:100%;background:var(--coral)"></div></div>
+              <span class="speed-val" style="color:var(--coral)">~1&ndash;2 weeks</span>
+            </div>
+            <div class="speed-row">
+              <span style="color:var(--ink);font-weight:600">Rust AMGX GPU + LSUB</span>
+              <div class="speed-track"><div class="speed-fill" style="width:11%;background:var(--teal)"></div></div>
+              <span class="speed-val" style="color:var(--teal)">45 min done</span>
+            </div>
+          </div>
+
+          <div class="callout-box" id="schrader-note" style="margin-top:2px"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hardware & Thermals View -->
+  <div id="hw-view" style="display:none;flex-direction:column;gap:14px">
+    <div class="hw-bar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-size:12.5px;font-weight:600;color:var(--ink)">Recorded Telemetry Run:</span>
+        <select id="hw-run-select" class="run-select" aria-label="Select telemetry run"></select>
+        <button type="button" class="btn" id="hw-refresh-btn">Refresh</button>
+        <span class="pill pill-teal tnum" id="hw-spill-badge">Zero Spillover</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <a class="btn primary" id="hw-dl-pub" href="#" target="_blank" rel="noopener">Print SVG (White BG)</a>
+        <a class="btn" id="hw-dl-dark" href="#" target="_blank" rel="noopener">Dark SVG</a>
+        <a class="btn" id="hw-dl-csv" href="#" download>Raw 4 Hz CSV</a>
+        <button type="button" class="btn" id="hw-copy-md">Copy Spec Table</button>
+      </div>
+    </div>
+
+    <section class="ribbon" aria-label="Hardware run summary metrics">
+      <div class="metric-tile">
+        <span class="metric-label">Peak GPU VRAM &amp; Headroom</span>
+        <span class="metric-val" id="hw-kpi-vram" style="color:var(--teal)">--</span>
+        <span class="metric-note" id="hw-kpi-vram-sub">--</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Host RAM &amp; Swap Spillover</span>
+        <span class="metric-val" id="hw-kpi-ram" style="color:var(--cyan)">--</span>
+        <span class="metric-note" id="hw-kpi-ram-sub">--</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Peak Die &amp; Board Thermals</span>
+        <span class="metric-val" id="hw-kpi-temp" style="color:var(--amber)">--</span>
+        <span class="metric-note" id="hw-kpi-temp-sub">--</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">GPU Power &amp; Total Energy</span>
+        <span class="metric-val" id="hw-kpi-pwr" style="color:var(--violet)">--</span>
+        <span class="metric-note" id="hw-kpi-pwr-sub">--</span>
+      </div>
+    </section>
+
+    <section class="hw-grid">
+      <!-- Raw 4-Track Interactive Telemetry Panel -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="hw-chart-title">Raw 4 Hz Resource, Spillover &amp; Thermal Traces</h2>
+            <span class="panel-sub" id="hw-chart-sub">Hover anywhere to scrub exact unsmoothed sensor readings across all 4 tracks</span>
+          </div>
+          <div class="seg">
+            <button type="button" class="seg-btn active" id="hw-mode-canvas">Interactive Canvas</button>
+            <button type="button" class="seg-btn" id="hw-mode-svg">Print SVG Preview</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <div class="tel-canvas-box" id="hw-canvas-box">
+            <canvas id="hw-canvas"></canvas>
+          </div>
+          <div class="svg-preview-box" id="hw-svg-box">
+            <img id="hw-svg-img" alt="Publishable white-background raw telemetry SVG" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Machine, Omarchy & Driver Provenance Card -->
+      <aside class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Machine, Omarchy &amp; Driver Provenance</h2>
+            <span class="panel-sub" id="hw-spec-utc">Auto-captured at run start</span>
+          </div>
+        </div>
+        <div class="spec-list" id="hw-spec-list"></div>
+        <div style="padding:10px 12px;border-top:1px solid var(--border)">
+          <div class="callout-box">
+            <strong>Live auto-discovery:</strong> Every post-update verification run (<code>Sphere-4L</code>, <code>WWU-6c</code>, <code>Malte-9c</code>, <code>Ernie-Refined 5.97M</code>) drops its raw 4 Hz CSV + Print/Dark SVGs into <code>workbench/data/telemetry/</code> &mdash; hit <strong>Refresh</strong> above to compare runs immediately with zero server restart.
+          </div>
+        </div>
+      </aside>
+    </section>
+  </div>
+</main>
+
+<div class="tip" id="tooltip"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const MODELS = [
+    { id: 'subtraction',         short: 'Full Sub',    label: 'Full Subtraction (Ref)', color: '#F8FAFC', ms: 1110.0 },
+    { id: 'lsub_n2',             short: 'LSUB N=2',    label: 'LSUB N=2',               color: '#2DD4BF', ms: 1.52 },
+    { id: 'lsub_n3',             short: 'LSUB N=3',    label: 'LSUB N=3',               color: '#14B8A6', ms: 3.87 },
+    { id: 'lsub_n4',             short: 'LSUB N=4',    label: 'LSUB N=4',               color: '#38BDF8', ms: 8.16 },
+    { id: 'venant',              short: 'Venant',      label: 'Venant',                 color: '#F59E0B', ms: 0.02 },
+    { id: 'partial_integration', short: 'Partial Int', label: 'Partial Integration',    color: '#A78BFA', ms: 0.01 },
+    { id: 'openmeeg_bem_3c',     short: '3-Shell BEM', label: 'OpenMEEG 3c BEM',        color: '#FB7185', ms: 1.25 },
+  ];
+  const MODEL_MAP = Object.fromEntries(MODELS.map(m => [m.id, m]));
+  const COMP_MODELS = MODELS.filter(m => m.id !== 'subtraction');
+  const STRATA = [
+    { id: 'gyral_crown', label: 'Gyral Crown' },
+    { id: 'sulcal',      label: 'Sulcal' },
+    { id: 'deep_smooth', label: 'Deep Smooth' },
+  ];
+
+  // Anatomical camera presets (head coords: +X anterior, +Y left, +Z superior)
+  const CAM_PRESETS = {
+    s1:    { yaw: 2.38,  pitch: 0.42, dist: 195, target: [12, 34, 88] },
+    left:  { yaw: 1.57,  pitch: 0.14, dist: 340, target: [22, 0, 50] },
+    top:   { yaw: 0.01,  pitch: 1.48, dist: 340, target: [22, 0, 50] },
+    front: { yaw: 0.0,   pitch: 0.14, dist: 340, target: [22, 0, 50] },
+    iso:   { yaw: 2.25,  pitch: 0.36, dist: 335, target: [22, 0, 50] },
+  };
+
+  const state = {
+    data: null,
+    mode: 'sep',             // 'sep' | 'dipoles'
+    peak: 'P22_N25_GFP',     // 'P22_N25_GFP' | 'N20_P22_CP3'
+    timeIdx: 42.0,           // float index into 0..71
+    playing: false,
+    playSpeed: 0.5,
+    focusModel: null,
+    dipModel: 'lsub_n2',
+    dipMetric: 'oracle',     // 'oracle' | '20dB' | '10dB' | 'rdm'
+    dipStratum: 'all',
+    selectedDipIdx: 0,
+    cellSnr: 'oracle',       // 'oracle' | '20dB' | '10dB' | 'rdm'
+    paretoY: 'le',           // 'le' | 'rdm'
+    layers: { scalp: true, skull: false, cortex: true, elec: true, labels: true, spin: false },
+    cam: { yaw: CAM_PRESETS.s1.yaw, pitch: CAM_PRESETS.s1.pitch, dist: CAM_PRESETS.s1.dist, target: [...CAM_PRESETS.s1.target] },
+    camGoal: null,
+    dragging: false,
+    lastPtr: null,
+    hoverItem: null,
+    hitTargets: [],          // projected clickable/hoverable 3D dots
+    cellHits: [],
+    paretoHits: [],
+    // Precomputed geometry & interpolation buffers
+    geo: null,
+    scalpRbf: null,          // top-4 electrode weights per scalp vertex
+    fwdLookup: {},           // key `${m}:${i}` -> row
+    invLookup: {},           // key `${m}:${snr}:${i}` -> median le across seeds
+    invRowsByKey: {},        // key `${m}:${snr}:${s}` -> array of le values
+    fwdRowsByKey: {},        // key `${m}:${s}` -> array of rdm values
+    // Animation interpolation for 9-cell medians
+    cellAnimPrev: null,
+    cellAnimT: 1.0,
+    lastFrameMs: performance.now(),
+  };
+
+  const tipEl = document.getElementById('tooltip');
+
+  function showTip(x, y, html) {
+    tipEl.innerHTML = html;
+    tipEl.style.display = 'block';
+    const w = tipEl.offsetWidth || 220;
+    const h = tipEl.offsetHeight || 60;
+    const lx = Math.min(window.innerWidth - w - 12, Math.max(10, x + 14));
+    const ly = Math.min(window.innerHeight - h - 12, Math.max(10, y - 14));
+    tipEl.style.left = lx + 'px';
+    tipEl.style.top = ly + 'px';
+  }
+  function hideTip() { tipEl.style.display = 'none'; }
+
+  // Diverging colormap: blue (-1) -> cool white (0) -> coral (+1)
+  function divergingRGB(t) {
+    const c = Math.max(-1, Math.min(1, t));
+    if (c < 0) {
+      const u = 1 + c; // 0 at -1, 1 at 0
+      return [
+        Math.round(37  + (220 - 37)  * u),
+        Math.round(99  + (231 - 99)  * u),
+        Math.round(235 + (243 - 235) * u),
+      ];
+    }
+    const u = c; // 0 at 0, 1 at +1
+    return [
+      Math.round(220 + (244 - 220) * u),
+      Math.round(231 + (63  - 231) * u),
+      Math.round(243 + (94  - 243) * u),
+    ];
+  }
+
+  // Sequential error colormap: teal (0) -> amber (0.45) -> vivid coral (1)
+  function errorRGB(frac) {
+    const f = Math.max(0, Math.min(1, frac));
+    if (f < 0.45) {
+      const u = f / 0.45;
+      return [
+        Math.round(45  + (245 - 45)  * u),
+        Math.round(212 + (158 - 212) * u),
+        Math.round(191 + (11  - 191) * u),
+      ];
+    }
+    const u = (f - 0.45) / 0.55;
+    return [
+      Math.round(245 + (251 - 245) * u),
+      Math.round(158 + (85  - 158) * u),
+      Math.round(11  + (118 - 11)  * u),
+    ];
+  }
+
+  function prepSurface(surf) {
+    const V = surf.v;
+    const F = surf.f;
+    const nV = V.length;
+    const nF = F.length;
+    const faceN = new Float32Array(nF * 3);
+    const faceC = new Float32Array(nF * 3);
+    const vertN = new Float32Array(nV * 3);
+    for (let i = 0; i < nF; i++) {
+      const [a, b, c] = F[i];
+      const p0 = V[a], p1 = V[b], p2 = V[c];
+      const ux = p1[0] - p0[0], uy = p1[1] - p0[1], uz = p1[2] - p0[2];
+      const vx = p2[0] - p0[0], vy = p2[1] - p0[1], vz = p2[2] - p0[2];
+      let nx = uy * vz - uz * vy;
+      let ny = uz * vx - ux * vz;
+      let nz = ux * vy - uy * vx;
+      const len = Math.hypot(nx, ny, nz) || 1;
+      nx /= len; ny /= len; nz /= len;
+      faceN[i * 3] = nx; faceN[i * 3 + 1] = ny; faceN[i * 3 + 2] = nz;
+      faceC[i * 3] = (p0[0] + p1[0] + p2[0]) / 3;
+      faceC[i * 3 + 1] = (p0[1] + p1[1] + p2[1]) / 3;
+      faceC[i * 3 + 2] = (p0[2] + p1[2] + p2[2]) / 3;
+      vertN[a * 3] += nx; vertN[a * 3 + 1] += ny; vertN[a * 3 + 2] += nz;
+      vertN[b * 3] += nx; vertN[b * 3 + 1] += ny; vertN[b * 3 + 2] += nz;
+      vertN[c * 3] += nx; vertN[c * 3 + 1] += ny; vertN[c * 3 + 2] += nz;
+    }
+    // Compute radial sulcal depth proxy for cortex aesthetic contrast
+    let cx = 0, cy = 0, cz = 0;
+    for (let i = 0; i < nV; i++) { cx += V[i][0]; cy += V[i][1]; cz += V[i][2]; }
+    cx /= nV; cy /= nV; cz /= nV;
+    const faceR = new Float32Array(nF);
+    let rMin = 1e9, rMax = 0;
+    for (let i = 0; i < nF; i++) {
+      const r = Math.hypot(faceC[i * 3] - cx, faceC[i * 3 + 1] - cy, faceC[i * 3 + 2] - cz);
+      faceR[i] = r;
+      if (r < rMin) rMin = r;
+      if (r > rMax) rMax = r;
+    }
+    const rSpan = Math.max(1, rMax - rMin);
+    for (let i = 0; i < nF; i++) faceR[i] = (faceR[i] - rMin) / rSpan;
+    return { v: V, f: F, faceN, faceC, faceR };
+  }
+
+  function buildScalpRbf(scalpGeo, elecPos) {
+    // Gaussian RBF over 5 nearest electrodes per scalp triangle center (fast smooth topography!)
+    const nF = scalpGeo.f.length;
+    const nE = elecPos.length;
+    const K = 5;
+    const idx = new Uint8Array(nF * K);
+    const wts = new Float32Array(nF * K);
+    const sigma2 = 34 * 34;
+    const bestD = new Float32Array(K);
+    const bestI = new Uint8Array(K);
+    for (let fi = 0; fi < nF; fi++) {
+      const fx = scalpGeo.faceC[fi * 3], fy = scalpGeo.faceC[fi * 3 + 1], fz = scalpGeo.faceC[fi * 3 + 2];
+      bestD.fill(1e12);
+      for (let ei = 0; ei < nE; ei++) {
+        const ep = elecPos[ei];
+        const dx = fx - ep[0], dy = fy - ep[1], dz = fz - ep[2];
+        const d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 < bestD[K - 1]) {
+          let p = K - 1;
+          while (p > 0 && d2 < bestD[p - 1]) {
+            bestD[p] = bestD[p - 1]; bestI[p] = bestI[p - 1]; p--;
+          }
+          bestD[p] = d2; bestI[p] = ei;
+        }
+      }
+      // Fade out nicely on the lower face/neck far below EEG cap (min dist > 52mm)
+      const capDist = Math.max(0, Math.sqrt(bestD[0]) - 22);
+      const capMask = Math.exp(-(capDist * capDist) / (32 * 32));
+      let sumW = 0;
+      for (let k = 0; k < K; k++) {
+        const w = Math.exp(-bestD[k] / sigma2);
+        wts[fi * K + k] = w;
+        idx[fi * K + k] = bestI[k];
+        sumW += w;
+      }
+      const inv = sumW > 1e-9 ? capMask / sumW : 0;
+      for (let k = 0; k < K; k++) wts[fi * K + k] *= inv;
+    }
+    return { K, idx, wts };
+  }
+
+  function median(arr) {
+    if (!arr.length) return 0;
+    const s = arr.slice().sort((a, b) => a - b);
+    const m = s.length >> 1;
+    return s.length % 2 ? s[m] : 0.5 * (s[m - 1] + s[m]);
+  }
+
+  function quantile(sorted, q) {
+    if (!sorted.length) return 0;
+    const p = q * (sorted.length - 1);
+    const lo = Math.floor(p), hi = Math.ceil(p);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (p - lo);
+  }
+
+  function indexData(data) {
+    state.geo = {
+      scalp: prepSurface(data.surfaces.scalp),
+      inner_skull: prepSurface(data.surfaces.inner_skull),
+      cortex: prepSurface(data.surfaces.cortex),
+    };
+    state.scalpRbf = buildScalpRbf(state.geo.scalp, data.electrodes.pos);
+
+    for (const r of data.forward_rows) {
+      state.fwdLookup[`${r.m}:${r.i}`] = r;
+      const k = `${r.m}:${r.s}`;
+      (state.fwdRowsByKey[k] ||= []).push(r.rdm);
+    }
+    const perDip = {};
+    for (const r of data.inverse_rows) {
+      const kDip = `${r.m}:${r.snr}:${r.i}`;
+      (perDip[kDip] ||= []).push(r.le);
+      const kCell = `${r.m}:${r.snr}:${r.s}`;
+      (state.invRowsByKey[kCell] ||= []).push(r.le);
+    }
+    for (const [k, vals] of Object.entries(perDip)) {
+      state.invLookup[k] = median(vals);
+    }
+  }
+
+  // Interpolate 73-channel SEP vector at fractional timeIdx
+  function sampleSepAt(tFloat) {
+    const se = state.data.sep_evoked;
+    const T = se.times_ms.length;
+    const clamped = Math.max(0, Math.min(T - 1, tFloat));
+    const i0 = Math.floor(clamped);
+    const i1 = Math.min(T - 1, i0 + 1);
+    const frac = clamped - i0;
+    const ms = se.times_ms[i0] + (se.times_ms[i1] - se.times_ms[i0]) * frac;
+    const gfp = se.gfp_uv[i0] + (se.gfp_uv[i1] - se.gfp_uv[i0]) * frac;
+    const nC = se.uv_by_ch.length;
+    const ch = new Float32Array(nC);
+    for (let c = 0; c < nC; c++) {
+      const row = se.uv_by_ch[c];
+      ch[c] = row[i0] + (row[i1] - row[i0]) * frac;
+    }
+    return { ms, gfp, ch };
+  }
+
+  // 3D camera basis & perspective projection
+  function makeCamera(w, h) {
+    const { yaw, pitch, dist, target } = state.cam;
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    // Eye offset in head space (+X front, +Y left, +Z up)
+    const ex = target[0] + dist * cp * cy;
+    const ey = target[1] + dist * cp * sy;
+    const ez = target[2] + dist * sp;
+    // Forward unit vector (eye -> target)
+    let fx = target[0] - ex, fy = target[1] - ey, fz = target[2] - ez;
+    const fl = Math.hypot(fx, fy, fz) || 1;
+    fx /= fl; fy /= fl; fz /= fl;
+    // Right = normalize(forward x worldUp(0,0,1))
+    let rx = fy, ry = -fx, rz = 0;
+    const rl = Math.hypot(rx, ry, rz) || 1;
+    rx /= rl; ry /= rl; rz /= rl;
+    // True Up = right x forward
+    const ux = ry * fz - rz * fy;
+    const uy = rz * fx - rx * fz;
+    const uz = rx * fy - ry * fx;
+    const focal = Math.min(w, h) * 1.45;
+    const cx = w * 0.5, cy2 = h * 0.52;
+    return {
+      eye: [ex, ey, ez], f: [fx, fy, fz], r: [rx, ry, rz], u: [ux, uy, uz], focal, cx, cy: cy2,
+      project(x, y, z) {
+        const dx = x - ex, dy = y - ey, dz = z - ez;
+        const cz2 = dx * fx + dy * fy + dz * fz;
+        if (cz2 < 10) return null;
+        const px = dx * rx + dy * ry + dz * rz;
+        const py = dx * ux + dy * uy + dz * uz;
+        const sc = focal / cz2;
+        return [cx + px * sc, cy2 - py * sc, cz2, sc];
+      }
+    };
+  }
+
+  function resizeCanvas(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(10, Math.round(rect.width));
+    const h = Math.max(10, Math.round(rect.height));
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  // Reusable depth-sorted draw queue
+  function draw3DHead(nowMs) {
+    const canvas = document.getElementById('head-canvas');
+    const { ctx, w, h } = resizeCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const cam = makeCamera(w, h);
+    const sepNow = sampleSepAt(state.timeIdx);
+    const uvScale = 2.4;
+
+    // Key light aligned gently upper-left-front of camera
+    const lx = -cam.f[0] * 0.65 - cam.r[0] * 0.45 + cam.u[0] * 0.62;
+    const ly = -cam.f[1] * 0.65 - cam.r[1] * 0.45 + cam.u[1] * 0.62;
+    const lz = -cam.f[2] * 0.65 - cam.r[2] * 0.45 + cam.u[2] * 0.62;
+    const ll = Math.hypot(lx, ly, lz) || 1;
+    const light = [lx / ll, ly / ll, lz / ll];
+
+    // Helper: project all vertices of a surface once
+    function projectVerts(V) {
+      const out = new Float32Array(V.length * 3);
+      for (let i = 0; i < V.length; i++) {
+        const p = cam.project(V[i][0], V[i][1], V[i][2]);
+        if (p) { out[i * 3] = p[0]; out[i * 3 + 1] = p[1]; out[i * 3 + 2] = p[2]; }
+        else { out[i * 3 + 2] = -1; }
+      }
+      return out;
+    }
+
+    // 1. Draw Cortex (opaque Phong-shaded brain with sulcal depth shading)
+    if (state.layers.cortex) {
+      const g = state.geo.cortex;
+      const pv = projectVerts(g.v);
+      const tris = [];
+      for (let fi = 0; fi < g.f.length; fi++) {
+        const [a, b, c] = g.f[fi];
+        const za = pv[a * 3 + 2], zb = pv[b * 3 + 2], zc = pv[c * 3 + 2];
+        if (za < 0 || zb < 0 || zc < 0) continue;
+        // Screen-space area check for fast back-face check + view dot
+        const nx = g.faceN[fi * 3], ny = g.faceN[fi * 3 + 1], nz = g.faceN[fi * 3 + 2];
+        const vx = cam.eye[0] - g.faceC[fi * 3];
+        const vy = cam.eye[1] - g.faceC[fi * 3 + 1];
+        const vz = cam.eye[2] - g.faceC[fi * 3 + 2];
+        const vl = Math.hypot(vx, vy, vz) || 1;
+        const vdot = (nx * vx + ny * vy + nz * vz) / vl;
+        if (vdot < -0.05) continue;
+        tris.push([fi, (za + zb + zc) / 3, Math.abs(vdot)]);
+      }
+      tris.sort((p, q) => q[1] - p[1]);
+      const brainAlpha = state.mode === 'dipoles' ? 0.56 : 0.88;
+      for (let k = 0; k < tris.length; k++) {
+        const [fi, , vdot] = tris[k];
+        const [a, b, c] = g.f[fi];
+        const nx = g.faceN[fi * 3], ny = g.faceN[fi * 3 + 1], nz = g.faceN[fi * 3 + 2];
+        const diff = Math.max(0, nx * light[0] + ny * light[1] + nz * light[2]);
+        const sulc = 0.55 + 0.45 * g.faceR[fi]; // deeper sulci darker, gyral crowns brighter
+        const rim = Math.pow(1 - Math.min(1, vdot), 2.2) * 0.25;
+        const lum = (0.24 + 0.62 * diff) * sulc + rim;
+        const R = Math.min(255, Math.round(132 * lum + 24));
+        const G = Math.min(255, Math.round(154 * lum + 28));
+        const B = Math.min(255, Math.round(176 * lum + 34));
+        ctx.fillStyle = `rgba(${R},${G},${B},${brainAlpha})`;
+        ctx.beginPath();
+        ctx.moveTo(pv[a * 3], pv[a * 3 + 1]);
+        ctx.lineTo(pv[b * 3], pv[b * 3 + 1]);
+        ctx.lineTo(pv[c * 3], pv[c * 3 + 1]);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // 2. Draw Inner Skull (optional crisp anatomical shell)
+    if (state.layers.skull) {
+      const g = state.geo.inner_skull;
+      const pv = projectVerts(g.v);
+      const tris = [];
+      for (let fi = 0; fi < g.f.length; fi++) {
+        const [a, b, c] = g.f[fi];
+        const za = pv[a * 3 + 2], zb = pv[b * 3 + 2], zc = pv[c * 3 + 2];
+        if (za < 0 || zb < 0 || zc < 0) continue;
+        const nx = g.faceN[fi * 3], ny = g.faceN[fi * 3 + 1], nz = g.faceN[fi * 3 + 2];
+        const vx = cam.eye[0] - g.faceC[fi * 3], vy = cam.eye[1] - g.faceC[fi * 3 + 1], vz = cam.eye[2] - g.faceC[fi * 3 + 2];
+        const vdot = (nx * vx + ny * vy + nz * vz) / (Math.hypot(vx, vy, vz) || 1);
+        if (vdot <= 0) continue;
+        tris.push([fi, (za + zb + zc) / 3, vdot]);
+      }
+      tris.sort((p, q) => q[1] - p[1]);
+      for (let k = 0; k < tris.length; k++) {
+        const [fi, , vdot] = tris[k];
+        const [a, b, c] = g.f[fi];
+        const alpha = 0.05 + 0.16 * Math.pow(1 - vdot, 1.8);
+        ctx.fillStyle = `rgba(218, 228, 240, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(pv[a * 3], pv[a * 3 + 1]);
+        ctx.lineTo(pv[b * 3], pv[b * 3 + 1]);
+        ctx.lineTo(pv[c * 3], pv[c * 3 + 1]);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // 3. Draw 3D Dipoles (inside cortex!) — collected for hit testing too
+    state.hitTargets = [];
+    if (state.mode === 'dipoles') {
+      const dips = state.data.test_dipoles;
+      const drawList = [];
+      for (const d of dips) {
+        if (state.dipStratum !== 'all' && d.stratum !== state.dipStratum) continue;
+        const p = cam.project(d.pos[0], d.pos[1], d.pos[2]);
+        if (!p) continue;
+        let val = 0, maxV = 12;
+        if (state.dipMetric === 'rdm') {
+          const row = state.fwdLookup[`${state.dipModel}:${d.idx}`];
+          val = row ? row.rdm : 0;
+          maxV = 30;
+        } else {
+          val = state.invLookup[`${state.dipModel}:${state.dipMetric}:${d.idx}`] ?? 0;
+          maxV = 12;
+        }
+        drawList.push({ d, p, val, frac: Math.min(1, val / maxV) });
+      }
+      drawList.sort((a, b) => b.p[2] - a.p[2]);
+      for (const item of drawList) {
+        const { d, p, val, frac } = item;
+        const [r, g, b] = errorRGB(frac);
+        const isSel = d.idx === state.selectedDipIdx;
+        const rad = Math.max(3.2, Math.min(11, (3.2 + frac * 5.2) * (p[3] / 1.85)));
+        if (isSel) {
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], rad + 6, 0, Math.PI * 2);
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], rad, 0, Math.PI * 2);
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(10,16,23,0.85)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        state.hitTargets.push({ kind: 'dipole', idx: d.idx, x: p[0], y: p[1], r: rad + 5, d, val });
+      }
+    }
+
+    // 4. Draw Translucent Outer Scalp (with live SEP voltage field glow in SEP mode!)
+    if (state.layers.scalp) {
+      const g = state.geo.scalp;
+      const pv = projectVerts(g.v);
+      const rbf = state.scalpRbf;
+      const tris = [];
+      for (let fi = 0; fi < g.f.length; fi++) {
+        const [a, b, c] = g.f[fi];
+        const za = pv[a * 3 + 2], zb = pv[b * 3 + 2], zc = pv[c * 3 + 2];
+        if (za < 0 || zb < 0 || zc < 0) continue;
+        const nx = g.faceN[fi * 3], ny = g.faceN[fi * 3 + 1], nz = g.faceN[fi * 3 + 2];
+        const vx = cam.eye[0] - g.faceC[fi * 3], vy = cam.eye[1] - g.faceC[fi * 3 + 1], vz = cam.eye[2] - g.faceC[fi * 3 + 2];
+        const vdot = (nx * vx + ny * vy + nz * vz) / (Math.hypot(vx, vy, vz) || 1);
+        if (vdot <= 0) continue;
+        tris.push([fi, (za + zb + zc) / 3, vdot]);
+      }
+      tris.sort((p, q) => q[1] - p[1]);
+      for (let k = 0; k < tris.length; k++) {
+        const [fi, , vdot] = tris[k];
+        const [a, b, c] = g.f[fi];
+        const fresnel = Math.pow(1 - Math.min(1, vdot), 2.1);
+        if (state.mode === 'sep') {
+          let pot = 0;
+          const off = fi * rbf.K;
+          for (let j = 0; j < rbf.K; j++) pot += rbf.wts[off + j] * sepNow.ch[rbf.idx[off + j]];
+          const norm = Math.max(-1, Math.min(1, pot / uvScale));
+          const mag = Math.abs(norm);
+          const [r, gr, bl] = divergingRGB(norm);
+          // Smooth translucent glass on neutral areas, luminous topography where SEP fires
+          const alpha = 0.045 + 0.19 * fresnel + 0.34 * Math.pow(mag, 0.85);
+          ctx.fillStyle = `rgba(${r},${gr},${bl},${Math.min(0.62, alpha).toFixed(3)})`;
+        } else {
+          const alpha = 0.03 + 0.18 * fresnel;
+          ctx.fillStyle = `rgba(148, 179, 210, ${alpha.toFixed(3)})`;
+        }
+        ctx.beginPath();
+        ctx.moveTo(pv[a * 3], pv[a * 3 + 1]);
+        ctx.lineTo(pv[b * 3], pv[b * 3 + 1]);
+        ctx.lineTo(pv[c * 3], pv[c * 3 + 1]);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // 5. Draw 73 Real EEG Electrodes
+    if (state.layers.elec) {
+      const names = state.data.electrodes.names;
+      const epos = state.data.electrodes.pos;
+      const eList = [];
+      for (let i = 0; i < epos.length; i++) {
+        const p = cam.project(epos[i][0], epos[i][1], epos[i][2]);
+        if (!p) continue;
+        eList.push({ i, name: names[i], p, uv: sepNow.ch[i] });
+      }
+      eList.sort((a, b) => b.p[2] - a.p[2]);
+      for (const e of eList) {
+        const { i, name, p, uv } = e;
+        const isCp3 = name === 'CP3';
+        if (state.mode === 'sep') {
+          const norm = Math.max(-1, Math.min(1, uv / uvScale));
+          const [r, g, b] = divergingRGB(norm);
+          const rad = (isCp3 ? 5.2 : 3.4) + Math.abs(norm) * 2.2;
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], rad, 0, Math.PI * 2);
+          ctx.fillStyle = `rgb(${r},${g},${b})`;
+          ctx.fill();
+          ctx.strokeStyle = isCp3 ? '#2DD4BF' : 'rgba(10,16,23,0.85)';
+          ctx.lineWidth = isCp3 ? 2 : 1;
+          ctx.stroke();
+          if (state.layers.labels && (isCp3 || name === 'Cz' || name === 'Fp1' || name === 'P3' || name === 'O1')) {
+            ctx.font = '600 10.5px ui-monospace, monospace';
+            ctx.fillStyle = isCp3 ? '#2DD4BF' : 'rgba(218, 232, 245, 0.72)';
+            ctx.fillText(name, p[0] + rad + 3, p[1] + 3.5);
+          }
+          state.hitTargets.push({ kind: 'elec', idx: i, name, uv, x: p[0], y: p[1], r: rad + 5 });
+        } else {
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(180, 204, 228, 0.55)';
+          ctx.fill();
+        }
+      }
+    }
+
+    // 6. In Real SEP Mode: Draw the 7 Fitted Dipoles ON TOP (X-ray visible inside left S1!)
+    if (state.mode === 'sep') {
+      const fits = state.data.sep_fits.filter(r => r.peak === state.peak);
+      const refFit = fits.find(r => r.m === 'subtraction');
+      const refProj = refFit ? cam.project(refFit.pos[0], refFit.pos[1], refFit.pos[2]) : null;
+      const pulse = 0.5 + 0.5 * Math.sin(nowMs * 0.005);
+
+      // Draw dashed deviation tethers from Full Subtraction to each model
+      if (refProj) {
+        for (const f of fits) {
+          if (f.m === 'subtraction' || f.delta < 0.05) continue;
+          const p = cam.project(f.pos[0], f.pos[1], f.pos[2]);
+          if (!p) continue;
+          const meta = MODEL_MAP[f.m];
+          ctx.save();
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = meta.color;
+          ctx.lineWidth = (state.focusModel === f.m || f.m === 'openmeeg_bem_3c') ? 2.4 : 1.4;
+          ctx.beginPath();
+          ctx.moveTo(refProj[0], refProj[1]);
+          ctx.lineTo(p[0], p[1]);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Draw dipole markers (BEM & focused highlighted, LSUB/Full Sub crisp)
+      const labelAnchors = [];
+      for (const f of fits) {
+        const p = cam.project(f.pos[0], f.pos[1], f.pos[2]);
+        if (!p) continue;
+        const meta = MODEL_MAP[f.m];
+        const isFocus = state.focusModel === f.m;
+        const isRef = f.m === 'subtraction';
+        const isBem = f.m === 'openmeeg_bem_3c';
+        const rad = isFocus ? 8.5 : (isRef ? 7.2 : (isBem ? 6.8 : 5.4));
+
+        // Subtle pulse ring on focused or Full Subtraction / BEM
+        if (isFocus || isRef || isBem) {
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], rad + 4 + pulse * 4, 0, Math.PI * 2);
+          ctx.strokeStyle = meta.color;
+          ctx.globalAlpha = isFocus ? 0.65 : 0.30;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.beginPath();
+        if (isRef) {
+          // Crisp diamond for Gold Reference Full Subtraction
+          ctx.moveTo(p[0], p[1] - rad - 1);
+          ctx.lineTo(p[0] + rad + 1, p[1]);
+          ctx.lineTo(p[0], p[1] + rad + 1);
+          ctx.lineTo(p[0] - rad - 1, p[1]);
+          ctx.closePath();
+        } else {
+          ctx.arc(p[0], p[1], rad, 0, Math.PI * 2);
+        }
+        ctx.fillStyle = meta.color;
+        ctx.fill();
+        ctx.strokeStyle = '#090F17';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        state.hitTargets.push({ kind: 'sep_fit', fit: f, meta, x: p[0], y: p[1], r: rad + 7 });
+
+        // Collect clean non-overlapping callouts for key models
+        const showThisLabel = isFocus || isRef || isBem || f.m === 'lsub_n2' || f.m === 'venant';
+        if (state.layers.labels && showThisLabel) {
+          labelAnchors.push({ f, meta, x: p[0], y: p[1], isFocus, isBem, isRef });
+        }
+      }
+
+      // Lay out clean callout badges around the S1 cluster without overlapping
+      if (labelAnchors.length) {
+        labelAnchors.sort((a, b) => a.y - b.y);
+        const placedY = [];
+        for (let i = 0; i < labelAnchors.length; i++) {
+          const item = labelAnchors[i];
+          const sideRight = item.x >= w * 0.45 ? 1 : -1;
+          let ly = item.y + (i - (labelAnchors.length - 1) / 2) * 16;
+          for (const py of placedY) {
+            if (Math.abs(ly - py) < 22) ly = py + 22;
+          }
+          placedY.push(ly);
+          const lx = item.x + sideRight * 46;
+          const text = item.isRef
+            ? 'Full Sub (Ref)'
+            : (item.f.m === 'lsub_n2' && item.f.delta === 0
+                ? 'LSUB N=2/3/4 · 0.00 mm'
+                : `${item.meta.short} · ${item.f.delta.toFixed(2)} mm`);
+          ctx.font = '600 11px ui-monospace, monospace';
+          const tw = ctx.measureText(text).width + 12;
+          const bx = sideRight > 0 ? lx : lx - tw;
+          const by = ly - 10;
+
+          // Leader line
+          ctx.strokeStyle = item.meta.color;
+          ctx.globalAlpha = 0.72;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(item.x, item.y);
+          ctx.lineTo(sideRight > 0 ? bx : bx + tw, ly);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          // Pill badge
+          ctx.fillStyle = 'rgba(10, 16, 23, 0.90)';
+          ctx.strokeStyle = item.meta.color;
+          ctx.lineWidth = item.isFocus ? 1.8 : 1;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw, 20, 4);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = item.meta.color;
+          ctx.fillText(text, bx + 6, by + 13.5);
+        }
+      }
+    }
+
+    // 7. Mini Anatomical Orientation Triad (bottom-left above colorbar or top-right corner)
+    const tx = w - 42, ty = h - 66, tLen = 22;
+    const axes = [
+      { v: [1, 0, 0], lbl: 'A', col: '#94A3B8' },
+      { v: [0, 1, 0], lbl: 'L', col: '#2DD4BF' },
+      { v: [0, 0, 1], lbl: 'S', col: '#38BDF8' },
+    ];
+    ctx.font = '700 10px ui-monospace, monospace';
+    for (const ax of axes) {
+      const dx = ax.v[0] * cam.r[0] + ax.v[1] * cam.r[1] + ax.v[2] * cam.r[2];
+      const dy = -(ax.v[0] * cam.u[0] + ax.v[1] * cam.u[1] + ax.v[2] * cam.u[2]);
+      ctx.strokeStyle = ax.col;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(tx + dx * tLen, ty + dy * tLen);
+      ctx.stroke();
+      ctx.fillStyle = ax.col;
+      ctx.fillText(ax.lbl, tx + dx * (tLen + 7) - 3, ty + dy * (tLen + 7) + 3);
+    }
+  }
+
+  // Draw 73-channel SEP Butterfly + GFP Waveform synced with 3D head
+  function drawWaveform() {
+    const canvas = document.getElementById('wave-canvas');
+    if (!canvas || state.mode !== 'sep') return;
+    const { ctx, w, h } = resizeCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const se = state.data.sep_evoked;
+    const times = se.times_ms;
+    const uv = se.uv_by_ch;
+    const gfp = se.gfp_uv;
+    const cp3Idx = state.data.electrodes.names.indexOf('CP3');
+    const pad = { l: 38, r: 12, t: 16, b: 24 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const tMin = times[0], tMax = times[times.length - 1];
+    const yLim = 3.2;
+
+    const xOf = ms => pad.l + ((ms - tMin) / (tMax - tMin)) * pw;
+    const yOf = val => pad.t + ph * 0.5 - (val / yLim) * (ph * 0.48);
+
+    // Shock blanking window [-2, +8] ms subtle hatch
+    ctx.fillStyle = 'rgba(245, 158, 11, 0.08)';
+    ctx.fillRect(xOf(-2), pad.t, xOf(8) - xOf(-2), ph);
+    ctx.font = '500 9.5px ui-monospace, monospace';
+    ctx.fillStyle = 'rgba(245, 158, 11, 0.65)';
+    ctx.fillText('blank', xOf(-1.2), pad.t + 10);
+
+    // Horizontal zero line & ticks
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, yOf(0));
+    ctx.lineTo(w - pad.r, yOf(0));
+    ctx.stroke();
+
+    ctx.font = '500 10px ui-monospace, monospace';
+    ctx.fillStyle = '#6B829A';
+    for (const v of [-2, 0, 2]) {
+      ctx.fillText(v + 'µV', 4, yOf(v) + 3.5);
+    }
+    for (const ms of [0, 10, 20, 30, 40, 50]) {
+      const gx = xOf(ms);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.10)';
+      ctx.beginPath(); ctx.moveTo(gx, pad.t); ctx.lineTo(gx, pad.t + ph); ctx.stroke();
+      ctx.fillText(ms + 'ms', gx - 10, h - 7);
+    }
+
+    // Peak markers (22.5 ms & 25.83 ms)
+    for (const pk of [
+      { ms: 22.5,  lbl: 'N20',     col: '#F59E0B', dx: -24 },
+      { ms: 25.83, lbl: 'P22/N25', col: '#2DD4BF', dx: 5 },
+    ]) {
+      const px = xOf(pk.ms);
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = pk.col;
+      ctx.globalAlpha = 0.55;
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = pk.col;
+      ctx.fillText(pk.lbl, px + pk.dx, pad.t + 11);
+    }
+
+    // All 73 EEG channels (thin butterfly overlay)
+    ctx.lineWidth = 0.85;
+    ctx.strokeStyle = 'rgba(148, 179, 210, 0.23)';
+    for (let c = 0; c < uv.length; c++) {
+      if (c === cp3Idx) continue;
+      const row = uv[c];
+      ctx.beginPath();
+      for (let t = 0; t < times.length; t++) {
+        const x = xOf(times[t]), y = yOf(row[t]);
+        if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // GFP envelope (bright cyan dashed)
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#38BDF8';
+    ctx.beginPath();
+    for (let t = 0; t < times.length; t++) {
+      const x = xOf(times[t]), y = yOf(gfp[t]);
+      if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Contralateral CP3 highlight (teal)
+    if (cp3Idx >= 0) {
+      ctx.lineWidth = 2.1;
+      ctx.strokeStyle = '#2DD4BF';
+      ctx.beginPath();
+      const row = uv[cp3Idx];
+      for (let t = 0; t < times.length; t++) {
+        const x = xOf(times[t]), y = yOf(row[t]);
+        if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // Live vertical playhead
+    const now = sampleSepAt(state.timeIdx);
+    const curX = xOf(now.ms);
+    ctx.strokeStyle = '#F8FAFC';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(curX, pad.t);
+    ctx.lineTo(curX, pad.t + ph);
+    ctx.stroke();
+    ctx.fillStyle = '#F8FAFC';
+    ctx.beginPath();
+    ctx.arc(curX, pad.t + 3, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Draw 9-Cell Animated Grouped Jitter + Median Chart
+  function getCellMedians(snr) {
+    const out = {};
+    for (const s of STRATA) {
+      for (const m of COMP_MODELS) {
+        const key = `${m.id}:${s.id}`;
+        if (snr === 'rdm') {
+          out[key] = state.data.forward_summary[m.id][s.id].rdm_med;
+        } else {
+          out[key] = state.data.inverse_summary[m.id][`${s.id}_${snr}`].le_med_mm;
+        }
+      }
+    }
+    return out;
+  }
+
+  function drawCellChart() {
+    const canvas = document.getElementById('cell-canvas');
+    const { ctx, w, h } = resizeCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const isRdm = state.cellSnr === 'rdm';
+    const pad = { l: 48, r: 16, t: 24, b: 34 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const yMax = isRdm ? 34 : 15;
+    const yOf = v => pad.t + ph - (Math.min(yMax, Math.max(0, v)) / yMax) * ph;
+
+    // Gridlines
+    const ticks = isRdm ? [0, 5, 10, 20, 30] : [0, 2, 5, 10, 14];
+    ctx.font = '500 10.5px ui-monospace, monospace';
+    for (const tv of ticks) {
+      const y = yOf(tv);
+      ctx.strokeStyle = tv === 10 && !isRdm ? 'rgba(251,113,133,0.32)' : 'rgba(148,163,184,0.12)';
+      ctx.lineWidth = tv === 10 && !isRdm ? 1.2 : 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+      ctx.fillStyle = tv === 10 && !isRdm ? '#FB7185' : '#6B829A';
+      ctx.fillText(tv + (isRdm ? '%' : ' mm'), 4, y + 3.5);
+    }
+    if (!isRdm) {
+      ctx.fillStyle = 'rgba(251,113,133,0.75)';
+      ctx.fillText('10 mm clinical threshold', w - pad.r - 156, yOf(10) - 5);
+    }
+
+    const curMed = getCellMedians(state.cellSnr);
+    const prevMed = state.cellAnimPrev || curMed;
+    const ease = 1 - Math.pow(1 - state.cellAnimT, 3);
+
+    state.cellHits = [];
+    const grpW = pw / STRATA.length;
+    const barSlot = (grpW - 24) / COMP_MODELS.length;
+
+    STRATA.forEach((st, si) => {
+      const gx0 = pad.l + si * grpW + 12;
+      // Stratum header at bottom
+      ctx.font = '600 12px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillStyle = '#CBD5E1';
+      const lblW = ctx.measureText(st.label).width;
+      ctx.fillText(st.label, pad.l + si * grpW + (grpW - lblW) * 0.5, h - 10);
+
+      // Subtle vertical separator between strata
+      if (si > 0) {
+        ctx.strokeStyle = 'rgba(148,163,184,0.15)';
+        ctx.beginPath();
+        ctx.moveTo(pad.l + si * grpW, pad.t);
+        ctx.lineTo(pad.l + si * grpW, pad.t + ph);
+        ctx.stroke();
+      }
+
+      COMP_MODELS.forEach((m, mi) => {
+        const cx = gx0 + mi * barSlot + barSlot * 0.5;
+        const bw = Math.max(10, barSlot * 0.64);
+        const key = `${m.id}:${st.id}`;
+        const rawVals = isRdm
+          ? (state.fwdRowsByKey[`${m.id}:${st.id}`] || [])
+          : (state.invRowsByKey[`${m.id}:${state.cellSnr}:${st.id}`] || []);
+        const sorted = rawVals.slice().sort((a, b) => a - b);
+        const q25 = quantile(sorted, 0.25);
+        const q75 = quantile(sorted, 0.75);
+        const targetVal = curMed[key] ?? 0;
+        const startVal = prevMed[key] ?? targetVal;
+        const medVal = startVal + (targetVal - startVal) * ease;
+
+        // Animated filled bar from 0 to median
+        const yMed = yOf(medVal);
+        const yZero = yOf(0);
+        ctx.fillStyle = m.color;
+        ctx.globalAlpha = 0.22;
+        ctx.fillRect(cx - bw * 0.5, yMed, bw, Math.max(2, yZero - yMed));
+        ctx.globalAlpha = 1;
+
+        // Individual data points (subtle jitter cloud)
+        ctx.fillStyle = m.color;
+        ctx.globalAlpha = 0.34;
+        for (let k = 0; k < rawVals.length; k++) {
+          const jitter = (((k * 37) % 19) / 18 - 0.5) * bw * 0.78;
+          const py = yOf(rawVals[k]);
+          ctx.fillRect(cx + jitter - 1, py - 1, 2, 2);
+        }
+        ctx.globalAlpha = 1;
+
+        // IQR whisker line
+        ctx.strokeStyle = m.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, yOf(q25));
+        ctx.lineTo(cx, yOf(q75));
+        ctx.stroke();
+
+        // Crisp median cap
+        ctx.strokeStyle = m.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx - bw * 0.52, yMed);
+        ctx.lineTo(cx + bw * 0.52, yMed);
+        ctx.stroke();
+
+        // Value readout right above median cap with crisp dark backing
+        ctx.font = '600 9.5px ui-monospace, monospace';
+        const txt = targetVal >= 10 ? targetVal.toFixed(1) : targetVal.toFixed(2);
+        const tw = ctx.measureText(txt).width;
+        const ty = Math.max(pad.t + 10, yMed - 6);
+        ctx.fillStyle = 'rgba(12, 19, 28, 0.86)';
+        ctx.fillRect(cx - tw * 0.5 - 2, ty - 8.5, tw + 4, 11);
+        ctx.fillStyle = m.color;
+        ctx.fillText(txt, cx - tw * 0.5, ty);
+
+        const invMeta = !isRdm ? state.data.inverse_summary[m.id][`${st.id}_${state.cellSnr}`] : null;
+        const fwdMeta = isRdm ? state.data.forward_summary[m.id][st.id] : null;
+        state.cellHits.push({
+          x0: cx - bw * 0.55, x1: cx + bw * 0.55, y0: pad.t, y1: pad.t + ph,
+          m, st, targetVal, q25, q75, invMeta, fwdMeta, isRdm
+        });
+      });
+    });
+  }
+
+  // Draw Speed vs Accuracy Pareto Scatter (log ms/dipole vs Gyral error)
+  function drawParetoChart() {
+    const canvas = document.getElementById('pareto-canvas');
+    const { ctx, w, h } = resizeCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const isRdm = state.paretoY === 'rdm';
+    const pad = { l: 50, r: 22, t: 22, b: 36 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const logMin = Math.log10(0.005);
+    const logMax = Math.log10(2500);
+    const yMax = isRdm ? 32 : 11;
+    const xOf = ms => pad.l + ((Math.log10(Math.max(0.005, ms)) - logMin) / (logMax - logMin)) * pw;
+    const yOf = val => pad.t + ph - (Math.min(yMax, Math.max(0, val)) / yMax) * ph;
+
+    // Sweet-spot shading (bottom-left: fast & accurate!)
+    const sweetTop = isRdm ? 2.5 : 1.8;
+    ctx.fillStyle = 'rgba(45, 212, 191, 0.06)';
+    ctx.fillRect(pad.l, yOf(sweetTop), xOf(14) - pad.l, yOf(0) - yOf(sweetTop));
+    ctx.font = '600 10px ui-monospace, monospace';
+    ctx.fillStyle = 'rgba(45, 212, 191, 0.78)';
+    ctx.fillText('Fast + Sub-mm Sweet Spot', pad.l + 8, yOf(sweetTop) - 6);
+
+    // Log-X gridlines
+    for (const ms of [0.01, 0.1, 1, 10, 100, 1000]) {
+      const gx = xOf(ms);
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.beginPath(); ctx.moveTo(gx, pad.t); ctx.lineTo(gx, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = '#6B829A';
+      const lbl = ms >= 1000 ? '1s' : (ms >= 1 ? ms + 'ms' : ms + 'ms');
+      ctx.fillText(lbl, gx - 12, h - 14);
+    }
+    ctx.fillStyle = '#93A7BC';
+    ctx.fillText('Time per dipole (log scale, faster left)', pad.l + pw * 0.25, h - 2);
+
+    // Y gridlines
+    const yTicks = isRdm ? [0, 5, 10, 20, 30] : [0, 2, 5, 10];
+    for (const tv of yTicks) {
+      const gy = yOf(tv);
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(w - pad.r, gy); ctx.stroke();
+      ctx.fillStyle = '#6B829A';
+      ctx.fillText(tv + (isRdm ? '%' : ' mm'), 4, gy + 3.5);
+    }
+
+    // Points
+    const pts = [
+      { m: MODEL_MAP.subtraction,         ms: 1110, y: 0.0,  note: 'Gold reference (1,110 ms/dip)' },
+      { m: MODEL_MAP.lsub_n2,             ms: 1.52, y: isRdm ? 0.54 : 0.36, note: '740x faster than Full Sub' },
+      { m: MODEL_MAP.lsub_n3,             ms: 3.87, y: isRdm ? 0.42 : 0.40, note: '287x faster than Full Sub' },
+      { m: MODEL_MAP.lsub_n4,             ms: 8.16, y: isRdm ? 0.33 : 0.40, note: '136x faster than Full Sub' },
+      { m: MODEL_MAP.venant,              ms: 0.02, y: isRdm ? 4.47 : 0.84, note: 'Ultra-fast, larger gyral RDM' },
+      { m: MODEL_MAP.partial_integration, ms: 0.01, y: isRdm ? 3.98 : 1.23, note: 'Ultra-fast, larger gyral LE' },
+      { m: MODEL_MAP.openmeeg_bem_3c,     ms: 1.25, y: isRdm ? 28.41 : 9.61, note: '3-shell tissue mismatch cliff' },
+    ];
+
+    // Draw dashed speedup arrow from Full Sub to LSUB N=2
+    const pSub = pts[0], pL2 = pts[1];
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = 'rgba(45,212,191,0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(xOf(pSub.ms), yOf(pSub.y) - 6);
+    ctx.lineTo(xOf(pL2.ms) + 8, yOf(pL2.y) - 6);
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#2DD4BF';
+    ctx.font = '700 10.5px ui-monospace, monospace';
+    ctx.fillText('740× speedup', xOf(65), yOf(isRdm ? 5.5 : 2.3));
+
+    state.paretoHits = [];
+    for (const pt of pts) {
+      const px = xOf(pt.ms), py = yOf(pt.y);
+      const isHighlight = pt.m.id === 'lsub_n2' || pt.m.id === 'openmeeg_bem_3c';
+      const rad = isHighlight ? 7 : 5.5;
+      ctx.beginPath();
+      ctx.arc(px, py, rad, 0, Math.PI * 2);
+      ctx.fillStyle = pt.m.color;
+      ctx.fill();
+      ctx.strokeStyle = '#0A1017';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // Clean non-overlapping text offsets
+      let ox = 9, oy = 3;
+      if (pt.m.id === 'subtraction') { ox = -54; oy = -10; }
+      else if (pt.m.id === 'lsub_n2') { ox = -36; oy = -12; }
+      else if (pt.m.id === 'lsub_n3') { ox = 2; oy = -14; }
+      else if (pt.m.id === 'lsub_n4') { ox = 10; oy = 13; }
+      else if (pt.m.id === 'partial_integration') { ox = 9; oy = -8; }
+      else if (pt.m.id === 'venant') { ox = 9; oy = 11; }
+      else if (pt.m.id === 'openmeeg_bem_3c') { ox = 10; oy = 4; }
+      ctx.font = '600 10.5px ui-monospace, monospace';
+      ctx.fillStyle = pt.m.color;
+      ctx.fillText(pt.m.short, px + ox, py + oy);
+
+      state.paretoHits.push({ x: px, y: py, r: rad + 6, pt, isRdm });
+    }
+  }
+
+  // Render Right Inspector Lists
+  function renderSepInspector() {
+    const listEl = document.getElementById('sep-model-list');
+    const fits = state.data.sep_fits.filter(r => r.peak === state.peak);
+    const order = ['subtraction', 'lsub_n2', 'lsub_n3', 'lsub_n4', 'partial_integration', 'venant', 'openmeeg_bem_3c'];
+    fits.sort((a, b) => order.indexOf(a.m) - order.indexOf(b.m));
+
+    listEl.innerHTML = fits.map(f => {
+      const meta = MODEL_MAP[f.m];
+      const active = state.focusModel === f.m ? ' active' : '';
+      const deltaColor = f.delta === 0 ? 'var(--teal)' : (f.delta >= 4 ? 'var(--coral)' : (f.delta >= 2 ? 'var(--amber)' : 'var(--ink)'));
+      const deltaTxt = f.m === 'subtraction' ? 'Reference' : (f.delta === 0 ? '0.00 mm' : `+${f.delta.toFixed(2)} mm`);
+      return `
+        <div class="model-row${active}" data-model="${f.m}">
+          <span class="dot" style="background:${meta.color}"></span>
+          <div>
+            <div class="model-name">${meta.label}</div>
+            <div class="model-pos">(${f.pos[0].toFixed(1)}, ${f.pos[1].toFixed(1)}, ${f.pos[2].toFixed(1)}) mm</div>
+          </div>
+          <div class="model-delta" style="color:${deltaColor}">${deltaTxt}</div>
+          <div class="model-gof">${f.gof.toFixed(1)}%</div>
+        </div>`;
+    }).join('');
+
+    listEl.querySelectorAll('.model-row').forEach(row => {
+      row.addEventListener('mouseenter', () => { state.focusModel = row.dataset.model; });
+      row.addEventListener('mouseleave', () => { state.focusModel = null; });
+      row.addEventListener('click', () => {
+        state.focusModel = state.focusModel === row.dataset.model ? null : row.dataset.model;
+        renderSepInspector();
+      });
+    });
+
+    const callout = document.getElementById('sep-callout');
+    if (state.peak === 'P22_N25_GFP') {
+      callout.innerHTML = '<strong>P22/N25 (25.83 ms, 17.7 dB SNR):</strong> All three Local Subtraction orders (<strong>LSUB N=2/3/4</strong>) land at the <em>exact same sub-mm coordinate</em> as Full Subtraction (<strong>0.00 mm delta, 97.01% GOF</strong>) inside left S1 cortex, while Venant shifts 2.48 mm and OpenMEEG 3-shell BEM shifts 2.53 mm.';
+    } else {
+      callout.innerHTML = '<strong>N20/P22 (22.50 ms, 7.6 dB SNR, contralateral CP3 crown):</strong> LSUB N=2/3/4 stay within <strong>1.51&ndash;1.56 mm</strong> of Full Subtraction, whereas <strong>OpenMEEG 3-shell BEM shifts 4.74 mm</strong> (&minus;4.3 mm deeper along Z) right at the shallow somatosensory crown.';
+    }
+  }
+
+  function renderDipoleInspector() {
+    // Model selector buttons
+    const btnWrap = document.getElementById('dip-model-btns');
+    btnWrap.innerHTML = COMP_MODELS.map(m => {
+      const act = state.dipModel === m.id ? ' active' : '';
+      return `<button type="button" class="btn${act}" data-dm="${m.id}"><span class="dot" style="background:${m.color};width:8px;height:8px"></span>${m.short}</button>`;
+    }).join('');
+    btnWrap.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        state.dipModel = b.dataset.dm;
+        renderDipoleInspector();
+        updateDipolePill();
+      });
+    });
+
+    // Selected dipole breakdown across all 6 models
+    const d = state.data.test_dipoles[state.selectedDipIdx] || state.data.test_dipoles[0];
+    document.getElementById('selected-dip-title').textContent = `Selected Dipole #${d.idx}`;
+    const stLabel = STRATA.find(s => s.id === d.stratum)?.label || d.stratum;
+    document.getElementById('selected-dip-meta').textContent = `${stLabel} · d_scalp ${d.d_scalp} mm · d_CSF ${d.d_csf} mm`;
+
+    const listEl = document.getElementById('dip-compare-list');
+    listEl.innerHTML = COMP_MODELS.map(m => {
+      const fwd = state.fwdLookup[`${m.id}:${d.idx}`];
+      const le = state.dipMetric === 'rdm'
+        ? (fwd ? fwd.rdm : 0)
+        : (state.invLookup[`${m.id}:${state.dipMetric}:${d.idx}`] ?? 0);
+      const active = state.dipModel === m.id ? ' active' : '';
+      const unit = state.dipMetric === 'rdm' ? '%' : ' mm';
+      const valCol = (state.dipMetric === 'rdm' ? le > 12 : le > 5) ? 'var(--coral)' : (le < 1.2 ? 'var(--teal)' : 'var(--amber)');
+      return `
+        <div class="model-row${active}" data-dm="${m.id}">
+          <span class="dot" style="background:${m.color}"></span>
+          <div>
+            <div class="model-name">${m.label}</div>
+            <div class="model-pos">RDM ${fwd ? fwd.rdm.toFixed(2) : '--'}% &middot; |MAG| ${fwd ? Math.abs(fwd.mag).toFixed(2) : '--'}%</div>
+          </div>
+          <div class="model-delta" style="color:${valCol}">${le.toFixed(2)}${unit}</div>
+          <div class="model-gof">${state.dipMetric}</div>
+        </div>`;
+    }).join('');
+    listEl.querySelectorAll('.model-row').forEach(r => {
+      r.addEventListener('click', () => {
+        state.dipModel = r.dataset.dm;
+        renderDipoleInspector();
+        updateDipolePill();
+      });
+    });
+    updateDipolePill();
+  }
+
+  function updateDipolePill() {
+    const dips = state.data.test_dipoles.filter(d => state.dipStratum === 'all' || d.stratum === state.dipStratum);
+    const vals = dips.map(d => state.dipMetric === 'rdm'
+      ? (state.fwdLookup[`${state.dipModel}:${d.idx}`]?.rdm ?? 0)
+      : (state.invLookup[`${state.dipModel}:${state.dipMetric}:${d.idx}`] ?? 0));
+    const med = median(vals);
+    const unit = state.dipMetric === 'rdm' ? '%' : ' mm';
+    const meta = MODEL_MAP[state.dipModel];
+    const pill = document.getElementById('dip-summary-pill');
+    pill.textContent = `${meta.short} median: ${med.toFixed(2)}${unit}`;
+    pill.style.color = meta.color;
+  }
+
+  function updateColorbar() {
+    const title = document.getElementById('cb-title');
+    const bar = document.getElementById('cb-bar');
+    const cMin = document.getElementById('cb-min');
+    const cMid = document.getElementById('cb-mid');
+    const cMax = document.getElementById('cb-max');
+    if (state.mode === 'sep') {
+      title.textContent = 'Live Scalp Potential (µV)';
+      bar.style.background = 'linear-gradient(90deg,#1D4ED8,#3B82F6,#DCE7F3,#FB7185,#E11D48)';
+      cMin.textContent = '-2.4 µV'; cMid.textContent = '0'; cMax.textContent = '+2.4 µV';
+    } else if (state.dipMetric === 'rdm') {
+      title.textContent = 'Forward RDM Error (%)';
+      bar.style.background = 'linear-gradient(90deg,#2DD4BF,#F59E0B,#FB5576)';
+      cMin.textContent = '0%'; cMid.textContent = '15%'; cMax.textContent = '30%+';
+    } else {
+      title.textContent = `Localization Error (${state.dipMetric})`;
+      bar.style.background = 'linear-gradient(90deg,#2DD4BF,#F59E0B,#FB5576)';
+      cMin.textContent = '0 mm'; cMid.textContent = '6 mm'; cMax.textContent = '12+ mm';
+    }
+  }
+
+  function animateCameraTo(presetKey) {
+    const p = CAM_PRESETS[presetKey];
+    if (!p) return;
+    state.camGoal = {
+      start: { yaw: state.cam.yaw, pitch: state.cam.pitch, dist: state.cam.dist, target: [...state.cam.target] },
+      end: { yaw: p.yaw, pitch: p.pitch, dist: p.dist, target: [...p.target] },
+      t: 0,
+    };
+    document.querySelectorAll('#cam-presets .chip-overlay').forEach(b => {
+      b.classList.toggle('active', b.dataset.cam === presetKey);
+    });
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    document.getElementById('mode-sep-btn').classList.toggle('active', mode === 'sep');
+    document.getElementById('mode-dip-btn').classList.toggle('active', mode === 'dipoles');
+    document.getElementById('sep-playback-bar').style.display = mode === 'sep' ? 'flex' : 'none';
+    document.getElementById('dip-quick-bar').style.display = mode === 'dipoles' ? 'flex' : 'none';
+    document.getElementById('insp-sep').style.display = mode === 'sep' ? 'flex' : 'none';
+    document.getElementById('insp-dip').style.display = mode === 'dipoles' ? 'flex' : 'none';
+    document.getElementById('stage-title').textContent = mode === 'sep'
+      ? 'Interactive 3D WWU-6c Head & Live Human SEP'
+      : '90 Stratified Cortical Dipoles · 6c FEM vs 3-Shell BEM';
+    updateColorbar();
+    if (mode === 'dipoles') {
+      state.playing = false;
+      updatePlayBtn();
+      renderDipoleInspector();
+      animateCameraTo('iso');
+    } else {
+      renderSepInspector();
+      animateCameraTo('s1');
+    }
+  }
+
+  function jumpToPeak(peakId) {
+    state.peak = peakId;
+    const msTarget = peakId === 'P22_N25_GFP' ? 25.83 : 22.50;
+    const times = state.data.sep_evoked.times_ms;
+    let best = 0, bestD = 1e9;
+    for (let i = 0; i < times.length; i++) {
+      const d = Math.abs(times[i] - msTarget);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    state.timeIdx = best;
+    document.getElementById('time-slider').value = String(best);
+    document.getElementById('jump-p22').classList.toggle('active', peakId === 'P22_N25_GFP');
+    document.getElementById('jump-n20').classList.toggle('active', peakId === 'N20_P22_CP3');
+    document.getElementById('peak-p22-btn').classList.toggle('active', peakId === 'P22_N25_GFP');
+    document.getElementById('peak-n20-btn').classList.toggle('active', peakId === 'N20_P22_CP3');
+    renderSepInspector();
+  }
+
+  function updatePlayBtn() {
+    const b = document.getElementById('play-btn');
+    b.innerHTML = state.playing ? '&#10074;&#10074; Pause' : '&#9654; Play SEP';
+  }
+
+  function wireInteractions() {
+    // Mode toggle
+    document.getElementById('mode-sep-btn').addEventListener('click', () => setMode('sep'));
+    document.getElementById('mode-dip-btn').addEventListener('click', () => setMode('dipoles'));
+
+    // Camera presets
+    document.querySelectorAll('#cam-presets .chip-overlay').forEach(btn => {
+      btn.addEventListener('click', () => animateCameraTo(btn.dataset.cam));
+    });
+
+    // Layer toggles
+    for (const [id, key] of [
+      ['lyr-scalp', 'scalp'], ['lyr-skull', 'skull'], ['lyr-cortex', 'cortex'],
+      ['lyr-elec', 'elec'], ['lyr-labels', 'labels'], ['lyr-spin', 'spin']
+    ]) {
+      const el = document.getElementById(id);
+      el.addEventListener('click', () => {
+        state.layers[key] = !state.layers[key];
+        el.classList.toggle('active', state.layers[key]);
+      });
+    }
+
+    // Playback controls
+    document.getElementById('play-btn').addEventListener('click', () => {
+      state.playing = !state.playing;
+      updatePlayBtn();
+    });
+    const slider = document.getElementById('time-slider');
+    slider.addEventListener('input', () => {
+      state.timeIdx = parseFloat(slider.value);
+      state.playing = false;
+      updatePlayBtn();
+    });
+    document.getElementById('jump-p22').addEventListener('click', () => { state.playing = false; updatePlayBtn(); jumpToPeak('P22_N25_GFP'); });
+    document.getElementById('jump-n20').addEventListener('click', () => { state.playing = false; updatePlayBtn(); jumpToPeak('N20_P22_CP3'); });
+    document.getElementById('peak-p22-btn').addEventListener('click', () => { state.playing = false; updatePlayBtn(); jumpToPeak('P22_N25_GFP'); });
+    document.getElementById('peak-n20-btn').addEventListener('click', () => { state.playing = false; updatePlayBtn(); jumpToPeak('N20_P22_CP3'); });
+
+    const speeds = [0.25, 0.5, 1.0];
+    document.getElementById('speed-btn').addEventListener('click', e => {
+      const idx = (speeds.indexOf(state.playSpeed) + 1) % speeds.length;
+      state.playSpeed = speeds[idx];
+      e.target.textContent = state.playSpeed + '×';
+    });
+
+    // 90-dipole metric & stratum controls
+    document.querySelectorAll('#dip-metric-seg .seg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        state.dipMetric = b.dataset.metric;
+        document.querySelectorAll('#dip-metric-seg .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+        updateColorbar();
+        renderDipoleInspector();
+      });
+    });
+    document.querySelectorAll('#dip-stratum-seg .seg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        state.dipStratum = b.dataset.stratum;
+        document.querySelectorAll('#dip-stratum-seg .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+        updateDipolePill();
+      });
+    });
+
+    // 9-Cell SNR animated toggle
+    document.querySelectorAll('#cell-snr-seg .seg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        if (state.cellSnr === b.dataset.snr) return;
+        state.cellAnimPrev = getCellMedians(state.cellSnr);
+        state.cellSnr = b.dataset.snr;
+        state.cellAnimT = 0;
+        document.querySelectorAll('#cell-snr-seg .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+      });
+    });
+
+    // Pareto Y axis toggle
+    document.querySelectorAll('#pareto-y-seg .seg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        state.paretoY = b.dataset.py;
+        document.querySelectorAll('#pareto-y-seg .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+        drawParetoChart();
+      });
+    });
+
+    // 3D canvas orbit, zoom, hover, click
+    const headCanvas = document.getElementById('head-canvas');
+    headCanvas.addEventListener('pointerdown', e => {
+      state.dragging = true;
+      state.camGoal = null;
+      state.lastPtr = { x: e.clientX, y: e.clientY, downX: e.clientX, downY: e.clientY };
+      headCanvas.classList.add('dragging');
+      headCanvas.setPointerCapture(e.pointerId);
+    });
+    headCanvas.addEventListener('pointermove', e => {
+      const rect = headCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      if (state.dragging && state.lastPtr) {
+        const dx = e.clientX - state.lastPtr.x;
+        const dy = e.clientY - state.lastPtr.y;
+        state.cam.yaw -= dx * 0.008;
+        state.cam.pitch = Math.max(-1.42, Math.min(1.50, state.cam.pitch + dy * 0.008));
+        state.lastPtr.x = e.clientX;
+        state.lastPtr.y = e.clientY;
+        hideTip();
+        return;
+      }
+      // Hit-test 3D dipoles & electrodes
+      let best = null, bestD = 1e9;
+      for (const t of state.hitTargets) {
+        const d = Math.hypot(mx - t.x, my - t.y);
+        if (d <= t.r && d < bestD) { bestD = d; best = t; }
+      }
+      if (best) {
+        if (best.kind === 'sep_fit') {
+          showTip(e.clientX, e.clientY,
+            `<strong style="color:${best.meta.color}">${best.meta.label}</strong><br>` +
+            `&Delta; vs Full Sub: ${best.fit.delta.toFixed(2)} mm<br>` +
+            `GOF: ${best.fit.gof.toFixed(2)}%<br>` +
+            `pos: (${best.fit.pos.map(v => v.toFixed(1)).join(', ')}) mm`);
+        } else if (best.kind === 'elec') {
+          showTip(e.clientX, e.clientY,
+            `<strong>Electrode ${best.name}</strong><br>Live SEP: ${best.uv >= 0 ? '+' : ''}${best.uv.toFixed(3)} &mu;V`);
+        } else if (best.kind === 'dipole') {
+          const unit = state.dipMetric === 'rdm' ? '%' : ' mm';
+          showTip(e.clientX, e.clientY,
+            `<strong>Dipole #${best.d.idx}</strong> (${best.d.stratum})<br>` +
+            `${MODEL_MAP[state.dipModel].short}: ${best.val.toFixed(2)}${unit}<br>` +
+            `d_scalp ${best.d.d_scalp} mm &middot; click to inspect`);
+        }
+      } else {
+        hideTip();
+      }
+    });
+    headCanvas.addEventListener('pointerup', e => {
+      const moved = state.lastPtr ? Math.hypot(e.clientX - state.lastPtr.downX, e.clientY - state.lastPtr.downY) : 99;
+      state.dragging = false;
+      headCanvas.classList.remove('dragging');
+      if (moved < 5) {
+        const rect = headCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        for (const t of state.hitTargets) {
+          if (Math.hypot(mx - t.x, my - t.y) <= t.r) {
+            if (t.kind === 'dipole') {
+              state.selectedDipIdx = t.idx;
+              renderDipoleInspector();
+              break;
+            } else if (t.kind === 'sep_fit') {
+              state.focusModel = state.focusModel === t.fit.m ? null : t.fit.m;
+              renderSepInspector();
+              break;
+            }
+          }
+        }
+      }
+    });
+    headCanvas.addEventListener('pointerleave', () => hideTip());
+    headCanvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      state.camGoal = null;
+      state.cam.dist = Math.max(110, Math.min(540, state.cam.dist * (1 + e.deltaY * 0.0012)));
+    }, { passive: false });
+
+    // Waveform bidirectional scrubbing
+    const waveBox = document.getElementById('wave-box');
+    let waveScrub = false;
+    function scrubWaveFromEvent(e) {
+      const rect = waveBox.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left - 38) / Math.max(10, rect.width - 50)));
+      state.timeIdx = frac * (state.data.sep_evoked.times_ms.length - 1);
+      slider.value = String(state.timeIdx);
+      state.playing = false;
+      updatePlayBtn();
+    }
+    waveBox.addEventListener('pointerdown', e => { waveScrub = true; scrubWaveFromEvent(e); waveBox.setPointerCapture(e.pointerId); });
+    waveBox.addEventListener('pointermove', e => { if (waveScrub) scrubWaveFromEvent(e); });
+    waveBox.addEventListener('pointerup', () => { waveScrub = false; });
+
+    // 9-Cell chart hover
+    const cellCanvas = document.getElementById('cell-canvas');
+    cellCanvas.addEventListener('pointermove', e => {
+      const rect = cellCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const hit = state.cellHits.find(h => mx >= h.x0 && mx <= h.x1 && my >= h.y0 && my <= h.y1);
+      if (hit) {
+        if (hit.isRdm) {
+          showTip(e.clientX, e.clientY,
+            `<strong style="color:${hit.m.color}">${hit.m.label}</strong> &middot; ${hit.st.label}<br>` +
+            `Median RDM: ${hit.targetVal.toFixed(2)}% (IQR ${hit.q25.toFixed(2)}&ndash;${hit.q75.toFixed(2)}%)<br>` +
+            `Median |MAG|: ${hit.fwdMeta.abs_mag_med.toFixed(2)}%`);
+        } else {
+          showTip(e.clientX, e.clientY,
+            `<strong style="color:${hit.m.color}">${hit.m.label}</strong> &middot; ${hit.st.label} (${state.cellSnr})<br>` +
+            `Median LE: ${hit.targetVal.toFixed(2)} mm (IQR ${hit.q25.toFixed(2)}&ndash;${hit.q75.toFixed(2)} mm)<br>` +
+            `Sub-10 mm recovery: ${hit.invMeta.sub_cm_pct.toFixed(1)}% (n=${hit.invMeta.n})`);
+        }
+      } else { hideTip(); }
+    });
+    cellCanvas.addEventListener('pointerleave', hideTip);
+
+    // Pareto chart hover
+    const paretoCanvas = document.getElementById('pareto-canvas');
+    paretoCanvas.addEventListener('pointermove', e => {
+      const rect = paretoCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const hit = state.paretoHits.find(h => Math.hypot(mx - h.x, my - h.y) <= h.r);
+      if (hit) {
+        const unit = hit.isRdm ? '% RDM' : ' mm LE';
+        showTip(e.clientX, e.clientY,
+          `<strong style="color:${hit.pt.m.color}">${hit.pt.m.label}</strong><br>` +
+          `Speed: ${hit.pt.ms} ms/dipole<br>` +
+          `Gyral error: ${hit.pt.y.toFixed(2)}${unit}<br>${hit.pt.note}`);
+      } else { hideTip(); }
+    });
+    paretoCanvas.addEventListener('pointerleave', hideTip);
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.code === 'Space' && state.mode === 'sep') {
+        e.preventDefault(); state.playing = !state.playing; updatePlayBtn();
+      } else if (e.key === '1') animateCameraTo('s1');
+      else if (e.key === '2') animateCameraTo('left');
+      else if (e.key === '3') animateCameraTo('top');
+      else if (e.key === '4') animateCameraTo('front');
+      else if (e.key === '5') animateCameraTo('iso');
+      else if (e.key === 'm' || e.key === 'M') setMode(state.mode === 'sep' ? 'dipoles' : 'sep');
+    });
+
+    window.addEventListener('resize', () => {
+      drawCellChart();
+      drawParetoChart();
+      if (hwState.activeView === 'hw') drawHwTelemetry();
+    });
+
+    // Main topbar view switcher (3D Brain & SEP <-> Hardware & Thermals)
+    document.getElementById('view-brain-btn').addEventListener('click', () => setMainView('brain'));
+    document.getElementById('view-hw-btn').addEventListener('click', () => setMainView('hw'));
+    document.getElementById('hw-refresh-btn').addEventListener('click', () => loadTelemetryRuns());
+    document.getElementById('hw-run-select').addEventListener('change', e => {
+      hwState.selectedId = e.target.value;
+      renderHwRun();
+    });
+    document.getElementById('hw-mode-canvas').addEventListener('click', () => setHwDisplay('canvas'));
+    document.getElementById('hw-mode-svg').addEventListener('click', () => setHwDisplay('svg'));
+    document.getElementById('hw-copy-md').addEventListener('click', copyHwSpecMarkdown);
+
+    const hwCanvas = document.getElementById('hw-canvas');
+    hwCanvas.addEventListener('pointermove', e => {
+      const run = currentHwRun();
+      if (!run || !run.rows.length) return;
+      const rect = hwCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const padL = 62, padR = 20;
+      const pw = Math.max(10, rect.width - padL - padR);
+      const frac = Math.max(0, Math.min(1, (mx - padL) / pw));
+      const t0 = run.rows[0].t_s, t1 = run.rows[run.rows.length - 1].t_s;
+      const tTarget = t0 + frac * Math.max(0.01, t1 - t0);
+      let best = 0, bestD = 1e9;
+      for (let i = 0; i < run.rows.length; i++) {
+        const d = Math.abs(run.rows[i].t_s - tTarget);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      hwState.hoverIdx = best;
+      drawHwTelemetry();
+      const r = run.rows[best];
+      const fmt = (v, u) => v === null || Number.isNaN(v) ? 'n/a' : `${v.toFixed(1)}${u}`;
+      showTip(e.clientX, e.clientY,
+        `<strong style="color:var(--teal)">t = ${r.t_s.toFixed(2)} s</strong> (${r.phase})<br>` +
+        `VRAM: ${fmt(r.gpu_vram_used_mib, ' MiB')} &middot; RAM: ${fmt(r.ram_used_mib, ' MiB')}<br>` +
+        `RSS: ${fmt(r.proc_rss_mib, ' MiB')} &middot; Swap: ${fmt(r.swap_used_mib, ' MiB')}<br>` +
+        `GPU ${fmt(r.gpu_temp_c, '°C')} &middot; CPU ${fmt(r.cpu_pkg_temp_c, '°C')} &middot; DDR5 ${fmt(r.ddr5_temp_c, '°C')} &middot; NVMe ${fmt(r.nvme_temp_c, '°C')}<br>` +
+        `Util GPU ${fmt(r.gpu_util_pct, '%')} / CPU ${fmt(r.cpu_util_pct, '%')} &middot; ${fmt(r.gpu_power_w, ' W')}`);
+    });
+    hwCanvas.addEventListener('pointerleave', () => {
+      hwState.hoverIdx = null;
+      drawHwTelemetry();
+      hideTip();
+    });
+  }
+
+  // Hardware & Thermals tab state & renderer
+  const hwState = {
+    activeView: 'brain',
+    display: 'canvas',
+    runs: [],
+    selectedId: null,
+    hoverIdx: null,
+    loaded: false,
+  };
+
+  function parseTelemetryCsv(csvText) {
+    const lines = (csvText || '').trim().split(/\r?\n/);
+    if (lines.length < 2) return [];
+    const cols = lines[0].split(',');
+    const rows = [];
+    for (let i = 1; i < lines.length; i++) {
+      const parts = lines[i].split(',');
+      if (parts.length < 2) continue;
+      const obj = {};
+      for (let c = 0; c < cols.length; c++) {
+        const k = cols[c];
+        const raw = (parts[c] || '').trim();
+        if (k === 'phase') obj[k] = raw || 'run';
+        else obj[k] = raw === '' ? null : Number(raw);
+      }
+      rows.push(obj);
+    }
+    return rows;
+  }
+
+  function currentHwRun() {
+    return hwState.runs.find(r => r.id === hwState.selectedId) || hwState.runs[0] || null;
+  }
+
+  function setMainView(view) {
+    hwState.activeView = view;
+    const isHw = view === 'hw';
+    document.getElementById('view-brain-btn').classList.toggle('active', !isHw);
+    document.getElementById('view-hw-btn').classList.toggle('active', isHw);
+    document.getElementById('live-ui').style.display = isHw ? 'none' : 'flex';
+    document.getElementById('hw-view').style.display = isHw ? 'flex' : 'none';
+    if (isHw) {
+      if (!hwState.loaded) loadTelemetryRuns();
+      else drawHwTelemetry();
+    } else {
+      drawCellChart();
+      drawParetoChart();
+    }
+  }
+
+  function setHwDisplay(mode) {
+    hwState.display = mode;
+    document.getElementById('hw-mode-canvas').classList.toggle('active', mode === 'canvas');
+    document.getElementById('hw-mode-svg').classList.toggle('active', mode === 'svg');
+    document.getElementById('hw-canvas-box').style.display = mode === 'canvas' ? 'block' : 'none';
+    document.getElementById('hw-svg-box').style.display = mode === 'svg' ? 'block' : 'none';
+    if (mode === 'canvas') drawHwTelemetry();
+  }
+
+  async function loadTelemetryRuns() {
+    try {
+      const res = await fetch('../data/telemetry.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      hwState.runs = (payload.runs || []).map(r => ({
+        ...r,
+        rows: parseTelemetryCsv(r.csv),
+      }));
+      hwState.loaded = true;
+      const sel = document.getElementById('hw-run-select');
+      if (!hwState.runs.length) {
+        sel.innerHTML = '<option value="">No telemetry runs yet</option>';
+        hwState.selectedId = null;
+      } else {
+        sel.innerHTML = hwState.runs.map(r => {
+          const om = r.spec?.os?.omarchy_pkg ? ` · Omarchy ${r.spec.os.omarchy_pkg}` : '';
+          const n = r.summary?.n_samples ?? r.rows.length;
+          return `<option value="${r.id}">${r.summary?.run_name || r.id}${om} (${n} samples)</option>`;
+        }).join('');
+        if (!hwState.selectedId || !hwState.runs.some(r => r.id === hwState.selectedId)) {
+          hwState.selectedId = hwState.runs[0].id;
+        }
+        sel.value = hwState.selectedId;
+      }
+      renderHwRun();
+    } catch (err) {
+      document.getElementById('hw-chart-sub').textContent = 'Failed loading ../data/telemetry.json: ' + String(err);
+    }
+  }
+
+  function renderHwRun() {
+    const run = currentHwRun();
+    if (!run) return;
+    const sum = run.summary || {};
+    const spec = run.spec || {};
+    const gpu = spec.gpu || {};
+    const mem = spec.memory || {};
+    const os = spec.os || {};
+    const pkgs = spec.drivers_and_packages || {};
+    const sw = spec.software || {};
+    const sp = sum.spillover || {};
+
+    // Static export links (client-side CSV blob; hide server-only SVG endpoints when absent)
+    const pubBtn = document.getElementById('hw-dl-pub');
+    const darkBtn = document.getElementById('hw-dl-dark');
+    const svgModeBtn = document.getElementById('hw-mode-svg');
+    if (run.has_pub_svg) {
+      pubBtn.style.display = '';
+      pubBtn.href = `../data/telemetry/${run.id}/pub.svg`;
+      document.getElementById('hw-svg-img').src = `../data/telemetry/${run.id}/pub.svg`;
+      if (svgModeBtn) svgModeBtn.style.display = '';
+    } else {
+      pubBtn.style.display = 'none';
+      if (svgModeBtn) svgModeBtn.style.display = 'none';
+      if (hwState.display === 'svg') setHwDisplay('canvas');
+    }
+    if (run.has_dark_svg) {
+      darkBtn.style.display = '';
+      darkBtn.href = `../data/telemetry/${run.id}/dark.svg`;
+    } else {
+      darkBtn.style.display = 'none';
+    }
+    const csvBtn = document.getElementById('hw-dl-csv');
+    if (csvBtn._blobUrl) URL.revokeObjectURL(csvBtn._blobUrl);
+    csvBtn._blobUrl = URL.createObjectURL(new Blob([run.csv || ''], { type: 'text/csv;charset=utf-8' }));
+    csvBtn.href = csvBtn._blobUrl;
+    csvBtn.download = `${run.id}_telemetry.csv`;
+
+    // Spillover verdict badge
+    const badge = document.getElementById('hw-spill-badge');
+    const anySpill = sp.vram_spillover_likely || sp.host_spillover_detected;
+    badge.textContent = anySpill ? 'Spillover Detected' : 'Zero Spillover Verified';
+    badge.className = anySpill ? 'pill pill-coral tnum' : 'pill pill-teal tnum';
+
+    // 4 KPI tiles
+    const vMax = sum.gpu_vram_used_mib?.max;
+    const vProc = sum.proc_gpu_vram_mib?.max;
+    const vCap = gpu.vram_total_mib;
+    document.getElementById('hw-kpi-vram').textContent = vMax != null ? `${vMax.toFixed(0)} MiB` : 'n/a';
+    document.getElementById('hw-kpi-vram-sub').textContent = vCap != null
+      ? `of ${vCap.toFixed(0)} MiB (${(sum.gpu_vram_headroom_pct ?? 0).toFixed(1)}% free${vProc != null ? ` · Solver ${vProc.toFixed(0)} MiB` : ''})`
+      : 'No NVIDIA GPU reported';
+
+    const rMax = sum.ram_used_mib?.max;
+    document.getElementById('hw-kpi-ram').textContent = rMax != null ? `${(rMax / 1024).toFixed(1)} GiB` : 'n/a';
+    document.getElementById('hw-kpi-ram-sub').textContent =
+      `Solver RSS ${(sum.proc_rss_mib?.max ?? 0).toFixed(0)} MiB · Swap out ${sp.swap_pages_out ?? 0} pages (Δ ${(sp.host_swap_delta_mib ?? 0).toFixed(0)} MiB)`;
+
+    const gt = sum.gpu_temp_c?.max, ct = sum.cpu_pkg_temp_c?.max, dt = sum.ddr5_temp_c?.max, nt = sum.nvme_temp_c?.max;
+    document.getElementById('hw-kpi-temp').textContent = (gt != null || ct != null)
+      ? `GPU ${gt != null ? gt.toFixed(1) : '--'}° · CPU ${ct != null ? ct.toFixed(0) : '--'}°`
+      : 'n/a';
+    document.getElementById('hw-kpi-temp-sub').textContent =
+      `DDR5 ${dt != null ? dt.toFixed(1) + '°C' : 'n/a'} · NVMe ${nt != null ? nt.toFixed(1) + '°C' : 'n/a'}`;
+
+    const pw = sum.gpu_power_w?.max;
+    const dcp = sum.dedicated_compute_power || {};
+    document.getElementById('hw-kpi-pwr').textContent = pw != null
+      ? `${pw.toFixed(1)} W${dcp.peak_excess_gpu_w != null ? ` (+${dcp.peak_excess_gpu_w.toFixed(0)}W)` : ''}`
+      : 'n/a';
+    document.getElementById('hw-kpi-pwr-sub').textContent =
+      `Dedicated ΔE ${dcp.dedicated_gpu_energy_kj != null ? dcp.dedicated_gpu_energy_kj.toFixed(3) + ' kJ' : 'n/a'} (total ${sum.gpu_energy_kj != null ? sum.gpu_energy_kj.toFixed(3) + ' kJ' : 'n/a'}) · SM ${(sum.gpu_sm_mhz?.max ?? 0).toFixed(0)} MHz`;
+
+    // Provenance table
+    document.getElementById('hw-spec-utc').textContent = `Captured ${spec.captured_utc || '--'} · ${sum.n_samples || 0} raw samples (${(sum.duration_s || 0).toFixed(2)} s)`;
+    const specRows = [
+      ['Host', spec.hostname || '--'],
+      ['Omarchy Build', `${os.distro || 'Linux'} ${os.omarchy_pkg || os.build_id || ''} (kernel ${os.release || '--'})`],
+      ['CPU', `${spec.cpu?.model || '--'} (${spec.cpu?.cores_per_socket || '?'}C / ${spec.cpu?.logical_cpus || '?'}T, max ${spec.cpu?.max_mhz || '?'} MHz, L3 ${spec.cpu?.l3_cache || '?'})`],
+      ['RAM & Swap', `${((mem.ram_total_mib || 0) / 1024).toFixed(1)} GiB DDR5 + ${((mem.swap_total_mib || 0) / 1024).toFixed(1)} GiB swap`],
+      ['GPU', gpu.name ? `${gpu.name} (${gpu.vram_total_mib} MiB, PCIe Gen${gpu.pcie_gen_max}x${gpu.pcie_width_max}, ${gpu.power_limit_w} W TDP, VBIOS ${gpu.vbios_version || '--'})` : 'None'],
+      ['NVIDIA & CUDA', `open-dkms ${pkgs['nvidia-open-dkms'] || gpu.driver_version || '--'} · cuda ${pkgs.cuda || '--'}`],
+      ['Toolchain', `${sw.rustc || '--'} · ${sw.gcc || '--'} · ${sw.glibc || '--'} · Python ${sw.python || '--'}`],
+      ['Storage', (spec.storage || []).map(s => s.raw).join(' | ') || '--'],
+    ];
+    document.getElementById('hw-spec-list').innerHTML = specRows.map(([k, v]) =>
+      `<div class="spec-row"><span class="spec-k">${k}</span><span class="spec-v">${v}</span></div>`
+    ).join('');
+
+    drawHwTelemetry();
+  }
+
+  function copyHwSpecMarkdown() {
+    const run = currentHwRun();
+    if (!run) return;
+    const s = run.spec || {}, os = s.os || {}, g = s.gpu || {}, m = s.memory || {}, p = s.drivers_and_packages || {}, sw = s.software || {}, sum = run.summary || {};
+    const md = [
+      `| Field | Value |`,
+      `|---|---|`,
+      `| Host / OS | ${s.hostname || ''} — ${os.distro || ''} ${os.omarchy_pkg || ''} (\`${os.release || ''}\`) |`,
+      `| CPU | ${s.cpu?.model || ''} (${s.cpu?.cores_per_socket || ''}C/${s.cpu?.logical_cpus || ''}T, ${s.cpu?.l3_cache || ''} L3) |`,
+      `| Memory & Swap | ${((m.ram_total_mib || 0) / 1024).toFixed(1)} GiB DDR5 + ${((m.swap_total_mib || 0) / 1024).toFixed(1)} GiB swap |`,
+      `| GPU | ${g.name || ''} (${g.vram_total_mib || ''} MiB GDDR7, PCIe Gen${g.pcie_gen_max || ''}x${g.pcie_width_max || ''}, ${g.power_limit_w || ''} W) |`,
+      `| Drivers & CUDA | \`nvidia-open-dkms ${p['nvidia-open-dkms'] || g.driver_version || ''}\`, \`cuda ${p.cuda || ''}\` |`,
+      `| Toolchain | \`${sw.rustc || ''}\`, \`${sw.gcc || ''}\`, \`${sw.glibc || ''}\`, Python \`${sw.python || ''}\` |`,
+      `| Run Telemetry | \`${sum.run_name || run.id}\`: Peak VRAM ${sum.gpu_vram_used_mib?.max ?? 'n/a'} MiB, GPU ${sum.gpu_temp_c?.max ?? 'n/a'}°C, CPU ${sum.cpu_pkg_temp_c?.max ?? 'n/a'}°C, Swap out ${sum.spillover?.swap_pages_out ?? 0} pages |`,
+    ].join('\n');
+    navigator.clipboard?.writeText(md).then(() => {
+      const btn = document.getElementById('hw-copy-md');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Spec Table'; }, 1400);
+    });
+  }
+
+  function drawHwTelemetry() {
+    const canvas = document.getElementById('hw-canvas');
+    if (!canvas || hwState.activeView !== 'hw' || hwState.display !== 'canvas') return;
+    const { ctx, w, h } = resizeCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const run = currentHwRun();
+    if (!run || !run.rows.length) {
+      ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillStyle = '#93A7BC';
+      ctx.fillText('No raw telemetry samples loaded yet.', 24, 40);
+      return;
+    }
+
+    const rows = run.rows;
+    const spec = run.spec || {};
+    const sum = run.summary || {};
+    const gpu = spec.gpu || {};
+    const vramCapGb = (gpu.vram_total_mib || 16303) / 1024;
+    const padL = 62, padR = 20, gap = 28;
+    const pw = w - padL - padR;
+    const trackH = Math.floor((h - 36 - gap * 3 - 26) / 4);
+    const t0 = rows[0].t_s, t1 = Math.max(t0 + 0.5, rows[rows.length - 1].t_s);
+    const xOf = t => padL + ((t - t0) / (t1 - t0)) * pw;
+
+    let maxMemGb = 18;
+    for (const r of rows) {
+      for (const k of ['gpu_vram_used_mib', 'ram_used_mib', 'swap_used_mib']) {
+        if (r[k] != null) maxMemGb = Math.max(maxMemGb, r[k] / 1024 * 1.15);
+      }
+    }
+    const yMemMax = Math.ceil(maxMemGb / 4) * 4;
+    const yPwrMax = Math.max(120, gpu.power_limit_w || 300);
+
+    const tracks = [
+      {
+        title: '1. Memory & Spillover (GiB raw)', ymin: 0, ymax: yMemMax, unit: 'G',
+        series: [
+          { k: 'gpu_vram_used_mib', s: 1 / 1024, col: '#2DD4BF', lbl: 'VRAM' },
+          { k: 'ram_used_mib', s: 1 / 1024, col: '#38BDF8', lbl: 'RAM' },
+          { k: 'proc_rss_mib', s: 1 / 1024, col: '#A78BFA', lbl: 'RSS' },
+          { k: 'swap_used_mib', s: 1 / 1024, col: '#FB7185', lbl: 'Swap' },
+        ],
+        cap: vramCapGb <= yMemMax ? { v: vramCapGb, col: '#2DD4BF', lbl: `VRAM cap ${vramCapGb.toFixed(1)}G` } : null,
+      },
+      {
+        title: '2. Raw Die & Board Temperatures (°C)', ymin: 20, ymax: 95, unit: '°',
+        series: [
+          { k: 'gpu_temp_c', s: 1, col: '#FB7185', lbl: 'GPU' },
+          { k: 'cpu_pkg_temp_c', s: 1, col: '#F59E0B', lbl: 'CPU' },
+          { k: 'ddr5_temp_c', s: 1, col: '#A78BFA', lbl: 'DDR5' },
+          { k: 'nvme_temp_c', s: 1, col: '#2DD4BF', lbl: 'NVMe' },
+        ],
+      },
+      {
+        title: '3. Compute Utilization (%)', ymin: 0, ymax: 100, unit: '%',
+        series: [
+          { k: 'gpu_util_pct', s: 1, col: '#2DD4BF', lbl: 'GPU SM%' },
+          { k: 'cpu_util_pct', s: 1, col: '#38BDF8', lbl: 'CPU%' },
+          { k: 'gpu_mem_ctrl_pct', s: 1, col: '#F59E0B', lbl: 'MemCtrl%' },
+        ],
+      },
+      {
+        title: '4. GPU Power Draw (W) & Dedicated Excess above Idle', ymin: 0, ymax: yPwrMax, unit: 'W',
+        series: [
+          { k: 'gpu_power_w', s: 1, col: '#FBBF24', lbl: 'GPU Power (W)' },
+          { k: 'cpu_rapl_power_w', s: 1, col: '#38BDF8', lbl: 'CPU RAPL (W)' },
+        ],
+        cap: (sum.dedicated_compute_power?.idle_gpu_power_w != null)
+          ? { v: sum.dedicated_compute_power.idle_gpu_power_w, col: '#93A7BC', lbl: `Idle ${sum.dedicated_compute_power.idle_gpu_power_w.toFixed(1)}W` }
+          : null,
+      },
+    ];
+
+    const phases = sum.phases || [];
+    tracks.forEach((tr, ti) => {
+      const y0 = 22 + ti * (trackH + gap);
+      const yOf = v => y0 + trackH - ((Math.min(tr.ymax, Math.max(tr.ymin, v)) - tr.ymin) / Math.max(1e-6, tr.ymax - tr.ymin)) * trackH;
+
+      // Track well
+      ctx.fillStyle = '#0B121B';
+      ctx.strokeStyle = '#1E2D3E';
+      ctx.lineWidth = 1;
+      ctx.fillRect(padL, y0, pw, trackH);
+      ctx.strokeRect(padL, y0, pw, trackH);
+
+      // Phase shading (non-overlapping phase labels)
+      let lastLblEnd = -1e9;
+      phases.forEach((ph, pi) => {
+        const px0 = xOf(ph.t_start_s), px1 = xOf(ph.t_end_s);
+        if (pi % 2 === 1) {
+          ctx.fillStyle = 'rgba(148,163,184,0.05)';
+          ctx.fillRect(px0, y0, Math.max(1, px1 - px0), trackH);
+        }
+        if (pi > 0) {
+          ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = '#2A3B50';
+          ctx.beginPath(); ctx.moveTo(px0, y0); ctx.lineTo(px0, y0 + trackH); ctx.stroke(); ctx.restore();
+        }
+        if (ti === 0) {
+          ctx.font = '500 9.5px ui-monospace, monospace';
+          const tw = ctx.measureText(ph.phase).width;
+          if ((px1 - px0) > tw + 10 && px0 + 4 > lastLblEnd + 6) {
+            ctx.fillStyle = '#6B829A';
+            ctx.fillText(ph.phase, px0 + 4, y0 + 12);
+            lastLblEnd = px0 + 4 + tw;
+          }
+        }
+      });
+
+      // Title + inline legend
+      ctx.font = '600 11.5px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillStyle = '#EAF0F6';
+      ctx.fillText(tr.title, padL, y0 - 6);
+      let lx = padL + pw;
+      ctx.font = '600 10px ui-monospace, monospace';
+      for (let si = tr.series.length - 1; si >= 0; si--) {
+        const sr = tr.series[si];
+        const tw = ctx.measureText('■ ' + sr.lbl).width;
+        lx -= tw;
+        ctx.fillStyle = sr.col;
+        ctx.fillText('■ ' + sr.lbl, lx, y0 - 6);
+        lx -= 12;
+      }
+
+      // Y ticks
+      ctx.font = '500 10px ui-monospace, monospace';
+      for (const f of [0, 0.5, 1]) {
+        const val = tr.ymin + (tr.ymax - tr.ymin) * f;
+        const gy = yOf(val);
+        ctx.strokeStyle = 'rgba(148,163,184,0.11)';
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + pw, gy); ctx.stroke();
+        ctx.fillStyle = '#6B829A';
+        ctx.fillText(Math.round(val) + tr.unit, 6, gy + 3.5);
+      }
+
+      // Optional ceiling line (VRAM cap)
+      if (tr.cap) {
+        const cy = yOf(tr.cap.v);
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = tr.cap.col; ctx.globalAlpha = 0.55;
+        ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(padL + pw, cy); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = tr.cap.col; ctx.font = '500 9.5px ui-monospace, monospace';
+        ctx.fillText(tr.cap.lbl, padL + pw - 95, cy - 4);
+      }
+
+      // Raw data polylines
+      for (const sr of tr.series) {
+        ctx.strokeStyle = sr.col;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        let started = false;
+        for (const r of rows) {
+          const v = r[sr.k];
+          if (v == null) continue;
+          const px = xOf(r.t_s), py = yOf(v * sr.s);
+          if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      // Synchronized hover crosshair + dot markers
+      if (hwState.hoverIdx != null && rows[hwState.hoverIdx]) {
+        const hr = rows[hwState.hoverIdx];
+        const hx = xOf(hr.t_s);
+        ctx.strokeStyle = 'rgba(248,250,252,0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(hx, y0); ctx.lineTo(hx, y0 + trackH); ctx.stroke();
+        for (const sr of tr.series) {
+          const v = hr[sr.k];
+          if (v == null) continue;
+          ctx.beginPath();
+          ctx.arc(hx, yOf(v * sr.s), 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = sr.col;
+          ctx.fill();
+        }
+      }
+    });
+
+    // Shared X axis ticks at bottom
+    const bottomY = 22 + 3 * (trackH + gap) + trackH + 16;
+    ctx.font = '500 10px ui-monospace, monospace';
+    ctx.fillStyle = '#93A7BC';
+    for (let i = 0; i <= 5; i++) {
+      const tv = t0 + (t1 - t0) * (i / 5);
+      ctx.fillText(tv.toFixed(1) + 's', xOf(tv) - 12, bottomY);
+    }
+  }
+
+  function tick(nowMs) {
+    const dt = Math.min(0.05, (nowMs - state.lastFrameMs) / 1000);
+    state.lastFrameMs = nowMs;
+
+    // Smooth camera preset transition
+    if (state.camGoal) {
+      state.camGoal.t = Math.min(1, state.camGoal.t + dt * 3.2);
+      const u = 1 - Math.pow(1 - state.camGoal.t, 3);
+      const s = state.camGoal.start, g = state.camGoal.end;
+      state.cam.yaw = s.yaw + (g.yaw - s.yaw) * u;
+      state.cam.pitch = s.pitch + (g.pitch - s.pitch) * u;
+      state.cam.dist = s.dist + (g.dist - s.dist) * u;
+      for (let i = 0; i < 3; i++) state.cam.target[i] = s.target[i] + (g.target[i] - s.target[i]) * u;
+      if (state.camGoal.t >= 1) state.camGoal = null;
+    } else if (state.layers.spin && !state.dragging) {
+      state.cam.yaw += dt * 0.35;
+    }
+
+    // Live SEP movie playback
+    if (state.playing && state.mode === 'sep') {
+      const T = state.data.sep_evoked.times_ms.length;
+      state.timeIdx = (state.timeIdx + dt * 18 * state.playSpeed) % T;
+      document.getElementById('time-slider').value = String(state.timeIdx);
+    }
+
+    // Update live ms & GFP readouts
+    if (state.mode === 'sep') {
+      const now = sampleSepAt(state.timeIdx);
+      document.getElementById('time-readout').textContent = `${now.ms.toFixed(2)} ms`;
+      document.getElementById('gfp-readout').textContent = `GFP ${now.gfp.toFixed(2)} µV`;
+    }
+
+    // Smooth 9-cell bar animation
+    if (state.cellAnimT < 1) {
+      state.cellAnimT = Math.min(1, state.cellAnimT + dt * 3.4);
+      drawCellChart();
+    }
+
+    draw3DHead(nowMs);
+    if (state.mode === 'sep') drawWaveform();
+    requestAnimationFrame(tick);
+  }
+
+  async function boot() {
+    try {
+      const res = await fetch('../data/track_a_viz_bundle.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      state.data = data;
+      indexData(data);
+
+      // Populate model legend
+      document.getElementById('model-legend').innerHTML = COMP_MODELS.map(m =>
+        `<span class="legend-item"><span class="dot" style="background:${m.color};width:8px;height:8px"></span>${m.short}</span>`
+      ).join('');
+
+      // Populate Schrader 4-sphere validation strip
+      const sc = data.schrader_4sphere?.models;
+      if (sc) {
+        document.getElementById('schrader-note').innerHTML =
+          `<strong>Schrader 2021 4-Sphere Analytical Gate (900 dipoles):</strong> ` +
+          `LSUB N=2 finished in <strong>${sc.lsub_n2.time_s.toFixed(2)} s</strong> (<strong>78&times;</strong> faster than Full Subtraction's ${sc.subtraction.time_s.toFixed(1)} s) ` +
+          `and hit <strong>${sc.lsub_n2.ecc09_rdm_med.toFixed(2)}%</strong> median RDM at ecc=0.9 (beating Full Sub ${sc.subtraction.ecc09_rdm_med.toFixed(2)}%, Venant ${sc.venant.ecc09_rdm_med.toFixed(2)}%, PI ${sc.partial_integration.ecc09_rdm_med.toFixed(2)}%).`;
+      }
+
+      document.getElementById('loading-skeleton').style.display = 'none';
+      document.getElementById('live-ui').style.display = 'flex';
+
+      wireInteractions();
+      jumpToPeak('P22_N25_GFP');
+      drawCellChart();
+      drawParetoChart();
+      if (window.location.hash === '#hardware') setMainView('hw');
+      requestAnimationFrame(tick);
+    } catch (err) {
+      document.getElementById('loading-skeleton').innerHTML =
+        `<div class="panel" style="padding:20px;color:var(--coral)">Failed to load Track A visualization bundle from <code>../data/track_a_viz_bundle.json</code>: ${String(err)}</div>`;
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
