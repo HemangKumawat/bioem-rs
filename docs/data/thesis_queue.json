@@ -1,23 +1,23 @@
 {
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
-  "created_utc": "2026-12-07T18:00:06Z",
-  "updated_utc": "2026-12-07T18:00:31Z",
+  "created_utc": "2026-12-07T18:01:27Z",
+  "updated_utc": "2026-12-07T18:01:29Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 1338,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 45.9,
-    "power_w": 52.3
+    "temp_c": 44.9,
+    "power_w": 15.8
   },
   "summary": {
     "total": 5,
     "completed": 0,
     "running": 1,
-    "failed": 1,
-    "queued": 3,
-    "overall_pct": 4.0
+    "failed": 0,
+    "queued": 4,
+    "overall_pct": 3.0
   },
   "runs": [
     {
@@ -41,8 +41,8 @@
           "label": "1. Mesh & analytical gatekeep",
           "detail": "Verify De Munck EEG vs. Schrader benchmark (max RDM < 1e-4) and evaluate exact analytical EEG/MEG targets",
           "status": "completed",
-          "started_utc": "2026-12-07T18:00:06Z",
-          "finished_utc": "2026-12-07T18:00:08Z",
+          "started_utc": "2026-12-07T18:01:27Z",
+          "finished_utc": "2026-12-07T18:01:29Z",
           "duration_s": 2,
           "note": null
         },
@@ -50,9 +50,9 @@
           "id": "t1_gpu_tm",
           "label": "2. GPU AMGX EEG & MEG transfer matrices",
           "detail": "Assemble 4-sphere FEM stiffness CSR and solve PCG-AMG transfer matrices to true rel. residual < 1e-11",
-          "status": "failed",
-          "started_utc": "2026-12-07T18:00:08Z",
-          "finished_utc": "2026-12-07T18:00:31Z",
+          "status": "running",
+          "started_utc": "2026-12-07T18:01:29Z",
+          "finished_utc": null,
           "duration_s": null,
           "note": null
         },
@@ -105,32 +105,27 @@
       },
       "stage_history": [
         {
-          "utc": "2026-12-07T18:00:06Z",
+          "utc": "2026-12-07T18:01:27Z",
           "pct": 5.0,
           "stage": "Loading 4-sphere mesh (2.1M tets) & verifying De Munck / Sarvas analytical ground truth"
         },
         {
-          "utc": "2026-12-07T18:00:08Z",
+          "utc": "2026-12-07T18:01:29Z",
           "pct": 15.0,
           "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices"
-        },
-        {
-          "utc": "2026-12-07T18:00:31Z",
-          "pct": 15.0,
-          "stage": "Failed (exit code 1)"
         }
       ],
-      "status": "failed",
-      "stage": "Failed (exit code 1)",
+      "status": "running",
+      "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices",
       "progress_pct": 15.0,
-      "started_utc": "2026-12-07T18:00:06Z",
-      "finished_utc": "2026-12-07T18:00:31Z",
-      "updated_utc": "2026-12-07T18:00:31Z",
-      "elapsed_s": 25,
+      "started_utc": "2026-12-07T18:01:27Z",
+      "finished_utc": null,
+      "updated_utc": "2026-12-07T18:01:29Z",
+      "elapsed_s": 2,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
-      "error": "-LPRO/bioem-results/scripts/thesis_workers.py\", line 2123, in main\n    WORKERS[args.run](args.host, args.out_dir, args.queue_json, args.threads, args.smoke)\n  File \"$BIOEM_WORK_ROOT/scripts/thesis_workers.py\", line 599, in run_t1\n    raise RuntimeError(f\"4-sphere MEG Sarvas gatekeep failed: med RDM={sarvas_gate_rdm:.4f}\")\nRuntimeError: 4-sphere MEG Sarvas gatekeep failed: med RDM=0.0424\n"
+      "error": null
     },
     {
       "key": "T2",
@@ -152,8 +147,8 @@
           "id": "t2_mesh_dips",
           "label": "1. Load 5.34M WWU-6c mesh & sample 90 stratified GM dipoles",
           "detail": "Partition cortical GM into gyral crown, sulcal wall, and deep smooth strata with d_CSF >= 0.8 mm",
-          "status": "running",
-          "started_utc": "2026-12-07T18:00:31Z",
+          "status": "pending",
+          "started_utc": null,
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -209,23 +204,15 @@
           "note": null
         }
       ],
-      "live_details": {
-        "Mesh": "5.34M tets (WWU-6c, identical mesh for 6c & 3c)"
-      },
-      "stage_history": [
-        {
-          "utc": "2026-12-07T18:00:31Z",
-          "pct": 5.0,
-          "stage": "Loading uncropped 5.34M-tet WWU-6c mesh & sampling stratified cortical GM dipoles"
-        }
-      ],
-      "status": "running",
-      "stage": "Loading uncropped 5.34M-tet WWU-6c mesh & sampling stratified cortical GM dipoles",
-      "progress_pct": 5.0,
-      "started_utc": "2026-12-07T18:00:31Z",
+      "live_details": {},
+      "stage_history": [],
+      "status": "queued",
+      "stage": "Queued on RTX 5070 Ti",
+      "progress_pct": 0.0,
+      "started_utc": null,
       "finished_utc": null,
-      "updated_utc": "2026-12-07T18:00:31Z",
-      "elapsed_s": 0,
+      "updated_utc": "2026-12-07T18:01:27Z",
+      "elapsed_s": null,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
@@ -325,7 +312,7 @@
       "progress_pct": 0.0,
       "started_utc": null,
       "finished_utc": null,
-      "updated_utc": "2026-12-07T18:00:06Z",
+      "updated_utc": "2026-12-07T18:01:27Z",
       "elapsed_s": null,
       "metrics": {},
       "figure_stem": null,
@@ -396,7 +383,7 @@
       "progress_pct": 0.0,
       "started_utc": null,
       "finished_utc": null,
-      "updated_utc": "2026-12-07T18:00:06Z",
+      "updated_utc": "2026-12-07T18:01:27Z",
       "elapsed_s": null,
       "metrics": {},
       "figure_stem": null,
@@ -454,7 +441,7 @@
       "progress_pct": 0.0,
       "started_utc": null,
       "finished_utc": null,
-      "updated_utc": "2026-12-07T18:00:06Z",
+      "updated_utc": "2026-12-07T18:01:27Z",
       "elapsed_s": null,
       "metrics": {},
       "figure_stem": null,
