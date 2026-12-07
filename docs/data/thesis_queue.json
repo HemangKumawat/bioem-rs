@@ -2,22 +2,22 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T20:34:05Z",
+  "updated_utc": "2026-12-07T20:46:31Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 1007,
+    "vram_used_mib": 997,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 53.5,
-    "power_w": 35.4
+    "temp_c": 57.7,
+    "power_w": 21.7
   },
   "summary": {
     "total": 5,
-    "completed": 3,
-    "running": 1,
+    "completed": 5,
+    "running": 0,
     "failed": 0,
-    "queued": 1,
-    "overall_pct": 72.7
+    "queued": 0,
+    "overall_pct": 100.0
   },
   "runs": [
     {
@@ -584,20 +584,20 @@
           "id": "t4_ernie35m",
           "label": "3. SimNIBS Ernie (34.66M tets, 5 tissues, h=0.69 mm)",
           "detail": "Ultra-refined 35M-tet mesh convergence run on RTX 5070 Ti (streaming batch=4 for <6 GiB RAM)",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T20:34:05Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T20:46:30Z",
+          "duration_s": 745,
           "note": null
         },
         {
           "id": "t4_fig",
           "label": "4. Cross-anatomy convergence figure & JSON report",
           "detail": "Plot EEG forward RDM convergence vs. h and cross-anatomy quasi-radial triaxial OPM advantage",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-07T20:46:30Z",
+          "finished_utc": "2026-12-07T20:46:30Z",
+          "duration_s": 0,
           "note": null
         }
       ],
@@ -625,18 +625,27 @@
           "utc": "2026-12-07T20:34:05Z",
           "pct": 63.3,
           "stage": "Head 3/3 (ernie_refined): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)"
+        },
+        {
+          "utc": "2026-12-07T20:46:30Z",
+          "pct": 100.0,
+          "stage": "Verified: cross-anatomy mesh convergence figure published"
         }
       ],
-      "status": "running",
-      "stage": "Head 3/3 (ernie_refined): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)",
-      "progress_pct": 63.3,
+      "status": "completed",
+      "stage": "Verified: cross-anatomy mesh convergence figure published",
+      "progress_pct": 100.0,
       "started_utc": "2026-12-07T20:31:08Z",
-      "finished_utc": null,
-      "updated_utc": "2026-12-07T20:34:05Z",
-      "elapsed_s": 177,
-      "metrics": {},
-      "figure_stem": null,
-      "report_name": null,
+      "finished_utc": "2026-12-07T20:46:30Z",
+      "updated_utc": "2026-12-07T20:46:30Z",
+      "elapsed_s": 922,
+      "metrics": {
+        "Heads verified": "wwu_6c (1.819mm), malte_9c (1.641mm), ernie_refined (0.715mm)",
+        "EEG LSUB2 vs PI RDM (%)": "0.39% vs 6.04%, 0.40% vs 4.82%, 0.17% vs 1.64%",
+        "Wall time": "922.2 s"
+      },
+      "figure_stem": "fig_t4_multihead_convergence",
+      "report_name": "thesis_t4_multihead_convergence.json",
       "error": null
     },
     {
@@ -656,45 +665,60 @@
           "id": "t5_load",
           "label": "1. Load & verify T1\u2013T4 JSON reports",
           "detail": "Read all completed experiment summaries and verify metric consistency",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-07T20:46:31Z",
+          "finished_utc": "2026-12-07T20:46:31Z",
+          "duration_s": 0,
           "note": null
         },
         {
           "id": "t5_latex",
           "label": "2. Generate LaTeX macros (thesis_tables.tex)",
           "detail": "Emit compile-safe thesis macros directly from verified numeric JSON fields",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-07T20:46:31Z",
+          "finished_utc": "2026-12-07T20:46:31Z",
+          "duration_s": 0,
           "note": null
         },
         {
           "id": "t5_seal",
           "label": "3. Render overview figure & seal SHA-256 ledger",
           "detail": "Export consolidated dark/light SVG and hash every artifact into thesis_t5_audit_summary.json",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-07T20:46:31Z",
+          "finished_utc": "2026-12-07T20:46:31Z",
+          "duration_s": 0,
           "note": null
         }
       ],
       "live_details": {},
-      "stage_history": [],
-      "status": "queued",
-      "stage": "Queued on RTX 5070 Ti",
-      "progress_pct": 0.0,
-      "started_utc": null,
-      "finished_utc": null,
-      "updated_utc": "2026-12-07T18:01:27Z",
-      "elapsed_s": null,
-      "metrics": {},
-      "figure_stem": null,
-      "report_name": null,
+      "stage_history": [
+        {
+          "utc": "2026-12-07T20:46:31Z",
+          "pct": 25.0,
+          "stage": "Loading T1\u2013T4 verified JSON reports, generating thesis_tables.tex & sealing SHA-256 ledger"
+        },
+        {
+          "utc": "2026-12-07T20:46:31Z",
+          "pct": 100.0,
+          "stage": "LaTeX macros (thesis_tables.tex), overview figure & SHA-256 ledger sealed"
+        }
+      ],
+      "status": "completed",
+      "stage": "LaTeX macros (thesis_tables.tex), overview figure & SHA-256 ledger sealed",
+      "progress_pct": 100.0,
+      "started_utc": "2026-12-07T20:46:31Z",
+      "finished_utc": "2026-12-07T20:46:31Z",
+      "updated_utc": "2026-12-07T20:46:31Z",
+      "elapsed_s": 0,
+      "metrics": {
+        "Sealed thesis artifacts": "15 files",
+        "LaTeX macros": "thesis_tables.tex",
+        "Wall time": "0.1 s"
+      },
+      "figure_stem": "fig_t5_thesis_overview",
+      "report_name": "thesis_t5_audit_summary.json",
       "error": null
     }
   ]

@@ -1,0 +1,26 @@
+{
+  "run_id": "T5_thesis_package_audit",
+  "smoke": false,
+  "timestamp_utc": "2026-12-07T20:46:31Z",
+  "wall_s": 0.15,
+  "sealed_files_count": 15,
+  "sha256": {
+    "figures/fig_t1_sphere4_slide48_inverse_dark.svg": "5c0891909867bd8c9355f1e428a939238630a2903ac04b5364670162e2e51c27",
+    "figures/fig_t1_sphere4_slide48_inverse_pub.svg": "eb52e665d3516142151bde3479c2f9b10b505a2be97aa2d40eabec754ef163cd",
+    "figures/fig_t2_wwu6c_eeg_3c_vs_6c_tost_dark.svg": "243e4c01a07d65d2e37c8b0caa7ebafebdeccaa3e8ee9c861d955c544cd5bf33",
+    "figures/fig_t2_wwu6c_eeg_3c_vs_6c_tost_pub.svg": "628a82dc319131b42427e94233dfb3e35351d6516330ac3d501cf18ecad4fc5d",
+    "figures/fig_t3_wwu6c_opm_inverse_radiality_dark.svg": "37a5c10695057aad3fcf6eaea3c4fbef62f63d3bcdfdf15c3a35cdfe3d1f4496",
+    "figures/fig_t3_wwu6c_opm_inverse_radiality_pub.svg": "efa0dc11eaa529166551fb514e9fefb3d3f0dca4764cd4ef41ec593289d7b0d1",
+    "figures/fig_t4_multihead_convergence_dark.svg": "598c8de8ecc01dc48998230f8950f59bc572f49a5ee300806a3addcb8b4e6eae",
+    "figures/fig_t4_multihead_convergence_pub.svg": "df3c9b782067dd5199812fb7d4382d47a21f47ab950ed6fd5e240369b1ccfbec",
+    "thesis_t1_sphere4_inverse.json": "db3a238b60e213a401f51cd26a27ce25d157de14c5f138a410167f11c574f29a",
+    "thesis_t2_wwu6c_eeg_3c_vs_6c.json": "15073569cfd2942eb08c9d5dd4bd10f765096546e6b5e3849e12ec7efd0eb35c",
+    "thesis_t3_wwu6c_opm_inverse.json": "3b6ee73a9e8d15a8f18cabe02fa7168c39163948471071aadbf4da7ffc800bbd",
+    "thesis_t4_multihead_convergence.json": "6f070f97d6bc68c5c236d92364b67a4518d8d9f17b09f0c93995d30122757274",
+    "thesis_tables.tex": "dd0bb8e5ec987591d4a30470c255686d3009663fa0fd38b6cb3d3fa5fa9b5c29",
+    "figures/fig_t5_thesis_overview_dark.svg": "ac3e4bed347c0f46a0edf0750bd9fc84e8c267e989251bbe4b660deb73894d83",
+    "figures/fig_t5_thesis_overview_pub.svg": "efc971bd74c57c02e529397d245c5136efc1d77575f14295202fd834f926a6d2"
+  },
+  "latex_macros_file": "thesis_tables.tex",
+  "figure_stem": "fig_t5_thesis_overview"
+}
