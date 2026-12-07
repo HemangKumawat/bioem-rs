@@ -2,22 +2,22 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T19:49:31Z",
+  "updated_utc": "2026-12-07T19:50:42Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 1250,
+    "vram_used_mib": 997,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 98,
-    "temp_c": 56.6,
-    "power_w": 218.6
+    "gpu_util_pct": 0,
+    "temp_c": 41.0,
+    "power_w": 17.2
   },
   "summary": {
     "total": 5,
-    "completed": 1,
+    "completed": 2,
     "running": 1,
     "failed": 0,
-    "queued": 3,
-    "overall_pct": 36.7
+    "queued": 2,
+    "overall_pct": 41.0
   },
   "runs": [
     {
@@ -262,21 +262,21 @@
           "id": "t2_gpu_3c",
           "label": "5. Phase B: 3c-FEM GPU transfer & inverse on identical 5.34M mesh",
           "detail": "Free 6c driver, rebuild 3c stiffness on identical mesh (merged skull & brain+CSF), fit LSUB N=2 & Venant against 6c truth",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T19:47:57Z",
-          "finished_utc": null,
-          "duration_s": null,
-          "note": "GPU 3c residual = 1.0e-12; fitting 3c lsub_n2"
+          "finished_utc": "2026-12-07T19:50:41Z",
+          "duration_s": 164,
+          "note": "GPU 3c residual = 1.0e-12; fitting 3c venant"
         },
         {
           "id": "t2_tost_fig",
           "label": "6. Paired TOST (6c vs. Full Sub & 3c vs. 6c) & vector figure",
           "detail": "Test LSUB2 equivalence and 3c head-model degradation; export dual-theme SVG & JSON",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
-          "note": null
+          "status": "completed",
+          "started_utc": "2026-12-07T19:50:41Z",
+          "finished_utc": "2026-12-07T19:50:41Z",
+          "duration_s": 0,
+          "note": "6c LSUB2 0.31 mm vs 3c 4.31 mm"
         }
       ],
       "live_details": {
@@ -285,7 +285,7 @@
         "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)",
         "SNRs (paired noise)": "oracle, 20dB, 10dB",
         "GPU AMGX 6c residual": "1.0e-12 (< 1e-11 PASS)",
-        "Active phase": "3c-FEM EEG \u2014 lsub_n2",
+        "Active phase": "3c-FEM EEG \u2014 venant",
         "6c LSUB2 oracle LE / ori": "0.31 mm / 1.05 deg",
         "GPU AMGX 3c residual": "1.0e-12 (< 1e-11 PASS)"
       },
@@ -339,18 +339,33 @@
           "utc": "2026-12-07T19:49:31Z",
           "pct": 83.5,
           "stage": "Phase B: 3c-FEM EEG inverse against 6c gold truth (1/2): lsub_n2"
+        },
+        {
+          "utc": "2026-12-07T19:50:33Z",
+          "pct": 90.5,
+          "stage": "Phase B: 3c-FEM EEG inverse against 6c gold truth (2/2): venant"
+        },
+        {
+          "utc": "2026-12-07T19:50:41Z",
+          "pct": 100.0,
+          "stage": "Verified: 6c vs. 3c paired TOST & vector figure published"
         }
       ],
-      "status": "running",
-      "stage": "Phase B: 3c-FEM EEG inverse against 6c gold truth (1/2): lsub_n2",
-      "progress_pct": 83.5,
+      "status": "completed",
+      "stage": "Verified: 6c vs. 3c paired TOST & vector figure published",
+      "progress_pct": 100.0,
       "started_utc": "2026-12-07T18:53:39Z",
-      "finished_utc": null,
-      "updated_utc": "2026-12-07T19:49:31Z",
-      "elapsed_s": 3352,
-      "metrics": {},
-      "figure_stem": null,
-      "report_name": null,
+      "finished_utc": "2026-12-07T19:50:41Z",
+      "updated_utc": "2026-12-07T19:50:41Z",
+      "elapsed_s": 3422,
+      "metrics": {
+        "6c LSUB2 vs 3c-FEM oracle LE": "0.31 mm vs 4.31 mm",
+        "6c LSUB2 oracle ori / mom": "1.05 deg \u00b7 1.50% |MAG|",
+        "TOST (6c LSUB2 vs Full Sub, 0.5mm)": "diff +0.251 mm, p=3.38e-04",
+        "Wall time": "3422.2 s"
+      },
+      "figure_stem": "fig_t2_wwu6c_eeg_3c_vs_6c_tost",
+      "report_name": "thesis_t2_wwu6c_eeg_3c_vs_6c.json",
       "error": null
     },
     {
@@ -373,8 +388,8 @@
           "id": "t3_helmets",
           "label": "1. Build 6 mm triaxial OPM (216 ch) & 25 mm SQUID (72 ch) helmets",
           "detail": "Construct scalp-conformal sensor arrays on 5.34M WWU-6c and sample 90 radiality-stratified GM dipoles",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T19:50:42Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -440,15 +455,23 @@
           "note": null
         }
       ],
-      "live_details": {},
-      "stage_history": [],
-      "status": "queued",
-      "stage": "Queued on RTX 5070 Ti",
-      "progress_pct": 0.0,
-      "started_utc": null,
+      "live_details": {
+        "Mesh": "5.34M tets (WWU-6c 6c vs. 3c identical mesh)"
+      },
+      "stage_history": [
+        {
+          "utc": "2026-12-07T19:50:42Z",
+          "pct": 5.0,
+          "stage": "Building 6mm triaxial OPM (216 ch) & 25mm SQUID (72 ch) helmets on 5.34M WWU-6c"
+        }
+      ],
+      "status": "running",
+      "stage": "Building 6mm triaxial OPM (216 ch) & 25mm SQUID (72 ch) helmets on 5.34M WWU-6c",
+      "progress_pct": 5.0,
+      "started_utc": "2026-12-07T19:50:42Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T18:01:27Z",
-      "elapsed_s": null,
+      "updated_utc": "2026-12-07T19:50:42Z",
+      "elapsed_s": 0,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
