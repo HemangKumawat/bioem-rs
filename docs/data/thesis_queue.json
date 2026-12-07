@@ -1,23 +1,23 @@
 {
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
-  "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T20:46:31Z",
+  "created_utc": "2026-12-07T21:46:24Z",
+  "updated_utc": "2026-12-07T21:46:34Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 997,
+    "vram_used_mib": 5579,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 0,
-    "temp_c": 57.7,
-    "power_w": 21.7
+    "gpu_util_pct": 95,
+    "temp_c": 56.2,
+    "power_w": 151.4
   },
   "summary": {
-    "total": 5,
-    "completed": 5,
-    "running": 0,
+    "total": 7,
+    "completed": 3,
+    "running": 1,
     "failed": 0,
-    "queued": 0,
-    "overall_pct": 100.0
+    "queued": 3,
+    "overall_pct": 46.4
   },
   "runs": [
     {
@@ -28,7 +28,7 @@
       "title": "4-Sphere Analytical Inverse Dipole Fitting (Slides 48 & 51)",
       "subtitle": "Exact De Munck (EEG) & Sarvas (6 mm triaxial OPM + 25 mm SQUID) ground truth across 14 CSF depths (77 -> 1 mm), radial vs. tangential, 3 SNRs, 6 source models, and paired TOST equivalence.",
       "protocol": {
-        "Volume conductor": "4-sphere fitted tetrahedral mesh (2.1M tets, R = 78/80/86/92 mm; sigma = 0.33, 1.79, 0.010, 0.43 S/m)",
+        "Volume conductor": "4-sphere fitted tetrahedral mesh (306,439 tets, 54,771 nodes; R = 78/80/86/92 mm; sigma = 0.33, 1.79, 0.010, 0.43 S/m; normal scalp P1 projection)",
         "Ground-truth forward": "Analytical De Munck (1988) 4-sphere EEG + analytical Sarvas (1987) spherical MEG (zero inverse crime)",
         "Dipole ensemble": "14 CSF depths (77 -> 1 mm, ecc 0.01 -> 0.987) x 3 directions x 2 orientations (tangential & radial; 84 EEG / 42 MEG tangential)",
         "Sensor arrays & SNRs": "64 scalp EEG + 72-site 6 mm triaxial OPM (216 ch RAD+TAN, 72 ch RAD) + 72-site 25 mm SQUID; oracle, 20 dB, 10 dB paired noise",
@@ -40,166 +40,75 @@
           "id": "t1_mesh_ana",
           "label": "1. Mesh & analytical gatekeep",
           "detail": "Verify De Munck EEG vs. Schrader benchmark (max RDM < 1e-4) and evaluate exact analytical EEG/MEG targets",
-          "status": "completed",
-          "started_utc": "2026-12-07T18:01:27Z",
-          "finished_utc": "2026-12-07T18:01:29Z",
-          "duration_s": 2,
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t1_gpu_tm",
           "label": "2. GPU AMGX EEG & MEG transfer matrices",
           "detail": "Assemble 4-sphere FEM stiffness CSR and solve PCG-AMG transfer matrices to true rel. residual < 1e-11",
-          "status": "completed",
-          "started_utc": "2026-12-07T18:01:29Z",
-          "finished_utc": "2026-12-07T18:01:50Z",
-          "duration_s": 21,
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t1_sarvas_gk",
           "label": "3. Sarvas MEG forward gatekeep",
           "detail": "Verify FEM LSUB N=2 tangential MEG leadfields against exact Sarvas formula (med RDM < 3%)",
-          "status": "completed",
-          "started_utc": "2026-12-07T18:01:50Z",
-          "finished_utc": "2026-12-07T18:01:50Z",
-          "duration_s": 0,
-          "note": "Sarvas vs. FEM LSUB2 med RDM = 0.34% (< 3% PASS)"
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         },
         {
           "id": "t1_eeg_inv",
           "label": "4. EEG inverse dipole fits (6 models x 3 SNRs)",
           "detail": "Sub-mm VarPro fits across all 14 CSF depths (77 -> 1 mm), radial & tangential, for LSUB N=2..4, Full Sub, Venant, PI",
-          "status": "completed",
-          "started_utc": "2026-12-07T18:01:50Z",
-          "finished_utc": "2026-12-07T18:15:25Z",
-          "duration_s": 815,
-          "note": "Active EEG model: partial_integration (6/6 EEG models)"
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         },
         {
           "id": "t1_meg_inv",
           "label": "5. OPM/SQUID MEG inverse fits (5 models x 3 arrays x 3 SNRs)",
           "detail": "Compare 6 mm triaxial OPM, 6 mm radial OPM, and 25 mm SQUID across LSUB N=2..3, Full Sub, Venant, PI",
-          "status": "completed",
-          "started_utc": "2026-12-07T18:15:25Z",
-          "finished_utc": "2026-12-07T18:53:38Z",
-          "duration_s": 2293,
-          "note": "Active MEG model: subtraction (5/5 MEG models)"
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         },
         {
           "id": "t1_tost_fig",
           "label": "6. Paired TOST equivalence & Slide 48/51 vector figure",
           "detail": "Compute paired TOST (LSUB N=2 vs. Full Sub at delta = 0.5 / 1.0 mm), export dual-theme SVG & JSON",
-          "status": "completed",
-          "started_utc": "2026-12-07T18:53:38Z",
-          "finished_utc": "2026-12-07T18:53:38Z",
-          "duration_s": 0,
-          "note": "TOST delta=0.5mm p=3.32e-31"
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         }
       ],
-      "live_details": {
-        "Mode": "full (14 CSF depths x 3 dirs x 2 ori = 84 dipoles)",
-        "De Munck analytical gatekeep": "max RDM = 9.97e-09 (< 1e-4 PASS)",
-        "Dipoles (EEG / MEG tan)": "84 / 42",
-        "Arrays": "70 EEG + 72x3 OPM (6 mm) + 72 SQUID (25 mm)",
-        "GPU AMGX EEG / MEG residual": "1.0e-12 / 1.0e-12",
-        "Sarvas MEG gatekeep": "med RDM = 0.34% (< 3% PASS)",
-        "Coarse inverse grid": "5261 brain voxels (spacing 7.5 mm)",
-        "Active phase": "MEG/OPM inverse \u2014 subtraction",
-        "EEG LSUB2 oracle LE (done)": "1.86 mm"
-      },
-      "stage_history": [
-        {
-          "utc": "2026-12-07T18:01:27Z",
-          "pct": 5.0,
-          "stage": "Loading 4-sphere mesh (2.1M tets) & verifying De Munck / Sarvas analytical ground truth"
-        },
-        {
-          "utc": "2026-12-07T18:01:29Z",
-          "pct": 15.0,
-          "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices"
-        },
-        {
-          "utc": "2026-12-07T18:01:50Z",
-          "pct": 20.0,
-          "stage": "Sarvas MEG gatekeep PASS (med RDM=0.34%); starting 4-sphere EEG inverse fits"
-        },
-        {
-          "utc": "2026-12-07T18:01:50Z",
-          "pct": 23.2,
-          "stage": "EEG 4-sphere inverse (1/11): lsub_n2 across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T18:02:40Z",
-          "pct": 29.5,
-          "stage": "EEG 4-sphere inverse (2/11): lsub_n3 across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T18:03:05Z",
-          "pct": 35.9,
-          "stage": "EEG 4-sphere inverse (3/11): lsub_n4 across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T18:03:58Z",
-          "pct": 42.3,
-          "stage": "EEG 4-sphere inverse (4/11): subtraction across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T18:15:23Z",
-          "pct": 48.6,
-          "stage": "EEG 4-sphere inverse (5/11): venant across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T18:15:24Z",
-          "pct": 55.0,
-          "stage": "EEG 4-sphere inverse (6/11): partial_integration across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T18:15:25Z",
-          "pct": 61.4,
-          "stage": "OPM/SQUID 4-sphere inverse (7/11): venant across 6mm Tri / 6mm Rad / 25mm SQUID"
-        },
-        {
-          "utc": "2026-12-07T18:15:33Z",
-          "pct": 67.7,
-          "stage": "OPM/SQUID 4-sphere inverse (8/11): partial_integration across 6mm Tri / 6mm Rad / 25mm SQUID"
-        },
-        {
-          "utc": "2026-12-07T18:15:41Z",
-          "pct": 74.1,
-          "stage": "OPM/SQUID 4-sphere inverse (9/11): lsub_n2 across 6mm Tri / 6mm Rad / 25mm SQUID"
-        },
-        {
-          "utc": "2026-12-07T18:20:41Z",
-          "pct": 80.5,
-          "stage": "OPM/SQUID 4-sphere inverse (10/11): lsub_n3 across 6mm Tri / 6mm Rad / 25mm SQUID"
-        },
-        {
-          "utc": "2026-12-07T18:23:06Z",
-          "pct": 86.8,
-          "stage": "OPM/SQUID 4-sphere inverse (11/11): subtraction across 6mm Tri / 6mm Rad / 25mm SQUID"
-        },
-        {
-          "utc": "2026-12-07T18:53:38Z",
-          "pct": 100.0,
-          "stage": "Verified: paired TOST & Slide 48/51 vector figure published"
-        }
-      ],
-      "status": "completed",
-      "stage": "Verified: paired TOST & Slide 48/51 vector figure published",
-      "progress_pct": 100.0,
-      "started_utc": "2026-12-07T18:01:27Z",
-      "finished_utc": "2026-12-07T18:53:38Z",
-      "updated_utc": "2026-12-07T18:53:38Z",
-      "elapsed_s": 3131,
-      "metrics": {
-        "EEG oracle LSUB2 / Sub / Venant / PI (mm)": "1.86 / 1.84 / 2.55 / 3.92",
-        "OPM 6mm oracle LSUB2 / Sub / Venant / PI (mm)": "0.93 / 0.85 / 1.38 / 2.56",
-        "TOST (LSUB2 vs Sub, 0.5mm oracle)": "mean diff +0.005 mm, p=3.32e-31 (EQUIV)",
-        "Wall time": "3130.3 s"
-      },
-      "figure_stem": "fig_t1_sphere4_slide48_inverse",
-      "report_name": "thesis_t1_sphere4_inverse.json",
+      "live_details": {},
+      "stage_history": [],
+      "status": "queued",
+      "stage": "Queued on RTX 5070 Ti",
+      "progress_pct": 0.0,
+      "started_utc": null,
+      "finished_utc": null,
+      "updated_utc": "2026-12-07T21:46:24Z",
+      "elapsed_s": null,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
       "error": null
     },
     {
@@ -650,75 +559,226 @@
     },
     {
       "key": "T5",
-      "id": "T5_thesis_package_audit",
-      "thesis_chapter": "Ch. 5 \u00b7 Thesis LaTeX Macros, Overview Figure & Cryptographic Sealing",
-      "thesis_question": "Are all verified numbers from T1\u2013T4 compiled into compile-safe LaTeX macros, a unified summary figure, and an immutable SHA-256 provenance ledger?",
-      "title": "LaTeX Thesis Tables, Overview Figure & SHA-256 Ledger Sealing",
-      "subtitle": "Compiles T1-T4 statistics into compile-safe thesis_tables.tex macros, renders the consolidated overview figure, and cryptographically seals every output artifact.",
+      "id": "T5_real_sep_sef_6c_3c_bem",
+      "thesis_chapter": "Ch. 4.5 \u00b7 Real Human Median-Nerve SEP & 271-ch CTF SEF (6c vs. 3c FEM vs. 3-Shell BEM)",
+      "thesis_question": "On real human simultaneous 73-ch EEG median-nerve SEP and 271-ch CTF MEG SEF (1,198 trials @ 1200 Hz), how far do single-dipole N20 and P22/N25 localizations shift between 6c-FEM, identical-mesh 3c-FEM, and 3-Shell OpenMEEG BEM, and which EEG model best colocalizes with the skull-insensitive MEG N20m anchor?",
+      "title": "Real Human SEP & 271-ch CTF SEF: 6c-FEM vs. 3c-FEM vs. 3-Shell OpenMEEG BEM",
+      "subtitle": "Simultaneous 1,198-trial median-nerve SEP (73 EEG) and SEF (271 CTF axial gradiometers) comparing 6c-FEM (LSUB N=2/3, PI), identical-mesh 3c-FEM, and 3-Shell OpenMEEG 2.6.0 symmetric BEM in SI units.",
       "protocol": {
-        "Inputs": "Verified JSON reports and dual-theme SVGs from T1, T2, T3, and T4",
-        "LaTeX output": "thesis_tables.tex with digit-free macro names (\\TOne..., \\TTwo..., \\TThree...) ready for \\input in the M.Sc. manuscript",
-        "Reproducibility": "SHA-256 checksums over every JSON report, SVG figure, and LaTeX macro file"
+        "Experimental data": "Real human simultaneous 73-ch EEG SEP + 271-ch CTF 1st-order axial gradiometer SEF (1,198 trials, 1200 Hz; evoked_sep_sef_clean-ave.fif)",
+        "Coregistration": "Exact 24-rotation ICP (HEAD -> WWU-6c mesh mm) with verified >2.5 mm scalp clearance for all 271 CTF pickup coils",
+        "Head models compared": "6c-FEM (LSUB N=2, N=3, PI), identical-mesh 3c-FEM (LSUB N=2), and matched-geometry 3-Shell OpenMEEG 2.6.0 symmetric BEM (0.33 / 0.008 / 0.43 S/m)",
+        "Cortical grid": "10,000 RT-core cortical GM locations (bioem-rt sample-gm) evaluated in matched SI V/(A*m) and T/(A*m)",
+        "Endpoints": "Dipole shift (mm), orientation shift (deg), moment (nA*m), single-dipole GoF (%) at N20, N20/P22, P22/N25, P30, N20m, P30m, plus real EEG-N20 vs. MEG-N20m Brodmann 3b colocalization (mm)"
       },
       "compute_steps": [
         {
-          "id": "t5_load",
-          "label": "1. Load & verify T1\u2013T4 JSON reports",
-          "detail": "Read all completed experiment summaries and verify metric consistency",
+          "id": "t5_icp_data",
+          "label": "1. Load 1,198-trial SEP/SEF, 24-rot ICP & RT-core GM grid",
+          "detail": "Align 73 EEG + 542 CTF gradiometer coils into WWU-6c mesh coordinates and sample 8,000 cortical GM sites",
           "status": "completed",
-          "started_utc": "2026-12-07T20:46:31Z",
-          "finished_utc": "2026-12-07T20:46:31Z",
-          "duration_s": 0,
+          "started_utc": "2026-12-07T21:46:25Z",
+          "finished_utc": "2026-12-07T21:46:34Z",
+          "duration_s": 9,
           "note": null
         },
         {
-          "id": "t5_latex",
-          "label": "2. Generate LaTeX macros (thesis_tables.tex)",
-          "detail": "Emit compile-safe thesis macros directly from verified numeric JSON fields",
-          "status": "completed",
-          "started_utc": "2026-12-07T20:46:31Z",
-          "finished_utc": "2026-12-07T20:46:31Z",
-          "duration_s": 0,
+          "id": "t5_eeg_fem_bem",
+          "label": "2. EEG leadfields: 6c-FEM, 3c-FEM & OpenMEEG 3-Shell BEM",
+          "detail": "Compute SI V/(A*m) leadfields via pure-Rust GPU AMGX (6c & 3c) and nested OpenMEEG 2.6.0 symmetric BEM",
+          "status": "running",
+          "started_utc": "2026-12-07T21:46:34Z",
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
-          "id": "t5_seal",
-          "label": "3. Render overview figure & seal SHA-256 ledger",
-          "detail": "Export consolidated dark/light SVG and hash every artifact into thesis_t5_audit_summary.json",
-          "status": "completed",
-          "started_utc": "2026-12-07T20:46:31Z",
-          "finished_utc": "2026-12-07T20:46:31Z",
-          "duration_s": 0,
+          "id": "t5_meg_fem",
+          "label": "3. 271-ch CTF MEG leadfields: 6c-FEM & 3c-FEM",
+          "detail": "Compute 542-coil axial gradiometer leadfields on 5.34M WWU-6c via pure-Rust GPU AMGX",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t5_dipole_shifts",
+          "label": "4. Real SEP/SEF dipole fits & N20-N20m colocalization",
+          "detail": "Measure model-induced dipole/orientation shifts and cross-modal EEG-N20 vs. MEG-N20m colocalization",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t5_fig",
+          "label": "5. Real human SEP/SEF shift figure & JSON report",
+          "detail": "Render dual-theme SVG comparing 6c-FEM, 3c-FEM, and 3-Shell OpenMEEG BEM and seal JSON",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        }
+      ],
+      "live_details": {
+        "Dataset": "Real human median-nerve SEP (73 EEG) + SEF (271 CTF MEG), 1,198 trials @ 1200 Hz",
+        "ICP electrode alignment": "med 1.693 mm (n=73)",
+        "CTF min scalp clearance": "17.37 mm (271 axial grads)",
+        "Cortical GM grid": "10,000 RT-core GM locations"
+      },
+      "stage_history": [
+        {
+          "utc": "2026-12-07T21:46:25Z",
+          "pct": 8.0,
+          "stage": "Loading 1,198-trial real human SEP/SEF evoked data, running 24-rot ICP & RT-core cortical sampling"
+        },
+        {
+          "utc": "2026-12-07T21:46:34Z",
+          "pct": 25.0,
+          "stage": "Computing EEG leadfields (10,000 cortical GM locs): 6c-FEM, identical-mesh 3c-FEM & OpenMEEG 2.6.0 3-Shell BEM"
+        }
+      ],
+      "status": "running",
+      "stage": "Computing EEG leadfields (10,000 cortical GM locs): 6c-FEM, identical-mesh 3c-FEM & OpenMEEG 2.6.0 3-Shell BEM",
+      "progress_pct": 25.0,
+      "started_utc": "2026-12-07T21:46:25Z",
+      "finished_utc": null,
+      "updated_utc": "2026-12-07T21:46:34Z",
+      "elapsed_s": 9,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
+      "error": null
+    },
+    {
+      "key": "T6",
+      "id": "T6_cortical_normal_opm_bem",
+      "thesis_chapter": "Ch. 4.6 \u00b7 Exact RT-Core Cortical CSF-Normal OPM-MEG & EEG + 3-Shell BEM",
+      "thesis_question": "When cortical dipole orientations are defined strictly relative to exact local CSF surface normals (extracted via Vulkan RT cores) and stratified by exact CSF distance (<2, 2-4.5, >4.5 mm), how do 6c-FEM LSUB N=2, 3c-FEM, and 3-Shell OpenMEEG BEM compare in EEG, and does 6 mm triaxial OPM retain its advantage over radial OPM and 25 mm SQUID?",
+      "title": "Exact Cortical CSF-Normal Stratified OPM-MEG & EEG + 3-Shell OpenMEEG BEM",
+      "subtitle": "Vulkan RT-core local cortical CSF surface normals (|n\u00b7q|=1 radial vs. 45 deg oblique vs. sulcal tangential) across 3 CSF-depth bands, adding an explicit 3-Shell OpenMEEG 2.6.0 BEM EEG baseline + paired TOST.",
+      "protocol": {
+        "Cortical normal geometry": "RTX 5070 Ti 4th-gen Vulkan RT cores (bioem-rt sample-gm) extracting exact local CSF surface normal n_csf and d_csf_mm on 5.34M WWU-6c",
+        "Dipole ensemble": "90 GM test dipoles: 3 CSF-depth bands (<2.0, 2.0-4.5, >4.5 mm) x 3 exact local CSF-normal angles (normal radial |n\u00b7q|=1, oblique 45 deg, sulcal tangential n\u00b7q=0); ~13,910 distinct GM scan points (>=1.5 mm exclusion)",
+        "EEG models & truth": "6c-FEM LSUB N=3 reference vs. 6c-FEM LSUB N=2, 6c-FEM PI, identical-mesh 3c-FEM LSUB N=2, and matched-geometry 3-Shell OpenMEEG 2.6.0 BEM (0.33 / 0.008 / 0.43 S/m)",
+        "OPM/SQUID models": "72-site 6 mm triaxial OPM (216 ch RAD+TAN) vs. 72-ch radial OPM vs. 72-site 25 mm SQUID (6c LSUB2, 6c PI, 3c LSUB2; physical equal-fT noise at oracle, 20 dB, 10 dB)",
+        "Statistics": "Stratified LE, orientation, moment ratio, GoF by d_csf band & exact CSF-normal angle + paired TOST (3c vs. 6c, 3-Shell BEM vs. 6c, Tri vs. Rad, Tri vs. SQUID)"
+      },
+      "compute_steps": [
+        {
+          "id": "t6_rt_normals",
+          "label": "1. Vulkan RT-core CSF normals & depth-band stratification",
+          "detail": "Sample 8,000 cortical GM sites via bioem-rt and stratify 90 test dipoles across d_csf bands x exact n_csf angles",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t6_eeg_bem",
+          "label": "2. EEG inverse: 6c-FEM, 3c-FEM & 3-Shell OpenMEEG BEM",
+          "detail": "Evaluate LSUB3 truth vs. 6c LSUB2, 6c PI, 3c-FEM, and nested OpenMEEG 2.6.0 BEM with paired TOST",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t6_opm_normals",
+          "label": "3. OPM/SQUID inverse by exact cortical CSF surface normal",
+          "detail": "Compare 6 mm triaxial OPM, radial OPM, and 25 mm SQUID across normal-radial, oblique, and sulcal-tangential dipoles",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t6_fig",
+          "label": "4. CSF-normal & OpenMEEG BEM vector figure + JSON",
+          "detail": "Render dual-theme SVG and seal paired TOST & stratified metrics",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         }
       ],
       "live_details": {},
-      "stage_history": [
+      "stage_history": [],
+      "status": "queued",
+      "stage": "Queued on RTX 5070 Ti",
+      "progress_pct": 0.0,
+      "started_utc": null,
+      "finished_utc": null,
+      "updated_utc": "2026-12-07T21:46:24Z",
+      "elapsed_s": null,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
+      "error": null
+    },
+    {
+      "key": "T7",
+      "id": "T7_thesis_package_audit",
+      "thesis_chapter": "Ch. 5 \u00b7 Thesis LaTeX Macros, Unified T1\u2013T6 Overview & SHA-256 Ledger",
+      "thesis_question": "Are all verified numbers from T1\u2013T6 (4-sphere, 6c vs. 3c EEG, OPM-MEG & bug autopsy, 35M convergence, real human SEP/SEF, and RT-core CSF-normal / 3-Shell BEM) compiled into compile-safe LaTeX macros and an immutable SHA-256 ledger?",
+      "title": "LaTeX Thesis Tables, Unified T1\u2013T6 Overview Figure & SHA-256 Sealing",
+      "subtitle": "Compiles T1\u2013T6 statistics into compile-safe thesis_tables.tex macros (\\TOne...\\TSix...), renders the consolidated 2-panel overview figure, and cryptographically seals every output artifact.",
+      "protocol": {
+        "Inputs": "Verified JSON reports and dual-theme SVGs from T1, T2, T3, T4, T5, and T6",
+        "LaTeX output": "thesis_tables.tex with digit-free macro names (\\TOne... through \\TSix...) ready for \\input in the M.Sc. manuscript",
+        "Reproducibility": "SHA-256 checksums over every JSON report, SVG figure, and LaTeX macro file"
+      },
+      "compute_steps": [
         {
-          "utc": "2026-12-07T20:46:31Z",
-          "pct": 25.0,
-          "stage": "Loading T1\u2013T4 verified JSON reports, generating thesis_tables.tex & sealing SHA-256 ledger"
+          "id": "t7_load",
+          "label": "1. Load & verify T1\u2013T6 JSON reports",
+          "detail": "Read all 6 completed experiment summaries and verify gatekeep consistency",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         },
         {
-          "utc": "2026-12-07T20:46:31Z",
-          "pct": 100.0,
-          "stage": "LaTeX macros (thesis_tables.tex), overview figure & SHA-256 ledger sealed"
+          "id": "t7_latex",
+          "label": "2. Generate LaTeX macros (thesis_tables.tex)",
+          "detail": "Emit compile-safe thesis macros directly from verified T1\u2013T6 numeric JSON fields",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t7_seal",
+          "label": "3. Render unified overview figure & seal SHA-256 ledger",
+          "detail": "Export 2-panel dark/light SVG and hash every artifact into thesis_t7_audit_summary.json",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         }
       ],
-      "status": "completed",
-      "stage": "LaTeX macros (thesis_tables.tex), overview figure & SHA-256 ledger sealed",
-      "progress_pct": 100.0,
-      "started_utc": "2026-12-07T20:46:31Z",
-      "finished_utc": "2026-12-07T20:46:31Z",
-      "updated_utc": "2026-12-07T20:46:31Z",
-      "elapsed_s": 0,
-      "metrics": {
-        "Sealed thesis artifacts": "15 files",
-        "LaTeX macros": "thesis_tables.tex",
-        "Wall time": "0.1 s"
-      },
-      "figure_stem": "fig_t5_thesis_overview",
-      "report_name": "thesis_t5_audit_summary.json",
+      "live_details": {},
+      "stage_history": [],
+      "status": "queued",
+      "stage": "Queued on RTX 5070 Ti",
+      "progress_pct": 0.0,
+      "started_utc": null,
+      "finished_utc": null,
+      "updated_utc": "2026-12-07T21:46:24Z",
+      "elapsed_s": null,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
       "error": null
     }
   ]
