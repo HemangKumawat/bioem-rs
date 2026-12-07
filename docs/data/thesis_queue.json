@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T19:51:14Z",
+  "updated_utc": "2026-12-07T19:59:47Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 997,
+    "vram_used_mib": 1250,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 39.3,
-    "power_w": 17.1
+    "temp_c": 56.5,
+    "power_w": 59.5
   },
   "summary": {
     "total": 5,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 2,
-    "overall_pct": 42.4
+    "overall_pct": 44.0
   },
   "runs": [
     {
@@ -398,21 +398,21 @@
           "id": "t3_gpu_6c",
           "label": "2. 6c-FEM physical MEG RHS & GPU AMGX transfer (288 coils)",
           "detail": "Integrate Biot-Savart secondary RHS over 5.34M tets and solve 288 transfer vectors on GPU (< 1e-11)",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T19:51:14Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T19:59:47Z",
+          "duration_s": 513,
           "note": null
         },
         {
           "id": "t3_gold_gk",
           "label": "3. High-order subtraction gold truth & order-4 Full-Sub gatekeep",
           "detail": "Evaluate LSUB N=4 (order=20) target observations and gatekeep parity against order-4 Full Analytical Subtraction",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T19:59:47Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "GPU 6c MEG transfer residual = 1.0e-12"
         },
         {
           "id": "t3_inv_6c",
@@ -459,7 +459,8 @@
         "Mesh": "5.34M tets (WWU-6c 6c vs. 3c identical mesh)",
         "Sensor arrays": "72x3 OPM (6 mm) + 72 SQUID (25 mm)",
         "Stratified dipoles": "90 GM dipoles (quasi-radial / oblique / quasi-tangential)",
-        "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)"
+        "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)",
+        "GPU AMGX 6c MEG residual": "1.0e-12 (< 1e-11 PASS)"
       },
       "stage_history": [
         {
@@ -471,15 +472,20 @@
           "utc": "2026-12-07T19:51:14Z",
           "pct": 12.0,
           "stage": "Assembling 6c-FEM Biot-Savart MEG RHS & solving GPU AMGX transfer (288 total coils)"
+        },
+        {
+          "utc": "2026-12-07T19:59:47Z",
+          "pct": 20.0,
+          "stage": "Generating 6c-FEM LSUB N=4 (order=20) gold truth (90 dipoles) & order-4 Full-Sub gatekeep (n=6)"
         }
       ],
       "status": "running",
-      "stage": "Assembling 6c-FEM Biot-Savart MEG RHS & solving GPU AMGX transfer (288 total coils)",
-      "progress_pct": 12.0,
+      "stage": "Generating 6c-FEM LSUB N=4 (order=20) gold truth (90 dipoles) & order-4 Full-Sub gatekeep (n=6)",
+      "progress_pct": 20.0,
       "started_utc": "2026-12-07T19:50:42Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T19:51:14Z",
-      "elapsed_s": 32,
+      "updated_utc": "2026-12-07T19:59:47Z",
+      "elapsed_s": 545,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
