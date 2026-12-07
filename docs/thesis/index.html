@@ -102,7 +102,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .meta-v { font-size: 12.5px; font-weight: 650; color: var(--ink); }
 
 .pipeline-strip {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px;
 }
 .pipe-pill {
   display: flex; flex-direction: column; gap: 3px;
@@ -271,7 +271,7 @@ details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var
     <div>
       <span class="eyebrow">University of M&uuml;nster &middot; M.Sc. Physics Thesis Compute Monitor</span>
       <h1>Validation of the Local Subtraction Approach in Inverse Dipole Fitting for EEG and OPM-MEG Source Analysis</h1>
-      <p>Live telemetry and methodological breakdown of the sequential GPU validation pipeline (T1&ndash;T5). Every experiment specifies its exact volume conductor, ground-truth forward model, sensor array geometry, inverse VarPro solver, paired statistical equivalence protocol (TOST &amp; BCa CI), and live compute stage so each phase can be inspected in real time as it completes.</p>
+      <p>Live telemetry and methodological breakdown of the sequential GPU validation pipeline (T1&ndash;T7). Every experiment specifies its exact volume conductor, ground-truth forward model, sensor array geometry, inverse VarPro solver, paired statistical equivalence protocol (TOST &amp; BCa CI), and live compute stage so each phase can be inspected in real time as it completes.</p>
     </div>
     <div class="status-panel" id="status-panel">
       <div class="skel" style="height:112px"></div>
@@ -458,7 +458,7 @@ function render() {
       artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_pub.svg" target="_blank" rel="noopener noreferrer">Print SVG (LaTeX) &nearr;</a>`);
       artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_dark.svg" target="_blank" rel="noopener noreferrer">Dark SVG &nearr;</a>`);
     }
-    if (st === "completed" && r.key === "T5") {
+    if (st === "completed" && (r.key === "T7" || String(r.id || "").endsWith("_audit"))) {
       artLinks.push(`<a class="art-link" href="${RAW_RESULTS_BASE}/thesis_tables.tex" target="_blank" rel="noopener noreferrer">thesis_tables.tex &nearr;</a>`);
     }
     const artHtml = artLinks.length ? `<div class="artifact-row">${artLinks.join("")}</div>` : "";
