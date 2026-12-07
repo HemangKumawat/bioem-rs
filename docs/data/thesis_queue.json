@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T19:47:57Z",
+  "updated_utc": "2026-12-07T19:49:31Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 1250,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 0,
-    "temp_c": 48.0,
-    "power_w": 15.9
+    "gpu_util_pct": 98,
+    "temp_c": 56.6,
+    "power_w": 218.6
   },
   "summary": {
     "total": 5,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 3,
-    "overall_pct": 34.8
+    "overall_pct": 36.7
   },
   "runs": [
     {
@@ -266,7 +266,7 @@
           "started_utc": "2026-12-07T19:47:57Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": "Freeing 6c driver -> building 3c-FEM on identical 5.34M mesh (zero mesh confound)"
+          "note": "GPU 3c residual = 1.0e-12; fitting 3c lsub_n2"
         },
         {
           "id": "t2_tost_fig",
@@ -285,8 +285,9 @@
         "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)",
         "SNRs (paired noise)": "oracle, 20dB, 10dB",
         "GPU AMGX 6c residual": "1.0e-12 (< 1e-11 PASS)",
-        "Active phase": "Phase B \u2014 3c-FEM GPU transfer solve",
-        "6c LSUB2 oracle LE / ori": "0.31 mm / 1.05 deg"
+        "Active phase": "3c-FEM EEG \u2014 lsub_n2",
+        "6c LSUB2 oracle LE / ori": "0.31 mm / 1.05 deg",
+        "GPU AMGX 3c residual": "1.0e-12 (< 1e-11 PASS)"
       },
       "stage_history": [
         {
@@ -333,15 +334,20 @@
           "utc": "2026-12-07T19:47:57Z",
           "pct": 74.0,
           "stage": "Phase B: Building 3c-FEM stiffness on identical 5.34M mesh & solving GPU AMGX transfer (merged skull & CSF+GM+WM)"
+        },
+        {
+          "utc": "2026-12-07T19:49:31Z",
+          "pct": 83.5,
+          "stage": "Phase B: 3c-FEM EEG inverse against 6c gold truth (1/2): lsub_n2"
         }
       ],
       "status": "running",
-      "stage": "Phase B: Building 3c-FEM stiffness on identical 5.34M mesh & solving GPU AMGX transfer (merged skull & CSF+GM+WM)",
-      "progress_pct": 74.0,
+      "stage": "Phase B: 3c-FEM EEG inverse against 6c gold truth (1/2): lsub_n2",
+      "progress_pct": 83.5,
       "started_utc": "2026-12-07T18:53:39Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T19:47:57Z",
-      "elapsed_s": 3258,
+      "updated_utc": "2026-12-07T19:49:31Z",
+      "elapsed_s": 3352,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
