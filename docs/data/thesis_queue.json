@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T18:01:27Z",
-  "updated_utc": "2026-12-07T20:14:14Z",
+  "updated_utc": "2026-12-07T20:15:55Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 1250,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 49.0,
-    "power_w": 15.8
+    "temp_c": 49.5,
+    "power_w": 16.1
   },
   "summary": {
     "total": 5,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 2,
-    "overall_pct": 50.9
+    "overall_pct": 52.6
   },
   "runs": [
     {
@@ -418,21 +418,21 @@
           "id": "t3_inv_6c",
           "label": "4. 6c OPM/SQUID inverse fits (Venant, PI, LSUB N=2, LSUB N=3)",
           "detail": "Fit triaxial OPM, radial OPM, and 25 mm SQUID across oracle / 20 dB / 10 dB stratified by dipole radiality",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T20:02:43Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T20:15:55Z",
+          "duration_s": 792,
           "note": "Active model: 6c_lsub_n3 (4/6)"
         },
         {
           "id": "t3_bug_autopsy",
           "label": "5. DUNEuro MEG Bug #1 & Bug #2 inverse autopsy",
           "detail": "Run unpatched post_process_meg=False (Bug #1) and fixed order=8 (Bug #2) inverse fits on 6 mm triaxial OPM",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T20:15:55Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "Active model: 6c_lsub_n2_bug1_nopost (5/6)"
         },
         {
           "id": "t3_sub_3c",
@@ -462,7 +462,7 @@
         "Coarse inverse grid": "10051 brain voxels (spacing 5.5 mm)",
         "GPU AMGX 6c MEG residual": "1.0e-12 (< 1e-11 PASS)",
         "LSUB4 vs. Full-Sub (ord=4) gatekeep": "0.139% RDM",
-        "Active phase": "6c OPM-MEG \u2014 6c_lsub_n3"
+        "Active phase": "6c OPM-MEG \u2014 6c_lsub_n2_bug1_nopost"
       },
       "stage_history": [
         {
@@ -499,15 +499,20 @@
           "utc": "2026-12-07T20:14:14Z",
           "pct": 54.3,
           "stage": "6c OPM-MEG inverse (4/6): 6c_lsub_n3 across 90 dipoles x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T20:15:55Z",
+          "pct": 63.0,
+          "stage": "6c OPM-MEG inverse (5/6): 6c_lsub_n2_bug1_nopost across 90 dipoles x 3 SNRs"
         }
       ],
       "status": "running",
-      "stage": "6c OPM-MEG inverse (4/6): 6c_lsub_n3 across 90 dipoles x 3 SNRs",
-      "progress_pct": 54.3,
+      "stage": "6c OPM-MEG inverse (5/6): 6c_lsub_n2_bug1_nopost across 90 dipoles x 3 SNRs",
+      "progress_pct": 63.0,
       "started_utc": "2026-12-07T19:50:42Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T20:14:14Z",
-      "elapsed_s": 1412,
+      "updated_utc": "2026-12-07T20:15:55Z",
+      "elapsed_s": 1513,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
