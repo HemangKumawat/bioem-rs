@@ -1,15 +1,465 @@
 {
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
-  "updated_utc": "",
-  "gpu": {},
+  "created_utc": "2026-12-07T18:00:06Z",
+  "updated_utc": "2026-12-07T18:00:31Z",
+  "gpu": {
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+    "vram_used_mib": 1338,
+    "vram_total_mib": 16303,
+    "gpu_util_pct": 0,
+    "temp_c": 45.9,
+    "power_w": 52.3
+  },
   "summary": {
     "total": 5,
     "completed": 0,
-    "running": 0,
-    "failed": 0,
-    "queued": 5,
-    "overall_pct": 0.0
+    "running": 1,
+    "failed": 1,
+    "queued": 3,
+    "overall_pct": 4.0
   },
-  "runs": []
+  "runs": [
+    {
+      "key": "T1",
+      "id": "T1_sphere4_inverse",
+      "thesis_chapter": "Ch. 4.1 \u00b7 Analytical 4-Sphere Inverse Validation (Slides 48 & 51)",
+      "thesis_question": "Does Local Subtraction (N=2..4) match exact Full Analytical Subtraction in inverse dipole localization, orientation, and moment recovery across 14 CSF depths (77 -> 1 mm) against exact De Munck (EEG) and Sarvas (OPM/SQUID) analytical forward solutions?",
+      "title": "4-Sphere Analytical Inverse Dipole Fitting (Slides 48 & 51)",
+      "subtitle": "Exact De Munck (EEG) & Sarvas (6 mm triaxial OPM + 25 mm SQUID) ground truth across 14 CSF depths (77 -> 1 mm), radial vs. tangential, 3 SNRs, 6 source models, and paired TOST equivalence.",
+      "protocol": {
+        "Volume conductor": "4-sphere fitted tetrahedral mesh (2.1M tets, R = 78/80/86/92 mm; sigma = 0.33, 1.79, 0.010, 0.43 S/m)",
+        "Ground-truth forward": "Analytical De Munck (1988) 4-sphere EEG + analytical Sarvas (1987) spherical MEG (zero inverse crime)",
+        "Dipole ensemble": "14 CSF depths (77 -> 1 mm, ecc 0.01 -> 0.987) x 3 directions x 2 orientations (tangential & radial; 84 EEG / 42 MEG tangential)",
+        "Sensor arrays & SNRs": "64 scalp EEG + 72-site 6 mm triaxial OPM (216 ch RAD+TAN, 72 ch RAD) + 72-site 25 mm SQUID; oracle, 20 dB, 10 dB paired noise",
+        "Source models": "Local Subtraction (N=2, N=3, N=4), Full Analytical Subtraction, Venant (3 moments), Partial Integration",
+        "Inverse & statistics": "3D VarPro + ray-clamped parabolic sub-mm fit (>=1.5 mm coarse-grid exclusion); LE, orientation, moment ratio, GoF, BCa 95% CI, paired TOST (delta = 0.5, 1.0 mm)"
+      },
+      "compute_steps": [
+        {
+          "id": "t1_mesh_ana",
+          "label": "1. Mesh & analytical gatekeep",
+          "detail": "Verify De Munck EEG vs. Schrader benchmark (max RDM < 1e-4) and evaluate exact analytical EEG/MEG targets",
+          "status": "completed",
+          "started_utc": "2026-12-07T18:00:06Z",
+          "finished_utc": "2026-12-07T18:00:08Z",
+          "duration_s": 2,
+          "note": null
+        },
+        {
+          "id": "t1_gpu_tm",
+          "label": "2. GPU AMGX EEG & MEG transfer matrices",
+          "detail": "Assemble 4-sphere FEM stiffness CSR and solve PCG-AMG transfer matrices to true rel. residual < 1e-11",
+          "status": "failed",
+          "started_utc": "2026-12-07T18:00:08Z",
+          "finished_utc": "2026-12-07T18:00:31Z",
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t1_sarvas_gk",
+          "label": "3. Sarvas MEG forward gatekeep",
+          "detail": "Verify FEM LSUB N=2 tangential MEG leadfields against exact Sarvas formula (med RDM < 3%)",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t1_eeg_inv",
+          "label": "4. EEG inverse dipole fits (6 models x 3 SNRs)",
+          "detail": "Sub-mm VarPro fits across all 14 CSF depths (77 -> 1 mm), radial & tangential, for LSUB N=2..4, Full Sub, Venant, PI",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t1_meg_inv",
+          "label": "5. OPM/SQUID MEG inverse fits (5 models x 3 arrays x 3 SNRs)",
+          "detail": "Compare 6 mm triaxial OPM, 6 mm radial OPM, and 25 mm SQUID across LSUB N=2..3, Full Sub, Venant, PI",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t1_tost_fig",
+          "label": "6. Paired TOST equivalence & Slide 48/51 vector figure",
+          "detail": "Compute paired TOST (LSUB N=2 vs. Full Sub at delta = 0.5 / 1.0 mm), export dual-theme SVG & JSON",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        }
+      ],
+      "live_details": {
+        "Mode": "full (14 CSF depths x 3 dirs x 2 ori = 84 dipoles)",
+        "De Munck analytical gatekeep": "max RDM = 9.97e-09 (< 1e-4 PASS)",
+        "Dipoles (EEG / MEG tan)": "84 / 42",
+        "Arrays": "70 EEG + 72x3 OPM (6 mm) + 72 SQUID (25 mm)"
+      },
+      "stage_history": [
+        {
+          "utc": "2026-12-07T18:00:06Z",
+          "pct": 5.0,
+          "stage": "Loading 4-sphere mesh (2.1M tets) & verifying De Munck / Sarvas analytical ground truth"
+        },
+        {
+          "utc": "2026-12-07T18:00:08Z",
+          "pct": 15.0,
+          "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices"
+        },
+        {
+          "utc": "2026-12-07T18:00:31Z",
+          "pct": 15.0,
+          "stage": "Failed (exit code 1)"
+        }
+      ],
+      "status": "failed",
+      "stage": "Failed (exit code 1)",
+      "progress_pct": 15.0,
+      "started_utc": "2026-12-07T18:00:06Z",
+      "finished_utc": "2026-12-07T18:00:31Z",
+      "updated_utc": "2026-12-07T18:00:31Z",
+      "elapsed_s": 25,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
+      "error": "-LPRO/bioem-results/scripts/thesis_workers.py\", line 2123, in main\n    WORKERS[args.run](args.host, args.out_dir, args.queue_json, args.threads, args.smoke)\n  File \"$BIOEM_WORK_ROOT/scripts/thesis_workers.py\", line 599, in run_t1\n    raise RuntimeError(f\"4-sphere MEG Sarvas gatekeep failed: med RDM={sarvas_gate_rdm:.4f}\")\nRuntimeError: 4-sphere MEG Sarvas gatekeep failed: med RDM=0.0424\n"
+    },
+    {
+      "key": "T2",
+      "id": "T2_wwu6c_eeg_3c_vs_6c",
+      "thesis_chapter": "Ch. 4.2 \u00b7 Realistic Head EEG Inverse (6c-FEM vs. 3c-FEM Control)",
+      "thesis_question": "In an uncropped realistic 5.34M-tet human head, how closely does Local Subtraction (N=2..4) match Full Subtraction in EEG inverse dipole fitting, and how much localization/orientation/moment error arises from collapsing a 6-compartment model (CSF + diploe + WM) into a 3-compartment model on the exact same mesh?",
+      "title": "5.34M WWU Realistic Head EEG Inverse: 6c-FEM vs. 3c-FEM + TOST",
+      "subtitle": "Full uncropped 5.34M-tet head comparing 6-compartment vs. 3-compartment FEM on the identical mesh (LSUB N=2..4, Full Subtraction reference, Venant, PI) with LE, orientation, moment ratio, and paired TOST.",
+      "protocol": {
+        "Volume conductor": "Uncropped 5.34M-tet WWU realistic head (h_med = 1.82 mm); 6c sigma = [0.43, 0.0042, 0.01512, 1.79, 0.33, 0.14] S/m vs. 3c sigma = [0.43, 0.0042, 0.0042, 0.33, 0.33, 0.33] S/m on identical mesh (zero mesh confound)",
+        "Ground-truth forward": "6c-FEM Full Analytical Subtraction across all 73 fitted scalp EEG electrodes",
+        "Dipole ensemble": "90 interior GM dipoles stratified into 30 gyral crown, 30 sulcal wall, 30 deep smooth (d_CSF >= 0.8 mm; quasi-radial, oblique, quasi-tangential)",
+        "Sensor arrays & SNRs": "73 real fitted EEG scalp electrodes (average-referenced); oracle, 20 dB, 10 dB identical paired noise across all models",
+        "Source models": "6c-FEM (LSUB N=2, N=3, N=4, paired Full Subtraction reference n=15, Venant, PI) vs. 3c-FEM (LSUB N=2, Venant)",
+        "Inverse & statistics": "3D VarPro + ray-clamped parabolic sub-mm fit (>=1.5 mm coarse-grid masking); LE, orientation, moment ratio, GoF, paired TOST (delta = 0.5, 1.0, 2.0 mm)"
+      },
+      "compute_steps": [
+        {
+          "id": "t2_mesh_dips",
+          "label": "1. Load 5.34M WWU-6c mesh & sample 90 stratified GM dipoles",
+          "detail": "Partition cortical GM into gyral crown, sulcal wall, and deep smooth strata with d_CSF >= 0.8 mm",
+          "status": "running",
+          "started_utc": "2026-12-07T18:00:31Z",
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t2_gpu_6c",
+          "label": "2. Phase A: 6c-FEM GPU AMGX transfer & Full-Sub gold truth",
+          "detail": "Solve 73-ch EEG stiffness system on GPU (true rel. res. < 1e-11) and generate Full Subtraction observations",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t2_inv_6c",
+          "label": "3. 6c-FEM EEG inverse fits (LSUB N=2..4, Venant, PI)",
+          "detail": "Fit all 90 dipoles x 3 SNRs with ray-clamped parabolic sub-mm VarPro and record forward RDM/MAG",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t2_sub_ref",
+          "label": "4. 6c Full-Subtraction paired inverse reference (n=15)",
+          "detail": "Direct Full Analytical Subtraction inverse optimization for formal paired TOST vs. LSUB N=2",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t2_gpu_3c",
+          "label": "5. Phase B: 3c-FEM GPU transfer & inverse on identical 5.34M mesh",
+          "detail": "Free 6c driver, rebuild 3c stiffness on identical mesh (merged skull & brain+CSF), fit LSUB N=2 & Venant against 6c truth",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t2_tost_fig",
+          "label": "6. Paired TOST (6c vs. Full Sub & 3c vs. 6c) & vector figure",
+          "detail": "Test LSUB2 equivalence and 3c head-model degradation; export dual-theme SVG & JSON",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        }
+      ],
+      "live_details": {
+        "Mesh": "5.34M tets (WWU-6c, identical mesh for 6c & 3c)"
+      },
+      "stage_history": [
+        {
+          "utc": "2026-12-07T18:00:31Z",
+          "pct": 5.0,
+          "stage": "Loading uncropped 5.34M-tet WWU-6c mesh & sampling stratified cortical GM dipoles"
+        }
+      ],
+      "status": "running",
+      "stage": "Loading uncropped 5.34M-tet WWU-6c mesh & sampling stratified cortical GM dipoles",
+      "progress_pct": 5.0,
+      "started_utc": "2026-12-07T18:00:31Z",
+      "finished_utc": null,
+      "updated_utc": "2026-12-07T18:00:31Z",
+      "elapsed_s": 0,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
+      "error": null
+    },
+    {
+      "key": "T3",
+      "id": "T3_wwu6c_opm_inverse",
+      "thesis_chapter": "Ch. 4.3 \u00b7 Realistic Head OPM-MEG vs. SQUID Inverse & DUNEuro Bug Autopsy",
+      "thesis_question": "For 6 mm scalp-standoff triaxial OPM-MEG (RAD+TAN) vs. radial-only OPM and 25 mm SQUID on a 5.34M-tet 6c head, how does Local Subtraction perform across quasi-radial, oblique, and quasi-tangential sources, and how severely do DUNEuro's MEG post-processing Bug #1 and quadrature Bug #2 corrupt inverse localization?",
+      "title": "5.34M WWU OPM-MEG Inverse: Triaxial vs. Radial vs. SQUID & Bug Autopsy",
+      "subtitle": "6 mm scalp-standoff 216-ch triaxial OPM (RAD+TAN vs. RAD vs. 25 mm SQUID), 6c vs. 3c FEM, stratified across quasi-radial, oblique, and quasi-tangential dipoles, plus DUNEuro MEG Bug #1 & #2 inverse autopsy.",
+      "protocol": {
+        "Volume conductor": "Uncropped 5.34M-tet WWU realistic head; 6c-FEM vs. identical-mesh 3c-FEM control",
+        "Ground-truth forward": "6c-FEM high-order Local Subtraction (N=4, order=20) cross-verified by explicit gatekeep against exact order-4 Full Analytical Subtraction",
+        "Dipole ensemble": "90 stratified GM dipoles balanced across quasi-radial (30), oblique 45 deg (30), and quasi-tangential (30) orientations",
+        "Sensor arrays & SNRs": "72-site 6 mm triaxial OPM (216 ch RAD+TAN), 72-ch 6 mm radial OPM, 72-site 25 mm SQUID; physical equal-fT noise floor (oracle, 20 dB, 10 dB)",
+        "Source models": "Patched LSUB N=2/N=3, Venant, PI, paired high-order LSUB N=4 ref (n=18), 3c-FEM LSUB N=2, plus Bug #1 (post_process_meg=False) & Bug #2 (fixed order=8)",
+        "Inverse & statistics": "3D VarPro + ray-clamped parabolic sub-mm fit; stratified LE/orientation/moment/GoF by radiality + paired TOST (LSUB2 vs. Sub, Tri vs. Rad, Patched vs. Bug #1)"
+      },
+      "compute_steps": [
+        {
+          "id": "t3_helmets",
+          "label": "1. Build 6 mm triaxial OPM (216 ch) & 25 mm SQUID (72 ch) helmets",
+          "detail": "Construct scalp-conformal sensor arrays on 5.34M WWU-6c and sample 90 radiality-stratified GM dipoles",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t3_gpu_6c",
+          "label": "2. 6c-FEM physical MEG RHS & GPU AMGX transfer (288 coils)",
+          "detail": "Integrate Biot-Savart secondary RHS over 5.34M tets and solve 288 transfer vectors on GPU (< 1e-11)",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t3_gold_gk",
+          "label": "3. High-order subtraction gold truth & order-4 Full-Sub gatekeep",
+          "detail": "Evaluate LSUB N=4 (order=20) target observations and gatekeep parity against order-4 Full Analytical Subtraction",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t3_inv_6c",
+          "label": "4. 6c OPM/SQUID inverse fits (Venant, PI, LSUB N=2, LSUB N=3)",
+          "detail": "Fit triaxial OPM, radial OPM, and 25 mm SQUID across oracle / 20 dB / 10 dB stratified by dipole radiality",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t3_bug_autopsy",
+          "label": "5. DUNEuro MEG Bug #1 & Bug #2 inverse autopsy",
+          "detail": "Run unpatched post_process_meg=False (Bug #1) and fixed order=8 (Bug #2) inverse fits on 6 mm triaxial OPM",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t3_sub_3c",
+          "label": "6. Paired high-order Sub reference & 3c-FEM OPM control (216 ch)",
+          "detail": "Compute paired LSUB N=4 reference (n=18) for TOST, then rebuild identical-mesh 3c-FEM GPU transfer for OPM control",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t3_tost_fig",
+          "label": "7. Paired TOST & radiality / bug-autopsy vector figure",
+          "detail": "Evaluate TOST equivalence, render dual-theme SVG, and seal JSON report",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        }
+      ],
+      "live_details": {},
+      "stage_history": [],
+      "status": "queued",
+      "stage": "Queued on RTX 5070 Ti",
+      "progress_pct": 0.0,
+      "started_utc": null,
+      "finished_utc": null,
+      "updated_utc": "2026-12-07T18:00:06Z",
+      "elapsed_s": null,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
+      "error": null
+    },
+    {
+      "key": "T4",
+      "id": "T4_multihead_mesh_convergence",
+      "thesis_chapter": "Ch. 4.4 \u00b7 Cross-Anatomy Generalization & Mesh Convergence (4.08M -> 34.66M tets)",
+      "thesis_question": "Do Local Subtraction's accuracy gain over Partial Integration and triaxial OPM's quasi-radial localization advantage generalize across independent human anatomies and mesh resolutions spanning 8.5x element density (4.08M -> 5.34M -> 34.66M tets)?",
+      "title": "Multi-Anatomy Generalization & Mesh Convergence (4.08M -> 5.34M -> 34.66M)",
+      "subtitle": "Cross-anatomy EEG & 216-ch triaxial OPM inverse generalization across WWU-6c (1.82 mm), Malte-9c (1.63 mm), and SimNIBS Ernie (0.69 mm) using pure-Rust GPU AMGX.",
+      "protocol": {
+        "Volume conductors": "3 independent anatomies: WWU-6c (5.34M tets, 6 tissues, h=1.82 mm), Malte-9c Hoeltershinken SISC 2025 (4.08M tets, 9 tissues, h=1.63 mm), SimNIBS Ernie ultra-refined (34.66M tets, 5 tissues, h=0.69 mm)",
+        "Solver engine": "Gatekept pure-Rust GPU AMGX (duneuro-amgx leadfield-msh & meg-leadfield-msh with adaptive quadrature; low-VRAM streaming batch=4 for 34.66M Ernie)",
+        "Dipole ensemble": "1,200 GM inverse scan grid + 60 stratified quasi-radial / quasi-tangential cortical test dipoles per head (>=1.5 mm exclusion)",
+        "Sensor arrays & SNRs": "64 scalp EEG electrodes + 72-site 6 mm triaxial OPM (216 ch RAD+TAN vs. 72 ch RAD); oracle, 20 dB, 10 dB",
+        "Source models": "EEG: LSUB N=3 reference vs. LSUB N=2 vs. PI; OPM-MEG: LSUB N=2 vs. PI (triaxial vs. radial-only)",
+        "Inverse & statistics": "Cross-anatomy forward RDM convergence vs. mesh edge length h and discrete VarPro inverse LE across all 3 heads"
+      },
+      "compute_steps": [
+        {
+          "id": "t4_wwu6c",
+          "label": "1. WWU-6c (5.34M tets, 6 tissues, h=1.82 mm)",
+          "detail": "Pure-Rust GPU AMGX EEG (PI, LSUB2, LSUB3) + 216-ch triaxial OPM (PI, LSUB2) forward & inverse",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t4_malte9c",
+          "label": "2. Malte-9c (4.08M tets, 9 tissues, h=1.63 mm)",
+          "detail": "Convert CHARM .npz to Gmsh v2 binary, run pure-Rust GPU EEG + 216-ch OPM generalization test",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t4_ernie35m",
+          "label": "3. SimNIBS Ernie (34.66M tets, 5 tissues, h=0.69 mm)",
+          "detail": "Ultra-refined 35M-tet mesh convergence run on RTX 5070 Ti (streaming batch=4 for <6 GiB RAM)",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t4_fig",
+          "label": "4. Cross-anatomy convergence figure & JSON report",
+          "detail": "Plot EEG forward RDM convergence vs. h and cross-anatomy quasi-radial triaxial OPM advantage",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        }
+      ],
+      "live_details": {},
+      "stage_history": [],
+      "status": "queued",
+      "stage": "Queued on RTX 5070 Ti",
+      "progress_pct": 0.0,
+      "started_utc": null,
+      "finished_utc": null,
+      "updated_utc": "2026-12-07T18:00:06Z",
+      "elapsed_s": null,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
+      "error": null
+    },
+    {
+      "key": "T5",
+      "id": "T5_thesis_package_audit",
+      "thesis_chapter": "Ch. 5 \u00b7 Thesis LaTeX Macros, Overview Figure & Cryptographic Sealing",
+      "thesis_question": "Are all verified numbers from T1\u2013T4 compiled into compile-safe LaTeX macros, a unified summary figure, and an immutable SHA-256 provenance ledger?",
+      "title": "LaTeX Thesis Tables, Overview Figure & SHA-256 Ledger Sealing",
+      "subtitle": "Compiles T1-T4 statistics into compile-safe thesis_tables.tex macros, renders the consolidated overview figure, and cryptographically seals every output artifact.",
+      "protocol": {
+        "Inputs": "Verified JSON reports and dual-theme SVGs from T1, T2, T3, and T4",
+        "LaTeX output": "thesis_tables.tex with digit-free macro names (\\TOne..., \\TTwo..., \\TThree...) ready for \\input in the M.Sc. manuscript",
+        "Reproducibility": "SHA-256 checksums over every JSON report, SVG figure, and LaTeX macro file"
+      },
+      "compute_steps": [
+        {
+          "id": "t5_load",
+          "label": "1. Load & verify T1\u2013T4 JSON reports",
+          "detail": "Read all completed experiment summaries and verify metric consistency",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t5_latex",
+          "label": "2. Generate LaTeX macros (thesis_tables.tex)",
+          "detail": "Emit compile-safe thesis macros directly from verified numeric JSON fields",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        },
+        {
+          "id": "t5_seal",
+          "label": "3. Render overview figure & seal SHA-256 ledger",
+          "detail": "Export consolidated dark/light SVG and hash every artifact into thesis_t5_audit_summary.json",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
+        }
+      ],
+      "live_details": {},
+      "stage_history": [],
+      "status": "queued",
+      "stage": "Queued on RTX 5070 Ti",
+      "progress_pct": 0.0,
+      "started_utc": null,
+      "finished_utc": null,
+      "updated_utc": "2026-12-07T18:00:06Z",
+      "elapsed_s": null,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
+      "error": null
+    }
+  ]
 }
