@@ -1,0 +1,20 @@
+[study]
+id = "wave3a_real_human_emeg_skull_cal"
+title = "Real Human 344-Ch Simultaneous Joint EMEG Skull Calibration (73 EEG + 271 CTF MEG, 5.34M-Tet WWU-6c)"
+head = "wwu_6c"
+runner = "run_wave3a_real_human_emeg_skull_cal"
+solvers = ["pcg_classical"]
+model = "lsub2"
+n_eeg = 73
+n_meg_ctf_grad = 271
+n_2d_heads = 2500
+
+[gates]
+eeg_rom_vs_full_fem_rel_l2_max = 1e-3
+meg_skull_invariance_rel_l2_max = 2e-2
+lean_theorems = [
+  "EegOpenProblems.Nuisance.efficientInfo_superadditive",
+  "EegOpenProblems.GaussianCrlb.gauss_markov_crlb_loewner",
+  "EegOpenProblems.GaussianCrlb.crlb_joint_emeg_scalar_tighter",
+  "EegOpenProblems.MegBiotSavart.meg_global_scale_invariance",
+]

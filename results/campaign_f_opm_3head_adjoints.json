@@ -1,0 +1,572 @@
+{
+  "study": "campaign_f_ernie35m_opm216_and_3head_emeg_adjoints",
+  "timestamp_utc": "2026-12-06T00:43:06Z",
+  "heads": {
+    "malte_9c": {
+      "head_id": "malte_9c",
+      "mesh": "$BIOEM_DATA_ROOT/marathon_out/multiscale_lsub/malte_9c/malte_9c.msh",
+      "n_nodes": 730588,
+      "n_tets": 4078555,
+      "n_tissues": 9,
+      "tags": {
+        "0": {
+          "name": "wm",
+          "sigma_cli": 0.000126
+        },
+        "1": {
+          "name": "gm",
+          "sigma_cli": 0.000275
+        },
+        "2": {
+          "name": "csf",
+          "sigma_cli": 0.001654
+        },
+        "3": {
+          "name": "scalp",
+          "sigma_cli": 0.000465
+        },
+        "4": {
+          "name": "eyes",
+          "sigma_cli": 0.0005
+        },
+        "5": {
+          "name": "compacta",
+          "sigma_cli": 8e-06
+        },
+        "6": {
+          "name": "spongiosa",
+          "sigma_cli": 2.5e-05
+        },
+        "7": {
+          "name": "blood",
+          "sigma_cli": 0.0006
+        },
+        "8": {
+          "name": "muscle",
+          "sigma_cli": 0.00016
+        }
+      },
+      "skull_tags": [
+        5,
+        6
+      ],
+      "gm_tags": [
+        1
+      ],
+      "conductivity_unit": "S/mm",
+      "eeg_si_scale": 1000.0,
+      "meg_si_scale": 0.1,
+      "n_elec": 64,
+      "n_opm_sites": 72,
+      "n_opm_ch": 216,
+      "n_cortical_locs": 100,
+      "f2_adjoint_fisher": {
+        "adjoint_meta": {
+          "mode": "emeg-adjoint-sigma",
+          "mesh": "$BIOEM_DATA_ROOT/marathon_out/multiscale_lsub/malte_9c/malte_9c.msh",
+          "preset": "pcg_classical",
+          "quad_order": "2",
+          "n_nodes": 730588,
+          "n_tets": 4078555,
+          "n_tissues": 9,
+          "tags": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "n_elec": 64,
+          "n_meg_ch": 216,
+          "n_dip": 300,
+          "load_s": 0.085,
+          "assemble_k_s": 0.309,
+          "amg_setup_s": 0.0657,
+          "adjoint_re_setup_s": 0.0,
+          "eeg_base_gpu_s": 7.913,
+          "eeg_adj_gpu_s": 73.683,
+          "meg_rhs_asm_s": 20.822,
+          "meg_base_gpu_s": 28.408,
+          "meg_adj_gpu_s": 254.204,
+          "max_eeg_euler_rel_err": 8.043e-13,
+          "max_meg_euler_rel_err": 9.669e-13,
+          "fd_check_tag": 5,
+          "max_eeg_fd_rel_err": 8.536e-08,
+          "max_meg_fd_rel_err": 8.83e-07
+        },
+        "adjoint_wall_s": 433.92,
+        "tissue_relative_sensitivities": {
+          "wm": {
+            "tag": 0,
+            "eeg_rel_fro": 0.22354538493050827,
+            "opm_rad_rel_fro": 0.21031685034323683,
+            "opm_tan_rel_fro": 0.20366928856189273,
+            "opm_tri_rel_fro": 0.20760256739671884,
+            "tan_over_rad_rel_sens_ratio": 0.9683926334457021
+          },
+          "gm": {
+            "tag": 1,
+            "eeg_rel_fro": 0.5004187844249905,
+            "opm_rad_rel_fro": 0.2721424341346795,
+            "opm_tan_rel_fro": 0.2653876941351328,
+            "opm_tri_rel_fro": 0.269378704728418,
+            "tan_over_rad_rel_sens_ratio": 0.9751793944923567
+          },
+          "csf": {
+            "tag": 2,
+            "eeg_rel_fro": 0.4181478720509542,
+            "opm_rad_rel_fro": 0.1859251921616667,
+            "opm_tan_rel_fro": 0.1816475636006201,
+            "opm_tri_rel_fro": 0.18417402459609822,
+            "tan_over_rad_rel_sens_ratio": 0.976992743633541
+          },
+          "scalp": {
+            "tag": 3,
+            "eeg_rel_fro": 0.58733577265465,
+            "opm_rad_rel_fro": 0.030184165536870297,
+            "opm_tan_rel_fro": 0.044474154893552484,
+            "opm_tri_rel_fro": 0.03675374341137356,
+            "tan_over_rad_rel_sens_ratio": 1.473426682583847
+          },
+          "eyes": {
+            "tag": 4,
+            "eeg_rel_fro": 0.005039989605742549,
+            "opm_rad_rel_fro": 0.0008316593962277422,
+            "opm_tan_rel_fro": 0.0011685658149982257,
+            "opm_tri_rel_fro": 0.0009845957754187017,
+            "tan_over_rad_rel_sens_ratio": 1.4051014397223558
+          },
+          "compacta": {
+            "tag": 5,
+            "eeg_rel_fro": 0.4318516330250761,
+            "opm_rad_rel_fro": 0.02926040309426461,
+            "opm_tan_rel_fro": 0.03935483466568062,
+            "opm_tri_rel_fro": 0.033788584424986966,
+            "tan_over_rad_rel_sens_ratio": 1.3449860734623522
+          },
+          "spongiosa": {
+            "tag": 6,
+            "eeg_rel_fro": 0.044000526547200915,
+            "opm_rad_rel_fro": 0.0028762024321318715,
+            "opm_tan_rel_fro": 0.003039501351515762,
+            "opm_tri_rel_fro": 0.00294461022746704,
+            "tan_over_rad_rel_sens_ratio": 1.0567758783455488
+          },
+          "blood": {
+            "tag": 7,
+            "eeg_rel_fro": 0.04712627512440499,
+            "opm_rad_rel_fro": 0.03665303566226867,
+            "opm_tan_rel_fro": 0.0438003512127441,
+            "opm_tri_rel_fro": 0.03975507507968252,
+            "tan_over_rad_rel_sens_ratio": 1.194999279632192
+          },
+          "muscle": {
+            "tag": 8,
+            "eeg_rel_fro": 0.004329227453588513,
+            "opm_rad_rel_fro": 0.0007906355058398585,
+            "opm_tan_rel_fro": 0.0010822007343531702,
+            "opm_tri_rel_fro": 0.0009220539709452527,
+            "tan_over_rad_rel_sens_ratio": 1.3687732543754083
+          }
+        },
+        "skull_fisher_and_crlb": {
+          "assumptions": {
+            "sigma_eeg_uV": 1.0,
+            "sigma_opm_fT": 15.0,
+            "dipole_nAm": 10.0
+          },
+          "median_eeg_eff_info": 0.11123862363154843,
+          "median_opm_rad_eff_info": 0.19881285898662104,
+          "median_opm_tan_eff_info": 0.2905045417584391,
+          "median_opm_tri_eff_info": 0.6007719417568353,
+          "median_joint_eeg_rad_eff_info": 1.4573067816687169,
+          "median_joint_eeg_tri_eff_info": 1.869995470642225,
+          "opm_tan_over_rad_eff_total": 1.3996,
+          "opm_tan_over_rad_eff_per_channel": 0.6998,
+          "opm_tan_over_rad_raw_total": 1.2395,
+          "opm_tri_over_rad_eff_ratio": 2.8361,
+          "joint_eeg_tri_over_eeg_only_info_ratio": 17.8556,
+          "joint_eeg_tri_over_eeg_rad_info_ratio": 1.4357,
+          "schur_superadditivity_median_pct": 150.01,
+          "schur_superadditivity_min_excess": 0.18945858755784167,
+          "single_dipole_crlb_pct_eeg_only": 299.828,
+          "single_dipole_crlb_pct_joint_eeg_opm_rad": 82.837,
+          "single_dipole_crlb_pct_joint_eeg_opm_tri": 73.127,
+          "opm_tan_over_rad_signal_rms_ratio": 0.5921
+        }
+      }
+    },
+    "wwu_6c": {
+      "head_id": "wwu_6c",
+      "mesh": "$BIOEM_DATA_ROOT/data/wwu-3888381/realistic_tet_mesh_6c.msh",
+      "n_nodes": 885214,
+      "n_tets": 5335615,
+      "n_tissues": 6,
+      "tags": {
+        "0": {
+          "name": "scalp",
+          "sigma_cli": 0.43
+        },
+        "1": {
+          "name": "compacta",
+          "sigma_cli": 0.0042
+        },
+        "2": {
+          "name": "spongiosa",
+          "sigma_cli": 0.01512
+        },
+        "3": {
+          "name": "csf",
+          "sigma_cli": 1.79
+        },
+        "4": {
+          "name": "gm",
+          "sigma_cli": 0.33
+        },
+        "5": {
+          "name": "wm",
+          "sigma_cli": 0.14
+        }
+      },
+      "skull_tags": [
+        1,
+        2
+      ],
+      "gm_tags": [
+        4
+      ],
+      "conductivity_unit": "S/m",
+      "eeg_si_scale": 1000000.0,
+      "meg_si_scale": 0.1,
+      "n_elec": 64,
+      "n_opm_sites": 72,
+      "n_opm_ch": 216,
+      "n_cortical_locs": 100,
+      "f2_adjoint_fisher": {
+        "adjoint_meta": {
+          "mode": "emeg-adjoint-sigma",
+          "mesh": "$BIOEM_DATA_ROOT/data/wwu-3888381/realistic_tet_mesh_6c.msh",
+          "preset": "pcg_classical",
+          "quad_order": "2",
+          "n_nodes": 885214,
+          "n_tets": 5335615,
+          "n_tissues": 6,
+          "tags": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_elec": 64,
+          "n_meg_ch": 216,
+          "n_dip": 300,
+          "load_s": 0.905,
+          "assemble_k_s": 0.217,
+          "amg_setup_s": 0.0564,
+          "adjoint_re_setup_s": 0.0,
+          "eeg_base_gpu_s": 5.268,
+          "eeg_adj_gpu_s": 32.857,
+          "meg_rhs_asm_s": 6.581,
+          "meg_base_gpu_s": 18.681,
+          "meg_adj_gpu_s": 113.063,
+          "max_eeg_euler_rel_err": 1.035e-12,
+          "max_meg_euler_rel_err": 2e-12,
+          "fd_check_tag": 1,
+          "max_eeg_fd_rel_err": 9.141e-08,
+          "max_meg_fd_rel_err": 5.74e-07
+        },
+        "adjoint_wall_s": 211.79,
+        "tissue_relative_sensitivities": {
+          "scalp": {
+            "tag": 0,
+            "eeg_rel_fro": 0.6745195567262487,
+            "opm_rad_rel_fro": 0.01800274582765734,
+            "opm_tan_rel_fro": 0.0220651847684691,
+            "opm_tri_rel_fro": 0.019730151607554418,
+            "tan_over_rad_rel_sens_ratio": 1.2256566292554494
+          },
+          "compacta": {
+            "tag": 1,
+            "eeg_rel_fro": 0.5660861529540158,
+            "opm_rad_rel_fro": 0.025022494120956418,
+            "opm_tan_rel_fro": 0.033711280397623035,
+            "opm_tri_rel_fro": 0.02881799253084045,
+            "tan_over_rad_rel_sens_ratio": 1.3472390176081501
+          },
+          "spongiosa": {
+            "tag": 2,
+            "eeg_rel_fro": 0.024029830470846062,
+            "opm_rad_rel_fro": 0.0012934677011143877,
+            "opm_tan_rel_fro": 0.001535995418446547,
+            "opm_tri_rel_fro": 0.0013956524254653947,
+            "tan_over_rad_rel_sens_ratio": 1.1875019508590818
+          },
+          "csf": {
+            "tag": 3,
+            "eeg_rel_fro": 0.3858333025032625,
+            "opm_rad_rel_fro": 0.22425971586791443,
+            "opm_tan_rel_fro": 0.22082069852304748,
+            "opm_tri_rel_fro": 0.22288898674789323,
+            "tan_over_rad_rel_sens_ratio": 0.9846650240701612
+          },
+          "gm": {
+            "tag": 4,
+            "eeg_rel_fro": 0.5668643552356162,
+            "opm_rad_rel_fro": 0.2854946460816227,
+            "opm_tan_rel_fro": 0.28481964540797333,
+            "opm_tri_rel_fro": 0.2852245447353365,
+            "tan_over_rad_rel_sens_ratio": 0.9976356800979854
+          },
+          "wm": {
+            "tag": 5,
+            "eeg_rel_fro": 0.24291567242203083,
+            "opm_rad_rel_fro": 0.21361608584952207,
+            "opm_tan_rel_fro": 0.21316383003285444,
+            "opm_tri_rel_fro": 0.21343510235717808,
+            "tan_over_rad_rel_sens_ratio": 0.9978828569259236
+          }
+        },
+        "skull_fisher_and_crlb": {
+          "assumptions": {
+            "sigma_eeg_uV": 1.0,
+            "sigma_opm_fT": 15.0,
+            "dipole_nAm": 10.0
+          },
+          "median_eeg_eff_info": 0.026990482397217727,
+          "median_opm_rad_eff_info": 0.10867368188361812,
+          "median_opm_tan_eff_info": 0.16882195938073424,
+          "median_opm_tri_eff_info": 0.3078764289185091,
+          "median_joint_eeg_rad_eff_info": 1.1245804547916325,
+          "median_joint_eeg_tri_eff_info": 1.3905597424931249,
+          "opm_tan_over_rad_eff_total": 1.5134,
+          "opm_tan_over_rad_eff_per_channel": 0.7567,
+          "opm_tan_over_rad_raw_total": 1.2899,
+          "opm_tri_over_rad_eff_ratio": 2.825,
+          "joint_eeg_tri_over_eeg_only_info_ratio": 49.4067,
+          "joint_eeg_tri_over_eeg_rad_info_ratio": 1.3268,
+          "schur_superadditivity_median_pct": 283.01,
+          "schur_superadditivity_min_excess": 0.22987353397319626,
+          "single_dipole_crlb_pct_eeg_only": 608.688,
+          "single_dipole_crlb_pct_joint_eeg_opm_rad": 94.298,
+          "single_dipole_crlb_pct_joint_eeg_opm_tri": 84.802,
+          "opm_tan_over_rad_signal_rms_ratio": 0.5779
+        }
+      }
+    },
+    "ernie_refined": {
+      "head_id": "ernie_refined",
+      "mesh": "$BIOEM_DATA_ROOT/published_heads/ernie_refined.msh",
+      "n_nodes": 5973146,
+      "n_tets": 34657055,
+      "n_tissues": 5,
+      "tags": {
+        "1": {
+          "name": "wm",
+          "sigma_cli": 0.126
+        },
+        "2": {
+          "name": "gm",
+          "sigma_cli": 0.275
+        },
+        "3": {
+          "name": "csf",
+          "sigma_cli": 1.654
+        },
+        "4": {
+          "name": "skull",
+          "sigma_cli": 0.01
+        },
+        "5": {
+          "name": "scalp",
+          "sigma_cli": 0.465
+        }
+      },
+      "skull_tags": [
+        4
+      ],
+      "gm_tags": [
+        2
+      ],
+      "conductivity_unit": "S/m",
+      "eeg_si_scale": 1000000.0,
+      "meg_si_scale": 0.1,
+      "n_elec": 64,
+      "n_opm_sites": 72,
+      "n_opm_ch": 216,
+      "n_cortical_locs": 100,
+      "f2_adjoint_fisher": {
+        "adjoint_meta": {
+          "mode": "emeg-adjoint-sigma",
+          "mesh": "$BIOEM_DATA_ROOT/published_heads/ernie_refined.msh",
+          "preset": "pcg_classical",
+          "quad_order": "adaptive",
+          "n_nodes": 5973146,
+          "n_tets": 34657055,
+          "n_tissues": 5,
+          "tags": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_elec": 64,
+          "n_meg_ch": 216,
+          "n_dip": 300,
+          "load_s": 0.533,
+          "assemble_k_s": 3.089,
+          "amg_setup_s": 0.2437,
+          "adjoint_re_setup_s": 0.0,
+          "eeg_base_gpu_s": 36.766,
+          "eeg_adj_gpu_s": 197.649,
+          "meg_rhs_asm_s": 310.626,
+          "meg_base_gpu_s": 134.674,
+          "meg_adj_gpu_s": 685.344,
+          "max_eeg_euler_rel_err": 6.637e-12,
+          "max_meg_euler_rel_err": 8.414e-12,
+          "fd_check_tag": 4,
+          "max_eeg_fd_rel_err": 4.904e-07,
+          "max_meg_fd_rel_err": 4.022e-06
+        },
+        "adjoint_wall_s": 1889.47,
+        "tissue_relative_sensitivities": {
+          "wm": {
+            "tag": 1,
+            "eeg_rel_fro": 0.25755195051378904,
+            "opm_rad_rel_fro": 0.2747094952705126,
+            "opm_tan_rel_fro": 0.26807164578236775,
+            "opm_tri_rel_fro": 0.2719697566489212,
+            "tan_over_rad_rel_sens_ratio": 0.9758368399985287
+          },
+          "gm": {
+            "tag": 2,
+            "eeg_rel_fro": 0.490862706353232,
+            "opm_rad_rel_fro": 0.32938536117779377,
+            "opm_tan_rel_fro": 0.3208173083868754,
+            "opm_tri_rel_fro": 0.32585090559927254,
+            "tan_over_rad_rel_sens_ratio": 0.9739877547676031
+          },
+          "csf": {
+            "tag": 3,
+            "eeg_rel_fro": 0.41650544429970116,
+            "opm_rad_rel_fro": 0.1632344241734049,
+            "opm_tan_rel_fro": 0.1630757498536521,
+            "opm_tri_rel_fro": 0.16316848054825858,
+            "tan_over_rad_rel_sens_ratio": 0.9990279359237104
+          },
+          "skull": {
+            "tag": 4,
+            "eeg_rel_fro": 0.45517827304248587,
+            "opm_rad_rel_fro": 0.04037848182013367,
+            "opm_tan_rel_fro": 0.05896335810211933,
+            "opm_tri_rel_fro": 0.048968634926317235,
+            "tan_over_rad_rel_sens_ratio": 1.4602668412540165
+          },
+          "scalp": {
+            "tag": 5,
+            "eeg_rel_fro": 0.6209045056843244,
+            "opm_rad_rel_fro": 0.029792053566783085,
+            "opm_tan_rel_fro": 0.04888658571169353,
+            "opm_tri_rel_fro": 0.03888572384429843,
+            "tan_over_rad_rel_sens_ratio": 1.640927021096661
+          }
+        },
+        "skull_fisher_and_crlb": {
+          "assumptions": {
+            "sigma_eeg_uV": 1.0,
+            "sigma_opm_fT": 15.0,
+            "dipole_nAm": 10.0
+          },
+          "median_eeg_eff_info": 0.1078185464414233,
+          "median_opm_rad_eff_info": 0.2248247402071443,
+          "median_opm_tan_eff_info": 0.3819264920135572,
+          "median_opm_tri_eff_info": 0.8286897082851489,
+          "median_joint_eeg_rad_eff_info": 1.4924310886884782,
+          "median_joint_eeg_tri_eff_info": 2.138191773915298,
+          "opm_tan_over_rad_eff_total": 1.7272,
+          "opm_tan_over_rad_eff_per_channel": 0.8636,
+          "opm_tan_over_rad_raw_total": 1.5033,
+          "opm_tri_over_rad_eff_ratio": 3.4431,
+          "joint_eeg_tri_over_eeg_only_info_ratio": 22.2945,
+          "joint_eeg_tri_over_eeg_rad_info_ratio": 1.5376,
+          "schur_superadditivity_median_pct": 104.77,
+          "schur_superadditivity_min_excess": 0.1867180414360372,
+          "single_dipole_crlb_pct_eeg_only": 304.546,
+          "single_dipole_crlb_pct_joint_eeg_opm_rad": 81.856,
+          "single_dipole_crlb_pct_joint_eeg_opm_tri": 68.387,
+          "opm_tan_over_rad_signal_rms_ratio": 0.5964
+        }
+      },
+      "f1_ernie35m_opm216_10k": {
+        "rust_meta": {
+          "mode": "meg-leadfield-msh",
+          "mesh": "$BIOEM_DATA_ROOT/published_heads/ernie_refined.msh",
+          "models": "pi,lsub2",
+          "quad_order": "adaptive",
+          "preset": "pcg_classical",
+          "n_nodes": 5973146,
+          "n_tets": 34657055,
+          "n_coil_groups": 72,
+          "n_ch": 216,
+          "n_dip": 10000,
+          "load_s": 0.841,
+          "assemble_k_s": 3.083,
+          "adj_s": 1.4,
+          "dip_rhs_s": 0.993,
+          "meg_rhs_asm_s": 84.175,
+          "amg_setup_s": 0.2741,
+          "transfer_gpu_s": 134.605,
+          "dot_s": 0.456,
+          "postprocess_s": 2.527,
+          "max_rhs_zero_sum_err": 1.709e-15,
+          "max_transfer_true_rel": 1.007e-12,
+          "outputs": [
+            "/tmp/camp_f_ernie_refined_otstlg2v/ernie_opm_10k/ernie35m_opm216_pi.bin",
+            "/tmp/camp_f_ernie_refined_otstlg2v/ernie_opm_10k/ernie35m_opm216_lsub2.bin"
+          ]
+        },
+        "wall_s": 245.18,
+        "n_dipoles": 10000,
+        "n_opm_ch": 216,
+        "overall": {
+          "count": 10000,
+          "pi_vs_lsub2_tri_rdm_med_pct": 2.464,
+          "pi_vs_lsub2_tri_rdm_p95_pct": 13.975,
+          "pi_vs_lsub2_tri_mag_p95_pct": 14.212,
+          "pi_vs_lsub2_rad_rdm_p95_pct": 13.049,
+          "pi_vs_lsub2_tan_rdm_p95_pct": 15.621
+        },
+        "d_csf_lt_0_5mm": {
+          "count": 1616,
+          "pi_vs_lsub2_tri_rdm_med_pct": 6.653,
+          "pi_vs_lsub2_tri_rdm_p95_pct": 31.281,
+          "pi_vs_lsub2_tri_mag_p95_pct": 31.788,
+          "pi_vs_lsub2_rad_rdm_p95_pct": 32.085,
+          "pi_vs_lsub2_tan_rdm_p95_pct": 32.293
+        },
+        "d_csf_0_5_to_1_5mm": {
+          "count": 2347,
+          "pi_vs_lsub2_tri_rdm_med_pct": 3.148,
+          "pi_vs_lsub2_tri_rdm_p95_pct": 13.727,
+          "pi_vs_lsub2_tri_mag_p95_pct": 12.395,
+          "pi_vs_lsub2_rad_rdm_p95_pct": 12.285,
+          "pi_vs_lsub2_tan_rdm_p95_pct": 15.987
+        },
+        "d_csf_ge_1_5mm": {
+          "count": 6037,
+          "pi_vs_lsub2_tri_rdm_med_pct": 1.871,
+          "pi_vs_lsub2_tri_rdm_p95_pct": 7.227,
+          "pi_vs_lsub2_tri_mag_p95_pct": 6.722,
+          "pi_vs_lsub2_rad_rdm_p95_pct": 6.59,
+          "pi_vs_lsub2_tan_rdm_p95_pct": 8.247
+        }
+      }
+    }
+  }
+}

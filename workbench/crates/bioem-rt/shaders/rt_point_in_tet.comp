@@ -1,0 +1,107 @@
+#version 460
+#extension GL_EXT_ray_query : require
+#extension GL_ARB_gpu_shader_fp64 : require
+
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0) uniform accelerationStructureEXT topLevelAS;
+
+// Double-precision node coordinates packed as 3 f64s per node (x, y, z)
+layout(set = 0, binding = 1) readonly buffer NodesF64 { double node_xyz[]; };
+// Tetrahedron vertex indices: 4 uints per tet
+layout(set = 0, binding = 2) readonly buffer TetVerts { uint tet_v[]; };
+// Adjacent tetrahedra per triangle face: 2 ints per triangle (tet_a, tet_b; -1 = boundary)
+layout(set = 0, binding = 3) readonly buffer FaceAdj { int face_tets[]; };
+// Query points in double precision: 3 f64s per query
+layout(set = 0, binding = 4) readonly buffer QueriesF64 { double q_xyz[]; };
+// Output per query: 2 ints = (found_tet_id or -1, ray_attempts)
+layout(set = 0, binding = 5) writeonly buffer ResultsOut { int out_res[]; };
+
+layout(push_constant) uniform PushConstants {
+    uint n_queries;
+    float t_max;
+} pc;
+
+dvec3 load_node(uint v) {
+    uint base = v * 3u;
+    return dvec3(node_xyz[base], node_xyz[base + 1u], node_xyz[base + 2u]);
+}
+
+double orient3d_exact(dvec3 a, dvec3 b, dvec3 c, dvec3 d) {
+    return dot(a - d, cross(b - d, c - d));
+}
+
+bool point_in_tet_f64(dvec3 p, int tid) {
+    if (tid < 0) return false;
+    uint base = uint(tid) * 4u;
+    dvec3 v0 = load_node(tet_v[base]);
+    dvec3 v1 = load_node(tet_v[base + 1u]);
+    dvec3 v2 = load_node(tet_v[base + 2u]);
+    dvec3 v3 = load_node(tet_v[base + 3u]);
+
+    double vol = orient3d_exact(v0, v1, v2, v3);
+    if (abs(vol) <= 1e-30) return false;
+    double sgn = (vol > 0.0) ? 1.0 : -1.0;
+    double eps = -1e-9 * abs(vol);
+
+    double w0 = sgn * orient3d_exact(p, v1, v2, v3);
+    if (w0 < eps) return false;
+    double w1 = sgn * orient3d_exact(v0, p, v2, v3);
+    if (w1 < eps) return false;
+    double w2 = sgn * orient3d_exact(v0, v1, p, v3);
+    if (w2 < eps) return false;
+    double w3 = sgn * orient3d_exact(v0, v1, v2, p);
+    return w3 >= eps;
+}
+
+void main() {
+    uint qid = gl_GlobalInvocationID.x;
+    if (qid >= pc.n_queries) return;
+
+    dvec3 p64 = dvec3(q_xyz[qid * 3u], q_xyz[qid * 3u + 1u], q_xyz[qid * 3u + 2u]);
+    vec3 origin = vec3(p64);
+
+    // 4 irrational-ratio ray directions to eliminate edge/vertex grazing misses
+    const vec3 dirs[4] = vec3[4](
+        normalize(vec3( 1.0,  0.37139067,  0.19611613)),
+        normalize(vec3(-0.41731,  1.0,    -0.28917)),
+        normalize(vec3( 0.23191, -0.51723, 1.0)),
+        normalize(vec3(-0.71319, -0.33187,-0.61741))
+    );
+
+    int best_tet = -1;
+    int attempts = 0;
+
+    for (int k = 0; k < 4; ++k) {
+        attempts = k + 1;
+        rayQueryEXT rq;
+        rayQueryInitializeEXT(
+            rq, topLevelAS, gl_RayFlagsOpaqueEXT, 0xFF,
+            origin, 0.0, dirs[k], pc.t_max
+        );
+        while (rayQueryProceedEXT(rq)) {}
+
+        if (rayQueryGetIntersectionTypeEXT(rq, true) == gl_RayQueryCommittedIntersectionTriangleEXT) {
+            int prim = rayQueryGetIntersectionPrimitiveIndexEXT(rq, true);
+            int ta = face_tets[prim * 2];
+            int tb = face_tets[prim * 2 + 1];
+
+            bool in_a = point_in_tet_f64(p64, ta);
+            bool in_b = point_in_tet_f64(p64, tb);
+            if (in_a && in_b) {
+                // Deterministic tie-breaking: lowest tet ID wins on shared face
+                best_tet = min(ta, tb);
+                break;
+            } else if (in_a) {
+                best_tet = ta;
+                break;
+            } else if (in_b) {
+                best_tet = tb;
+                break;
+            }
+        }
+    }
+
+    out_res[qid * 2u] = best_tet;
+    out_res[qid * 2u + 1u] = attempts;
+}

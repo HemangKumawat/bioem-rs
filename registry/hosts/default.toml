@@ -1,0 +1,18 @@
+# Portable fallback host profile (works on any Linux workstation or CI runner via env vars)
+[host]
+name = "default"
+default_threads = 8
+openmeeg_omp_threads = 8
+
+[paths]
+amgx_lib = "${AMGX_LIB_PATH:-libamgxsh.so}"
+rust_amgx_lib = "${DUNEURO_AMGX_RUST_LIB:-libduneuro_amgx.so}"
+rust_amgx_bin = "${DUNEURO_AMGX_BIN:-duneuro-amgx}"
+subspace_skf_bin = "${SUBSPACE_SKF_BIN:-subspace-skf}"
+bioem_rt_bin = "${BIOEM_RT_BIN:-bioem-rt}"
+duneuro_so = "${DUNEURO_PY_SO:-duneuropy.so}"
+python_env = "${BIOEM_PYTHON:-python3}"
+data_root = "${BIOEM_DATA_ROOT:-./data}"
+wwu_data_root = "${BIOEM_WWU_ROOT:-./data/wwu-3888381}"
+telemetry_root = "${BIOEM_TELEMETRY_ROOT:-./workbench/data/telemetry}"
+out_root = "${BIOEM_OUT_ROOT:-./out}"

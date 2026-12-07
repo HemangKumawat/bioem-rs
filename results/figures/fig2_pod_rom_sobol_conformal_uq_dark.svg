@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460" style="font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;">
+  <rect width="1080" height="460" fill="#0A1017" rx="8"/>
+  <text x="24.0" y="30.0" fill="#EAF0F6" font-size="15" font-weight="700" text-anchor="start">Fig. 2 — 22,000-Head 9-Tissue Saltelli Sobol &amp; 5.34M-Tet WWU-6c Split-Conformal UQ</text>
+  <text x="24.0" y="48.0" fill="#93A7BC" font-size="11.5" font-weight="500" text-anchor="start">Lean-proved POD-Galerkin ROM (0.41% held-out FEM L2 error, 1.12–1.28 ms/head = 134,000x speedup vs C++ DUNEuro)</text>
+  <rect x="24" y="68" width="560" height="365" rx="6" fill="#101822" stroke="#1E2D3E"/>
+  <text x="38.0" y="92.0" fill="#EAF0F6" font-size="12.5" font-weight="650" text-anchor="start">A. Malte-9c 9-Compartment Saltelli Sobol (N = 22,000 Heads in 28.2 s)</text>
+  <text x="109.0" y="143.0" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="end">compacta</text>
+  <rect x="119" y="132.0" width="274.8" height="8" rx="2" fill="#38BDF8" opacity="0.45"/>
+  <rect x="119" y="132.0" width="174.0" height="8" rx="2" fill="#2DD4BF"/>
+  <rect x="119" y="142.0" width="175.9" height="7" rx="2" fill="#F59E0B"/>
+  <text x="399.8" y="143.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.881 MAG=0.564</text>
+  <text x="109.0" y="173.1" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="end">scalp</text>
+  <rect x="119" y="162.1" width="86.5" height="8" rx="2" fill="#38BDF8" opacity="0.45"/>
+  <rect x="119" y="162.1" width="19.7" height="8" rx="2" fill="#2DD4BF"/>
+  <rect x="119" y="172.1" width="76.4" height="7" rx="2" fill="#F59E0B"/>
+  <text x="211.5" y="173.1" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.277 MAG=0.245</text>
+  <text x="109.0" y="203.2" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="end">gm</text>
+  <rect x="119" y="192.2" width="37.2" height="8" rx="2" fill="#38BDF8" opacity="0.45"/>
+  <rect x="119" y="192.2" width="9.6" height="8" rx="2" fill="#2DD4BF"/>
+  <rect x="119" y="202.2" width="60.6" height="7" rx="2" fill="#F59E0B"/>
+  <text x="185.6" y="203.2" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.119 MAG=0.194</text>
+  <text x="109.0" y="233.3" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="end">wm</text>
+  <rect x="119" y="222.3" width="31.6" height="8" rx="2" fill="#38BDF8" opacity="0.45"/>
+  <rect x="119" y="222.3" width="14.0" height="8" rx="2" fill="#2DD4BF"/>
+  <rect x="119" y="232.3" width="1.5" height="7" rx="2" fill="#F59E0B"/>
+  <text x="156.6" y="233.3" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.101 MAG=0.001</text>
+  <text x="109.0" y="263.4" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="end">csf</text>
+  <rect x="119" y="252.4" width="5.5" height="8" rx="2" fill="#38BDF8" opacity="0.45"/>
+  <rect x="119" y="252.4" width="1.5" height="8" rx="2" fill="#2DD4BF"/>
+  <rect x="119" y="262.4" width="4.7" height="7" rx="2" fill="#F59E0B"/>
+  <text x="130.5" y="263.4" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.018 MAG=0.015</text>
+  <text x="109.0" y="293.6" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="end">spongiosa</text>
+  <rect x="119" y="282.6" width="3.8" height="8" rx="2" fill="#38BDF8" opacity="0.45"/>
+  <rect x="119" y="282.6" width="1.5" height="8" rx="2" fill="#2DD4BF"/>
+  <rect x="119" y="292.6" width="1.5" height="7" rx="2" fill="#F59E0B"/>
+  <text x="128.8" y="293.6" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.012 MAG=0.004</text>
+  <text x="109.0" y="323.7" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="end">blood</text>
+  <rect x="119" y="312.7" width="1.5" height="8" rx="2" fill="#38BDF8" opacity="0.45"/>
+  <rect x="119" y="312.7" width="1.5" height="8" rx="2" fill="#2DD4BF"/>
+  <rect x="119" y="322.7" width="1.5" height="7" rx="2" fill="#F59E0B"/>
+  <text x="125.4" y="323.7" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.001 MAG=0.000</text>
+  <text x="109.0" y="353.8" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="end">eyes</text>
+  <rect x="119" y="342.8" width="1.5" height="8" rx="2" fill="#38BDF8" opacity="0.45"/>
+  <rect x="119" y="342.8" width="1.5" height="8" rx="2" fill="#2DD4BF"/>
+  <rect x="119" y="352.8" width="1.5" height="7" rx="2" fill="#F59E0B"/>
+  <text x="125.0" y="353.8" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.000 MAG=0.000</text>
+  <text x="109.0" y="383.9" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="end">muscle</text>
+  <rect x="119" y="372.9" width="1.5" height="8" rx="2" fill="#38BDF8" opacity="0.45"/>
+  <rect x="119" y="372.9" width="1.5" height="8" rx="2" fill="#2DD4BF"/>
+  <rect x="119" y="382.9" width="1.5" height="7" rx="2" fill="#F59E0B"/>
+  <text x="125.0" y="383.9" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.000 MAG=0.000</text>
+  <rect x="119" y="105" width="10" height="8" rx="2" fill="#2DD4BF"/>
+  <text x="133.0" y="113.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">S1(RDM)</text>
+  <rect x="201" y="105" width="10" height="8" rx="2" fill="#38BDF8" opacity="0.5"/>
+  <text x="215.0" y="113.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">ST(RDM) interaction</text>
+  <rect x="349" y="105" width="10" height="8" rx="2" fill="#F59E0B"/>
+  <text x="363.0" y="113.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">ST(MAG) magnitude</text>
+  <rect x="602" y="68" width="454" height="365" rx="6" fill="#101822" stroke="#1E2D3E"/>
+  <text x="616.0" y="92.0" fill="#EAF0F6" font-size="12.5" font-weight="650" text-anchor="start">B. 5.34M-Tet WWU-6c Split-Conformal 95% Coverage</text>
+  <line x1="652" y1="377.0" x2="1036" y2="377.0" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="646.0" y="381.0" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">0%</text>
+  <line x1="652" y1="313.8" x2="1036" y2="313.8" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="646.0" y="317.8" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">25%</text>
+  <line x1="652" y1="250.5" x2="1036" y2="250.5" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="646.0" y="254.5" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">50%</text>
+  <line x1="652" y1="187.2" x2="1036" y2="187.2" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="646.0" y="191.2" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">75%</text>
+  <line x1="652" y1="124.0" x2="1036" y2="124.0" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="646.0" y="128.0" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">100%</text>
+  <line x1="652" y1="136.7" x2="1036" y2="136.7" stroke="#4ADE80" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="1032.0" y="131.7" fill="#4ADE80" font-size="9.5" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">95% target (Lean 4 guarantee)</text>
+  <rect x="688.0" y="300.8" width="36" height="76.2" rx="3" fill="#FB7185"/>
+  <text x="706.0" y="295.8" fill="#FB7185" font-size="10" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">30.1%</text>
+  <rect x="730.0" y="173.3" width="36" height="203.7" rx="3" fill="#F59E0B"/>
+  <text x="748.0" y="168.3" fill="#F59E0B" font-size="10" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">80.5%</text>
+  <rect x="772.0" y="134.1" width="36" height="242.9" rx="3" fill="#2DD4BF"/>
+  <text x="790.0" y="129.1" fill="#2DD4BF" font-size="10" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">96.0%</text>
+  <text x="748.0" y="397.0" fill="#EAF0F6" font-size="11.5" font-weight="600" text-anchor="middle">3D Spatial Loc</text>
+  <rect x="880.0" y="373.7" width="36" height="3.3" rx="3" fill="#FB7185"/>
+  <text x="898.0" y="368.7" fill="#FB7185" font-size="10" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">1.3%</text>
+  <rect x="922.0" y="145.0" width="36" height="232.0" rx="3" fill="#F59E0B"/>
+  <text x="940.0" y="140.0" fill="#F59E0B" font-size="10" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">91.7%</text>
+  <rect x="964.0" y="132.9" width="36" height="244.1" rx="3" fill="#2DD4BF"/>
+  <text x="982.0" y="127.9" fill="#2DD4BF" font-size="10" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">96.5%</text>
+  <text x="940.0" y="397.0" fill="#EAF0F6" font-size="11.5" font-weight="600" text-anchor="middle">3D Dipole Moment</text>
+  <rect x="652" y="413" width="10" height="10" rx="2" fill="#FB7185"/>
+  <text x="666.0" y="422.0" fill="#93A7BC" font-size="10.5" font-weight="500" text-anchor="start">Plug-in</text>
+  <rect x="778" y="413" width="10" height="10" rx="2" fill="#F59E0B"/>
+  <text x="792.0" y="422.0" fill="#93A7BC" font-size="10.5" font-weight="500" text-anchor="start">Linear Delta</text>
+  <rect x="904" y="413" width="10" height="10" rx="2" fill="#2DD4BF"/>
+  <text x="918.0" y="422.0" fill="#93A7BC" font-size="10.5" font-weight="500" text-anchor="start">Split-Conformal</text>
+</svg>

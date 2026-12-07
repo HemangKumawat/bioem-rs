@@ -1,0 +1,16 @@
+[study]
+id = "wave3c_physical_hardware_phantoms"
+title = "Real Physical Wet-Lab Hardware Phantom Validation (245-Ch 4D/BTi SQUID MEG + 126-Ch Kernel Flux OPM-MEG)"
+head = "schrader_4sphere"
+runner = "run_wave3c_physical_hardware_phantoms"
+solvers = ["pcg_classical"]
+model = "lsub2"
+
+[gates]
+fem_vs_sarvas_median_rdm_max = 2e-2
+bti_4dipole_median_err_mm_max = 3.0
+lean_theorems = [
+  "EegOpenProblems.MegBiotSavart.meg_transfer_reciprocity",
+  "EegOpenProblems.SubspaceKalman.matern32_stationary_lyapunov_pos",
+  "EegOpenProblems.ConformalLocalization.conformal_coverage_ge",
+]

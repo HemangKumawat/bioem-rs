@@ -1,0 +1,17 @@
+[study]
+id = "cert_sphere4"
+title = "Schrader 2021 4-Sphere Analytical + CPU/GPU Parity + Reciprocity Proof"
+head = "schrader_4sphere"
+runner = "duneuro_sphere4_analytical"
+solvers = ["pcg_classical", "pcg_aggregation", "pcg_classical_cheb"]
+source_models = ["lsub_n2", "lsub_n3", "lsub_n4", "subtraction", "venant", "partial_integration"]
+
+[gates]
+max_true_rel_residual = 1e-11
+max_cpu_parity_rel_err = 1e-9
+max_reciprocity_rel_err = 1e-9
+
+[telemetry]
+interval_s = 0.25
+baseline_s = 5.0
+cooldown_s = 5.0

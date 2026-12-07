@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hemang Kumawat <82896249+HemangKumawat@users.noreply.github.com>
+Date: Fri, 5 Dec 2026 00:15:10 +0100
+Subject: [PATCH] Expose exportStiffnessCSR, exportEEGRHS, and exportMEGRHS in pybind11
+
+SPDX-License-Identifier: LicenseRef-GPL-2.0-only-with-duneuro-py-exception OR LGPL-3.0-or-later OR GPL-3.0-or-later
+
+Python bindings pairing with duneuro 0003-gpu-csr-rhs-export-hook.patch.
+---
+diff --git a/src/duneuro-py.cc b/src/duneuro-py.cc
+--- a/src/duneuro-py.cc
++++ b/src/duneuro-py.cc
+@@ -515,6 +515,32 @@
+     return {result.release(), duneuro::toPyDict(storage->tree)};
+   }
+ 
++  py::tuple exportStiffnessCSR(bool fix_first_dof = true)
++  {
++    auto [rp, ci, vals] = driver_->exportStiffnessCSR(fix_first_dof);
++    py::array_t<int> arr_rp(rp.size());
++    std::memcpy(arr_rp.mutable_data(), rp.data(), rp.size() * sizeof(int));
++    py::array_t<int> arr_ci(ci.size());
++    std::memcpy(arr_ci.mutable_data(), ci.data(), ci.size() * sizeof(int));
++    py::array_t<double> arr_vals(vals.size());
++    std::memcpy(arr_vals.mutable_data(), vals.data(), vals.size() * sizeof(double));
++    return py::make_tuple(arr_rp, arr_ci, arr_vals);
++  }
++
++  duneuro::DenseMatrix<double>* exportEEGRHS()
++  {
++    return driver_->exportEEGRHS().release();
++  }
++
++  std::pair<duneuro::DenseMatrix<double>*, py::dict> exportMEGRHS(py::dict config)
++  {
++    int verbose = config.contains("solver") && config["solver"].contains("verbose") ? py::int_(config["solver"]["verbose"]).cast<int>() : 0;
++    auto storage = std::make_shared<ParameterTreeStorage>(verbose);
++    std::unique_ptr<duneuro::DenseMatrix<double>> result = driver_->exportMEGRHS(
++        duneuro::toParameterTree(config), duneuro::DataTree(storage));
++    return {result.release(), duneuro::toPyDict(storage->tree)};
++  }
++
+   std::pair<std::vector<std::vector<double>>, py::dict>
+   applyEEGTransfer(py::buffer buffer, const std::vector<typename Interface::DipoleType>& dipoles,
+                    py::dict config)
+@@ -791,6 +817,13 @@
+            "compute the eeg transfer matrix using the set electrodes", py::arg("config"))
+       .def("computeMEGTransferMatrix", &Interface::computeMEGTransferMatrix,
+            "compute the meg transfer matrix using the set coils and projections", py::arg("config"))
++      .def("exportStiffnessCSR", &Interface::exportStiffnessCSR,
++           "assemble and export the CG degree-1 stiffness matrix in CSR (row_ptr, col_idx, values)",
++           py::arg("fix_first_dof") = true)
++      .def("exportEEGRHS", &Interface::exportEEGRHS,
++           "assemble and export the non-reference EEG transfer RHS rows")
++      .def("exportMEGRHS", &Interface::exportMEGRHS,
++           "assemble and export the MEG transfer RHS rows", py::arg("config"))
+       .def("applyEEGTransfer", &Interface::applyEEGTransfer, "apply the eeg transfer matrix",
+            py::arg("matrix"), py::arg("dipoles"), py::arg("config"))
+       .def("applyMEGTransfer", &Interface::applyMEGTransfer, "apply the meg transfer matrix",

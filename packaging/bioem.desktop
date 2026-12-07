@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BioEM-RS Explorer
+Comment=Local EEG/MEG/OPM forward, inverse, and Lean 4 verification dashboard
+Exec=@EXEC@ open --bind 127.0.0.1:10480
+Icon=bioem
+Terminal=true
+Categories=Science;Education;Physics;
+Keywords=EEG;MEG;OPM;FEM;Kalman;Lean;Bioelectromagnetism;

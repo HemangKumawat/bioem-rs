@@ -1,0 +1,20 @@
+[study]
+id = "campaign_g1_joint_sep_sef_344ch_emeg_rts"
+title = "Real Human 344-Ch Simultaneous SEP+SEF (73 EEG + 271 CTF MEG) 5.34M-Tet WWU-6c LSUB2 Subspace RTS Smoother"
+head = "wwu_6c"
+runner = "run_joint_sep_sef_emeg_rts"
+solvers = ["pcg_classical"]
+model = "lsub2"
+n_eeg = 73
+n_meg_ctf_grad = 271
+n_cortical_locs = 10000
+
+[gates]
+meg_n20m_dipole_scan_gof_min_pct = 80.0
+rts_vs_dense_max_x_diff = 1e-12
+lean_theorems = [
+  "EegOpenProblems.SubspaceKalman.subspace_rts_gain_eq",
+  "EegOpenProblems.SubspaceKalman.subspace_rts_mean_in_subspace",
+  "EegOpenProblems.SubspaceKalman.subspace_rts_cov_in_subspace",
+  "EegOpenProblems.SubspaceKalman.subspace_block_sloreta_zero_bias",
+]

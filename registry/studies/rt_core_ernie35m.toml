@@ -1,0 +1,11 @@
+[study]
+id = "rt_core_ernie35m"
+title = "RTX 5070 Ti Hardware RT-Core Multi-Tissue Interface Probe (SimNIBS Ernie 34.66M Tets)"
+head = "ernie_refined"
+runner = "bioem_rt_interface"
+solvers = ["pcg_classical"]
+n_queries = 1000000
+
+[gates]
+max_cpu_mt_err_mm = 1e-3
+false_positives = 0

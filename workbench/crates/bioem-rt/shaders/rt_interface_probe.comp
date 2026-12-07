@@ -1,0 +1,55 @@
+#version 460
+#extension GL_EXT_ray_query : require
+
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0) uniform accelerationStructureEXT topLevelAS;
+// Interface face label pairs: 2 ints per triangle (label_lo, label_hi; -1 = air)
+layout(set = 0, binding = 1) readonly buffer FaceLabels { int face_lbl[]; };
+// Query rays: 6 floats per query (ox, oy, oz, dx, dy, dz)
+layout(set = 0, binding = 2) readonly buffer RayQueries { float rays[]; };
+// Output per ray: 4 floats = (hit_t_0, hit_t_1, hit_t_2, hit_count)
+// marching through up to 3 successive tissue interfaces (e.g. GM->CSF, CSF->Skull, Skull->Scalp)
+layout(set = 0, binding = 3) writeonly buffer ProbeOut { float out_hits[]; };
+
+layout(push_constant) uniform PushConstants {
+    uint n_queries;
+    float t_max;
+} pc;
+
+void main() {
+    uint qid = gl_GlobalInvocationID.x;
+    if (qid >= pc.n_queries) return;
+
+    uint b = qid * 6u;
+    vec3 origin = vec3(rays[b], rays[b + 1u], rays[b + 2u]);
+    vec3 dir = normalize(vec3(rays[b + 3u], rays[b + 4u], rays[b + 5u]));
+
+    float hits[3] = float[3](-1.0, -1.0, -1.0);
+    int n_hits = 0;
+    float t_cur = 1e-4;
+
+    for (int step = 0; step < 3; ++step) {
+        rayQueryEXT rq;
+        rayQueryInitializeEXT(
+            rq, topLevelAS, gl_RayFlagsOpaqueEXT, 0xFF,
+            origin, t_cur, dir, pc.t_max
+        );
+        while (rayQueryProceedEXT(rq)) {}
+
+        if (rayQueryGetIntersectionTypeEXT(rq, true) == gl_RayQueryCommittedIntersectionTriangleEXT) {
+            float t_hit = rayQueryGetIntersectionTEXT(rq, true);
+            hits[step] = t_hit;
+            n_hits += 1;
+            t_cur = t_hit + 1e-3;
+        } else {
+            break;
+        }
+    }
+
+    uint ob = qid * 4u;
+    out_hits[ob]      = hits[0];
+    out_hits[ob + 1u] = hits[1];
+    out_hits[ob + 2u] = hits[2];
+    out_hits[ob + 3u] = float(n_hits);
+}

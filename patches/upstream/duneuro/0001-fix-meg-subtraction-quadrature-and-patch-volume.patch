@@ -1,0 +1,149 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hemang Kumawat <82896249+HemangKumawat@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 06:40:00 +0100
+Subject: [PATCH] Fix two MEG postprocessing defects in subtraction source models
+
+1. duneuro/eeg/fitted_subtraction_source_model.hh:
+   FittedSubtractionSourceModel::postProcessMEG integrated sigma_infty * u_infty
+   on the patch boundary and sigma * grad(u_infty) outside the patch, omitting
+   the heterogeneous patch term int_P (sigma - sigma_infty) grad(u_infty) x
+   (x - y)/|x - y|^3 dy whenever restrict=false permits the MEG patch to cross
+   a conductivity interface (including in test_meg_cg_subtraction.cc).
+   Adding fluxFromPatchVolume with adaptive (d/a)^2 quadrature restores the
+   exact identity and near-singularity accuracy for restrict=false while
+   remaining a zero-cost skip when restrict=true (sigma == sigma_infty).
+
+2. duneuro/eeg/local_subtraction_source_model.hh:
+   intorderPatchFlux computed max_edge_length_squared / distanceFromElementSquared
+   ((a/d)^2) instead of distanceFromElementSquared / max_edge_length_squared
+   ((d/a)^2), inverting the adaptive quadrature table so touching/near-singular
+   elements (d -> 0) received order 8 instead of order 20 and far elements
+   received order 20 instead of order 8.
+
+---
+diff --git a/duneuro/eeg/fitted_subtraction_source_model.hh b/duneuro/eeg/fitted_subtraction_source_model.hh
+--- a/duneuro/eeg/fitted_subtraction_source_model.hh
++++ b/duneuro/eeg/fitted_subtraction_source_model.hh
+@@ -19,6 +19,7 @@
+ #include <duneuro/eeg/subtraction_dg_default_parameter.hh>
+ #include <duneuro/eeg/subtraction_dg_operator.hh>
+ #include <duneuro/common/element_patch_assembler.hh>
++#include <duneuro/common/distance_utilities.hh>
+ #include <dune/grid/common/scsgmapper.hh>
+ 
+ namespace duneuro
+@@ -148,6 +149,7 @@
+     {
+       if constexpr(continuityType == ContinuityType::continuous) {
+         fluxFromPatchBoundary(coils, projections, fluxes);
++        fluxFromPatchVolume(coils, projections, fluxes);
+         fluxFromNonPatchVolume(coils, projections, fluxes);
+       }
+       else {
+@@ -221,6 +223,94 @@
+         } // end loop over quadrature points
+       } // end loop over intersections
+     } // end fluxFromPatchBoundary
++
++    size_t intorderPatchFlux(const ElementType& element, const CoordinateType& dipole_position) const
++    {
++      if constexpr (dim == 3) {
++        if (element.type().isTetrahedron()) {
++          CoordinateField max_edge_length_squared = -1.0;
++          const auto& element_geometry = element.geometry();
++          for(size_t i = 0; i < element_geometry.corners(); ++i) {
++            for(size_t j = i + 1; j < element_geometry.corners(); ++j) {
++              CoordinateField edge_length_squared = (element_geometry.corner(i) - element_geometry.corner(j)).two_norm2();
++              if(edge_length_squared > max_edge_length_squared) max_edge_length_squared = edge_length_squared;
++            }
++          }
++
++          CoordinateField distanceFromElementSquared = squaredDistanceOfPointFromTetrahedron(element, dipole_position, problem_.get_gridview());
++          CoordinateField ratio_squared = distanceFromElementSquared / max_edge_length_squared;
++
++          if(ratio_squared >= 0.5 * 0.5) {
++            return 8;
++          }
++          else if (ratio_squared >= 0.4 * 0.4) {
++            return 9;
++          }
++          else if (ratio_squared >= 0.33 * 0.33) {
++            return 11;
++          }
++          else if (ratio_squared >= 0.25 * 0.25) {
++            return 13;
++          }
++          else {
++            return 20;
++          }
++        }
++        else if (element.type().isHexahedron()) {
++          return 8;
++        }
++      }
++      return intordermeg_;
++    }
++
++    void fluxFromPatchVolume(const std::vector<CoordinateType>& coils,
++                             const std::vector<std::vector<CoordinateType>>& projections,
++                             std::vector<typename V::field_type>& fluxes) const
++    {
++      Tensor sigma_infinity = problem_.get_sigma_infty();
++
++      for(const auto& element : patchAssemblerPtr_->patchElements()) {
++        const auto& elem_geo = element.geometry();
++        auto local_coords_dummy = referenceElement(elem_geo).position(0, 0);
++        Tensor sigma = problem_.A(element, local_coords_dummy);
++        if(sigma == sigma_infinity) {
++          continue;
++        }
++        Tensor sigma_corr = sigma;
++        sigma_corr -= sigma_infinity;
++
++        size_t intorder = std::max<size_t>(intordermeg_, intorderPatchFlux(element, this->dipole().position()));
++        Dune::GeometryType geo_type = elem_geo.type();
++        const Dune::QuadratureRule<CoordinateField, dim>& quad_rule =
++            Dune::QuadratureRules<CoordinateField, dim>::rule(geo_type, intorder);
++
++        for(const auto& quad_point : quad_rule) {
++          auto local_position = quad_point.position();
++          auto global_position = elem_geo.global(local_position);
++          auto integration_factor = elem_geo.integrationElement(local_position) * quad_point.weight();
++
++          CoordinateType u_infinity_gradient = problem_.get_grad_u_infty(global_position);
++          CoordinateType lhs;
++          sigma_corr.mv(u_infinity_gradient, lhs);
++          lhs *= integration_factor;
++
++          size_t counter = 0;
++          for(size_t i = 0; i < coils.size(); ++i) {
++            CoordinateType rhs = coils[i] - global_position;
++            auto diff_norm = rhs.two_norm();
++            auto norm_cubed = diff_norm * diff_norm * diff_norm;
++            rhs /= norm_cubed;
++
++            CoordinateType crossProduct;
++            Dune::PDELab::CrossProduct<dim, dim>(crossProduct, lhs, rhs);
++            for(size_t j = 0; j < projections[i].size(); ++j) {
++              fluxes[counter] += crossProduct * projections[i][j];
++              ++counter;
++            }
++          }
++        }
++      }
++    } // end fluxFromPatchVolume
+ 
+     void fluxFromNonPatchVolume(const std::vector<CoordinateType>& coils,
+                                const std::vector<std::vector<CoordinateType>>& projections,
+diff --git a/duneuro/eeg/local_subtraction_source_model.hh b/duneuro/eeg/local_subtraction_source_model.hh
+--- a/duneuro/eeg/local_subtraction_source_model.hh
++++ b/duneuro/eeg/local_subtraction_source_model.hh
+@@ -281,7 +281,7 @@
+         }
+         
+         CoordinateField distanceFromElementSquared = squaredDistanceOfPointFromTetrahedron(element, dipole_position, volumeConductor_->gridView());
+-        CoordinateField ratio_squared = max_edge_length_squared / distanceFromElementSquared;
++        CoordinateField ratio_squared = distanceFromElementSquared / max_edge_length_squared;
+ 
+         if(ratio_squared >= 0.5 * 0.5) {
+           return 8;

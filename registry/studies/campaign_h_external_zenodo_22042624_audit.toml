@@ -1,0 +1,9 @@
+[study]
+id = "campaign_h_external_zenodo_22042624_audit"
+title = "Independent External Published Zenodo 22042624 Hybrid-vs-FEM BAE & 18,426-DOF Subspace RTS Audit"
+head = "wwu_6c"
+runner = "run_campaign_h_external_hybrid_vs_fem"
+solvers = ["pcg_classical"]
+
+[gates]
+stl_corroboration_required = true

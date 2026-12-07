@@ -1,0 +1,1043 @@
+{
+  "generated_utc": "2026-12-07T15:12:33Z",
+  "lean_theorems_verified": 107,
+  "lean_modules_count": 21,
+  "registry_studies_count": 27,
+  "lean_sorry_count": 0,
+  "total_hashed_files": 202,
+  "category_counts": {
+    "binaries": 7,
+    "lean_proofs": 27,
+    "rust_sources": 25,
+    "registry": 36,
+    "reports": 27,
+    "figures": 20,
+    "telemetry": 60
+  },
+  "artifacts": {
+    "binaries": [
+      {
+        "path": "workbench/dist/bioem-rt",
+        "bytes": 500608,
+        "sha256": "2154d7ed3bbf10694c0dc7862133c9327b3a5cf0503407a8e55e84ae9479c52a"
+      },
+      {
+        "path": "workbench/dist/duneuro-amgx",
+        "bytes": 1018896,
+        "sha256": "e85f4e9ce2a4a628540de390880b26f1a764977954267b9d989b26207cded7ae"
+      },
+      {
+        "path": "workbench/dist/libduneuro_amgx.so",
+        "bytes": 465944,
+        "sha256": "8895a78ed4faa7244a96456a4ca9baaa6aaea4fff69fbdfa220fd4b459bd5136"
+      },
+      {
+        "path": "workbench/dist/opm_design_bounds",
+        "bytes": 544896,
+        "sha256": "9d20bdab824cf8f4193191b075465f5801dde5f87ef34e8670f7dcdcfa947d06"
+      },
+      {
+        "path": "workbench/dist/subspace-skf",
+        "bytes": 917096,
+        "sha256": "983c46acd9eb411ec4815bcc6f09cd30a4d91d75aabcf45407a899f0e7575c73"
+      },
+      {
+        "path": "workbench/dist/bioem-view",
+        "bytes": 1623544,
+        "sha256": "89c8197f5fc2637dbfa0dd5aa658cd045f1c93c52b28b1cae7521ef36e140db8"
+      },
+      {
+        "path": "workbench/dist/bioem-ui",
+        "bytes": 31595016,
+        "sha256": "5801ac6b0f6d8f947689760a42961265fb35439e21f8c64682cfc5fc81176d7e"
+      }
+    ],
+    "lean_proofs": [
+      {
+        "path": "docs/open-problems/lean/AxiomCheck.lean",
+        "bytes": 6247,
+        "sha256": "05d37b65f865b3356125f8d9e2e870f49439e9bb4e9f14f560f74465c1713a11"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/AdjointSensitivity.lean",
+        "bytes": 3848,
+        "sha256": "705ae815ab02f7f9cbf4037565a0b25c8d77b38c9f533a9fcc4cfbca4be86b33"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/AmgGershgorin.lean",
+        "bytes": 4622,
+        "sha256": "2ca45593f6e0b55d114ececb3bf0697740a3c2e1046d2f1eff2e5721d7d85906"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/AnisotropicTensorFem.lean",
+        "bytes": 12242,
+        "sha256": "605e6c96b1c891accf0eccbe99de1ef8186c146f71a65941fd638bb80c628404"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/ConformalLocalization.lean",
+        "bytes": 4511,
+        "sha256": "b6a7869b11dff6933392092254132c71be89745d3e0fd0b321a4018adb69a15b"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/DeltaEllipsoid.lean",
+        "bytes": 13313,
+        "sha256": "9a614f8410ff3f22d2667c010d3d6ebcc32267472d50146d405030692479b637"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/DipoleScan.lean",
+        "bytes": 4364,
+        "sha256": "8dfafb01d032b25ff51f01a03af7746d4cd35fbb0e5919b7e11c30d0430fa254"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/EmpiricalCriteria.lean",
+        "bytes": 1960,
+        "sha256": "75ef7e69de8f0d5b8733692229b4f997cad9b90815ea8091ce3054beeea71832"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/FactoredSubspacePrior.lean",
+        "bytes": 11002,
+        "sha256": "0f4be67a0d8d9a31f9bab73622dad6402abe705bbd005b6137b9f880d59dd5d2"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/ForwardDerivatives.lean",
+        "bytes": 1378,
+        "sha256": "507bd0e1cb84238cc9e72c8130f0d4f93e59c43afb72e7a695f5231ff77cbab5"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/GaussianCrlb.lean",
+        "bytes": 7794,
+        "sha256": "86f531b258890678d413c15d4540b945aec10f97cf2d298becdc23fe6fd56e42"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/InverseIdentifiability.lean",
+        "bytes": 3143,
+        "sha256": "60dc6c92f3633683bc19538f0acd845f97a230ee8a0992e9dfe9eb9f2a73cb45"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/MegBiotSavart.lean",
+        "bytes": 5440,
+        "sha256": "9432c3f799aca7df45b000665f789e650c20746bed184b8184828bcd36ae1e97"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/MixedRank.lean",
+        "bytes": 52221,
+        "sha256": "6be7cf4143c965614d938d5b0cb9d83e8700ecd0b1929ea551bd95f948600f33"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/NuisanceInformation.lean",
+        "bytes": 15265,
+        "sha256": "1dd23e31189f8c54c8fac4436e702af3e81b4adaede3a3136df75e87117a0975"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/OptimalDesign.lean",
+        "bytes": 44487,
+        "sha256": "f37f63b8dc09f74bd6a6b3c26be26e4c4ebca6e5dfce7c4488fc7a275620625f"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/PodGalerkinRom.lean",
+        "bytes": 7722,
+        "sha256": "af163c0d73bdbe6df9b695fbd3e8a052a38db60295a7dae09af7f6e8d1dea13c"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/Regularisation.lean",
+        "bytes": 1663,
+        "sha256": "a597b8efd34e69b374de034115cd481a647a1a3494746981860f26b6203de726"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/RobustStimulation.lean",
+        "bytes": 3669,
+        "sha256": "2ba31dcb8c2df676e4373b8a98186a60145ef81d537bc6d2ab5044597b9195e3"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/SubspaceKalman.lean",
+        "bytes": 27867,
+        "sha256": "98e8757b37de4885ebccf14fb45081999829b2c51163c0373cc1f8c367221169"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/TwoGridAmg.lean",
+        "bytes": 8800,
+        "sha256": "1c93d4168cd601cdfefa002d4a8a41354cb0a188f4a229165fab44d191f81432"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems/WeakFormWellPosed.lean",
+        "bytes": 1631,
+        "sha256": "14f12e8d2c2d20c476a20b787594467fa4d897b5b599e510b9dbc2ddc92be1bb"
+      },
+      {
+        "path": "docs/open-problems/lean/EegOpenProblems.lean",
+        "bytes": 940,
+        "sha256": "df914f1378e8e72568c782ef5c77d3f107e7530b6d2e4b4e397bb40fc327c623"
+      },
+      {
+        "path": "docs/open-problems/lean/README.md",
+        "bytes": 28140,
+        "sha256": "591648c3c8d47af760b9294f337ed9840a8551e1b8ff175168dfafe0486cf289"
+      },
+      {
+        "path": "docs/open-problems/lean/formalization.yaml",
+        "bytes": 15068,
+        "sha256": "9eeb4275be1389928e183846a42fd152c873c9937e93c1bf22e9ad905abdaf99"
+      },
+      {
+        "path": "docs/open-problems/lean/lakefile.toml",
+        "bytes": 644,
+        "sha256": "49f40a5dd92bd5f7d95fd0a3961a0e1f6508a7e73710321db6c6217e57478920"
+      },
+      {
+        "path": "docs/open-problems/lean/lean-toolchain",
+        "bytes": 29,
+        "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+      }
+    ],
+    "rust_sources": [
+      {
+        "path": "workbench/crates/bioem-rt/src/lib.rs",
+        "bytes": 15898,
+        "sha256": "4446fb1d1ba21cc16a2b95a1a5e965351b745f8b3014990286054fe2d6d2ea5f"
+      },
+      {
+        "path": "workbench/crates/bioem-rt/src/main.rs",
+        "bytes": 21507,
+        "sha256": "209041dad059f4653043af08f63c7de581e2450b14cab50c665f66b64bdf1686"
+      },
+      {
+        "path": "workbench/crates/duneuro-amgx/src/amgx_ffi.rs",
+        "bytes": 43145,
+        "sha256": "f836e1be1adb673f777de46c97df201b239a6b4a9854260778135d1bb00aaf64"
+      },
+      {
+        "path": "workbench/crates/duneuro-amgx/src/csr.rs",
+        "bytes": 11191,
+        "sha256": "39eba55ff38bb86b8d41fb529cf833f030970d5faf1b06ff2c59c16186f5b3ae"
+      },
+      {
+        "path": "workbench/crates/duneuro-amgx/src/lib.rs",
+        "bytes": 16114,
+        "sha256": "4b2604cc264778418e91193bb7f92815b354824158ed7137c07ff1df49cdab35"
+      },
+      {
+        "path": "workbench/crates/duneuro-amgx/src/main.rs",
+        "bytes": 105169,
+        "sha256": "b78f0bc38312b2798b028266c91f656323b0a18452490c9e9a4559634b4dc406"
+      },
+      {
+        "path": "workbench/crates/duneuro-amgx/src/meg.rs",
+        "bytes": 43925,
+        "sha256": "fad30a5d9b23beebc758c681812200ca3082da6701c8f9f7edabf82a81b84d08"
+      },
+      {
+        "path": "workbench/crates/duneuro-amgx/src/p1_fem.rs",
+        "bytes": 42665,
+        "sha256": "ec075b75e92243a1e2b16e82f48021e478d174e17e2728dcb2e94f65bc7ee937"
+      },
+      {
+        "path": "workbench/crates/duneuro-amgx/src/pod_rom.rs",
+        "bytes": 8537,
+        "sha256": "52b13ce65a942a9786d9e8d55739ab532b34073d2696711c6dac97f73a1ff067"
+      },
+      {
+        "path": "workbench/crates/duneuro-amgx/src/resourced.rs",
+        "bytes": 3165,
+        "sha256": "54214539d0d1f76c60b3f4ce4ee4c5c435e58a81d73cbcb1527e4f02f8fa4659"
+      },
+      {
+        "path": "workbench/crates/duneuro-amgx/src/source_models.rs",
+        "bytes": 38713,
+        "sha256": "1bd22c779fe7f2ec2d9006156c89974f63d36c8cd328842631a9500e332e0be6"
+      },
+      {
+        "path": "workbench/crates/subspace-skf/src/lib.rs",
+        "bytes": 112147,
+        "sha256": "98211436fbb22942aae3c076fd1bbc58fe013041fc4a0312eb85ac2e7afe076b"
+      },
+      {
+        "path": "workbench/crates/subspace-skf/src/main.rs",
+        "bytes": 38662,
+        "sha256": "005dc7e5cda129913c3e63af7a9427cbeb6f66c86539e60c4d0b6be97455663c"
+      },
+      {
+        "path": "workbench/crates/bioem-cal/src/bin/opm_design_bounds.rs",
+        "bytes": 8121,
+        "sha256": "c98a44fb88a57a1b282160c64aeedcea951a750f838f838a0ba61e746844878f"
+      },
+      {
+        "path": "workbench/crates/bioem-cal/src/design.rs",
+        "bytes": 26259,
+        "sha256": "f9dfa33a8a85169f0fbbe588c3c7d4aeb27344e114b606aaea4a9eaaa560e04c"
+      },
+      {
+        "path": "workbench/crates/bioem-cal/src/ellipsoid.rs",
+        "bytes": 7102,
+        "sha256": "4f6ebb6047ae85becbea89d6a9fadaca94c6b39416f0f7d0642e1e63048ddfaa"
+      },
+      {
+        "path": "workbench/crates/bioem-cal/src/field_lab.rs",
+        "bytes": 15756,
+        "sha256": "935484dcfdbdd22424d038724fb88ef3416799c9508388f9e01f4f7d9a689fed"
+      },
+      {
+        "path": "workbench/crates/bioem-cal/src/fisher.rs",
+        "bytes": 22057,
+        "sha256": "6471a3024869268dc0e3e6b6a4024f836e488a76b515d3844a65901956b2d388"
+      },
+      {
+        "path": "workbench/crates/bioem-cal/src/lib.rs",
+        "bytes": 1540,
+        "sha256": "fb4e12a547397136b4a8640fe6dc3b978af18d952cf77c9b3500b2aa597d8aac"
+      },
+      {
+        "path": "workbench/crates/bioem-cal/src/mixed_rank.rs",
+        "bytes": 7538,
+        "sha256": "02050593e9a6627605476e3483d7bd533519489689554b66f686f9733b7c07a6"
+      },
+      {
+        "path": "workbench/crates/bioem-cal/src/model.rs",
+        "bytes": 27852,
+        "sha256": "600c59d1a8f68504e057a25463890d69104aa781b5f25aa70d6e84ba10849e14"
+      },
+      {
+        "path": "workbench/crates/bioem-cal/src/scenario.rs",
+        "bytes": 41692,
+        "sha256": "a7cee27aeb13fc772eb3ac0ec99952755b38649e20626b76da3db6e945ef5aba"
+      },
+      {
+        "path": "workbench/crates/bioem-view/src/api.rs",
+        "bytes": 26451,
+        "sha256": "71aa9f8d72febdc747be42f2b36afd4405937b1821856ca2e90198ac3d2b69f9"
+      },
+      {
+        "path": "workbench/crates/bioem-view/src/main.rs",
+        "bytes": 24015,
+        "sha256": "bca6b00565084ab62e98e2a58da3c1850b6cad875600f9d6a36cd0e68ff8b52e"
+      },
+      {
+        "path": "workbench/crates/bioem-view/web/breakthroughs.html",
+        "bytes": 43525,
+        "sha256": "3e10c8720a03210b8decad583dc550cbd22c79c0a7e6fc2e969fc209a3146307"
+      }
+    ],
+    "registry": [
+      {
+        "path": "registry/heads/ernie_refined.toml",
+        "bytes": 632,
+        "sha256": "51dd022df1ab4d28e2c4b9bbe3cf406bf018b34e38b62ce594d86a7c14787236"
+      },
+      {
+        "path": "registry/heads/malte_9c.toml",
+        "bytes": 1177,
+        "sha256": "77f093716356a7671f5e32b2a5e0cc62ff1d87f2d20918df9f8bef8fb8723620"
+      },
+      {
+        "path": "registry/heads/schrader_4sphere.toml",
+        "bytes": 869,
+        "sha256": "cab380f3383441860f3529dccb1a5041ec942eaf4de5160f5f3de9e8ed79350f"
+      },
+      {
+        "path": "registry/heads/wwu_6c.toml",
+        "bytes": 906,
+        "sha256": "0e90aa6448b217513a6855e674a0f02dbcc8760dda6522bb0c6beb372398a1bf"
+      },
+      {
+        "path": "registry/hosts/default.toml",
+        "bytes": 719,
+        "sha256": "6ab9ac811775a31bda7cb8e529f29b6514fac2b4a87b0299ad1971713507d5db"
+      },
+      {
+        "path": "registry/hosts/rogbeast.toml",
+        "bytes": 938,
+        "sha256": "c3cdaf741a428e15926ebdf71f6b00254bdbd814e88902828cb3c70170ad2dc9"
+      },
+      {
+        "path": "registry/solvers/pcg_aggregation.json",
+        "bytes": 845,
+        "sha256": "1f2ed0fb640b29182bdbe77c50d4809af5f9c035cd7c686a3dc4887918d503d7"
+      },
+      {
+        "path": "registry/solvers/pcg_classical.json",
+        "bytes": 930,
+        "sha256": "8ffe37778cdb2e2665c7da76b6dc87ada71d30e0e2467cd32901a6fa8e49030a"
+      },
+      {
+        "path": "registry/solvers/pcg_classical_cheb.json",
+        "bytes": 1206,
+        "sha256": "c35aa14de17d98d48fe5ebe34f2a0a187e1a41ec349489d22f396c2370d55921"
+      },
+      {
+        "path": "registry/studies/adjoint_sigma_ernie35m.toml",
+        "bytes": 423,
+        "sha256": "af2fa39702fe477681d2f2c027ff9e1f3e4d15f69563a4b27e79c5fdd4d3ec72"
+      },
+      {
+        "path": "registry/studies/adjoint_sigma_malte9c.toml",
+        "bytes": 423,
+        "sha256": "6d853df7e64a12a099314067df60ecee24338975b3ef24867856bd0fb80e53f0"
+      },
+      {
+        "path": "registry/studies/adjoint_sigma_wwu6c.toml",
+        "bytes": 407,
+        "sha256": "3c82ac00295eb4112abc9a71bc1bf298530e92aedce87b5f7872105a11cfa09f"
+      },
+      {
+        "path": "registry/studies/campaign_f_ernie35m_opm216_3head_adjoints.toml",
+        "bytes": 804,
+        "sha256": "afbf726a8509a113f989650369ce8254c5173b7d2cd266b97e3e419ad79886c9"
+      },
+      {
+        "path": "registry/studies/campaign_g1_joint_sep_sef_344ch_emeg_rts.toml",
+        "bytes": 685,
+        "sha256": "416fd4a0102ed5c01de66e55d4ce6032f23c89bf2a627e8de16e38a2eae07995"
+      },
+      {
+        "path": "registry/studies/campaign_g2_rts_nyhead_opm_bae.toml",
+        "bytes": 495,
+        "sha256": "9c606c1ff2215e3d1cf7b9e73e0fa2224a16ee9c52240b6207af218445087c0e"
+      },
+      {
+        "path": "registry/studies/campaign_h_external_zenodo_22042624_audit.toml",
+        "bytes": 300,
+        "sha256": "e19d486986ec5f44ac14875e86c82bfd9f918639951ea4cf077b29a050b175c2"
+      },
+      {
+        "path": "registry/studies/cert_ernie35m.toml",
+        "bytes": 366,
+        "sha256": "3eb2fff5c29cb6af97f58ef646ceea5f849d5626cede39c4a0c5e4d927b66063"
+      },
+      {
+        "path": "registry/studies/cert_malte9c.toml",
+        "bytes": 534,
+        "sha256": "08ccae8c2dc2b4078fc2e57bcc5c1c07a5b50c48c4e981bb608823891d4293b0"
+      },
+      {
+        "path": "registry/studies/cert_sphere4.toml",
+        "bytes": 505,
+        "sha256": "561c8332ef86db95ec55512a0f197d9445de0c8de2b1e4d8f40a7fed7b13c62c"
+      },
+      {
+        "path": "registry/studies/cert_wwu6c.toml",
+        "bytes": 329,
+        "sha256": "b001be72089910f168e8ca66808d6d8e0550575576922bf6c8f7ec8433cc0f53"
+      },
+      {
+        "path": "registry/studies/gatekeep_rust_lsub_duneuro.toml",
+        "bytes": 477,
+        "sha256": "e61eb8db953d84688f5cd8ceadf525f776c5e9986f7f9e906c72effd624fd0a1"
+      },
+      {
+        "path": "registry/studies/gatekeep_rust_meg_duneuro.toml",
+        "bytes": 882,
+        "sha256": "035f3d9cdd86c55ba3531c6256e60720ca7e42ca4f369b980aead1b23aa64318"
+      },
+      {
+        "path": "registry/studies/malte9c_sobol_9tissue.toml",
+        "bytes": 455,
+        "sha256": "cbffe392b8c3d4f69a78922aa520a79fa510ec77a9b9d9ae2f731058f79f0e20"
+      },
+      {
+        "path": "registry/studies/multiscale_lsub_35m.toml",
+        "bytes": 523,
+        "sha256": "533c60415ee930af239a100dd633b1785d991852ad181d0df52aac4ac012c85a"
+      },
+      {
+        "path": "registry/studies/pod_rom_wwu6c_uq.toml",
+        "bytes": 736,
+        "sha256": "b7d4255ecd822d804039484aeea6dc971512818f5c908ff70171a6ff0bad5c55"
+      },
+      {
+        "path": "registry/studies/real_sep_skull_cal_2d.toml",
+        "bytes": 413,
+        "sha256": "680b53ca68e999a57f856955016d3093989c6aa7c79c78fa509f9f95ac52bf3f"
+      },
+      {
+        "path": "registry/studies/real_sep_subspace_skf.toml",
+        "bytes": 394,
+        "sha256": "16ed81eb2fbed8a60b07a5dc260b35a4d47113b827d0d9ae04adcc162cc1d61a"
+      },
+      {
+        "path": "registry/studies/rt_core_ernie35m.toml",
+        "bytes": 283,
+        "sha256": "5780beb1923eb09da7bdf2aabfd73039950a3d0cfdabf0a5be12f5644f682e0f"
+      },
+      {
+        "path": "registry/studies/skf_subspace_tampere.toml",
+        "bytes": 394,
+        "sha256": "0bc62bca0b767ff70c3afec0f2a84a60c4c60f3a71d052c146afc594d399dc4a"
+      },
+      {
+        "path": "registry/studies/sphere4_ultrashallow_restrict.toml",
+        "bytes": 421,
+        "sha256": "627a9b66ab9fd0e5337d1a5ccd91434b7cf13e0757c4ce3db749db3fe2c99dfd"
+      },
+      {
+        "path": "registry/studies/wave3a_real_human_emeg_skull_cal.toml",
+        "bytes": 669,
+        "sha256": "1febba45b5294100e5cdd7133707d06f14f2fa2e026f053f7591682e79b4e010"
+      },
+      {
+        "path": "registry/studies/wave3b_stationary_ou_and_matern32_rts_cure.toml",
+        "bytes": 645,
+        "sha256": "35a79405f59fd9211442fe3c365d61197f31219ffe987096c4a66977cdc2dbfc"
+      },
+      {
+        "path": "registry/studies/wave3c_physical_hardware_phantoms.toml",
+        "bytes": 578,
+        "sha256": "3aff5c6dbf080388a0bbd11c73cc7078aecb31231c41c1b42bcaa58b6b81cc2d"
+      },
+      {
+        "path": "registry/studies/wave3d_ernie35m_pod_rom_sobol_uq.toml",
+        "bytes": 679,
+        "sha256": "7a6fb404b18ccb1b326eca976a3e059f97d2d88a51ed4f4c2d29b1c5fb671fde"
+      },
+      {
+        "path": "registry/studies/wave3e_convex_opm_design_bounds.toml",
+        "bytes": 819,
+        "sha256": "cfa5a76ce7011fe5712a4f9cd0e01159dfc2d9da0d68934f29a22c5f7f5d9121"
+      },
+      {
+        "path": "registry/studies/wave4a_tetmesheads_population.toml",
+        "bytes": 1107,
+        "sha256": "50d84638d89eb16ef582f10949617660604bc97781b9c2aeebce5a2de77346ca"
+      }
+    ],
+    "reports": [
+      {
+        "path": "docs/open-problems/ontology.json",
+        "bytes": 25901,
+        "sha256": "e948cb8311b707082e2166344d6c2c776de22c6702677f2175e24cd7147768d7"
+      },
+      {
+        "path": "docs/bioem-results/32-calibration-paper-numbers.json",
+        "bytes": 28546,
+        "sha256": "845c1328c4c7912f0b36df47a503c002bf7bde17920a1fd95f15b731e791360c"
+      },
+      {
+        "path": "docs/bioem-results/33-novelty-audit-data.json",
+        "bytes": 197832,
+        "sha256": "27fb0bb149973b278865bf6ec2f6233c207f8f440ab049f42f0b9249d9fe2dd5"
+      },
+      {
+        "path": "docs/bioem-results/43-weekend-autonomous-breakthrough-monograph.md",
+        "bytes": 33473,
+        "sha256": "752950f11448816d86d3c9cd4d0aacaa8f374ba2d3ab0cc06648f80b513f1916"
+      },
+      {
+        "path": "docs/bioem-results/adjoint_sigma_ernie35m.json",
+        "bytes": 483,
+        "sha256": "103ed20777ae38da62b204020f4e8d167dab1b36bda8ed75d8dc082f7e63e20c"
+      },
+      {
+        "path": "docs/bioem-results/adjoint_sigma_malte9c.json",
+        "bytes": 499,
+        "sha256": "edc990b219c7f3a6b57480bc11b0dbc0d986cf3b61120c2f61702a9c3461b900"
+      },
+      {
+        "path": "docs/bioem-results/campaign_f_opm_3head_adjoints.json",
+        "bytes": 19183,
+        "sha256": "17a2183139ec56fc1487e0e7d40663d0751006ea30b5cb6720868ff821dc4dd9"
+      },
+      {
+        "path": "docs/bioem-results/campaign_g1_joint_sep_sef_344ch_emeg_rts.json",
+        "bytes": 41759,
+        "sha256": "fb1963fd995f1ab6f1c902f9c841ca0e5359e050fe234ca2c6e7ca3912738fe2"
+      },
+      {
+        "path": "docs/bioem-results/campaign_g2_rts_nyhead_opm_bae.json",
+        "bytes": 9099,
+        "sha256": "1aaaae0787246b00b6302afb096168cb0877efad29602a6c6abe7f7484782dbd"
+      },
+      {
+        "path": "docs/bioem-results/campaign_h_external_zenodo_22042624_audit.json",
+        "bytes": 1960,
+        "sha256": "ac1e002452db0cdf6dcf9c45488b8c14b1741e28b429124959b07ccfd04d5952"
+      },
+      {
+        "path": "docs/bioem-results/gatekeep_rust_lsub_vs_duneuro.json",
+        "bytes": 11236,
+        "sha256": "d2088e519ccfb124d0977369be73852dc303c33dc4a597c68bb14f6411aa99f0"
+      },
+      {
+        "path": "docs/bioem-results/gatekeep_rust_meg_vs_duneuro.json",
+        "bytes": 10489,
+        "sha256": "0666520509a23d52be6f5e96103a569467c8d2ac778529c97f355e8109f82f03"
+      },
+      {
+        "path": "docs/bioem-results/malte9c_sobol_9tissue_report.json",
+        "bytes": 4882,
+        "sha256": "c771920cd75af4301b192880c73ff86b9531ffc3a76d68b37a39201f3fba10c4"
+      },
+      {
+        "path": "docs/bioem-results/multiscale_lsub_report.json",
+        "bytes": 133443,
+        "sha256": "7250e3e85b02ea31b0ae195e368853cc94f8f938ad1e056e609c50cbe6d96b4b"
+      },
+      {
+        "path": "docs/bioem-results/nyhead_225k_skf_report.json",
+        "bytes": 1191,
+        "sha256": "7860e0012d5f4222f318eec08ec018e39b278a6598a80b506993d1fac7447b39"
+      },
+      {
+        "path": "docs/bioem-results/pod_rom_realistic_uq_report.json",
+        "bytes": 4669,
+        "sha256": "7e96ba2d45962d8756314044575e93f0754cb7c614631b8805f40df79cb5dfdb"
+      },
+      {
+        "path": "docs/bioem-results/real_opm_auditory_skf_report.json",
+        "bytes": 4247,
+        "sha256": "6aae8283773269aa20bc1000224a29941a267e1243eb94b0167706b94b845be7"
+      },
+      {
+        "path": "docs/bioem-results/real_sep_skull_calibration_rom.json",
+        "bytes": 3578,
+        "sha256": "5054dbdea7391c10226551c4bfc2366afbab97988a6dd509a6a39fc0322833f9"
+      },
+      {
+        "path": "docs/bioem-results/real_sep_subspace_skf_report.json",
+        "bytes": 76098,
+        "sha256": "6b90e0c6b33aec01dfdbc473d7e094fd88fb1c4d68748494e10f480bfff14c80"
+      },
+      {
+        "path": "docs/bioem-results/sphere4_analytical_patch_study.json",
+        "bytes": 22140,
+        "sha256": "e795ed03d91fb7b7b4d608eeb1f071df9b282361b31cb8fda2d7421aa4a0120e"
+      },
+      {
+        "path": "docs/bioem-results/ultrashallow_analytical_restrict_test.json",
+        "bytes": 12138,
+        "sha256": "e89322a563db151c26cc389c9a214cef3a5b88771f31848ade4f12b8b39edd0f"
+      },
+      {
+        "path": "docs/bioem-results/wave3a_real_human_emeg_skull_cal.json",
+        "bytes": 18904,
+        "sha256": "34caa6b6863d609f4035be9265541640750128804a30b9283d5cbfcf157d5b05"
+      },
+      {
+        "path": "docs/bioem-results/wave3b_stationary_ou_rts_cure.json",
+        "bytes": 16550,
+        "sha256": "98c0d0a006083a3daf4083144a9acbdca91ebc1b4d948c8a99dd9d78a410d82c"
+      },
+      {
+        "path": "docs/bioem-results/wave3c_physical_hardware_phantoms.json",
+        "bytes": 57514,
+        "sha256": "438b881c99539b185efbb43b8c7d17b3fc961b7d440d83d3d52cbd2fec0ef1ee"
+      },
+      {
+        "path": "docs/bioem-results/wave3d_ernie35m_pod_rom_sobol_uq.json",
+        "bytes": 5925,
+        "sha256": "91b1819deb1fc7e44dc45f7afdc76783baea2abcb80c5b68d304ef0eba02f472"
+      },
+      {
+        "path": "docs/bioem-results/wave3e_convex_opm_design_bounds.json",
+        "bytes": 30753,
+        "sha256": "667ae80fbbc29804d41635815f63a46736087f6fd833cd13ec6707113c0236f3"
+      },
+      {
+        "path": "docs/bioem-results/wave4a_tetmesheads_population.json",
+        "bytes": 40314,
+        "sha256": "6857bbdd24240d6c6ffaaeeffa9026b76ebe268bb983440a8887dd2b18ced32c"
+      }
+    ],
+    "figures": [
+      {
+        "path": "docs/bioem-results/figures/fig10_population_tetmesheads_9c_dark.svg",
+        "bytes": 15643,
+        "sha256": "334da0479d2f06b93549e9c22284caced2795cdbe732162e60d68cf1faef7f0a"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig10_population_tetmesheads_9c_pub.svg",
+        "bytes": 15643,
+        "sha256": "0677ee9f551c02b1fc909a657f0dec80fe442c9d13e100b181d494d37584f044"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig1_multiscale_lsub_rt_35m_dark.svg",
+        "bytes": 8512,
+        "sha256": "ed46e1a4a139455f6051740be6355d82cfc425ce7fccc2e9f047bc397d4522df"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig1_multiscale_lsub_rt_35m_pub.svg",
+        "bytes": 8512,
+        "sha256": "a88b00f62b5aec1e7a5660687a8f682786944be8e50c9331d2db0a418cef8972"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig2_pod_rom_sobol_conformal_uq_dark.svg",
+        "bytes": 10370,
+        "sha256": "8379e4bab7ef2b01910bf91ed62e864be73c082fbe45e39a6a1faee54fbb863f"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig2_pod_rom_sobol_conformal_uq_pub.svg",
+        "bytes": 10370,
+        "sha256": "9558ed4926a391e080d4ac6198e96f50152bc10b820a145d508cef1ea90e8365"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig3_meg_sarvas_and_3head_opm_adjoints_dark.svg",
+        "bytes": 11221,
+        "sha256": "205b79c600f3ab55e69cbad7a954665b9b6a9aeade6a835d25436c4651949289"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig3_meg_sarvas_and_3head_opm_adjoints_pub.svg",
+        "bytes": 11221,
+        "sha256": "0e9a6106db6a0cc1b555a8c0cfcb765d64f00dcd78ea2cffa520b4f48213cc20"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig4_joint_emeg_sep_sef_rts_smoother_dark.svg",
+        "bytes": 10123,
+        "sha256": "b2c33965b9d17ba616fd9c52a69ba9fdeff73b7c50f5e1c7fb3cdc84c9361916"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig4_joint_emeg_sep_sef_rts_smoother_pub.svg",
+        "bytes": 10123,
+        "sha256": "878f8fbbad28627e261ffcb0b86bc8449e9b8692413509397f425ca58b46bf30"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig5_nyhead_223k_and_opm_bae_skf_dark.svg",
+        "bytes": 8170,
+        "sha256": "f2cb6aba5286afc3b71846c1ebf5b7f6932bd2c6709f42d622a2f107cc9e6a43"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig5_nyhead_223k_and_opm_bae_skf_pub.svg",
+        "bytes": 8170,
+        "sha256": "3b070b59c841ed475b2d915a45194f65f60baeb252c0231a3a262947c1743daa"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig6_hardware_energy_and_lean_verification_dark.svg",
+        "bytes": 8467,
+        "sha256": "30f970b42e95c346bafefea72a5db5da162af5469d6aad79ce099a07d488ab13"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig6_hardware_energy_and_lean_verification_pub.svg",
+        "bytes": 8467,
+        "sha256": "5cd597d1538a8471223940071631728807d09e2dc422f88b135358127a35268d"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig7_wave3_emeg_cal_and_matern32_rts_dark.svg",
+        "bytes": 14077,
+        "sha256": "bee10b584f8d755136a4ba2056a3b568d186bba277c82c95aeae8c52f5ce1706"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig7_wave3_emeg_cal_and_matern32_rts_pub.svg",
+        "bytes": 14077,
+        "sha256": "0b6078c5ceeba1d961a558ec889dc36f1cdef117e8446978a1a763f0caf56169"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig8_wave3_ernie35m_rom_and_phantoms_dark.svg",
+        "bytes": 12552,
+        "sha256": "66542bd81dceb07e35f4015bbb72975b4e8d3248d0067dc453b5f292bdcddb5c"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig8_wave3_ernie35m_rom_and_phantoms_pub.svg",
+        "bytes": 12552,
+        "sha256": "81bd7b2cb9056b7e87523396fb03e4b73f2141b2bf6b6452b09493cbe1f0d9f4"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig9_convex_opm_design_bounds_dark.svg",
+        "bytes": 13266,
+        "sha256": "81e60de35815e0b5871a6a7a28f5059e4d1d799fbc9be7657744214ac86c49f4"
+      },
+      {
+        "path": "docs/bioem-results/figures/fig9_convex_opm_design_bounds_pub.svg",
+        "bytes": 13266,
+        "sha256": "5d354687f37255c5376a6969f8c3594e86ac22d34ac1d98860431eb3e1f2f5b6"
+      }
+    ],
+    "telemetry": [
+      {
+        "path": "workbench/data/telemetry/campaign_f_ernie35m_opm216_3head_adjoints/hardware_spec.json",
+        "bytes": 2994,
+        "sha256": "cf2888fb5d91e5940556e477d62e3419d06b0b3e3b82d98b2d5ec3999a468635"
+      },
+      {
+        "path": "workbench/data/telemetry/campaign_f_ernie35m_opm216_3head_adjoints/telemetry_raw.csv",
+        "bytes": 1429040,
+        "sha256": "07f9cc6290228443e96bea8f2c443c111afb6035c0bec41b3e246536f9bcd272"
+      },
+      {
+        "path": "workbench/data/telemetry/campaign_f_ernie35m_opm216_3head_adjoints/telemetry_summary.json",
+        "bytes": 2123,
+        "sha256": "5f2fac0cc520284c68b84fe3656b1e0306e6b0bf7516bbfbe9bbbb90761219fd"
+      },
+      {
+        "path": "workbench/data/telemetry/campaign_g2_rts_nyhead_opm_bae/hardware_spec.json",
+        "bytes": 3308,
+        "sha256": "0687792af49697d8f9d0b5d7fd15f1061932325db7753d1cef09a2434732eb91"
+      },
+      {
+        "path": "workbench/data/telemetry/campaign_g2_rts_nyhead_opm_bae/telemetry_raw.csv",
+        "bytes": 126448,
+        "sha256": "1a9101761e8296175fc5cd634e8ddec9e0e2fafa470b8c8419346d901ee6b85b"
+      },
+      {
+        "path": "workbench/data/telemetry/campaign_g2_rts_nyhead_opm_bae/telemetry_summary.json",
+        "bytes": 2068,
+        "sha256": "e1da42531c252756340491bd404673407415bdbe28934246c5c4d407cef275bc"
+      },
+      {
+        "path": "workbench/data/telemetry/campaign_h_external_zenodo_22042624_audit/hardware_spec.json",
+        "bytes": 3059,
+        "sha256": "46369a6a1a55b07cfc62e89be673cd2861259967e5f606476911b7ce9dd81be4"
+      },
+      {
+        "path": "workbench/data/telemetry/campaign_h_external_zenodo_22042624_audit/telemetry_raw.csv",
+        "bytes": 40920,
+        "sha256": "cb6da1e15dd6effa10988ebfd3ab39dfbe5ac89e8f5be93c68ad11e8f3cfb47c"
+      },
+      {
+        "path": "workbench/data/telemetry/campaign_h_external_zenodo_22042624_audit/telemetry_summary.json",
+        "bytes": 2075,
+        "sha256": "4ee9306238ad461e8b4374d2bc3120692f11ed2a242014341a6a14ff815e9384"
+      },
+      {
+        "path": "workbench/data/telemetry/multiscale_lsub_35m/hardware_spec.json",
+        "bytes": 3037,
+        "sha256": "6d3d76492ef548c88955d556736444d48e3aced9c50a612332a4279148529b4d"
+      },
+      {
+        "path": "workbench/data/telemetry/multiscale_lsub_35m/telemetry_raw.csv",
+        "bytes": 59207,
+        "sha256": "739b394c93ff83dc1d85179424f0226985993f1477390c8f8907244e2cca742c"
+      },
+      {
+        "path": "workbench/data/telemetry/multiscale_lsub_35m/telemetry_summary.json",
+        "bytes": 2351,
+        "sha256": "5b8f60e6411e33fb7ce25b27872ad2952fd21b63412a66c349cb76ae714a7f7f"
+      },
+      {
+        "path": "workbench/data/telemetry/nyhead_225k_skf/hardware_spec.json",
+        "bytes": 3078,
+        "sha256": "f298c44a85b1f574cefa66e47a69c6be8f80c258ec14039d6e9a5e62e634a2fb"
+      },
+      {
+        "path": "workbench/data/telemetry/nyhead_225k_skf/telemetry_raw.csv",
+        "bytes": 34376,
+        "sha256": "f3257b53340abe3f639fd3c7953ab41ca1c4f499316e6e892d7880d8573a7795"
+      },
+      {
+        "path": "workbench/data/telemetry/nyhead_225k_skf/telemetry_summary.json",
+        "bytes": 2321,
+        "sha256": "b55aed43bdff235de62c528683f8065aab987fddceadba81e643a1a7dd7f5e82"
+      },
+      {
+        "path": "workbench/data/telemetry/pod_rom_wwu6c_uq/hardware_spec.json",
+        "bytes": 3213,
+        "sha256": "b551b74c5542a194f2f27ab36662b1f09e62d8166fda26cfbc9fe688c24024e4"
+      },
+      {
+        "path": "workbench/data/telemetry/pod_rom_wwu6c_uq/telemetry_raw.csv",
+        "bytes": 261795,
+        "sha256": "7cf55a73d5590b61278bcd0af5b78f3089e475d6bd92b15938c6673d10b3761f"
+      },
+      {
+        "path": "workbench/data/telemetry/pod_rom_wwu6c_uq/telemetry_summary.json",
+        "bytes": 2382,
+        "sha256": "50d1a58001e9c8e3977060c9f0368b3cfa3bf0e5df32940aa778c5a12b6988f1"
+      },
+      {
+        "path": "workbench/data/telemetry/rog_idle_baseline/hardware_spec.json",
+        "bytes": 1724,
+        "sha256": "1eaf83f742c3a47bce1e343d08c47837bac725433470aff10b8f2286918681c0"
+      },
+      {
+        "path": "workbench/data/telemetry/rog_idle_baseline/telemetry_raw.csv",
+        "bytes": 1511,
+        "sha256": "7d1eac37556f8291bd116b61433aabc27f0bff066d30eaa7fcc29f5f40f9ade1"
+      },
+      {
+        "path": "workbench/data/telemetry/rog_idle_baseline/telemetry_summary.json",
+        "bytes": 1595,
+        "sha256": "051c600fd66a0866f9f65cc535cb0612181061677d7429dfdf14eef8b51f5e04"
+      },
+      {
+        "path": "workbench/data/telemetry/rung1_sphere4_omarchy46/hardware_spec.json",
+        "bytes": 2823,
+        "sha256": "c4b4e90100b24d6a45234feaab0f8ddf7dd718ddd207c0a10562cfcb38009bb9"
+      },
+      {
+        "path": "workbench/data/telemetry/rung1_sphere4_omarchy46/telemetry_raw.csv",
+        "bytes": 9934,
+        "sha256": "9c6844cac10b44c6a29e7c8671e3b90ffe9af099dd03b84a8125ddbe37da2345"
+      },
+      {
+        "path": "workbench/data/telemetry/rung1_sphere4_omarchy46/telemetry_summary.json",
+        "bytes": 2667,
+        "sha256": "b7c2fa89ad77448a67c8be5323204cf0024b3ba569730c17b24802073aeb7262"
+      },
+      {
+        "path": "workbench/data/telemetry/rung2_malte9c_omarchy46/hardware_spec.json",
+        "bytes": 2836,
+        "sha256": "f3e984ea0460669e3237ac61bce51b15d37beb3ae7d3e2c93803344035aca884"
+      },
+      {
+        "path": "workbench/data/telemetry/rung2_malte9c_omarchy46/telemetry_raw.csv",
+        "bytes": 111589,
+        "sha256": "e89415a7b0bb9be3b251a527eb945407b239b392baa6443b8e036d22dc4fc84f"
+      },
+      {
+        "path": "workbench/data/telemetry/rung2_malte9c_omarchy46/telemetry_summary.json",
+        "bytes": 2952,
+        "sha256": "26c98d985d2ccc84a47db4accb2a40a5cf548eb3a6d06a55e728e028ba084c12"
+      },
+      {
+        "path": "workbench/data/telemetry/rung3_ernie35M_rust_omarchy46/hardware_spec.json",
+        "bytes": 2952,
+        "sha256": "c9b55a220d98e5626f91b3ea5c7dc067ff24a7b47f7c7c8ed5edfe08f1b3ba39"
+      },
+      {
+        "path": "workbench/data/telemetry/rung3_ernie35M_rust_omarchy46/telemetry_raw.csv",
+        "bytes": 78510,
+        "sha256": "e3b7a0ebd9b49b2f1861e2b12d9e5ee9d5638e09825658aef8712ba043588071"
+      },
+      {
+        "path": "workbench/data/telemetry/rung3_ernie35M_rust_omarchy46/telemetry_summary.json",
+        "bytes": 2310,
+        "sha256": "e0d10ab2c1c53e152451efaef8818c564541e2466039f19ea5d83f813a6d263f"
+      },
+      {
+        "path": "workbench/data/telemetry/rung3b_ernie35M_classical_omarchy46/hardware_spec.json",
+        "bytes": 2955,
+        "sha256": "58686c92984f6fc59496e3c4b6964beeb4b75c6a8c1271bd21897ef1879a31f5"
+      },
+      {
+        "path": "workbench/data/telemetry/rung3b_ernie35M_classical_omarchy46/telemetry_raw.csv",
+        "bytes": 27853,
+        "sha256": "299ef7abbc94598ab76aedeac4769a128770cd89237c2ba5aad6dc05298ab2e4"
+      },
+      {
+        "path": "workbench/data/telemetry/rung3b_ernie35M_classical_omarchy46/telemetry_summary.json",
+        "bytes": 2310,
+        "sha256": "d8a6c0fc80f27f46bdb98ca3ed9a1151bdbf1d2392de75f76ee6cc4187441b1c"
+      },
+      {
+        "path": "workbench/data/telemetry/rung4_wwu6c_rust_omarchy46/hardware_spec.json",
+        "bytes": 2970,
+        "sha256": "32db7ccfd587c89b8c72b9dcdba6a0baff10f2c44c59b5821bd1e973980afa90"
+      },
+      {
+        "path": "workbench/data/telemetry/rung4_wwu6c_rust_omarchy46/telemetry_raw.csv",
+        "bytes": 8997,
+        "sha256": "1b1154c36b6b615a468dd4bbd8428a0f0cd8bc7fbf3caee537579ce2fd333263"
+      },
+      {
+        "path": "workbench/data/telemetry/rung4_wwu6c_rust_omarchy46/telemetry_summary.json",
+        "bytes": 2284,
+        "sha256": "d867d87a744493a8edfec6ce1f2b061215f531ee003a5c4663cf45cd229ad866"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3a_coupled_meg_emeg_skull_cal/hardware_spec.json",
+        "bytes": 3067,
+        "sha256": "8dccc4b7da1c26ff6478a4838e7d7b75680e9a83799b1af29f9542d892627f21"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3a_coupled_meg_emeg_skull_cal/telemetry_raw.csv",
+        "bytes": 973399,
+        "sha256": "700ef8190deafe29752ce8f75c9e6e1285c282076993bc1040982db1533dddcc"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3a_coupled_meg_emeg_skull_cal/telemetry_summary.json",
+        "bytes": 2115,
+        "sha256": "adee395fc3afad4e6fd316b236a38d32cda73129f51d839cd48240dec76e3a47"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3a_real_human_emeg_skull_cal/hardware_spec.json",
+        "bytes": 3108,
+        "sha256": "c0989a585115cdba3653e0fa813330c7d4a56150c13b6a8878c63abcbe9784de"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3a_real_human_emeg_skull_cal/telemetry_raw.csv",
+        "bytes": 50917,
+        "sha256": "219d9190479c8e435e167f8939fee93633f688a8d2c788f254bf04c4b3581ee2"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3a_real_human_emeg_skull_cal/telemetry_summary.json",
+        "bytes": 2313,
+        "sha256": "6dd47548bd137829424f3e7a72f9e77cf6a8c5b0135f701c047f9813cf91570d"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3b_stationary_ou_rts_cure/hardware_spec.json",
+        "bytes": 3098,
+        "sha256": "bf0f8d5f3b4e83df116092d744aabf6206f42f514e41cf32a27b96764e6b2184"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3b_stationary_ou_rts_cure/telemetry_raw.csv",
+        "bytes": 365478,
+        "sha256": "f29c2209440425f77ecec959bfc28930d98f98380ccacd698a58f9145541ec49"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3b_stationary_ou_rts_cure/telemetry_summary.json",
+        "bytes": 2303,
+        "sha256": "8f8931dbfb7db1825bf9433657f95f666f62f1f38f15ab4b2f13063601744926"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3c_physical_hardware_phantoms/hardware_spec.json",
+        "bytes": 3124,
+        "sha256": "85bec60c893962c7886d8bbbf806328c0af4c1cc626a75ac3f62ca9424e784a5"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3c_physical_hardware_phantoms/telemetry_raw.csv",
+        "bytes": 78180,
+        "sha256": "a5823b90de6a2460629e7a9d460dd51efbf33c084838e9cc24825bb07d3fd3b4"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3c_physical_hardware_phantoms/telemetry_summary.json",
+        "bytes": 2308,
+        "sha256": "144c9116f337662a4937851f3ced9044202e7e2b481c70e4e349d78a6fe426bf"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3c_physical_hardware_phantoms_gd/hardware_spec.json",
+        "bytes": 3175,
+        "sha256": "613e641c13baafaa0821d96d58c1a3c3f841369b22b17a7ad3e1eede2875dca4"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3c_physical_hardware_phantoms_gd/telemetry_raw.csv",
+        "bytes": 128468,
+        "sha256": "6557f74e5213d4f4713e02d0f97ebbadabcb00e13f9ada24771acb4f2fa1b209"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3c_physical_hardware_phantoms_gd/telemetry_summary.json",
+        "bytes": 2079,
+        "sha256": "3f783b996db7b8a9a19e3f063a3e4c07e566a51a459bcb82fbaa891fee3c4cd2"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3d_ernie35m_pod_rom_sobol_uq/hardware_spec.json",
+        "bytes": 3150,
+        "sha256": "c8ee4857f3f6de82ae883b7a81be96ead431afb8859afaf27494b14bd95db661"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3d_ernie35m_pod_rom_sobol_uq/telemetry_raw.csv",
+        "bytes": 871383,
+        "sha256": "6cc3458c6f49a6e21a5f16a8e992f7f69d2ed6272155d25ac10e9ff86c3f1e78"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3d_ernie35m_pod_rom_sobol_uq/telemetry_summary.json",
+        "bytes": 2343,
+        "sha256": "fbb6954dfd5f3e7cb8394a747d27e7b45f79a38aa9373ec6f7c5fdddbc45bbe5"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3e_convex_opm_design_bounds/hardware_spec.json",
+        "bytes": 3284,
+        "sha256": "6c451af39f1ec2a617bf235a19f9b8ca06f56ff3825bebc2174034b0921e64f1"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3e_convex_opm_design_bounds/telemetry_raw.csv",
+        "bytes": 1303937,
+        "sha256": "cd8241dfabb1c9b6e185108cf86db5bc9880fc77b850d550cdb0dca09126dbfc"
+      },
+      {
+        "path": "workbench/data/telemetry/wave3e_convex_opm_design_bounds/telemetry_summary.json",
+        "bytes": 2115,
+        "sha256": "b230039873bc96934195ba0e362bafbd82807477f78e00016d4e8671be04d7ec"
+      },
+      {
+        "path": "workbench/data/telemetry/wave4a_tetmesheads_population/hardware_spec.json",
+        "bytes": 3057,
+        "sha256": "0c47280d74177fdabb76373ebe31157064d6298513b1956b874b8f2f3a631ede"
+      },
+      {
+        "path": "workbench/data/telemetry/wave4a_tetmesheads_population/telemetry_raw.csv",
+        "bytes": 2125003,
+        "sha256": "b4416cf13b34e9805c49c25a788772dae701964f8f96de974fbb7d83f432e67f"
+      },
+      {
+        "path": "workbench/data/telemetry/wave4a_tetmesheads_population/telemetry_summary.json",
+        "bytes": 2124,
+        "sha256": "8bd203fe1c5c9d106927248beb79c6b4b0b88e91144ce8f3a31438e3733e1bb2"
+      }
+    ]
+  }
+}

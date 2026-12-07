@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460" style="font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;">
+  <rect width="1080" height="460" fill="#0A1017" rx="8"/>
+  <text x="24.0" y="30.0" fill="#EAF0F6" font-size="15" font-weight="700" text-anchor="start">Fig. 4 — Real Human 344-Ch Joint EMEG (73 EEG + 271 CTF MEG) Exact Subspace RTS Smoother</text>
+  <text x="24.0" y="48.0" fill="#93A7BC" font-size="11.5" font-weight="500" text-anchor="start">1,198-trial 1200 Hz Median-Nerve SEP+SEF on 5.34M-Tet WWU-6c LSUB-N2 (30,000 cortical DOFs)</text>
+  <rect x="24" y="68" width="510" height="365" rx="6" fill="#101822" stroke="#1E2D3E"/>
+  <text x="38.0" y="92.0" fill="#EAF0F6" font-size="12.0" font-weight="650" text-anchor="start">A. N20 &amp; P22 Peak Distance to Track A Full-Sub (mm — Lower = Better)</text>
+  <line x1="78" y1="375.0" x2="514" y2="375.0" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="72.0" y="379.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">0 mm</text>
+  <line x1="78" y1="332.4" x2="514" y2="332.4" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="72.0" y="336.4" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10 mm</text>
+  <line x1="78" y1="289.7" x2="514" y2="289.7" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="72.0" y="293.7" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">20 mm</text>
+  <line x1="78" y1="247.1" x2="514" y2="247.1" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="72.0" y="251.1" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">30 mm</text>
+  <line x1="78" y1="204.4" x2="514" y2="204.4" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="72.0" y="208.4" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">40 mm</text>
+  <line x1="78" y1="161.8" x2="514" y2="161.8" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="72.0" y="165.8" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">50 mm</text>
+  <rect x="90.3" y="228.0" width="22" height="147.0" rx="2" fill="#F59E0B"/>
+  <text x="101.3" y="224.0" fill="#F59E0B" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">34.5</text>
+  <rect x="116.3" y="291.8" width="22" height="83.2" rx="2" fill="#2DD4BF"/>
+  <text x="127.3" y="287.8" fill="#2DD4BF" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">19.5</text>
+  <text x="114.3" y="390.0" fill="#EAF0F6" font-size="9.5" font-weight="600" text-anchor="middle">EEG-73</text>
+  <text x="114.3" y="402.0" fill="#93A7BC" font-size="9.5" font-weight="400" text-anchor="middle">N20</text>
+  <rect x="163.0" y="179.8" width="22" height="195.2" rx="2" fill="#F59E0B"/>
+  <text x="174.0" y="175.8" fill="#F59E0B" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">45.8</text>
+  <rect x="189.0" y="164.0" width="22" height="211.0" rx="2" fill="#2DD4BF"/>
+  <text x="200.0" y="160.0" fill="#2DD4BF" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">49.5</text>
+  <text x="187.0" y="390.0" fill="#EAF0F6" font-size="9.5" font-weight="600" text-anchor="middle">MEG-271</text>
+  <text x="187.0" y="402.0" fill="#93A7BC" font-size="9.5" font-weight="400" text-anchor="middle">N20</text>
+  <rect x="235.7" y="270.3" width="22" height="104.7" rx="2" fill="#F59E0B"/>
+  <text x="246.7" y="266.3" fill="#F59E0B" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">24.5</text>
+  <rect x="261.7" y="299.8" width="22" height="75.2" rx="2" fill="#2DD4BF"/>
+  <text x="272.7" y="295.8" fill="#2DD4BF" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">17.6</text>
+  <text x="259.7" y="390.0" fill="#EAF0F6" font-size="9.5" font-weight="600" text-anchor="middle">EMEG-344</text>
+  <text x="259.7" y="402.0" fill="#93A7BC" font-size="9.5" font-weight="400" text-anchor="middle">N20</text>
+  <rect x="308.3" y="309.3" width="22" height="65.7" rx="2" fill="#F59E0B"/>
+  <text x="319.3" y="305.3" fill="#F59E0B" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">15.4</text>
+  <rect x="334.3" y="230.0" width="22" height="145.0" rx="2" fill="#2DD4BF"/>
+  <text x="345.3" y="226.0" fill="#2DD4BF" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">34.0</text>
+  <text x="332.3" y="390.0" fill="#EAF0F6" font-size="9.5" font-weight="600" text-anchor="middle">EEG-73</text>
+  <text x="332.3" y="402.0" fill="#93A7BC" font-size="9.5" font-weight="400" text-anchor="middle">P22</text>
+  <rect x="381.0" y="345.4" width="22" height="29.6" rx="2" fill="#F59E0B"/>
+  <text x="392.0" y="341.4" fill="#F59E0B" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">6.9</text>
+  <rect x="407.0" y="324.8" width="22" height="50.2" rx="2" fill="#2DD4BF"/>
+  <text x="418.0" y="320.8" fill="#2DD4BF" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">11.8</text>
+  <text x="405.0" y="390.0" fill="#EAF0F6" font-size="9.5" font-weight="600" text-anchor="middle">MEG-271</text>
+  <text x="405.0" y="402.0" fill="#93A7BC" font-size="9.5" font-weight="400" text-anchor="middle">P22</text>
+  <rect x="453.7" y="345.4" width="22" height="29.6" rx="2" fill="#F59E0B"/>
+  <text x="464.7" y="341.4" fill="#F59E0B" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">6.9</text>
+  <rect x="479.7" y="321.9" width="22" height="53.1" rx="2" fill="#2DD4BF"/>
+  <text x="490.7" y="317.9" fill="#2DD4BF" font-size="9" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">12.4</text>
+  <text x="477.7" y="390.0" fill="#EAF0F6" font-size="9.5" font-weight="600" text-anchor="middle">EMEG-344</text>
+  <text x="477.7" y="402.0" fill="#93A7BC" font-size="9.5" font-weight="400" text-anchor="middle">P22</text>
+  <rect x="78" y="106" width="10" height="10" rx="2" fill="#F59E0B"/>
+  <text x="92.0" y="115.0" fill="#93A7BC" font-size="10.5" font-weight="500" text-anchor="start">Causal BDF2-CR Block3 Filter</text>
+  <rect x="278" y="106" width="10" height="10" rx="2" fill="#2DD4BF"/>
+  <text x="292.0" y="115.0" fill="#93A7BC" font-size="10.5" font-weight="500" text-anchor="start">Acausal Exact Subspace RTS Smoother</text>
+  <rect x="550" y="68" width="506" height="365" rx="6" fill="#101822" stroke="#1E2D3E"/>
+  <text x="564.0" y="92.0" fill="#EAF0F6" font-size="12.2" font-weight="650" text-anchor="start">B. Real-Human N20/P22 Colocalization &amp; Modality Evidence</text>
+  <rect x="564" y="126" width="478" height="46" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="576.0" y="145.0" fill="#EAF0F6" font-size="11.5" font-weight="600" text-anchor="start">EEG-73 Cortical N20 (22.5 ms) GOF</text>
+  <text x="576.0" y="162.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">xyz = [3.45, 42.84, 100.71] (Left S1 B3b)</text>
+  <text x="1030.0" y="154.0" fill="#2DD4BF" font-size="14" font-weight="700" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">75.15%</text>
+  <rect x="564" y="182" width="478" height="46" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="576.0" y="201.0" fill="#EAF0F6" font-size="11.5" font-weight="600" text-anchor="start">CTF MEG-271 N20m (21.7 ms) GOF</text>
+  <text x="576.0" y="218.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">xyz = [12.53, 37.18, 92.79] (97.55% @ 22.5 ms)</text>
+  <text x="1030.0" y="210.0" fill="#2DD4BF" font-size="14" font-weight="700" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">95.79%</text>
+  <rect x="564" y="238" width="478" height="46" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="576.0" y="257.0" fill="#EAF0F6" font-size="11.5" font-weight="600" text-anchor="start">Joint EMEG-344 N20 Scan GOF</text>
+  <text x="576.0" y="274.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">EEG-to-MEG N20m Left-S1 colocalization: 13.31 mm</text>
+  <text x="1030.0" y="266.0" fill="#2DD4BF" font-size="14" font-weight="700" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">80.20%</text>
+  <rect x="564" y="294" width="478" height="46" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="576.0" y="313.0" fill="#EAF0F6" font-size="11.5" font-weight="600" text-anchor="start">EEG-73 P22/N25 (25.8 ms) GOF</text>
+  <text x="576.0" y="330.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">xyz = [12.88, 36.49, 98.09] (Track A ref 97.01%)</text>
+  <text x="1030.0" y="322.0" fill="#2DD4BF" font-size="14" font-weight="700" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">97.07%</text>
+  <rect x="564" y="350" width="478" height="46" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="576.0" y="369.0" fill="#EAF0F6" font-size="11.5" font-weight="600" text-anchor="start">CTF MEG-271 P22/N25 (25.8 ms) GOF</text>
+  <text x="576.0" y="386.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">xyz = [21.23, 50.02, 91.32] (EMEG disp 12.99 mm)</text>
+  <text x="1030.0" y="378.0" fill="#2DD4BF" font-size="14" font-weight="700" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">98.56%</text>
+</svg>

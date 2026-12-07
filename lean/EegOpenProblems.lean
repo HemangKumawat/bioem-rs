@@ -1,0 +1,23 @@
+-- Root of the EEG/MEG open-problems Lean project.
+-- Each module header says what is proved and what is not.
+import EegOpenProblems.AdjointSensitivity
+import EegOpenProblems.AmgGershgorin
+import EegOpenProblems.AnisotropicTensorFem
+import EegOpenProblems.ConformalLocalization
+import EegOpenProblems.DipoleScan
+import EegOpenProblems.EmpiricalCriteria
+import EegOpenProblems.FactoredSubspacePrior
+import EegOpenProblems.ForwardDerivatives
+import EegOpenProblems.GaussianCrlb
+import EegOpenProblems.DeltaEllipsoid
+import EegOpenProblems.InverseIdentifiability
+import EegOpenProblems.MegBiotSavart
+import EegOpenProblems.MixedRank
+import EegOpenProblems.NuisanceInformation
+import EegOpenProblems.OptimalDesign
+import EegOpenProblems.PodGalerkinRom
+import EegOpenProblems.Regularisation
+import EegOpenProblems.RobustStimulation
+import EegOpenProblems.SubspaceKalman
+import EegOpenProblems.TwoGridAmg
+import EegOpenProblems.WeakFormWellPosed

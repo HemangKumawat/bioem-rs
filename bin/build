@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Build the pure-Rust bioem-rs workspace with warnings clean.
+set -euo pipefail
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+export PATH="$HOME/.cargo/bin:$PATH"
+
+PROFILE="${BIOEM_BUILD_PROFILE:-release}"
+if [[ "$PROFILE" == "release" ]]; then
+  cargo build --manifest-path "$ROOT/workbench/Cargo.toml" --workspace --release "$@"
+else
+  cargo build --manifest-path "$ROOT/workbench/Cargo.toml" --workspace "$@"
+fi

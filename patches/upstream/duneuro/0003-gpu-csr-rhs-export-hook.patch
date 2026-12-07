@@ -1,0 +1,208 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hemang Kumawat <82896249+HemangKumawat@users.noreply.github.com>
+Date: Fri, 5 Dec 2026 00:15:10 +0100
+Subject: [PATCH] Add CSR stiffness and EEG/MEG transfer RHS export hooks for GPU solvers
+
+SPDX-License-Identifier: LicenseRef-GPL-2.0-only-with-duneuro-exception OR LGPL-3.0-or-later OR GPL-3.0-or-later
+
+Exposes exportStiffnessCSR, exportEEGRHS, and exportMEGRHS on DriverInterface,
+VolumeConductorInterface, and FittedVolumeConductor (CG degree-1) so external GPU
+AMG solvers (e.g. bioem-rs duneuro-amgx) can solve the exact DUNEuro-assembled
+linear systems at machine precision without altering DUNEuro's CPU path.
+---
+diff --git a/duneuro/driver/driver_interface.hh b/duneuro/driver/driver_interface.hh
+--- a/duneuro/driver/driver_interface.hh
++++ b/duneuro/driver/driver_interface.hh
+@@ -178,6 +178,22 @@
+     return volumeConductor_->computeMEGTransferMatrix(config, dataTree);
+   }
+ 
++  std::tuple<std::vector<int>, std::vector<int>, std::vector<FieldType>>
++  exportStiffnessCSR(bool fixFirstDOF = true) {
++    return volumeConductor_->exportStiffnessCSR(fixFirstDOF);
++  }
++
++  std::unique_ptr<DenseMatrix<FieldType>>
++  exportEEGRHS() {
++    return volumeConductor_->exportEEGRHS();
++  }
++
++  std::unique_ptr<DenseMatrix<FieldType>>
++  exportMEGRHS(const Dune::ParameterTree &config,
++               DataTree dataTree = DataTree()) {
++    return volumeConductor_->exportMEGRHS(config, dataTree);
++  }
++
+   /**
+    * \brief apply the given EEG transfer matrix
+    */
+diff --git a/duneuro/driver/fitted_volume_conductor.hh b/duneuro/driver/fitted_volume_conductor.hh
+--- a/duneuro/driver/fitted_volume_conductor.hh
++++ b/duneuro/driver/fitted_volume_conductor.hh
+@@ -425,6 +425,140 @@
+     return megTransferMatrixStorage;
+   }
+ 
++  virtual std::tuple<std::vector<int>, std::vector<int>, std::vector<typename VolumeConductorInterface<dim>::FieldType>>
++  exportStiffnessCSR(bool fixFirstDOF = true) override
++  {
++    if constexpr (solverType == FittedSolverType::cg && degree == 1) {
++      const auto& go = solver_->assembler().getGO();
++      using GO = typename Traits::Solver::Traits::Assembler::GO;
++      using M = typename GO::Traits::Jacobian;
++      M mat(go);
++      mat = typename M::field_type(0.0);
++      typename Traits::DomainDOFVector zero(go.trialGridFunctionSpace(), 0.0);
++      go.jacobian(zero, mat);
++      auto& nativeMat = Dune::PDELab::Backend::native(mat);
++      if (fixFirstDOF) {
++        TSSLPDetail::fixFirstDOF(nativeMat, typename VolumeConductorInterface<dim>::FieldType(1.0));
++      }
++      std::vector<int> row_ptr;
++      std::vector<int> col_idx;
++      std::vector<typename VolumeConductorInterface<dim>::FieldType> values;
++      row_ptr.reserve(nativeMat.N() + 1);
++      col_idx.reserve(nativeMat.nonzeroes());
++      values.reserve(nativeMat.nonzeroes());
++      row_ptr.push_back(0);
++      for (auto rit = nativeMat.begin(); rit != nativeMat.end(); ++rit) {
++        for (auto cit = rit->begin(); cit != rit->end(); ++cit) {
++          col_idx.push_back(static_cast<int>(cit.index()));
++          values.push_back((*cit)[0][0]);
++        }
++        row_ptr.push_back(static_cast<int>(col_idx.size()));
++      }
++      return {std::move(row_ptr), std::move(col_idx), std::move(values)};
++    } else {
++      DUNE_THROW(Dune::NotImplemented, "exportStiffnessCSR requires fitted CG degree 1");
++    }
++  }
++
++  virtual std::unique_ptr<DenseMatrix<double>>
++  exportEEGRHS() override
++  {
++    this->featureManager_->update_features("transfer_matrix");
++    using EEGFunctional = PointwiseDifferenceFunctional<typename Traits::Solver, typename Traits::DomainDOFVector>;
++    const std::size_t nNonRef = electrodeProjection_->size() - 1;
++    const std::size_t nrDOFs = solver_->functionSpace().getGFS().ordering().size();
++    auto rhsStorage = std::make_unique<DenseMatrix<double>>(nNonRef, nrDOFs, double(0.0));
++    typename Traits::DomainDOFVector rhsVec(solver_->functionSpace().getGFS(), 0.0);
++    for (std::size_t i = 1; i < electrodeProjection_->size(); ++i) {
++      EEGFunctional fn(solver_->functionSpace().getGFS(),
++                       electrodeProjection_->getProjection(i),
++                       electrodeProjection_->getProjection(0));
++      fn.assemble(rhsVec);
++      set_matrix_row(*rhsStorage, i - 1, Dune::PDELab::Backend::native(rhsVec));
++    }
++    return rhsStorage;
++  }
++
++  virtual std::unique_ptr<DenseMatrix<double>>
++  exportMEGRHS(const Dune::ParameterTree &config,
++               DataTree dataTree = DataTree()) override
++  {
++    using BasicFunctional = BasicBiotSavartFunctional<typename Traits::Solver, typename Traits::DomainDOFVector>;
++    using CombinedFunctional = BiotSavartSuperpositionFunctional<typename Traits::Solver, typename Traits::DomainDOFVector>;
++    if (!megSolver_) {
++      DUNE_THROW(Dune::Exception, "no meg solver created");
++    }
++    std::size_t nrBasicFunctionals = 0;
++    std::vector<int> offsets(coils_.size());
++    for (std::size_t i = 0; i < projections_.size(); ++i) {
++      offsets[i] = nrBasicFunctionals;
++      nrBasicFunctionals += projections_[i].size();
++    }
++    Dune::Timer timer;
++    std::vector<std::shared_ptr<typename Traits::MeasurementFunctional>> biotSavartFunctionals(nrBasicFunctionals);
++#if HAVE_TBB
++    auto grainSize = config.get<int>("grainSize", 1);
++    int nr_threads = config.hasKey("numberOfThreads") ? config.get<int>("numberOfThreads") : tbb::task_arena::automatic;
++    tbb::task_arena arena(nr_threads);
++    arena.execute([&]{
++      tbb::parallel_for(
++        tbb::blocked_range<std::size_t>(0, coils_.size(), grainSize),
++        [&](const tbb::blocked_range<std::size_t>& range) {
++          for (std::size_t i = range.begin(); i != range.end(); ++i) {
++            for (std::size_t j = 0; j < projections_[i].size(); ++j) {
++              biotSavartFunctionals[offsets[i] + j] = std::make_shared<BasicFunctional>(
++                *solver_, megSolver_, i, j);
++            }
++          }
++        }
++      );
++    });
++#else
++    for (std::size_t i = 0; i < coils_.size(); ++i) {
++      for (std::size_t j = 0; j < projections_[i].size(); ++j) {
++        biotSavartFunctionals[offsets[i] + j] = std::make_shared<BasicFunctional>(
++          *solver_, megSolver_, i, j);
++      }
++    }
++#endif
++    timer.stop();
++    dataTree.set("time_basic_biot_savart_assembly", timer.elapsed());
++
++    const typename Traits::DynamicMatrix& channelTransform = MEGChannelTransformPtr_ ? *(MEGChannelTransformPtr_)
++      : dynamic_identity_matrix<typename VolumeConductorInterface<dim>::FieldType>(nrBasicFunctionals);
++    const int nrChannels = static_cast<int>(channelTransform.N());
++    const std::size_t nrDOFs = solver_->functionSpace().getGFS().ordering().size();
++    auto rhsStorage = std::make_unique<DenseMatrix<double>>(nrChannels, nrDOFs, double(0.0));
++
++    std::vector<std::shared_ptr<typename Traits::MeasurementFunctional>> megChannelFunctionals(nrChannels);
++    for (int i = 0; i < nrChannels; ++i) {
++      megChannelFunctionals[i] = std::make_shared<CombinedFunctional>(
++        *solver_, channelTransform[i], biotSavartFunctionals);
++    }
++#if HAVE_TBB
++    tbb::enumerable_thread_specific<typename Traits::DomainDOFVector> rhsVec(solver_->functionSpace().getGFS(), 0.0);
++    arena.execute([&]{
++      tbb::parallel_for(
++        tbb::blocked_range<int>(0, nrChannels, grainSize),
++        [&](const tbb::blocked_range<int>& range) {
++          auto& localRhs = rhsVec.local();
++          for (int i = range.begin(); i != range.end(); ++i) {
++            megChannelFunctionals[i]->assemble(localRhs);
++            set_matrix_row(*rhsStorage, static_cast<std::size_t>(i), Dune::PDELab::Backend::native(localRhs));
++          }
++        }
++      );
++    });
++#else
++    typename Traits::DomainDOFVector rhsVec(solver_->functionSpace().getGFS(), 0.0);
++    for (int i = 0; i < nrChannels; ++i) {
++      megChannelFunctionals[i]->assemble(rhsVec);
++      set_matrix_row(*rhsStorage, static_cast<std::size_t>(i), Dune::PDELab::Backend::native(rhsVec));
++    }
++#endif
++    return rhsStorage;
++  }
++
+   virtual std::vector<std::vector<double>> applyEEGTransfer(
+       const DenseMatrix<double> &transferMatrix,
+       const std::vector<typename VolumeConductorInterface<dim>::DipoleType>
+diff --git a/duneuro/driver/volume_conductor_interface.hh b/duneuro/driver/volume_conductor_interface.hh
+--- a/duneuro/driver/volume_conductor_interface.hh
++++ b/duneuro/driver/volume_conductor_interface.hh
+@@ -169,6 +169,22 @@
+   computeMEGTransferMatrix(const Dune::ParameterTree &config,
+                            DataTree dataTree = DataTree()) = 0;
+ 
++  virtual std::tuple<std::vector<int>, std::vector<int>, std::vector<FieldType>>
++  exportStiffnessCSR(bool /*fixFirstDOF*/ = true) {
++    DUNE_THROW(Dune::NotImplemented, "exportStiffnessCSR is only implemented for fitted CG volume conductors");
++  }
++
++  virtual std::unique_ptr<DenseMatrix<FieldType>>
++  exportEEGRHS() {
++    DUNE_THROW(Dune::NotImplemented, "exportEEGRHS is only implemented for fitted CG volume conductors");
++  }
++
++  virtual std::unique_ptr<DenseMatrix<FieldType>>
++  exportMEGRHS(const Dune::ParameterTree &/*config*/,
++               DataTree /*dataTree*/ = DataTree()) {
++    DUNE_THROW(Dune::NotImplemented, "exportMEGRHS is only implemented for fitted CG volume conductors");
++  }
++
+   /**
+    * \brief apply the given EEG transfer matrix
+    */

@@ -1,0 +1,14 @@
+[study]
+id = "gatekeep_rust_lsub_duneuro"
+title = "Strict Parity Gatekeep: Pure-Rust GPU PI & Analytical Local Subtraction vs C++ DUNEuro"
+head = "schrader_4sphere"
+runner = "gatekeep_rust_lsub_vs_duneuro"
+solvers = ["pcg_classical"]
+models = ["pi", "lsub0", "lsub1", "lsub2", "lsub2_unrest"]
+secondary_head = "wwu_6c"
+
+[gates]
+sphere4_max_rel_l2_vs_duneuro = 1e-10
+sphere4_max_analytical_rdm_diff = 1e-11
+wwu6c_max_rel_l2_vs_duneuro = 1e-7
+max_charge_conservation_err = 1e-12

@@ -1,0 +1,33 @@
+[head]
+id = "wwu_6c"
+title = "WWU-6c Adult Realistic Head (SimBio/FieldTrip)"
+citation = "Schrader et al., PLOS ONE 2021 (Zenodo 3888381) + 1,198-trial Median-Nerve SEP/SEF"
+format = "gmsh2_ascii"
+mesh = "${wwu_data_root}/realistic_tet_mesh_6c.msh"
+electrodes = "${out_root}/realistic_electrodes_fitted.txt"
+evoked_fif = "${out_root}/evoked_sep_sef_clean-ave.fif"
+length_unit = "mm"
+conductivity_unit = "S/m"
+n_nodes = 885214
+n_tets = 5335615
+default_n_electrodes = 73
+
+[tissues]
+0 = { name = "scalp",     sigma = 0.43 }
+1 = { name = "compacta",  sigma = 0.0042 }
+2 = { name = "spongiosa", sigma = 0.01512 }
+3 = { name = "csf",       sigma = 1.79 }
+4 = { name = "gm",        sigma = 0.33 }
+5 = { name = "wm",        sigma = 0.14 }
+
+[compartments]
+scalp_tags = [0]
+skull_tags = [1, 2]
+csf_tags = [3]
+gm_tags = [4]
+wm_tags = [5]
+
+[bem_3c]
+conductivities_sm = [0.33, 0.008, 0.43]
+voxel_mm = 3.0
+step_size = 3

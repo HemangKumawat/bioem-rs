@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 475" width="1080" height="475" style="font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;">
+  <rect width="1080" height="475" fill="#0A1017" rx="8"/>
+  <text x="24.0" y="30.0" fill="#EAF0F6" font-size="15" font-weight="700" text-anchor="start">Fig. 8 — 34.66M-Tet Ernie Matrix-Free POD-ROM Sobol/UQ &amp; Physical Hardware Phantoms</text>
+  <text x="24.0" y="48.0" fill="#93A7BC" font-size="11.5" font-weight="500" text-anchor="start">Wave 3D/3C: Streaming matrix-free ROM (-16.7 GiB RAM, 0.139% held-out FEM L2) &amp; SQUID + wearable OPM phantoms</text>
+  <rect x="24" y="68" width="515" height="382" rx="6" fill="#101822" stroke="#1E2D3E"/>
+  <text x="38.0" y="92.0" fill="#EAF0F6" font-size="12.0" font-weight="650" text-anchor="start">A. 34.66M-Tet Ernie 14,000-Head 5-Tissue Sobol &amp; Conformal/BAE UQ</text>
+  <text x="82.0" y="146.0" fill="#EAF0F6" font-size="11" font-weight="650" text-anchor="end">skull</text>
+  <rect x="92" y="134.0" width="262.6" height="9" rx="2" fill="#38BDF8" opacity="0.48"/>
+  <rect x="92" y="134.0" width="194.7" height="9" rx="2" fill="#2DD4BF"/>
+  <rect x="92" y="145.0" width="189.2" height="8" rx="2" fill="#F59E0B"/>
+  <text x="360.6" y="147.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.896 MAG=0.646</text>
+  <text x="82.0" y="184.0" fill="#EAF0F6" font-size="11" font-weight="650" text-anchor="end">scalp</text>
+  <rect x="92" y="172.0" width="59.0" height="9" rx="2" fill="#38BDF8" opacity="0.48"/>
+  <rect x="92" y="172.0" width="1.5" height="9" rx="2" fill="#2DD4BF"/>
+  <rect x="92" y="183.0" width="62.7" height="8" rx="2" fill="#F59E0B"/>
+  <text x="160.7" y="185.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.201 MAG=0.214</text>
+  <text x="82.0" y="222.0" fill="#EAF0F6" font-size="11" font-weight="650" text-anchor="end">gm</text>
+  <rect x="92" y="210.0" width="15.1" height="9" rx="2" fill="#38BDF8" opacity="0.48"/>
+  <rect x="92" y="210.0" width="7.1" height="9" rx="2" fill="#2DD4BF"/>
+  <rect x="92" y="221.0" width="28.2" height="8" rx="2" fill="#F59E0B"/>
+  <text x="126.2" y="223.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.051 MAG=0.096</text>
+  <text x="82.0" y="260.0" fill="#EAF0F6" font-size="11" font-weight="650" text-anchor="end">wm</text>
+  <rect x="92" y="248.0" width="13.9" height="9" rx="2" fill="#38BDF8" opacity="0.48"/>
+  <rect x="92" y="248.0" width="10.4" height="9" rx="2" fill="#2DD4BF"/>
+  <rect x="92" y="259.0" width="1.5" height="8" rx="2" fill="#F59E0B"/>
+  <text x="111.9" y="261.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.048 MAG=0.001</text>
+  <text x="82.0" y="298.0" fill="#EAF0F6" font-size="11" font-weight="650" text-anchor="end">csf</text>
+  <rect x="92" y="286.0" width="3.1" height="9" rx="2" fill="#38BDF8" opacity="0.48"/>
+  <rect x="92" y="286.0" width="1.5" height="9" rx="2" fill="#2DD4BF"/>
+  <rect x="92" y="297.0" width="3.2" height="8" rx="2" fill="#F59E0B"/>
+  <text x="101.2" y="299.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">RDM=0.011 MAG=0.011</text>
+  <rect x="92" y="105" width="10" height="8" rx="2" fill="#2DD4BF"/>
+  <text x="106.0" y="113.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">S1(RDM)</text>
+  <rect x="174" y="105" width="10" height="8" rx="2" fill="#38BDF8" opacity="0.5"/>
+  <text x="188.0" y="113.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">ST(RDM) interact</text>
+  <rect x="308" y="105" width="10" height="8" rx="2" fill="#F59E0B"/>
+  <text x="322.0" y="113.0" fill="#93A7BC" font-size="10" font-weight="500" text-anchor="start">ST(MAG)</text>
+  <rect x="38.0" y="346" width="157.0" height="88" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="47.0" y="365.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start">6 Unseen 34.66M FEM</text>
+  <text x="47.0" y="392.0" fill="#2DD4BF" font-size="11.2" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">0.139% L2</text>
+  <text x="47.0" y="418.0" fill="#93A7BC" font-size="8.9" font-weight="500" text-anchor="start">res 4.29e-05 · 4.66 ms</text>
+  <rect x="203.0" y="346" width="157.0" height="88" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="212.0" y="365.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start">N=2k Conformal UQ</text>
+  <text x="212.0" y="392.0" fill="#2DD4BF" font-size="11.2" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">23.9% -&gt; 95.3%</text>
+  <text x="212.0" y="418.0" fill="#93A7BC" font-size="8.9" font-weight="500" text-anchor="start">med 0.74 mm in 1.51s</text>
+  <rect x="368.0" y="346" width="157.0" height="88" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="377.0" y="365.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start">N=1k Rank-2 BAE</text>
+  <text x="377.0" y="392.0" fill="#F59E0B" font-size="11.2" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">chi2 26.6 -&gt; 1.03</text>
+  <text x="377.0" y="418.0" fill="#93A7BC" font-size="8.9" font-weight="500" text-anchor="start">cov 0.6% -&gt; 92.4%</text>
+  <rect x="554" y="68" width="502" height="382" rx="6" fill="#101822" stroke="#1E2D3E"/>
+  <text x="568.0" y="92.0" fill="#EAF0F6" font-size="11.6" font-weight="650" text-anchor="start">B. Hardware Phantoms (Gavish-Donoho Auto SVD) — Median Error (mm)</text>
+  <line x1="602" y1="303.0" x2="1038" y2="303.0" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="596.0" y="307.0" fill="#93A7BC" font-size="9.2" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">0</text>
+  <line x1="602" y1="272.1" x2="1038" y2="272.1" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="596.0" y="276.1" fill="#93A7BC" font-size="9.2" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">5</text>
+  <line x1="602" y1="241.2" x2="1038" y2="241.2" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="596.0" y="245.2" fill="#93A7BC" font-size="9.2" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10</text>
+  <line x1="602" y1="210.3" x2="1038" y2="210.3" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="596.0" y="214.3" fill="#93A7BC" font-size="9.2" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">15</text>
+  <line x1="602" y1="179.4" x2="1038" y2="179.4" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="596.0" y="183.4" fill="#93A7BC" font-size="9.2" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">20</text>
+  <line x1="602" y1="148.5" x2="1038" y2="148.5" stroke="#1B2938" stroke-dasharray="3,3"/>
+  <text x="596.0" y="152.5" fill="#93A7BC" font-size="9.2" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">25</text>
+  <rect x="636.0" y="283.1" width="26" height="19.9" rx="2.5" fill="#FB7185"/>
+  <text x="649.0" y="279.1" fill="#FB7185" font-size="8.6" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">3.2</text>
+  <rect x="667.0" y="289.5" width="26" height="13.5" rx="2.5" fill="#A78BFA"/>
+  <text x="680.0" y="285.5" fill="#A78BFA" font-size="8.6" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">2.2</text>
+  <rect x="698.0" y="289.5" width="26" height="13.5" rx="2.5" fill="#F59E0B"/>
+  <text x="711.0" y="285.5" fill="#F59E0B" font-size="8.6" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">2.2</text>
+  <rect x="729.0" y="284.3" width="26" height="18.7" rx="2.5" fill="#2DD4BF"/>
+  <text x="742.0" y="280.3" fill="#2DD4BF" font-size="8.6" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">3.0</text>
+  <rect x="760.0" y="287.2" width="26" height="15.8" rx="2.5" fill="#38BDF8"/>
+  <text x="773.0" y="283.2" fill="#38BDF8" font-size="8.6" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">2.5</text>
+  <text x="711.0" y="318.0" fill="#EAF0F6" font-size="9.5" font-weight="600" text-anchor="middle">4D/BTi 245-Ch SQUID</text>
+  <text x="711.0" y="330.0" fill="#93A7BC" font-size="9.5" font-weight="400" text-anchor="middle">(4 depths: 53.8 -&gt; 24.0 mm)</text>
+  <rect x="854.0" y="178.4" width="26" height="124.6" rx="2.5" fill="#FB7185"/>
+  <text x="867.0" y="174.4" fill="#FB7185" font-size="8.6" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">20.2</text>
+  <rect x="885.0" y="179.1" width="26" height="123.9" rx="2.5" fill="#A78BFA"/>
+  <text x="898.0" y="175.1" fill="#A78BFA" font-size="8.6" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">20.1</text>
+  <rect x="916.0" y="241.1" width="26" height="61.9" rx="2.5" fill="#F59E0B"/>
+  <text x="929.0" y="237.1" fill="#F59E0B" font-size="8.6" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10.0</text>
+  <rect x="947.0" y="246.5" width="26" height="56.5" rx="2.5" fill="#2DD4BF"/>
+  <text x="960.0" y="242.5" fill="#2DD4BF" font-size="8.6" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">9.1</text>
+  <rect x="978.0" y="270.7" width="26" height="32.3" rx="2.5" fill="#38BDF8"/>
+  <text x="991.0" y="266.7" fill="#38BDF8" font-size="8.6" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">5.2</text>
+  <text x="929.0" y="318.0" fill="#EAF0F6" font-size="9.5" font-weight="600" text-anchor="middle">Kernel Flux 121-Ch OPM</text>
+  <text x="929.0" y="330.0" fill="#93A7BC" font-size="9.5" font-weight="400" text-anchor="middle">(8/8 dipoles, HFC=2, 10-30 Hz)</text>
+  <rect x="574" y="105" width="9" height="9" rx="2" fill="#FB7185"/>
+  <text x="587.0" y="113.5" fill="#93A7BC" font-size="9.2" font-weight="500" text-anchor="start">CR-RTS</text>
+  <rect x="668" y="105" width="9" height="9" rx="2" fill="#A78BFA"/>
+  <text x="681.0" y="113.5" fill="#93A7BC" font-size="9.2" font-weight="500" text-anchor="start">RW-RTS</text>
+  <rect x="762" y="105" width="9" height="9" rx="2" fill="#F59E0B"/>
+  <text x="775.0" y="113.5" fill="#93A7BC" font-size="9.2" font-weight="500" text-anchor="start">OU-RTS</text>
+  <rect x="856" y="105" width="9" height="9" rx="2" fill="#2DD4BF"/>
+  <text x="869.0" y="113.5" fill="#93A7BC" font-size="9.2" font-weight="500" text-anchor="start">M32-RTS</text>
+  <rect x="950" y="105" width="9" height="9" rx="2" fill="#38BDF8"/>
+  <text x="963.0" y="113.5" fill="#93A7BC" font-size="9.2" font-weight="500" text-anchor="start">lsub2-Scan</text>
+  <rect x="568.0" y="346" width="232.0" height="88" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="577.0" y="365.0" fill="#93A7BC" font-size="9.1" font-weight="600" text-anchor="start">4D/BTi 245-Ch SQUID (Sarvas RDM 0.116%)</text>
+  <text x="577.0" y="392.0" fill="#2DD4BF" font-size="10.6" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">Conformal: 0.0% -&gt; 90.0%</text>
+  <text x="577.0" y="418.0" fill="#93A7BC" font-size="8.6" font-weight="500" text-anchor="start">N=160 draws · OU 2.18 / M32 3.02 mm</text>
+  <rect x="810.0" y="346" width="232.0" height="88" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="819.0" y="365.0" fill="#93A7BC" font-size="9.1" font-weight="600" text-anchor="start">Kernel Flux 121-Ch Wearable OPM (HFC=2)</text>
+  <text x="819.0" y="392.0" fill="#F59E0B" font-size="10.6" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">Sarvas 0.413% | M32 9.14 mm</text>
+  <text x="819.0" y="418.0" fill="#93A7BC" font-size="8.6" font-weight="500" text-anchor="start">8/8 GOF&gt;=74.5% · 2.2x vs CR, 2.2x vs RW (min 2.57 mm)</text>
+</svg>

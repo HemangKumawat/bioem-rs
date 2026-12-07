@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Offscreen verification runner for bioem-rs (Omarchy bin/test convention).
+# Runs CLI contract tests, registry & bioem.uq verification, Rust workspace tests,
+# and (when --require-lean or Mathlib cache is present) the 107-theorem Lean 4 AxiomCheck.
+set -euo pipefail
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+export PATH="$HOME/.cargo/bin:$HOME/.elan/bin:$PATH"
+export PYTHONPATH="$ROOT/python${PYTHONPATH:+:$PYTHONPATH}"
+
+if [[ -n "${BIOEM_PYTHON:-}" ]]; then
+  PYTHON="$BIOEM_PYTHON"
+elif [[ -x "$ROOT/.venv/bin/python" ]]; then
+  PYTHON="$ROOT/.venv/bin/python"
+else
+  PYTHON="$(command -v python3)"
+fi
+export BIOEM_PYTHON="$PYTHON"
+
+REQUIRE_LEAN=0
+SKIP_RUST=0
+for arg in "$@"; do
+  case "$arg" in
+    --require-lean) REQUIRE_LEAN=1 ;;
+    --skip-rust) SKIP_RUST=1 ;;
+    -h|--help)
+      echo "Usage: bin/test [--require-lean] [--skip-rust]"
+      exit 0
+      ;;
+    *)
+      echo "error: unknown flag '$arg'" >&2
+      exit 1
+      ;;
+  esac
+done
+
+echo "==> [1/4] bioem CLI contract & bioem.uq tests"
+"$PYTHON" -m unittest discover -s "$ROOT/tests" -p "test_*.py" -v
+
+echo "==> [2/4] Declarative registry & bioem.uq verification"
+"$PYTHON" "$ROOT/bin/bioem" verify --python
+
+if [[ "$SKIP_RUST" -eq 0 ]]; then
+  echo "==> [3/4] Rust workspace unit tests (cargo test --workspace --release)"
+  command -v cargo >/dev/null 2>&1 || { echo "error: cargo not found on PATH" >&2; exit 1; }
+  cargo test --manifest-path "$ROOT/workbench/Cargo.toml" --workspace --release
+else
+  echo "==> [3/4] Rust workspace unit tests (explicitly skipped via --skip-rust)"
+fi
+
+if [[ "$REQUIRE_LEAN" -eq 1 ]]; then
+  echo "==> [4/4] Lean 4 AxiomCheck (107/107 theorems, required)"
+  "$ROOT/bin/bioem" verify --lean
+elif command -v lake >/dev/null 2>&1 && [[ -d "$ROOT/lean/.lake/packages/mathlib" ]]; then
+  echo "==> [4/4] Lean 4 AxiomCheck (107/107 theorems, cached Mathlib detected)"
+  "$ROOT/bin/bioem" verify --lean
+else
+  echo "==> [4/4] Lean 4 AxiomCheck skipped (no cached Mathlib in lean/.lake; pass --require-lean to enforce)"
+fi

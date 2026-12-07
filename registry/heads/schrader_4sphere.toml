@@ -1,0 +1,27 @@
+[head]
+id = "schrader_4sphere"
+title = "Schrader et al. (2021) 4-Layer Concentric Sphere"
+citation = "Schrader et al., PLOS ONE 2021, DOI: 10.1371/journal.pone.0252431 (Zenodo 3888381)"
+format = "gmsh2_ascii"
+mesh = "${out_root}/schrader_4sphere/sphere_tet_mesh_4c.msh"
+cond_file = "${out_root}/schrader_4sphere/sphere_4c.cond"
+electrodes = "${out_root}/schrader_4sphere/sphere_electrodes.txt"
+dipoles = "${out_root}/schrader_4sphere/sphere_dipoles.txt"
+analytical_eeg = "${out_root}/schrader_4sphere/sphere_eeg_analytical.txt"
+length_unit = "mm"
+conductivity_unit = "S/mm"
+n_nodes = 54771
+n_tets = 306439
+
+[tissues]
+0 = { name = "scalp", sigma = 0.00043 }
+1 = { name = "skull", sigma = 0.00001 }
+2 = { name = "csf",   sigma = 0.00179 }
+3 = { name = "brain", sigma = 0.00033 }
+
+[compartments]
+scalp_tags = [0]
+skull_tags = [1]
+csf_tags = [2]
+gm_tags = [3]
+wm_tags = []

@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IBB Münster — OPM-EEG Calibration Workbench</title>
+<style>
+:root {
+  --bg: #0B0F17;
+  --card: #121826;
+  --well: #0D121C;
+  --hover: #1A2336;
+  --active: #162B42;
+  --border: #233046;
+  --border-hi: #344B6E;
+  --ink: #F1F5F9;
+  --muted: #A3B3C9;
+  --dim: #73859E;
+  --cyan: #38BDF8;
+  --amber: #FBBF24;
+  --emerald: #34D399;
+  --coral: #FB7185;
+  --violet: #A78BFA;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px;
+  --r-sm: 5px; --r-md: 8px; --r-lg: 10px;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+  --dur: 160ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 13.5px; line-height: 1.48; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.tnum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--dim); }
+.h1 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; margin: 0; color: var(--ink); }
+.h2 { font-size: 14px; font-weight: 600; margin: 0; color: var(--ink); }
+.muted { color: var(--muted); }
+.dim { color: var(--dim); }
+.c-cyan { color: var(--cyan); }
+.c-amber { color: var(--amber); }
+.c-emerald { color: var(--emerald); }
+.c-coral { color: var(--coral); }
+.c-violet { color: var(--violet); }
+
+/* App shell */
+.shell { display: flex; height: 100vh; overflow: hidden; }
+.main-col { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; height: 100vh; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+.topbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brand { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; letter-spacing: 0.07em; color: var(--cyan); }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 4px; background: var(--well); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums; }
+.badge-coral { background: rgba(251,113,133,0.18); border-color: var(--coral); color: var(--coral); font-weight: 600; }
+.badge-emerald { background: rgba(52,211,153,0.14); border-color: rgba(52,211,153,0.45); color: var(--emerald); }
+.badge-cyan { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.45); color: var(--cyan); }
+.badge-amber { background: rgba(251,191,36,0.14); border-color: rgba(251,191,36,0.45); color: var(--amber); }
+.badge-violet { background: rgba(167,139,250,0.14); border-color: rgba(167,139,250,0.45); color: var(--violet); }
+
+.presets-bar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.chip, .tab-btn, .act-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--well); border: 1px solid var(--border); border-radius: var(--r-sm);
+  color: var(--muted); cursor: pointer; transition: background var(--dur), border-color var(--dur), color var(--dur);
+}
+.chip { padding: 5px 8px; font-family: var(--font-mono); font-size: 11px; min-height: 28px; }
+.chip:hover, .tab-btn:hover, .act-btn:hover { background: var(--hover); color: var(--ink); border-color: var(--border-hi); }
+.chip.active { background: var(--active); border-color: var(--cyan); color: var(--cyan); }
+.tab-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tab-btn { padding: 7px 12px; font-size: 12.5px; font-weight: 600; border-radius: 6px; min-height: 34px; }
+.tab-btn[aria-selected="true"] { background: var(--active); border-color: var(--cyan); color: var(--cyan); }
+.act-btn { padding: 7px 12px; font-size: 12px; font-weight: 600; border-radius: 6px; background: var(--active); border-color: rgba(56,189,248,0.55); color: var(--cyan); min-height: 34px; }
+.act-btn.emerald { border-color: rgba(52,211,153,0.65); color: var(--emerald); }
+.act-btn.coral { background: rgba(251,113,133,0.16); border-color: var(--coral); color: var(--coral); }
+.act-btn.violet { border-color: rgba(167,139,250,0.65); color: var(--violet); }
+
+.banner { padding: 6px 10px; border-radius: 5px; font-family: var(--font-mono); font-size: 11px; }
+.banner-warn { background: rgba(251,113,133,0.14); border: 1px solid rgba(251,113,133,0.65); color: var(--coral); }
+.banner-note { background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.55); color: var(--amber); }
+
+.scroll-body { flex: 1 1 auto; overflow-y: auto; padding: 16px 18px 28px; display: flex; flex-direction: column; gap: 14px; }
+
+/* Cards & Grids */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.card-compact { padding: 11px; gap: 6px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.well-box { background: var(--well); border: 1px solid var(--border); border-radius: var(--r-md); padding: 8px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.kpi-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 25px; font-weight: 700; line-height: 1.15; }
+.kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+/* Walkthrough equation chain */
+.eq-chain { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.eq-step { flex: 1 1 180px; background: var(--well); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.eq-big { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 700; }
+.eq-arrow { display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--dim); padding: 0 2px; }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-family: var(--font-mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.data-table th { text-align: left; color: var(--dim); font-weight: 600; padding: 4px 8px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+.data-table td { padding: 7px 8px; background: var(--well); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.data-table td:first-child { border-left: 1px solid var(--border); border-radius: 5px 0 0 5px; }
+.data-table td:last-child { border-right: 1px solid var(--border); border-radius: 0 5px 5px 0; }
+.data-table tr.clickable { cursor: pointer; }
+.data-table tr.clickable:hover td { background: var(--hover); }
+.data-table tr.selected td { background: var(--active); border-color: var(--cyan); }
+.table-scroll { max-height: 310px; overflow-y: auto; }
+
+/* Right Knobs Drawer */
+.drawer { width: 310px; flex-shrink: 0; background: var(--card); border-left: 1px solid var(--border); display: flex; flex-direction: column; height: 100vh; transition: width var(--dur), transform var(--dur); }
+.drawer.closed { width: 0; border-left: none; overflow: hidden; }
+.drawer-head { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.drawer-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.drawer-search { width: 100%; padding: 6px 10px; background: var(--well); border: 1px solid var(--border); border-radius: 5px; font-size: 12px; color: var(--ink); }
+.drawer-body { flex: 1 1 auto; overflow-y: auto; padding: 10px 12px 24px; display: flex; flex-direction: column; gap: 10px; }
+.knob-group { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--well); overflow: hidden; }
+.knob-group-hd { width: 100%; background: transparent; border: none; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; font-size: 12px; color: var(--ink); }
+.knob-group-hd:hover { background: var(--hover); }
+.knob-group-body { padding: 4px 11px 11px; display: flex; flex-direction: column; gap: 9px; border-top: 1px solid rgba(255,255,255,0.04); }
+.knob-group.folded .knob-group-body { display: none; }
+.knob-item { display: flex; flex-direction: column; gap: 4px; }
+.knob-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; }
+.knob-lbl { color: var(--muted); }
+.knob-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); font-size: 11.5px; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px; background: #1E324A; outline: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); border: 2px solid var(--ink); cursor: pointer; }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); border: 2px solid var(--ink); cursor: pointer; }
+.seg-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.seg-btn { flex: 1 1 auto; padding: 4px 6px; font-size: 11px; background: var(--card); border: 1px solid var(--border); border-radius: 4px; color: var(--muted); cursor: pointer; text-align: center; }
+.seg-btn.active { background: var(--active); border-color: var(--cyan); color: var(--cyan); font-weight: 600; }
+
+/* Tooltip & Skeleton */
+.canvas-tip { position: absolute; pointer-events: none; background: rgba(11,15,23,0.95); border: 1px solid var(--cyan); border-radius: 5px; padding: 5px 8px; font-family: var(--font-mono); font-size: 11px; color: var(--ink); white-space: nowrap; display: none; z-index: 10; }
+.skeleton { background: linear-gradient(90deg, var(--card) 25%, #1A2438 50%, var(--card) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 8px; min-height: 92px; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* Field lab hero slider */
+.hero-slider-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 10px; border-radius: 6px; background: var(--well); border: 1px solid var(--border); }
+.hero-slider-bar input[type="range"] { flex: 1 1 200px; height: 8px; }
+
+/* Responsive mobile drawer (< 960px) */
+@media (max-width: 960px) {
+  .drawer { position: fixed; right: 0; top: 0; z-index: 50; box-shadow: -8px 0 32px rgba(0,0,0,0.65); }
+  .drawer.closed { transform: translateX(100%); width: 310px; }
+  .scroll-body { padding: 12px 12px 24px; }
+  .topbar { padding: 10px 12px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .tab-btn, .chip, .act-btn { min-height: 38px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="main-col">
+    <header class="topbar" aria-label="Workbench navigation and presets">
+      <div class="topbar-row">
+        <div class="brand-group">
+          <span class="brand">WOLTERS // OPM-EEG NERD WORKBENCH</span>
+          <span id="status-badge" class="badge c-emerald">Connecting...</span>
+          <span id="synth-badge" class="badge badge-coral" style="display:none">SYNTHETIC FALLBACK</span>
+        </div>
+        <div class="presets-bar" id="presets-bar"></div>
+      </div>
+      <div class="topbar-row">
+        <nav class="tab-bar" role="tablist" id="tab-bar"></nav>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a href="/breakthroughs" class="chip" style="border-color:rgba(251,191,36,0.55);color:#FBBF24;text-decoration:none" title="Open BioEM Results Summary (75 Lean proofs, 35M-tet FEM, Subspace RTS)">Results Summary &rarr;</a>
+          <a href="/track-a" class="chip" style="border-color:rgba(45,212,191,0.55);color:#2DD4BF;text-decoration:none" title="Open interactive 3D WWU-6c Full-Head &amp; Real SEP Explorer">6c 3D Explorer &rarr;</a>
+          <button type="button" class="chip" id="share-btn" title="Copy permalink with current tab & all 25 sliders">Share URL</button>
+          <button type="button" class="chip" id="knobs-toggle-btn" title="Toggle Knobs drawer (Ctrl/Cmd+Shift+K)">Knobs &#8984;&#8679;K</button>
+        </div>
+      </div>
+      <div id="warn-banner" class="banner banner-warn" style="display:none" role="alert"></div>
+      <div id="note-banner" class="banner banner-note" style="display:none"></div>
+    </header>
+
+    <main class="scroll-body" id="main-body" aria-live="polite">
+      <div class="grid-kpi">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+      <div class="grid-2"><div class="skeleton" style="min-height:260px"></div><div class="skeleton" style="min-height:260px"></div></div>
+    </main>
+  </div>
+
+  <aside class="drawer" id="knobs-drawer" aria-label="Live parameter controls">
+    <div class="drawer-head">
+      <div class="drawer-title-row">
+        <span class="eyebrow c-cyan">LIVE PARAMETERS (25)</span>
+        <div style="display:flex;gap:4px">
+          <button type="button" class="chip" id="reset-sep-btn">Reset SEP</button>
+          <button type="button" class="chip" id="close-drawer-btn" aria-label="Close drawer">&times;</button>
+        </div>
+      </div>
+      <input type="search" id="knob-filter" class="drawer-search" placeholder="Filter sliders... (press /)" aria-label="Filter parameters" />
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const TABS = [
+    { id: 'walkthrough', label: '1 · Walkthrough' },
+    { id: 'fieldlab',    label: '2 · Field & Dipole Lab' },
+    { id: 'clinic',      label: '3 · Clinic & Lab' },
+    { id: 'inspector',   label: '4 · Nerd Inspector' },
+    { id: 'mixedrank',   label: '5 · Lean MixedRank' },
+  ];
+
+  const SEP_BASE = {
+    dataset_idx: 0, cal_source: 41, tgt_source: 28, delta_ln_skull: 0.35,
+    q_nam: 20.5, eeg_uv: 5.0, opm_ft: 300.0, samples_per_epoch: 2.0,
+    rate_hz: 2.0, retention: 1.0, brain_noise_fraction: 0.0, target_trials: 1200.0,
+    pool_k: 1, array_idx: 0, opm_k: 34, arm_idx: 0, prior_scale: 1.0,
+    gain_idx: 0, meg_skull_idx: 0, bug2_idx: 0,
+    mr_m: 32, mr_r0: 2, mr_sig: 4.0, mr_rho: 1.0, mr_alpha: 0.0,
+  };
+
+  // All 8 atomic presets (matching Rust QUICK_PRESETS byte-for-byte — zero cross-preset leakage)
+  const QUICK_PRESETS = [
+    { id: 'sep',   label: 'SEP',   note: null, patch: {} },
+    { id: 'ied',   label: 'IED',   note: null, patch: { q_nam: 60, eeg_uv: 6, opm_ft: 200, samples_per_epoch: 4, rate_hz: 0.5, retention: 0.85, brain_noise_fraction: 0.15, target_trials: 150, pool_k: 4 } },
+    { id: 'ped',   label: 'Ped',   note: 'Pediatric preset: higher skull σ (+0.50 ln, 1.65×) & 1.5× prior SD, evaluated on adult WWU Clean64 FEM geometry', patch: { delta_ln_skull: 0.50, q_nam: 25, eeg_uv: 5, opm_ft: 150, samples_per_epoch: 2, rate_hz: 1.5, retention: 0.70, brain_noise_fraction: 0.10, target_trials: 600, pool_k: 4, prior_scale: 1.5 } },
+    { id: 'squid', label: 'SQUID', note: null, patch: { opm_ft: 19, brain_noise_fraction: 0.25, array_idx: 3, opm_k: 64 } },
+    { id: 'gen3',  label: 'Gen-3', note: null, patch: { opm_ft: 95, brain_noise_fraction: 0.20, pool_k: 4 } },
+    { id: 'noisy', label: '950fT', note: 'Noisy unshielded clinic preset: 950 fT OPM floor + 60% correlated brain noise (β = 0.60)', patch: { eeg_uv: 8, opm_ft: 950, retention: 0.80, brain_noise_fraction: 0.60, pool_k: 4 } },
+    { id: 'zero',  label: '∂B=0',  note: 'Mechanism proof active: ∂B/∂ln σ_skull forced identically to 0 across all magnetic channels (WWU Clean64)', patch: { opm_k: 64, meg_skull_idx: 1 } },
+    { id: 'bug2',  label: 'Bug#2', note: 'DUNEuro Bug #2 overlay injected live onto WWU Clean64 boundary source #50 (unpatched quadrature error)', patch: { cal_source: 50, opm_k: 64, bug2_idx: 1 } },
+  ];
+
+  const KNOB_GROUPS = [
+    {
+      id: 'scenario', title: 'Clinical & Noise', tab: 'clinic',
+      items: [
+        { k: 'q_nam', label: 'Dipole q (nA·m)', type: 'range', min: 5, max: 100, step: 0.5, fmt: v => v.toFixed(1) },
+        { k: 'eeg_uv', label: 'EEG noise (µV)', type: 'range', min: 0.5, max: 20, step: 0.5, fmt: v => v.toFixed(1) },
+        { k: 'opm_ft', label: 'OPM/MEG noise (fT)', type: 'range', min: 10, max: 1200, step: 1, fmt: v => v.toFixed(0) },
+        { k: 'samples_per_epoch', label: 'Samples / epoch', type: 'range', min: 1, max: 16, step: 1, fmt: v => v.toFixed(0) },
+        { k: 'rate_hz', label: 'Stim rate (Hz)', type: 'range', min: 0.25, max: 10, step: 0.25, fmt: v => v.toFixed(2) },
+        { k: 'retention', label: 'Retention frac', type: 'range', min: 0.4, max: 1.0, step: 0.05, fmt: v => v.toFixed(2) },
+        { k: 'brain_noise_fraction', label: 'Brain noise β', type: 'range', min: 0, max: 0.75, step: 0.05, fmt: v => v.toFixed(2) },
+        { k: 'target_trials', label: 'Target trials', type: 'range', min: 50, max: 4000, step: 50, fmt: v => v.toFixed(0) },
+        { k: 'pool_k', label: 'Pool K sources', type: 'choice', options: [[1,'K=1'],[2,'K=2'],[4,'K=4'],[8,'K=8']] },
+      ]
+    },
+    {
+      id: 'hardware', title: 'OPM & Priors', tab: 'clinic',
+      items: [
+        { k: 'array_idx', label: 'MEG Array', type: 'choice', options: [[0,'Triaxial'],[1,'Radial'],[2,'Tangential'],[3,'SQUID']] },
+        { k: 'opm_k', label: 'Active OPMs (k)', type: 'range', min: 1, max: 64, step: 1, fmt: v => v.toFixed(0) },
+        { k: 'arm_idx', label: 'Prior arm', type: 'choice', options: [[0,'Priors (c)'],[1,'Fixed (a)'],[2,'Free (b)']] },
+        { k: 'prior_scale', label: 'Prior SD scale', type: 'range', min: 0.25, max: 4.0, step: 0.25, fmt: v => v.toFixed(2) + '×' },
+        { k: 'gain_idx', label: 'Gain calibration', type: 'choice', options: [[0,'Separate'],[1,'Shared']] },
+      ]
+    },
+    {
+      id: 'fem', title: 'Dataset & FEM Bugs', tab: 'inspector',
+      items: [
+        { k: 'dataset_idx', label: 'FEM Dataset', type: 'choice', options: [[0,'WWU Clean64'],[1,'WWU Oct28'],[2,'Sphere4']] },
+        { k: 'bug2_idx', label: 'DUNEuro Bug #2', type: 'choice', options: [[0,'Clean patched'],[1,'Inject Bug #2']] },
+        { k: 'meg_skull_idx', label: 'MEG skull deriv', type: 'choice', options: [[0,'Full FEM'],[1,'Zeroed (∂B=0)']] },
+        { k: 'cal_source', label: 'Cal source ID', type: 'range', min: 0, max: 63, step: 1, fmt: v => '#' + v },
+        { k: 'tgt_source', label: 'Target source ID', type: 'range', min: 0, max: 63, step: 1, fmt: v => '#' + v },
+      ]
+    },
+    {
+      id: 'fieldlab', title: 'Field & Dipole Lab', tab: 'fieldlab',
+      items: [
+        { k: 'delta_ln_skull', label: 'Skull shift Δln σ', type: 'range', min: -0.70, max: 0.70, step: 0.01, fmt: v => (v >= 0 ? '+' : '') + v.toFixed(2) },
+      ]
+    },
+    {
+      id: 'mixedrank', title: 'Lean 4 Theorem 5', tab: 'mixedrank',
+      items: [
+        { k: 'mr_m', label: 'Sensors (m)', type: 'range', min: 8, max: 64, step: 2, fmt: v => v.toFixed(0) },
+        { k: 'mr_r0', label: 'True rank r₀', type: 'choice', options: [[1,'Rank 1'],[2,'Rank 2'],[3,'Rank 3']] },
+        { k: 'mr_sig', label: 'Signal E[s²]', type: 'range', min: 0.2, max: 20, step: 0.2, fmt: v => v.toFixed(1) },
+        { k: 'mr_rho', label: 'Noise scale ρ', type: 'range', min: 0.2, max: 5.0, step: 0.1, fmt: v => v.toFixed(1) },
+        { k: 'mr_alpha', label: 'Mismatch α', type: 'range', min: 0, max: 1.0, step: 0.05, fmt: v => v.toFixed(2) },
+      ]
+    },
+  ];
+
+  // Live application state
+  const state = {
+    meta: null,
+    data: null,
+    tab: 'walkthrough',
+    walkStep: 0,
+    activePreset: 'sep',
+    presetNote: null,
+    params: { ...SEP_BASE },
+    customOrders: {},
+    yaw: 0.55,
+    pitch: 0.32,
+    srcFilter: 'all',
+    folded: { scenario: false, hardware: true, fem: true, fieldlab: true, mixedrank: true },
+    drawerOpen: window.innerWidth > 960,
+    evalSeq: 0,
+    debounceTimer: null,
+  };
+
+  // Parse shareable URL hash if present
+  function parseHash() {
+    if (!location.hash || location.hash.length < 2) return;
+    const sp = new URLSearchParams(location.hash.slice(1));
+    const t = sp.get('tab');
+    if (t && TABS.some(x => x.id === t)) state.tab = t;
+    const ws = Number(sp.get('step'));
+    if (Number.isInteger(ws) && ws >= 0 && ws <= 4) state.walkStep = ws;
+    for (const k of Object.keys(SEP_BASE)) {
+      if (sp.has(k)) {
+        const v = Number(sp.get(k));
+        if (Number.isFinite(v)) state.params[k] = v;
+      }
+    }
+  }
+
+  function buildShareHash() {
+    const sp = new URLSearchParams();
+    sp.set('tab', state.tab);
+    if (state.tab === 'walkthrough') sp.set('step', String(state.walkStep));
+    for (const [k, v] of Object.entries(state.params)) {
+      if (v !== SEP_BASE[k]) sp.set(k, String(v));
+    }
+    return '#' + sp.toString();
+  }
+
+  // Formatting helpers matching Rust guide.rs
+  function fmtMinutes(m) {
+    if (m == null || !Number.isFinite(m)) return '> 10⁸ tr';
+    if (m < 1) return Math.round(m * 60) + ' s';
+    if (m < 120) return m.toFixed(1) + ' min';
+    return (m / 60).toFixed(1) + ' hr';
+  }
+  function fmtInfo(v) {
+    if (v == null || !Number.isFinite(v)) return '—';
+    if (v === 0) return '0';
+    const a = Math.abs(v);
+    if (a < 1e-2) return v.toExponential(2);
+    if (a < 10) return v.toFixed(4);
+    if (a < 1000) return v.toFixed(1);
+    return v.toFixed(0);
+  }
+  function fmtMult(v) {
+    if (v == null || !Number.isFinite(v)) return '—';
+    if (v >= 100) return v.toFixed(0) + '×';
+    if (v >= 10) return v.toFixed(1) + '×';
+    return v.toFixed(2) + '×';
+  }
+  function ringStepMm(eegR, jntR) {
+    const m = Math.max(eegR ? eegR.delta_radii_mm[2] : 2, jntR ? jntR.delta_radii_mm[2] : 2, eegR ? eegR.plugin_radii_mm[2] : 1, 1);
+    if (m > 150) return 50;
+    if (m > 50) return 25;
+    if (m > 24) return 10;
+    if (m > 10) return 5;
+    if (m > 4) return 2;
+    return 1;
+  }
+  function angleMaxDeg(a, b) {
+    const peak = Math.max(a || 0, b || 0);
+    return peak < 15 ? Math.ceil(Math.min(18, Math.max(4, peak * 1.45))) : 90;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  // Opaque RGB diverging colormap (#38BDF8 cyan -> #0D121C obsidian -> #FB7185 coral)
+  function divergeRGB(val, scale) {
+    const t = Math.max(-1, Math.min(1, val / Math.max(scale, 1e-9)));
+    const s = Math.sign(t) * Math.pow(Math.abs(t), 0.82);
+    const w = [13, 18, 28];
+    const target = s >= 0 ? [251, 113, 133] : [56, 189, 248];
+    const u = Math.abs(s);
+    return [
+      Math.round(w[0] + (target[0] - w[0]) * u),
+      Math.round(w[1] + (target[1] - w[1]) * u),
+      Math.round(w[2] + (target[2] - w[2]) * u),
+    ];
+  }
+
+  // ── API calls ──
+  async function fetchMeta() {
+    const res = await fetch('/api/meta');
+    if (!res.ok) throw new Error('meta ' + res.status);
+    state.meta = await res.json();
+    // Update dataset choices dynamically if synthetic has 2 datasets
+    const dsKnob = KNOB_GROUPS.find(g => g.id === 'fem').items.find(i => i.k === 'dataset_idx');
+    dsKnob.options = state.meta.datasets.map((d, idx) => [idx, d.name.replace(/\s*\(.*\)/, '')]);
+    renderDrawer();
+    updateBanners();
+  }
+
+  function scheduleEval(immediate = false) {
+    clearTimeout(state.debounceTimer);
+    if (immediate) { runEval(); return; }
+    state.debounceTimer = setTimeout(runEval, 20);
+  }
+
+  async function runEval() {
+    const seq = ++state.evalSeq;
+    const payload = { ...state.params };
+    const custom = state.customOrders[payload.dataset_idx];
+    if (custom) payload.custom_order = custom;
+    try {
+      const res = await fetch('/api/eval', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('eval ' + res.status);
+      const json = await res.json();
+      if (seq !== state.evalSeq) return;
+      state.data = json;
+      updateStatusBadge();
+      renderMain();
+    } catch (err) {
+      const wb = document.getElementById('warn-banner');
+      wb.textContent = 'Engine error: ' + err.message;
+      wb.style.display = 'block';
+    }
+  }
+
+  async function recomputeGreedy() {
+    const p = state.params;
+    const res = await fetch('/api/greedy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        dataset_idx: p.dataset_idx, arm_idx: p.arm_idx, prior_scale: p.prior_scale,
+        gain_idx: p.gain_idx, meg_skull_idx: p.meg_skull_idx, bug2_idx: p.bug2_idx,
+      }),
+    });
+    if (!res.ok) return;
+    const json = await res.json();
+    state.customOrders[p.dataset_idx] = json.order;
+    scheduleEval(true);
+  }
+
+  // ── Presets & Step Transitions (all atomic from SEP_BASE -> zero leakage) ──
+  function applyQuickPreset(id) {
+    const pre = QUICK_PRESETS.find(x => x.id === id);
+    if (!pre) return;
+    state.params = { ...SEP_BASE, ...pre.patch };
+    state.activePreset = id;
+    state.presetNote = pre.note;
+    updatePresetsBar();
+    updateBanners();
+    syncDrawerValues();
+    scheduleEval(true);
+  }
+
+  function applyWalkStep(step) {
+    state.walkStep = Math.max(0, Math.min(4, step));
+    state.params = { ...SEP_BASE };
+    state.presetNote = null;
+    state.activePreset = null;
+    if (state.walkStep === 1) state.params.opm_k = 64;
+    else if (state.walkStep === 2) { state.params.meg_skull_idx = 1; state.params.opm_k = 64; }
+    else if (state.walkStep === 3) { state.params.opm_k = 34; state.params.pool_k = 4; }
+    else if (state.walkStep === 4) { state.params.bug2_idx = 1; state.params.cal_source = 50; state.params.opm_k = 64; }
+    updatePresetsBar();
+    updateBanners();
+    syncDrawerValues();
+    scheduleEval(true);
+  }
+
+  function applyStep4Gen3Demo() {
+    state.params = {
+      ...SEP_BASE, q_nam: 60, eeg_uv: 6, opm_ft: 95, samples_per_epoch: 4,
+      rate_hz: 0.5, retention: 0.85, brain_noise_fraction: 0.15, target_trials: 150, opm_k: 34, pool_k: 4,
+    };
+    state.presetNote = 'Step 4 demo: Quiet Gen-3 OPM (95 fT) + clinical IED (60 nA·m) + K = 4 pooled sources';
+    state.activePreset = null;
+    updatePresetsBar();
+    updateBanners();
+    syncDrawerValues();
+    scheduleEval(true);
+  }
+
+  function openTab(tabId) {
+    state.tab = tabId;
+    // Unfold matching knob group
+    const matchGroup = tabId === 'fieldlab' ? 'fieldlab' : tabId === 'inspector' ? 'fem' : tabId === 'mixedrank' ? 'mixedrank' : 'scenario';
+    for (const g of KNOB_GROUPS) state.folded[g.id] = g.id !== matchGroup;
+    renderTabBar();
+    renderDrawer();
+    renderMain();
+  }
+
+  // ── Header & Drawer UI ──
+  function renderTabBar() {
+    const el = document.getElementById('tab-bar');
+    el.innerHTML = TABS.map(t =>
+      `<button type="button" class="tab-btn" role="tab" id="tab-${t.id}" aria-selected="${state.tab === t.id}" data-tab="${t.id}">${esc(t.label)}</button>`
+    ).join('');
+    el.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+  }
+
+  function updatePresetsBar() {
+    const el = document.getElementById('presets-bar');
+    el.innerHTML = `<span class="eyebrow" style="margin-right:2px">PRESETS:</span>` +
+      QUICK_PRESETS.map(p => `<button type="button" class="chip ${state.activePreset === p.id ? 'active' : ''}" data-pre="${p.id}">${esc(p.label)}</button>`).join('');
+    el.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => applyQuickPreset(b.dataset.pre)));
+  }
+
+  function updateBanners() {
+    const wb = document.getElementById('warn-banner');
+    const sb = document.getElementById('synth-badge');
+    const nb = document.getElementById('note-banner');
+    if (state.meta && state.meta.is_synthetic) sb.style.display = 'inline-flex'; else sb.style.display = 'none';
+    if (state.meta && state.meta.bundle_warning) {
+      wb.textContent = 'WARNING: ' + state.meta.bundle_warning;
+      wb.style.display = 'block';
+    } else wb.style.display = 'none';
+    if (state.presetNote) {
+      nb.textContent = state.presetNote;
+      nb.style.display = 'block';
+    } else nb.style.display = 'none';
+  }
+
+  function updateStatusBadge() {
+    const sb = document.getElementById('status-badge');
+    if (!state.data) return;
+    const synth = state.meta && state.meta.is_synthetic;
+    sb.className = 'badge ' + (synth ? 'c-amber' : 'c-emerald');
+    sb.textContent = `${state.data.dataset_name} · ${state.data.scenario.n_valid}/64 valid · ${state.data.compute_ms.toFixed(1)} ms`;
+  }
+
+  function renderDrawer() {
+    const filter = (document.getElementById('knob-filter').value || '').trim().toLowerCase();
+    const body = document.getElementById('drawer-body');
+    const drawer = document.getElementById('knobs-drawer');
+    drawer.classList.toggle('closed', !state.drawerOpen);
+
+    body.innerHTML = KNOB_GROUPS.map(g => {
+      const items = g.items.filter(it => !filter || it.label.toLowerCase().includes(filter) || g.title.toLowerCase().includes(filter));
+      if (!items.length) return '';
+      const isFolded = !filter && state.folded[g.id];
+      return `
+        <section class="knob-group ${isFolded ? 'folded' : ''}" data-grp="${g.id}">
+          <button type="button" class="knob-group-hd" data-toggle-grp="${g.id}">
+            <span>${esc(g.title)}</span>
+            <span class="tnum dim">${items.length} ${isFolded ? '▸' : '▾'}</span>
+          </button>
+          <div class="knob-group-body">
+            ${items.map(it => {
+              const cur = state.params[it.k];
+              if (it.type === 'range') {
+                return `<div class="knob-item">
+                  <div class="knob-row"><label class="knob-lbl" for="k-${it.k}">${esc(it.label)}</label><span class="knob-val" id="kv-${it.k}">${esc(it.fmt(cur))}</span></div>
+                  <input type="range" id="k-${it.k}" data-knob="${it.k}" min="${it.min}" max="${it.max}" step="${it.step}" value="${cur}" />
+                </div>`;
+              }
+              return `<div class="knob-item">
+                <div class="knob-row"><span class="knob-lbl">${esc(it.label)}</span></div>
+                <div class="seg-row">
+                  ${it.options.map(([val, lbl]) => `<button type="button" class="seg-btn ${cur === val ? 'active' : ''}" data-choice="${it.k}" data-val="${val}">${esc(lbl)}</button>`).join('')}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </section>`;
+    }).join('');
+
+    body.querySelectorAll('[data-toggle-grp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.toggleGrp;
+        state.folded[id] = !state.folded[id];
+        renderDrawer();
+      });
+    });
+    body.querySelectorAll('input[data-knob]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const k = inp.dataset.knob;
+        const val = Number(inp.value);
+        state.params[k] = val;
+        state.activePreset = null;
+        const def = KNOB_GROUPS.flatMap(g => g.items).find(i => i.k === k);
+        const lbl = document.getElementById('kv-' + k);
+        if (lbl && def) lbl.textContent = def.fmt(val);
+        updatePresetsBar();
+        scheduleEval(false);
+      });
+    });
+    body.querySelectorAll('[data-choice]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.choice;
+        state.params[k] = Number(btn.dataset.val);
+        state.activePreset = null;
+        updatePresetsBar();
+        syncDrawerValues();
+        scheduleEval(true);
+      });
+    });
+  }
+
+  function syncDrawerValues() {
+    for (const g of KNOB_GROUPS) {
+      for (const it of g.items) {
+        const v = state.params[it.k];
+        if (it.type === 'range') {
+          const inp = document.getElementById('k-' + it.k);
+          const lbl = document.getElementById('kv-' + it.k);
+          if (inp) inp.value = String(v);
+          if (lbl) lbl.textContent = it.fmt(v);
+        } else {
+          document.querySelectorAll(`[data-choice="${it.k}"]`).forEach(b => {
+            b.classList.toggle('active', Number(b.dataset.val) === v);
+          });
+        }
+      }
+    }
+  }
+
+  // ── SVG & Canvas Scientific Charts (all 1:1 true geometric circles!) ──
+
+  function drawTopomapCanvas(canvas, xy, vals, scaleAbs) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = 270, H = 180;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const cx = W * 0.44, cy = H * 0.54, R = Math.min(W * 0.34, H * 0.39);
+    const safeScale = Math.max(scaleAbs, 1e-9);
+
+    // Ears & Nose UP (+Y)
+    ctx.fillStyle = '#121826'; ctx.strokeStyle = '#344B6E'; ctx.lineWidth = 1.5;
+    for (const side of [-1, 1]) {
+      ctx.beginPath(); ctx.ellipse(cx + side * R * 1.02, cy, R * 0.08, R * 0.19, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx - R * 0.14, cy - R * 0.98);
+    ctx.lineTo(cx, cy - R * 1.16);
+    ctx.lineTo(cx + R * 0.14, cy - R * 0.98);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Silky continuous per-pixel IDW heatmap inside circular head disk (zero checkerboard!)
+    const imgW = Math.ceil(R * 2) + 2;
+    const off = document.createElement('canvas');
+    off.width = imgW; off.height = imgW;
+    const octx = off.getContext('2d');
+    const img = octx.createImageData(imgW, imgW);
+    const half = imgW / 2;
+    const nPts = xy.length;
+    for (let py = 0; py < imgW; py++) {
+      const ny = -(py - half) / R;
+      for (let px = 0; px < imgW; px++) {
+        const nx = (px - half) / R;
+        if (nx * nx + ny * ny > 1.0) continue;
+        let num = 0, den = 0;
+        for (let i = 0; i < nPts; i++) {
+          const dx = nx - xy[i][0], dy = ny - xy[i][1];
+          const w = 1 / (dx * dx + dy * dy + 0.028);
+          num += w * vals[i];
+          den += w;
+        }
+        const [r, g, b] = divergeRGB(den > 0 ? num / den : 0, safeScale);
+        const idx = (py * imgW + px) * 4;
+        img.data[idx] = r; img.data[idx + 1] = g; img.data[idx + 2] = b; img.data[idx + 3] = 255;
+      }
+    }
+    octx.putImageData(img, 0, 0);
+
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(off, cx - half, cy - half);
+    ctx.restore();
+
+    // Crosshairs + crisp head circle
+    ctx.strokeStyle = 'rgba(52,75,110,0.45)'; ctx.lineWidth = 0.7;
+    ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+    ctx.strokeStyle = '#344B6E'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+    // 64 physical sensors
+    for (let i = 0; i < nPts; i++) {
+      const sx = cx + xy[i][0] * R, sy = cy - xy[i][1] * R;
+      ctx.fillStyle = 'rgba(11,15,23,0.85)'; ctx.beginPath(); ctx.arc(sx, sy, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(241,245,249,0.80)'; ctx.beginPath(); ctx.arc(sx, sy, 1.4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Diverging colorbar with +, 0, - marks
+    const cbx = W - 30, cby = cy - R * 0.85, cbh = R * 1.70, cbw = 10;
+    const grad = ctx.createLinearGradient(0, cby, 0, cby + cbh);
+    grad.addColorStop(0, '#FB7185');
+    grad.addColorStop(0.5, '#0D121C');
+    grad.addColorStop(1, '#38BDF8');
+    ctx.fillStyle = grad; ctx.fillRect(cbx, cby, cbw, cbh);
+    ctx.strokeStyle = '#344B6E'; ctx.lineWidth = 1; ctx.strokeRect(cbx, cby, cbw, cbh);
+    ctx.strokeStyle = 'rgba(241,245,249,0.8)';
+    ctx.beginPath(); ctx.moveTo(cbx - 2, cby + cbh / 2); ctx.lineTo(cbx + cbw + 2, cby + cbh / 2); ctx.stroke();
+    ctx.font = '700 11px ui-monospace, monospace'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#FB7185'; ctx.fillText('+', cbx + cbw + 4, cby + 5);
+    ctx.fillStyle = '#73859E'; ctx.fillText('0', cbx + cbw + 4, cby + cbh / 2);
+    ctx.fillStyle = '#38BDF8'; ctx.fillText('−', cbx + cbw + 4, cby + cbh - 4);
+  }
+
+  function svgEllipsoid(eegR, jntR, W = 310, H = 200) {
+    const cx = W / 2, cy = H * 0.52;
+    const maxMm = Math.max(eegR ? eegR.delta_radii_mm[2] : 2, jntR ? jntR.delta_radii_mm[2] : 2, eegR ? eegR.plugin_radii_mm[2] : 1, 1);
+    const avail = Math.min(W * 0.42, H * 0.39);
+    const ppm = avail / Math.max(maxMm, 0.5);
+    const step = ringStepMm(eegR, jntR);
+    let rings = '';
+    for (let r = step; r < maxMm * 1.15; r += step) {
+      const rp = r * ppm;
+      if (rp <= avail * 1.15) rings += `<circle cx="${cx}" cy="${cy}" r="${rp.toFixed(1)}" fill="none" stroke="rgba(52,75,110,0.45)" stroke-width="0.8"/>`;
+    }
+    const drawEl = (rad, stroke, fill, sw) => {
+      const rx = Math.max(2, rad[2] * ppm), ry = Math.max(2, rad[1] * ppm);
+      return `<ellipse cx="${cx}" cy="${cy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+    };
+    const plug = jntR || eegR;
+    const barPx = Math.max(16, Math.min(W * 0.35, step * ppm));
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;max-width:100%" role="img" aria-label="To-scale 95 percent localization ellipsoids">
+      <line x1="16" y1="${cy}" x2="${W-16}" y2="${cy}" stroke="#233046" stroke-width="0.8"/>
+      <line x1="${cx}" y1="12" x2="${cx}" y2="${H-18}" stroke="#233046" stroke-width="0.8"/>
+      ${rings}
+      ${eegR ? drawEl(eegR.delta_radii_mm, '#FBBF24', 'rgba(251,191,36,0.16)', 2.0) : ''}
+      ${jntR ? drawEl(jntR.delta_radii_mm, '#38BDF8', 'rgba(56,189,248,0.24)', 2.2) : ''}
+      ${plug ? drawEl(plug.plugin_radii_mm, '#A78BFA', 'rgba(167,139,250,0.28)', 1.6) : ''}
+      <circle cx="${cx}" cy="${cy}" r="2.8" fill="#F1F5F9"/>
+      <line x1="16" y1="${H-10}" x2="${(16+barPx).toFixed(1)}" y2="${H-10}" stroke="#A3B3C9" stroke-width="2"/>
+      <line x1="16" y1="${H-14}" x2="16" y2="${H-6}" stroke="#A3B3C9" stroke-width="1.5"/>
+      <line x1="${(16+barPx).toFixed(1)}" y1="${H-14}" x2="${(16+barPx).toFixed(1)}" y2="${H-6}" stroke="#A3B3C9" stroke-width="1.5"/>
+      <text x="${(22+barPx).toFixed(1)}" y="${H-6}" fill="#73859E" font-size="10" font-family="ui-monospace,monospace">${step} mm</text>
+    </svg>`;
+  }
+
+  function svgAngleMeter(aEeg, aJnt, W = 220, H = 170) {
+    const ox = 24, oy = H - 18, len = Math.max(40, Math.min(W - 44, H - 30));
+    const maxD = angleMaxDeg(aEeg, aJnt);
+    const mapRad = d => Math.max(0, Math.min(1, (d || 0) / maxD)) * (Math.PI / 2);
+    const ae = mapRad(aEeg), aj = mapRad(aJnt);
+    const ex = ox + Math.cos(ae) * len, ey = oy - Math.sin(ae) * len;
+    const jx = ox + Math.cos(aj) * len, jy = oy - Math.sin(aj) * len;
+    let ticks = '';
+    for (const f of [0.25, 0.5, 0.75]) {
+      const a = f * Math.PI / 2;
+      ticks += `<line x1="${ox}" y1="${oy}" x2="${(ox+Math.cos(a)*len).toFixed(1)}" y2="${(oy-Math.sin(a)*len).toFixed(1)}" stroke="rgba(52,75,110,0.45)" stroke-width="0.7"/>`;
+    }
+    const lo = Math.min(ae, aj), hi = Math.max(ae, aj), rW = len * 0.72;
+    const wedge = Math.abs(hi - lo) > 0.015
+      ? `<path d="M ${ox} ${oy} L ${(ox+Math.cos(lo)*rW).toFixed(1)} ${(oy-Math.sin(lo)*rW).toFixed(1)} A ${rW} ${rW} 0 0 0 ${(ox+Math.cos(hi)*rW).toFixed(1)} ${(oy-Math.sin(hi)*rW).toFixed(1)} Z" fill="rgba(56,189,248,0.16)"/>`
+      : '';
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;max-width:100%" role="img" aria-label="Schur complement angle protractor">
+      <path d="M ${(ox+len).toFixed(1)} ${oy} A ${len} ${len} 0 0 0 ${ox} ${(oy-len).toFixed(1)}" fill="none" stroke="#344B6E" stroke-width="1.2"/>
+      ${ticks}${wedge}
+      <line x1="${ox}" y1="${oy}" x2="${ox+len+6}" y2="${oy}" stroke="#73859E" stroke-width="2" stroke-linecap="round"/>
+      <line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-len-6}" stroke="#233046" stroke-width="1"/>
+      <line x1="${ox}" y1="${oy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="${ex.toFixed(1)}" y1="${ey.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${oy}" stroke="rgba(251,191,36,0.5)" stroke-width="1.2"/>
+      <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4" fill="#FBBF24"/>
+      <line x1="${ox}" y1="${oy}" x2="${jx.toFixed(1)}" y2="${jy.toFixed(1)}" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${jx.toFixed(1)}" y1="${jy.toFixed(1)}" x2="${jx.toFixed(1)}" y2="${oy}" stroke="rgba(56,189,248,0.65)" stroke-width="1.5"/>
+      <circle cx="${jx.toFixed(1)}" cy="${jy.toFixed(1)}" r="4.6" fill="#38BDF8"/>
+      <text x="${ox+4}" y="${oy-len+10}" fill="#73859E" font-size="9.5" font-family="ui-monospace,monospace">${maxD}°</text>
+      <text x="${ox+len-8}" y="${oy+12}" fill="#73859E" font-size="9.5" font-family="ui-monospace,monospace">0°</text>
+    </svg>`;
+  }
+
+  function svgDualBar(aVal, bVal, aCol, bCol, aLabel, bLabel) {
+    const mx = Math.max(aVal || 0, bVal || 0, 1e-9);
+    const aw = Math.max(2, Math.min(100, ((aVal || 0) / mx) * 100));
+    const bw = Math.max(2, Math.min(100, ((bVal || 0) / mx) * 100));
+    return `<div style="display:flex;flex-direction:column;gap:8px;width:100%">
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px" class="tnum"><span style="color:${aCol}">${esc(aLabel)}</span></div>
+        <div style="height:16px;background:var(--well);border-radius:4px;overflow:hidden;border:1px solid var(--border)"><div style="height:100%;width:${aw.toFixed(1)}%;background:${aCol};transition:width var(--dur)"></div></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px" class="tnum"><span style="color:${bCol}">${esc(bLabel)}</span></div>
+        <div style="height:16px;background:var(--well);border-radius:4px;overflow:hidden;border:1px solid var(--border)"><div style="height:100%;width:${bw.toFixed(1)}%;background:${bCol};transition:width var(--dur)"></div></div>
+      </div>
+    </div>`;
+  }
+
+  function svgBudgetCurve(curve) {
+    const W = 480, H = 175, pl = 28, pr = 14, pt = 14, pb = 22, pw = W - pl - pr, ph = H - pt - pb;
+    const mapX = n => pl + Math.max(0, Math.min(1, Math.log10(Math.max(1, n)) / 8)) * pw;
+    const mapY = inf => {
+      const v = (inf == null || !Number.isFinite(inf)) ? 2.6 : Math.max(1, Math.min(2.6, inf));
+      return pt + (1 - (v - 1) / 1.6) * ph;
+    };
+    let grid = '';
+    for (const d of [0, 2, 4, 6, 8]) {
+      const x = pl + (d / 8) * pw;
+      grid += `<line x1="${x}" y1="${pt}" x2="${x}" y2="${pt+ph}" stroke="rgba(35,48,70,0.7)" stroke-width="0.8"/>
+        <text x="${x}" y="${H-6}" text-anchor="middle" fill="#73859E" font-size="9.5" font-family="ui-monospace,monospace">10^${d}</text>`;
+    }
+    for (const lv of [1.0, 1.5, 2.0, 2.5]) {
+      const y = mapY(lv);
+      grid += `<line x1="${pl}" y1="${y}" x2="${pl+pw}" y2="${y}" stroke="rgba(35,48,70,0.7)" stroke-width="0.8"/>
+        <text x="2" y="${y+3}" fill="#73859E" font-size="9" font-family="ui-monospace,monospace">${lv.toFixed(1)}×</text>`;
+    }
+    const poly = fn => curve.map(pt => `${mapX(pt.n_cal).toFixed(1)},${mapY(fn(pt)).toFixed(1)}`).join(' ');
+    const y110 = mapY(1.10), x1200 = mapX(1200);
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:175px;display:block" role="img" aria-label="Calibration trial budget curve">
+      ${grid}
+      <line x1="${pl}" y1="${y110}" x2="${pl+pw}" y2="${y110}" stroke="#34D399" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <line x1="${x1200}" y1="${pt}" x2="${x1200}" y2="${pt+ph}" stroke="rgba(115,133,158,0.75)" stroke-width="1"/>
+      <polyline fill="none" stroke="#FBBF24" stroke-width="2.2" points="${poly(p => p.inflation_eeg)}"/>
+      <polyline fill="none" stroke="rgba(167,139,250,0.85)" stroke-width="1.5" points="${poly(p => p.inflation_opm64)}"/>
+      <polyline fill="none" stroke="#38BDF8" stroke-width="2.6" points="${poly(p => p.inflation_prefix)}"/>
+    </svg>`;
+  }
+
+  function svgSvdSpectrum(eegSv, jntSv) {
+    const W = 440, H = 165, pl = 26, pr = 10, pt = 10, pb = 14, pw = W - pl - pr, ph = H - pt - pb;
+    const mapY = rel => {
+      const lg = Math.max(-12, Math.min(0, Math.log10(Math.max(1e-12, rel))));
+      return pt + (1 - (lg + 12) / 12) * ph;
+    };
+    let grid = '';
+    for (const e of [0, -4, -8]) {
+      const y = mapY(Math.pow(10, e));
+      grid += `<line x1="${pl}" y1="${y}" x2="${pl+pw}" y2="${y}" stroke="rgba(35,48,70,0.7)" stroke-width="0.7"/>
+        <text x="2" y="${y+3}" fill="#73859E" font-size="9" font-family="ui-monospace,monospace">${e}</text>`;
+    }
+    const yTol = mapY(1e-10);
+    const n = Math.max(eegSv.length, jntSv.length, 1);
+    const slot = pw / n, bw = Math.max(3, Math.min(13, slot * 0.35)), baseY = pt + ph;
+    const emax = Math.max(eegSv[0] || 1, 1e-30), jmax = Math.max(jntSv[0] || 1, 1e-30);
+    let bars = '';
+    for (let i = 0; i < n; i++) {
+      const x0 = pl + i * slot + slot * 0.12;
+      if (eegSv[i] != null) {
+        const y = mapY(eegSv[i] / emax);
+        bars += `<rect x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.5, baseY - y).toFixed(1)}" fill="rgba(251,191,36,0.85)"/>`;
+      }
+      if (jntSv[i] != null) {
+        const y = mapY(jntSv[i] / jmax);
+        bars += `<rect x="${(x0+bw+2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.5, baseY - y).toFixed(1)}" fill="rgba(56,189,248,0.90)"/>`;
+      }
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:165px;display:block" role="img" aria-label="Nuisance SVD singular value spectrum">
+      ${grid}
+      <line x1="${pl}" y1="${yTol}" x2="${pl+pw}" y2="${yTol}" stroke="#FB7185" stroke-width="1.4"/>
+      ${bars}
+    </svg>`;
+  }
+
+  function svgDesignCurve(curve, activeK) {
+    const W = 720, H = 150, pl = 32, pr = 14, pt = 12, pb = 18, pw = W - pl - pr, ph = H - pt - pb;
+    const mapX = k => pl + ((k - 1) / 63) * pw;
+    const mapY = f => pt + (1 - Math.max(0, Math.min(1.05, f)) / 1.05) * ph;
+    let grid = '';
+    for (const f of [0.25, 0.5, 0.75, 1.0]) {
+      const y = mapY(f);
+      grid += `<line x1="${pl}" y1="${y}" x2="${pl+pw}" y2="${y}" stroke="rgba(35,48,70,0.65)" stroke-width="0.7"/>
+        <text x="2" y="${y+3}" fill="#73859E" font-size="9" font-family="ui-monospace,monospace">${Math.round(f*100)}%</text>`;
+    }
+    const pts = curve.retained_median.map((v, i) => `${mapX(i+1).toFixed(1)},${mapY(v).toFixed(1)}`).join(' ');
+    const area = pts + ` ${mapX(64).toFixed(1)},${pt+ph} ${mapX(1).toFixed(1)},${pt+ph}`;
+    const k = Math.max(1, Math.min(64, activeK));
+    const kx = mapX(k), ky = mapY(curve.retained_median[k - 1]);
+    const x90 = mapX(curve.k90), y90p = mapY(curve.retained_median[Math.max(0, curve.k90 - 1)]);
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:150px;display:block" role="img" aria-label="OPM sensor placement retained information curve">
+      ${grid}
+      <line x1="${pl}" y1="${mapY(0.90)}" x2="${pl+pw}" y2="${mapY(0.90)}" stroke="#34D399" stroke-width="1.4"/>
+      <line x1="${pl}" y1="${mapY(0.95)}" x2="${pl+pw}" y2="${mapY(0.95)}" stroke="#A78BFA" stroke-width="1.1"/>
+      <polygon points="${area}" fill="rgba(56,189,248,0.14)"/>
+      <polyline fill="none" stroke="#38BDF8" stroke-width="2.4" points="${pts}"/>
+      <line x1="${kx}" y1="${pt}" x2="${kx}" y2="${pt+ph}" stroke="#FBBF24" stroke-width="1.4"/>
+      <circle cx="${kx}" cy="${ky}" r="4.5" fill="#FBBF24"/>
+      <circle cx="${x90}" cy="${y90p}" r="4.2" fill="#34D399"/>
+    </svg>`;
+  }
+
+  function svgMixedRankBars(mr, mode) {
+    const vals = mode === 0
+      ? [mr.true_row.raw_rv, ...mr.competitors.map(c => c.raw_rv)]
+      : mode === 1
+      ? [mr.true_row.dof_rv, ...mr.competitors.map(c => c.dof_rv)]
+      : [mr.true_row.naive_score, ...mr.competitors.map(c => c.naive_score)];
+    const vmin = Math.min(...vals), vmax = Math.max(...vals), range = Math.max(1e-6, vmax - vmin);
+    const lo = (vmin > 0 && range < vmax * 0.30) ? Math.max(0, vmin - range * 0.45) : Math.min(0, vmin * 0.85);
+    const span = Math.max(1e-6, vmax - lo);
+    let win = 0;
+    for (let i = 1; i < 4; i++) {
+      if (mode === 2 ? vals[i] > vals[win] + 1e-12 : vals[i] + 1e-12 < vals[win]) win = i;
+    }
+    const W = 280, H = 145, pl = 12, pr = 12, pt = 12, pb = 10, pw = W - pl - pr, ph = H - pt - pb;
+    const slot = pw / 4, bw = Math.min(44, Math.max(18, slot * 0.54)), baseY = pt + ph;
+    let bars = '';
+    vals.forEach((v, i) => {
+      const frac = Math.max(0.06, Math.min(1, (v - lo) / span));
+      const bh = frac * ph, x = pl + i * slot + (slot - bw) / 2, y = baseY - bh;
+      const col = i === 0 ? (win === 0 ? '#34D399' : '#38BDF8') : (i === win ? '#FB7185' : '#344B6E');
+      bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}"/>`;
+    });
+    const ty = baseY - Math.max(0.06, Math.min(1, (vals[0] - lo) / span)) * ph;
+    return {
+      vals,
+      svg: `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:145px;display:block" role="img" aria-label="MixedRank comparison bars">
+        ${bars}
+        <line x1="${pl}" y1="${ty.toFixed(1)}" x2="${pl+pw}" y2="${ty.toFixed(1)}" stroke="rgba(52,211,153,0.85)" stroke-width="1.3"/>
+      </svg>`
+    };
+  }
+
+  // Interactive 3D Head / Cortical Sources / OPM Helmet Canvas with drag-to-orbit, hover tooltip, and click-to-select!
+  function mountHead3D(canvas, tooltip) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = 380, H = 285;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    const ctx = canvas.getContext('2d');
+    const dsMeta = state.meta.datasets[Math.min(state.params.dataset_idx, state.meta.datasets.length - 1)];
+    const sc = state.data.scenario;
+    const activeSet = new Set(state.data.active_sites);
+    const bug2On = state.params.bug2_idx === 1;
+
+    let ctr = [0, 0, 0];
+    for (const pt of dsMeta.opm_m) { ctr[0] += pt[0] / 64; ctr[1] += pt[1] / 64; ctr[2] += pt[2] / 64; }
+    let maxR = 0.08;
+    for (const pt of dsMeta.opm_m) {
+      maxR = Math.max(maxR, Math.hypot(pt[0]-ctr[0], pt[1]-ctr[1], pt[2]-ctr[2]));
+    }
+    const scale = (Math.min(W, H) * 0.40) / maxR;
+    const cx = W * 0.50, cy = H * 0.52;
+    let projectedSources = [];
+
+    function render() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const sy = Math.sin(state.yaw), cyw = Math.cos(state.yaw);
+      const sp = Math.sin(state.pitch), cpi = Math.cos(state.pitch);
+      const proj = pt => {
+        const x = pt[0]-ctr[0], y = pt[1]-ctr[1], z = pt[2]-ctr[2];
+        const rx = x*cyw - y*sy, ry = x*sy + y*cyw;
+        const depth = ry*cpi - z*sp, syUp = ry*sp + z*cpi;
+        return [cx + rx*scale, cy - syUp*scale, depth];
+      };
+
+      const rHead = Math.min(W, H) * 0.34, rHelm = Math.min(W, H) * 0.42;
+      ctx.strokeStyle = '#233046'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, rHelm, 0, Math.PI*2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(35,48,70,0.65)';
+      ctx.beginPath(); ctx.arc(cx, cy, rHead, 0, Math.PI*2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(35,48,70,0.4)'; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(cx-rHelm-10, cy); ctx.lineTo(cx+rHelm+10, cy); ctx.moveTo(cx, cy-rHelm-10); ctx.lineTo(cx, cy+rHelm+10); ctx.stroke();
+
+      const items = [];
+      projectedSources = [];
+      for (let i = 0; i < 64; i++) {
+        const [sx, syP, d] = proj(dsMeta.eeg_m[i]); items.push([d, 0, i, sx, syP]);
+        const [ox, oyP, od] = proj(dsMeta.opm_m[i]); items.push([od, activeSet.has(i) ? 2 : 1, i, ox, oyP]);
+        const [rx, ryP, rd] = proj(dsMeta.rr_m[i]); items.push([rd, 3, i, rx, ryP]);
+        projectedSources.push({ id: i, x: rx, y: ryP, d: rd });
+      }
+      items.sort((a, b) => a[0] - b[0]);
+
+      for (const [d, kind, id, sx, syP] of items) {
+        const dt = Math.max(0.15, Math.min(1, (d / maxR) * 0.5 + 0.5));
+        if (kind === 0) {
+          ctx.fillStyle = `rgba(251,191,36,${(0.18 + 0.30*dt).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(sx, syP, 2.2, 0, Math.PI*2); ctx.fill();
+        } else if (kind === 1) {
+          ctx.strokeStyle = `rgba(115,133,158,${(0.20 + 0.25*dt).toFixed(2)})`; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(sx, syP, 3.0, 0, Math.PI*2); ctx.stroke();
+        } else if (kind === 2) {
+          const sz = 2.6 + 1.4*dt;
+          ctx.fillStyle = `rgba(56,189,248,${(0.35 + 0.65*dt).toFixed(2)})`;
+          ctx.fillRect(sx - sz, syP - sz, sz*2, sz*2);
+        } else {
+          const m = sc.sources[id];
+          const g = m.gain_g || 1;
+          const gt = Math.max(0, Math.min(1, Math.log(Math.max(1, g)) / 3));
+          const col = !m.valid ? [115,133,158] : (bug2On && m.bug2_affected) ? [251,113,133] : g >= 2 ? [52,211,153] : [251,191,36];
+          const r = 3.0 + 3.2 * gt * (0.65 + 0.35 * dt);
+          ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${(0.35 + 0.60*dt).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(sx, syP, r, 0, Math.PI*2); ctx.fill();
+          if (m.bug2_affected) {
+            ctx.strokeStyle = bug2On ? '#FB7185' : 'rgba(251,113,133,0.45)'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(sx, syP, r + 2.5, 0, Math.PI*2); ctx.stroke();
+          }
+          if (id === sc.cal_source) {
+            ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(sx, syP, r + 5.5, 0, Math.PI*2); ctx.stroke();
+          }
+          if (id === sc.tgt_source) {
+            const dr = r + 6.5;
+            ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(sx, syP-dr); ctx.lineTo(sx+dr, syP); ctx.lineTo(sx, syP+dr); ctx.lineTo(sx-dr, syP); ctx.closePath(); ctx.stroke();
+          }
+        }
+      }
+    }
+    render();
+
+    let dragging = false, moved = false, lx = 0, ly = 0;
+    canvas.onpointerdown = e => {
+      dragging = true; moved = false; lx = e.clientX; ly = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onpointermove = e => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      if (dragging) {
+        const dx = e.clientX - lx, dy = e.clientY - ly;
+        if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+        lx = e.clientX; ly = e.clientY;
+        state.yaw += dx * 0.012;
+        state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch + dy * 0.012));
+        render();
+        return;
+      }
+      // Hover hit-test nearest front cortical source
+      let best = null, bestDist = 11;
+      for (const s of projectedSources) {
+        const dd = Math.hypot(mx - s.x, my - s.y);
+        if (dd < bestDist && (!best || s.d > best.d)) { best = s; bestDist = dd; }
+      }
+      if (best) {
+        const m = sc.sources[best.id];
+        tooltip.textContent = `Src #${best.id} · G=${fmtMult(m.gain_g)} · S=${fmtMult(m.synergy_s)}${m.bug2_affected ? ' · BUG2' : ''} (click to select)`;
+        tooltip.style.display = 'block';
+        tooltip.style.left = Math.min(W - 180, Math.max(8, best.x + 10)) + 'px';
+        tooltip.style.top = Math.max(8, best.y - 26) + 'px';
+        canvas.style.cursor = 'pointer';
+      } else {
+        tooltip.style.display = 'none';
+        canvas.style.cursor = 'grab';
+      }
+    };
+    canvas.onpointerup = e => {
+      if (!moved) {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        let best = null, bestDist = 12;
+        for (const s of projectedSources) {
+          const dd = Math.hypot(mx - s.x, my - s.y);
+          if (dd < bestDist && (!best || s.d > best.d)) { best = s; bestDist = dd; }
+        }
+        if (best) {
+          state.params.cal_source = best.id;
+          syncDrawerValues();
+          scheduleEval(true);
+        }
+      }
+      dragging = false;
+    };
+    canvas.onpointerleave = () => { tooltip.style.display = 'none'; };
+  }
+
+  // ── 5 Tab Renderers ──
+
+  function renderWalkthrough(sc, curve) {
+    const fe = sc.focus_eval;
+    const step = state.walkStep;
+    const stepTitles = [
+      '1 · The Skull Blurs EEG',
+      '2 · OPMs See Through Bone',
+      '3 · Schur Unlocking',
+      '4 · Hours Into Minutes',
+      '5 · FEM Bugs We Caught',
+    ];
+    const stepper = `<div class="tab-bar">${stepTitles.map((t, i) =>
+      `<button type="button" class="tab-btn" aria-selected="${i === step}" data-wstep="${i}">${esc(t)}</button>`
+    ).join('')}</div>`;
+
+    let eyebrow, headline, body, chain, vis, exp;
+    if (step === 0) {
+      const eegR = sc.region_eeg_at_1200;
+      const eegRad = eegR ? eegR.delta_radii_mm[2].toFixed(2) + ' mm' : '—';
+      const plugRad = eegR ? eegR.plugin_radii_mm[2].toFixed(2) + ' mm' : '—';
+      const inf = eegR ? eegR.volume_inflation.toFixed(2) + '×' : '—';
+      eyebrow = 'STEP 1 OF 5 · THE CLINICAL PROBLEM';
+      headline = 'Why unknown skull conductivity blurs EEG brain maps';
+      body = 'In epilepsy surgery and cognitive brain imaging, EEG electrodes sit outside a resistive skull (~50× less conductive than brain or scalp). A slightly deeper dipole or a slightly higher skull conductivity produce nearly the same blurred voltage pattern on the scalp. Geometrically, the skull sensitivity vector ∂V/∂ln(σ_skull) lies at a tiny angle to the dipole-position and tissue nuisance subspace — so EEG alone cannot untangle them without hours of evoked trials.';
+      chain = `<div class="eq-chain">
+        <div class="eq-step"><span class="eyebrow">1. SKULL SIGNAL ANGLE (EEG)</span><span class="eq-big c-amber">${(fe.eeg.angle_deg||0).toFixed(1)}°</span><span class="kpi-sub">Only ${((fe.eeg.retained||0)*100).toFixed(2)}% of ||a||² survives projecting out (r, q, tissue)</span></div>
+        <div class="eq-arrow">→</div>
+        <div class="eq-step"><span class="eyebrow">2. FISHER PRECISION I_EEG</span><span class="eq-big c-amber">${fmtInfo(fe.eeg.efficient)}</span><span class="kpi-sub">At 1,200 trials, EEG 95% ellipsoid inflates by ${inf}</span></div>
+        <div class="eq-arrow">→</div>
+        <div class="eq-step"><span class="eyebrow">3. PATIENT CHAIR TIME (EEG)</span><span class="eq-big c-coral">${fmtMinutes(sc.minutes_eeg)}</span><span class="kpi-sub">Major axis: ${plugRad} ideal → ${eegRad} with EEG skull error</span></div>
+      </div>`;
+      vis = `<div class="card">
+        <span class="eyebrow c-amber">WHY EEG ALONE STRUGGLES: CONFOUNDING + BLOATED 95% ELLIPSOID</span>
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <h3 class="h2">Target skull vector a vs nuisance span N</h3>
+            <div class="well-box">${svgAngleMeter(fe.eeg.angle_deg, fe.joint.angle_deg, 240, 175)}</div>
+            <div class="kpi-sub">Zoomed 0°–${angleMaxDeg(fe.eeg.angle_deg, fe.joint.angle_deg)}° sector · Amber = EEG (${(fe.eeg.angle_deg||0).toFixed(2)}°) · Cyan = EEG+OPM (${(fe.joint.angle_deg||0).toFixed(2)}°).</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <h3 class="h2">To-scale 95% localization ellipsoid (1,200 trials)</h3>
+            <div class="well-box">${svgEllipsoid(sc.region_eeg_at_1200, sc.region_joint_at_1200, 300, 175)}</div>
+            <div class="kpi-sub">Concentric rings = ${ringStepMm(sc.region_eeg_at_1200, sc.region_joint_at_1200)} mm · Violet = ideal skull · Amber = EEG-only · Cyan = EEG+OPM.</div>
+          </div>
+        </div>
+      </div>`;
+      exp = `<div class="tab-bar">
+        <button type="button" class="act-btn" data-wstep="1">Next: See why OPMs ignore the skull →</button>
+        <button type="button" class="act-btn violet" data-jump-tab="fieldlab">See It Live: Field &amp; Dipole Topomap Lab →</button>
+        <button type="button" class="act-btn emerald" data-jump-tab="clinic">Jump to full 3D Clinic Simulator</button>
+      </div>`;
+    } else if (step === 1) {
+      const ratio = (fe.eeg.raw && fe.eeg.raw > 0) ? (fe.meg.raw || 0) / fe.eeg.raw : 0;
+      eyebrow = 'STEP 2 OF 5 · MAXWELL’S ASYMMETRY';
+      headline = 'OPMs have low direct skull sensitivity, yet increase joint skull Fisher information';
+      body = 'By the Biot–Savart / Geselowitz equations, extracranial magnetic fields are dominated by primary intracellular currents (q × r / r³) and are weakly sensitive to the resistive skull shell. Standalone optically pumped magnetometers (OPMs) therefore yield low direct skull Fisher information (I_MEG ≈ 0). Recording those same OPMs simultaneously with EEG increases total skull Fisher information above I_EEG + I_MEG.';
+      chain = `<div class="eq-chain">
+        <div class="eq-step"><span class="eyebrow">1. OPM DIRECT SKULL INFO</span><span class="eq-big c-violet">${fmtInfo(fe.meg.efficient)}</span><span class="kpi-sub">Raw ||a_MEG||² / ||a_EEG||² = ${(ratio*100).toFixed(2)}% (low direct skull sensitivity)</span></div>
+        <div class="eq-arrow">→</div>
+        <div class="eq-step"><span class="eyebrow">2. EEG ALONE SKULL INFO</span><span class="eq-big c-amber">${fmtInfo(fe.eeg.efficient)}</span><span class="kpi-sub">EEG is sensitive to the skull, but loses ${((1-(fe.eeg.retained||0))*100).toFixed(1)}% to (r, q) confounding</span></div>
+        <div class="eq-arrow">→</div>
+        <div class="eq-step"><span class="eyebrow">3. COMBINED EEG + OPM</span><span class="eq-big c-cyan">${fmtInfo(fe.joint.efficient)}</span><span class="kpi-sub">Superadditivity ratio S = ${fmtMult(fe.synergy_s)} relative to I_EEG + I_MEG</span></div>
+      </div>`;
+      vis = `<div class="card">
+        <span class="eyebrow c-violet">SUPERADDITIVITY: WHY TWO SENSORS BEAT THE SUM OF THEIR PARTS</span>
+        ${svgDualBar((fe.eeg.efficient||0)+(fe.meg.efficient||0), fe.joint.efficient||0, '#FBBF24', '#38BDF8',
+          `Sum of separate fits · I_EEG + I_MEG = ${fmtInfo((fe.eeg.efficient||0)+(fe.meg.efficient||0))}`,
+          `Simultaneous Joint fit · I_JOINT = ${fmtInfo(fe.joint.efficient)} (Synergy S = ${fmtMult(fe.synergy_s)})`)}
+      </div>`;
+      exp = `<div class="tab-bar"><button type="button" class="act-btn" data-wstep="2">Next: Prove it by zeroing MEG skull sensitivity →</button></div>`;
+    } else if (step === 2) {
+      const zeroed = state.params.meg_skull_idx === 1;
+      eyebrow = 'STEP 3 OF 5 · THE MECHANISM (SCHUR COMPLEMENT)';
+      headline = 'The gain comes from constraining dipole parameters (r, q) rather than direct MEG skull sensitivity';
+      body = 'In linear estimation, Fisher information after marginalizing unknown nuisances N = [r, q, tissues, gains] is the squared perpendicular length I_eff = ||(I − P_N) a||². Because OPMs constrain dipole position r and moment q, they reduce the nuisance projection P_N acting on the EEG skull sensitivity vector a. Using the control below, G remains above 1 even when ∂B/∂ln σ_skull is set to zero.';
+      chain = `<div class="eq-chain">
+        <div class="eq-step"><span class="eyebrow">1. MECHANISM TOGGLE</span><span class="eq-big ${zeroed?'c-emerald':'c-cyan'}">${zeroed?'∂B/∂σ = 0':'Full FEM'}</span><span class="kpi-sub">${zeroed?'ZEROED CONTROL ACTIVE (∂B/∂ln σ_skull ≡ 0)':'FULL FEM ACTIVE (small realistic ∂B/∂ln σ_skull)'}</span></div>
+        <div class="eq-arrow">→</div>
+        <div class="eq-step"><span class="eyebrow">2. SOURCE GAIN G</span><span class="eq-big c-cyan">${fmtMult(fe.gain_g)}</span><span class="kpi-sub">Median G = ${sc.median_g.toFixed(2)}× across ${sc.n_unlocking}/${sc.n_valid} valid sources</span></div>
+        <div class="eq-arrow">→</div>
+        <div class="eq-step"><span class="eyebrow">3. ANGLE INCREASE</span><span class="eq-big c-emerald">${(fe.eeg.angle_deg||0).toFixed(1)}° → ${(fe.joint.angle_deg||0).toFixed(1)}°</span><span class="kpi-sub">OPMs constrain (r, q), increasing separation from the nuisance subspace</span></div>
+      </div>`;
+      vis = `<div class="card">
+        <span class="eyebrow c-emerald">SCHUR-COMPLEMENT CONTROL: ZEROING MEG SKULL SENSITIVITY</span>
+        <div class="well-box">${svgAngleMeter(fe.eeg.angle_deg, fe.joint.angle_deg, 250, 175)}</div>
+        <div class="muted">Even when ∂B/∂ln(σ_skull) ≡ 0 on every magnetic channel, OPMs still constrain dipole position and moment (r, q), reducing the projection onto N in I_eff = aᵀ(I − P_N)a.</div>
+      </div>`;
+      exp = `<div class="tab-bar">
+        <button type="button" class="act-btn emerald" id="w-toggle-zero">${zeroed ? 'Restore Full FEM ∂B/∂σ' : 'Set ∂B/∂ln σ_skull = 0'}</button>
+        <button type="button" class="act-btn" data-wstep="3">Next: Required trial count and duration →</button>
+      </div>`;
+    } else if (step === 3) {
+      const opmK = state.params.opm_k;
+      const retPct = (curve.retained_median[Math.max(0, Math.min(63, opmK - 1))] * 100).toFixed(1);
+      eyebrow = 'STEP 4 OF 5 · RECORDING DURATION';
+      headline = 'Effect on required evoked trials and recording duration';
+      body = `N10 is the number of evoked trials required so that residual skull conductivity uncertainty inflates a target source’s 95% localization ellipsoid volume by at most 10% (1.10×). A greedy subset of k90 = ${curve.k90} triaxial OPMs across this dataset (34 on the held-out even-odd split) retains 90% of a 64-OPM array, and pooling K = 4 distinct evoked responses relaxes single-source tissue confounding.`;
+      chain = `<div class="eq-chain">
+        <div class="eq-step"><span class="eyebrow">1. SENSOR COUNT</span><span class="eq-big c-cyan">k = ${opmK} OPMs</span><span class="kpi-sub">Retains ${retPct}% of 64-OPM info (k90 = ${curve.k90}, k95 = ${curve.k95})</span></div>
+        <div class="eq-arrow">→</div>
+        <div class="eq-step"><span class="eyebrow">2. MULTI-SOURCE POOL</span><span class="eq-big c-emerald">K = ${state.params.pool_k} sites</span><span class="kpi-sub">Pooling K distinct evoked cortical responses reduces single-source tissue confounding</span></div>
+        <div class="eq-arrow">→</div>
+        <div class="eq-step"><span class="eyebrow">3. RECORDING TIME</span><span class="eq-big c-cyan">${fmtMinutes(sc.minutes_eeg)} → ${fmtMinutes(sc.minutes_prefix)}</span><span class="kpi-sub">${fmtMult(sc.time_saving)} reduction to reach ≤ 1.10× localization inflation</span></div>
+      </div>`;
+      vis = `<div class="card">
+        <span class="eyebrow c-cyan">PRACTICAL CLINIC DESIGN: HOW MANY OPM SENSORS DO YOU ACTUALLY NEED?</span>
+        <div class="well-box">${svgDesignCurve(curve, opmK)}</div>
+        <div class="topbar-row tnum" style="font-size:11.5px">
+          <span class="c-emerald">Green dot = k90 (${curve.k90} sites reach 90% of full helmet)</span>
+          <span class="c-amber">Amber cursor = active k = ${opmK} (${retPct}%)</span>
+        </div>
+      </div>`;
+      exp = `<div class="tab-bar">
+        <button type="button" class="act-btn emerald" id="w-toggle-pool">${state.params.pool_k === 4 ? 'Switch back to K = 1 single source' : 'Test K = 4 pooled sources'}</button>
+        <button type="button" class="act-btn" id="w-try-gen3">Try Quiet Gen-3 (95 fT) + IED K = 4 → Minutes!</button>
+        <button type="button" class="act-btn coral" data-wstep="4">Next: See the DUNEuro FEM bugs we caught →</button>
+      </div>`;
+    } else {
+      const b2On = state.params.bug2_idx === 1;
+      const nB2 = state.meta.datasets[Math.min(state.params.dataset_idx, state.meta.datasets.length - 1)].n_bug2;
+      eyebrow = 'STEP 5 OF 5 · NUMERICAL VERIFICATION & DISCOVERIES';
+      headline = 'Three real FEM bugs we uncovered while stress-testing DUNEuro';
+      body = `Before trusting a single clinical curve, we cross-checked DUNEuro’s MEG solver against analytic 4-sphere formulas and multi-model agreement. That surfaced two upstream C++ bugs (an omitted patch volume integral and an inverted quadrature-order ratio capping order-20 down to order-8 across ${nB2} grey-boundary dipoles) plus discrete adaptive order-switching noise in central finite differences. Toggle the exact measured Bug #2 error ON and OFF live below!`;
+      chain = `<div class="eq-chain">
+        <div class="eq-step"><span class="eyebrow">1. DUNEURO BUG #1</span><span class="eq-big c-coral">882% → 0.41%</span><span class="kpi-sub">FittedSubtractionSourceModel::postProcessMEG omitted the heterogeneous patch volume integral (WWU src 11)</span></div>
+        <div class="eq-arrow">→</div>
+        <div class="eq-step"><span class="eyebrow">2. DUNEURO BUG #2</span><span class="eq-big ${b2On?'c-coral':'c-emerald'}">${b2On?'INJECTED LIVE':'PATCHED (0.01%)'}</span><span class="kpi-sub">Inverted (a/d)²→(d/a)² hit ${nB2} boundary sources (incl. src #${sc.cal_source}) up to 73.7%</span></div>
+        <div class="eq-arrow">→</div>
+        <div class="eq-step"><span class="eyebrow">3. ADAPTIVE SPIKES</span><span class="eq-big c-emerald">62/64 → 64/64</span><span class="kpi-sub">Fixed intorder_meg_patch=20 removes discrete step-jumps on src 7 &amp; 48!</span></div>
+      </div>`;
+      vis = `<div class="card">
+        <span class="eyebrow ${b2On?'c-coral':'c-emerald'}">LIVE AUTOPSY ON SOURCE #${sc.cal_source} · ${b2On?'UNPATCHED BUG #2 CORRUPTION ACTIVE':'CLEAN PATCHED DUNEURO'}</span>
+        <div class="grid-2">
+          <div class="eq-step"><span class="eyebrow">SOURCE GAIN G = I_JOINT / I_EEG</span><span class="kpi-val ${b2On?'c-coral':'c-cyan'}">${fmtMult(fe.gain_g)}</span><span class="tnum muted" style="font-size:11.5px">I_joint = ${fmtInfo(fe.joint.efficient)} · I_eeg = ${fmtInfo(fe.eeg.efficient)} · I_meg = ${fmtInfo(fe.meg.efficient)}</span></div>
+          <div class="eq-step"><span class="eyebrow">WHY OUR OCTOBER SKULL RESULT SURVIVED</span><span class="kpi-val c-emerald">0.00095% Δ</span><span class="kpi-sub">∂B/∂ln σ_skull is analytically immune to Bug #2 — only tangential B, CSF, and white-matter derivs on ${nB2} boundary dipoles shifted!</span></div>
+        </div>
+      </div>`;
+      exp = `<div class="tab-bar">
+        <button type="button" class="act-btn coral" id="w-toggle-bug2">${b2On ? 'Switch to Clean Patched DUNEuro' : 'Inject Exact Bug #2 Error Live'}</button>
+        <button type="button" class="act-btn" data-jump-tab="inspector">Open Full Nerd Inspector (SVD + 64-Source Table) →</button>
+        <button type="button" class="act-btn violet" data-jump-tab="mixedrank">Open Lean 4 MixedRank Theorem Lab →</button>
+      </div>`;
+    }
+
+    return `${stepper}
+      <div class="card"><span class="eyebrow c-cyan">${eyebrow}</span><h1 class="h1">${headline}</h1><p class="muted" style="margin:0">${body}</p>${chain}</div>
+      ${vis}${exp}`;
+  }
+
+  function renderFieldLabDynamic(fl) {
+    const isNom = Math.abs(fl.delta_ln_skull) < 1e-4;
+    const mag = fl.is_squid ? 'SQUID' : 'OPM';
+    const eegCrlb = fl.crlb_pct_eeg, jntCrlb = fl.crlb_pct_joint;
+    const sharper = (eegCrlb != null && jntCrlb != null && jntCrlb > 1e-6) ? (eegCrlb / jntCrlb).toFixed(1) + '× sharper with ' + state.params.opm_k + ' ' + mag + 's' : 'Unidentifiable under current prior arm';
+    return `
+      <div class="grid-kpi">
+        <div class="kpi-card"><span class="eyebrow">SKULL MULTIPLIER exp(Δ)</span><span class="kpi-val c-cyan">${fl.skull_ratio.toFixed(2)}×</span><span class="kpi-sub">Δ ln σ_skull = ${fl.delta_ln_skull>=0?'+':''}${fl.delta_ln_skull.toFixed(2)} (nominal = 1.00×)</span></div>
+        <div class="kpi-card"><span class="eyebrow">EEG-ONLY MISLOCALIZATION</span><span class="kpi-val c-coral">${fl.drift_norm_mm.toFixed(2)} mm</span><span class="kpi-sub tnum">δr = [${fl.drift_mm.map(x=>(x>=0?'+':'')+x.toFixed(1)).join(', ')}] mm · Δq = ${fl.moment_change_pct.toFixed(1)}%</span></div>
+        <div class="kpi-card"><span class="eyebrow">EEG CONFOUND MATCH</span><span class="kpi-val c-amber">${isNom ? 'Nominal' : (fl.eeg_confound_corr*100).toFixed(1)+'%'}</span><span class="kpi-sub">${isNom ? 'Perturb Δ ln σ_skull above to trigger the EEG confound!' : `EEG residual only ${fl.eeg_residual_pct.toFixed(1)}% — fake dipole mimics skull shift!`}</span></div>
+        <div class="kpi-card"><span class="eyebrow">${mag} SKULL VS FAKE DIPOLE</span><span class="kpi-val c-emerald">${fl.opm_skull_shift_pct.toFixed(1)}% vs ${fl.opm_dipole_shift_pct.toFixed(1)}%</span><span class="kpi-sub">${mag} ignores bone (left) but catches the fake dipole (right)!</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-compact" style="border-color:rgba(251,191,36,0.45)">
+          <div class="card-head"><span class="eyebrow c-amber">EEG · TRUE SKULL SHIFT</span><span class="badge badge-amber">σ = ${fl.skull_ratio.toFixed(2)}× σ₀</span></div>
+          <div class="well-box"><canvas id="topo-eeg-true"></canvas></div>
+          <div class="topbar-row"><span class="kpi-sub">True dipole + perturbed skull V₀ + Δ·∂V/∂ln σ (nose UP)</span><span class="tnum dim">±${fl.eeg_scale_uv.toFixed(1)} µV</span></div>
+        </div>
+        <div class="card card-compact" style="border-color:rgba(251,113,133,0.45)">
+          <div class="card-head"><span class="eyebrow c-coral">EEG · FAKE SHIFTED DIPOLE</span><span class="badge badge-coral">${isNom ? 'NOMINAL (Δ=0)' : (fl.eeg_confound_corr*100).toFixed(1)+'% MATCH!'}</span></div>
+          <div class="well-box"><canvas id="topo-eeg-fake"></canvas></div>
+          <div class="topbar-row"><span class="kpi-sub">${isNom ? 'Zero skull perturbation — baseline matches identically' : `Nominal skull + shifted dipole (${fl.drift_norm_mm.toFixed(2)} mm, Δq ${fl.moment_change_pct.toFixed(1)}%) — nearly indistinguishable!`}</span><span class="tnum dim">±${fl.eeg_scale_uv.toFixed(1)} µV</span></div>
+        </div>
+        <div class="card card-compact" style="border-color:rgba(52,211,153,0.45)">
+          <div class="card-head"><span class="eyebrow c-emerald">${mag} RADIAL · TRUE SKULL SHIFT</span><span class="badge badge-emerald">${isNom ? '0.00% Δ (NOMINAL)' : fl.opm_skull_shift_pct.toFixed(2)+'% Δ (FROZEN!)'}</span></div>
+          <div class="well-box"><canvas id="topo-opm-true"></canvas></div>
+          <div class="topbar-row"><span class="kpi-sub">Magnetic fields pass straight through bone — topomap barely moves!</span><span class="tnum dim">±${fl.opm_scale_ft.toFixed(1)} fT</span></div>
+        </div>
+        <div class="card card-compact" style="border-color:rgba(56,189,248,0.45)">
+          <div class="card-head"><span class="eyebrow c-cyan">${mag} RADIAL · FAKE SHIFTED DIPOLE</span><span class="badge badge-cyan">${isNom ? '0.0% Δ (NOMINAL)' : fl.opm_dipole_shift_pct.toFixed(1)+'% Δ (CAUGHT!)'}</span></div>
+          <div class="well-box"><canvas id="topo-opm-fake"></canvas></div>
+          <div class="topbar-row"><span class="kpi-sub">EEG’s fake shifted dipole breaks the magnetic map — pinning (r, q) for EEG!</span><span class="tnum dim">±${fl.opm_scale_ft.toFixed(1)} fT</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow c-cyan">SKULL CONDUCTIVITY RECOVERY PRECISION AT 1,200 TRIALS (CRAMÉR–RAO SD σ(ln σ̂))</span>
+          <span class="badge badge-emerald">${esc(sharper)}</span>
+        </div>
+        ${svgDualBar(eegCrlb ?? 100, jntCrlb ?? 100, '#FBBF24', '#38BDF8',
+          `EEG alone: ${eegCrlb != null ? '±' + eegCrlb.toFixed(1) + '%' : 'unidentifiable'}`,
+          `EEG + ${state.params.opm_k} ${mag}s: ${jntCrlb != null ? '±' + jntCrlb.toFixed(1) + '%' : 'unidentifiable'}`)}
+        <div class="kpi-sub dim">Note: First-order tangent approximation around the nominal FEM operating point (quantitative for modest |Δ| ≤ 0.35; qualitative at ±0.69). Diverging colorbar: coral (+) / obsidian (0) / cyan (−); nose points UP (+Y).</div>
+      </div>`;
+  }
+
+  function renderFieldLab(fl) {
+    const mag = fl.is_squid ? 'SQUID' : 'OPM';
+    const jumps = [['0.50× (−0.69)', -0.69], ['0.75× (−0.29)', -0.29], ['1.00× (0)', 0.0], ['1.42× (+0.35)', 0.35], ['2.00× (+0.69)', 0.69]];
+    return `
+      <div class="card card-compact" id="fl-shell-header">
+        <div class="card-head">
+          <span class="eyebrow c-cyan" id="fl-eyebrow">FIELD &amp; DIPOLE TOPOMAP LAB · ${esc(state.data.dataset_name)} · SOURCE #${fl.source} (q = ${state.params.q_nam.toFixed(1)} nA·m)</span>
+          <div class="presets-bar" id="fl-jumps">${jumps.map(([lbl, v]) => `<button type="button" class="chip ${Math.abs(fl.delta_ln_skull - v) < 0.025 ? 'active' : ''}" data-fl-delta="${v}">${lbl}</button>`).join('')}</div>
+        </div>
+        <div class="hero-slider-bar">
+          <label for="hero-delta-slider" class="eyebrow c-cyan" style="white-space:nowrap">DRAG SKULL SHIFT Δln σ:</label>
+          <input type="range" id="hero-delta-slider" min="-0.70" max="0.70" step="0.01" value="${fl.delta_ln_skull}" />
+          <span class="badge badge-cyan tnum" id="hero-delta-readout">${fl.delta_ln_skull >= 0 ? '+' : ''}${fl.delta_ln_skull.toFixed(2)} (${fl.skull_ratio.toFixed(2)}×)</span>
+        </div>
+        <div id="fl-subtitle" style="font-size:13px">Top row: an EEG-only solver fakes the skull shift with a shifted dipole (δr, δq). Bottom row: ${mag}s barely feel bone, exposing the fake dipole!</div>
+      </div>
+      <div id="fl-dynamic" style="display:flex;flex-direction:column;gap:12px">${renderFieldLabDynamic(fl)}</div>`;
+  }
+
+  function renderClinic(sc) {
+    const eegR = sc.region_eeg_at_1200, jntR = sc.region_joint_at_1200, plugR = jntR || eegR;
+    const eegMaj = eegR ? eegR.delta_radii_mm[2].toFixed(2) + ' mm' : '—';
+    const jntMaj = jntR ? jntR.delta_radii_mm[2].toFixed(2) + ' mm' : '—';
+    const plugMaj = plugR ? plugR.plugin_radii_mm[2].toFixed(2) + ' mm' : '—';
+    const quickIds = [41, 2, 10, 14, 23, 32, 50, 54];
+    const dsMeta = state.meta.datasets[Math.min(state.params.dataset_idx, state.meta.datasets.length - 1)];
+
+    return `
+      <div class="grid-kpi">
+        <div class="kpi-card"><span class="eyebrow">CHAIR TIME · EEG + OPM</span><span class="kpi-val c-cyan">${fmtMinutes(sc.minutes_prefix)}</span><span class="kpi-sub">k = ${state.params.opm_k} OPMs · K = ${state.params.pool_k} pooled · EEG alone: ${fmtMinutes(sc.minutes_eeg)}</span></div>
+        <div class="kpi-card"><span class="eyebrow">CALIBRATION SPEEDUP</span><span class="kpi-val c-emerald">${fmtMult(sc.time_saving)}</span><span class="kpi-sub">Fleet median G = ${sc.median_g.toFixed(2)}× · S = ${sc.median_s.toFixed(2)}× (${sc.n_unlocking}/${sc.n_valid} unlock)</span></div>
+        <div class="kpi-card"><span class="eyebrow">95% ELLIPSOID MAJOR AXIS</span><span class="kpi-val c-violet">${jntMaj}</span><span class="kpi-sub">At 1,200 trials · EEG alone: ${eegMaj} · Ideal skull: ${plugMaj}</span></div>
+        <div class="kpi-card"><span class="eyebrow">SOURCE UNLOCKING (CAL)</span><span class="kpi-val c-amber">${fmtMult(sc.focus_eval.gain_g)}</span><span class="kpi-sub">Cal #${sc.cal_source} → Target #${sc.tgt_source} · Angle ${(sc.focus_eval.eeg.angle_deg||0).toFixed(1)}° → ${(sc.focus_eval.joint.angle_deg||0).toFixed(1)}°</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <span class="eyebrow c-cyan">3D HEAD · CORTICAL SOURCES · OPM HELMET (DRAG TO ORBIT, CLICK SOURCE)</span>
+            <span class="badge badge-cyan">${state.data.active_sites.length}/64 OPMs</span>
+          </div>
+          <div class="well-box"><canvas id="head-3d-canvas"></canvas><div id="head-3d-tip" class="canvas-tip"></div></div>
+          <div class="kpi-sub">Cyan sq = active OPM · Green dot = G≥2× · Cyan ring = Cal · Amber ◇ = Target · Red ring = Bug #2 boundary</div>
+          <div class="presets-bar"><span class="kpi-sub dim">Quick Cal:</span>${quickIds.map(id => `<button type="button" class="chip ${id===sc.cal_source?'active':''}" data-pick-cal="${id}" style="${dsMeta.bug2_affected[id] && id!==sc.cal_source ? 'color:var(--coral)' : ''}">#${id}${dsMeta.bug2_affected[id]?'!':''}</button>`).join('')}</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="eyebrow c-violet">95% LOCALIZATION ELLIPSOID (TO SCALE)</span>
+            <span class="badge badge-amber">N_cal = 1200 · Tgt #${sc.tgt_source}</span>
+          </div>
+          <div class="well-box">${svgEllipsoid(eegR, jntR, 310, 205)}</div>
+          <div class="tnum" style="display:flex;flex-direction:column;gap:4px;font-size:11.5px">
+            <span class="c-amber">■ Amber — EEG alone: ${eegMaj} | vol ${eegR ? eegR.delta_vol_mm3.toFixed(1)+' mm³ ('+eegR.volume_inflation.toFixed(2)+'×)' : '—'}</span>
+            <span class="c-cyan">■ Cyan — EEG + ${state.params.opm_k} OPMs: ${jntMaj} | vol ${jntR ? jntR.delta_vol_mm3.toFixed(1)+' mm³ ('+jntR.volume_inflation.toFixed(2)+'×)' : '—'}</span>
+            <span class="c-violet">■ Violet — Ideal skull: ${plugMaj} | vol ${plugR ? plugR.plugin_vol_mm3.toFixed(1)+' mm³' : '—'}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <span class="eyebrow c-emerald">CALIBRATION BUDGET (10⁰→10⁸ TRIALS VS INFLATION)</span>
+            <span class="badge badge-emerald">Target ≤ 1.10×</span>
+          </div>
+          <div class="well-box" style="padding:4px">${svgBudgetCurve(sc.budget_curve)}</div>
+          <div class="kpi-sub">Amber = EEG · Cyan = EEG + ${state.params.opm_k} OPMs · Violet = 64 OPMs · Green dashed = 1.10× · Vertical = 1,200 trials</div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow c-cyan">MULTI-SOURCE POOLING (STUDY 5 · CLICK ROW TO SWITCH K)</span>
+          <table class="data-table">
+            <thead><tr><th>Pool K</th><th class="c-amber">EEG Time</th><th class="c-cyan">EEG+OPM</th><th class="c-emerald">Saving</th></tr></thead>
+            <tbody>
+              ${sc.pooling.map(pr => `<tr class="clickable ${pr.pool_k === state.params.pool_k ? 'selected' : ''}" data-pick-pool="${pr.pool_k}">
+                <td>K = ${pr.pool_k}</td><td class="c-amber">${fmtMinutes(pr.minutes_eeg)}</td><td class="c-cyan">${fmtMinutes(pr.minutes_joint)}</td><td class="c-emerald">${fmtMult(pr.saving)}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+          <div class="tnum muted" style="font-size:11px">Ceilings (N→∞): EEG = ${sc.ceiling_eeg != null ? sc.ceiling_eeg.toFixed(1) : '∞'} · Joint = ${sc.ceiling_joint != null ? sc.ceiling_joint.toFixed(1) : '∞'} · Equal N/K trial split across pooled sources</div>
+        </div>
+      </div>`;
+  }
+
+  function renderInspector(sc, curve) {
+    const fe = sc.focus_eval;
+    const b2 = state.params.bug2_idx === 1;
+    const z0 = state.params.meg_skull_idx === 1;
+    const rows = sc.sources.filter(m => {
+      if (state.srcFilter === 'bug2') return m.bug2_affected;
+      if (state.srcFilter === 'unmasked') return !m.oct_valid;
+      if (state.srcFilter === 'unlock') return (m.gain_g || 0) >= 2.0 && (m.synergy_s || 0) >= 1.25;
+      return true;
+    }).sort((a, b) => {
+      const ka = (a.source === sc.cal_source ? 4 : 0) + (a.bug2_affected ? 2 : 0);
+      const kb = (b.source === sc.cal_source ? 4 : 0) + (b.bug2_affected ? 2 : 0);
+      if (kb !== ka) return kb - ka;
+      return (b.gain_g || 0) - (a.gain_g || 0);
+    });
+
+    return `
+      <div class="card card-compact">
+        <div class="tab-bar">
+          <button type="button" class="act-btn ${b2 ? 'coral' : 'emerald'}" id="insp-bug2-btn">${b2 ? 'Bug #2: INJECTED (click to clean)' : 'Bug #2: CLEAN PATCHED (click to inject)'}</button>
+          <button type="button" class="act-btn ${z0 ? 'emerald' : ''}" id="insp-zero-btn">${z0 ? 'MEG ∂B/∂σ_skull: ZEROED PROOF' : 'MEG ∂B/∂σ_skull: FULL FEM'}</button>
+          <button type="button" class="act-btn" id="insp-greedy-btn">Recompute Greedy OPM Order Live</button>
+          <span class="badge ${fe.superadditive_ok && fe.rank_consistent ? 'badge-emerald' : 'badge-coral'}">Superadditive: ${fe.superadditive_ok?'PASS':'FAIL'} · Rank OK: ${fe.rank_consistent?'PASS':'FAIL'}</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <span class="eyebrow c-cyan">NUISANCE SVD SPECTRUM · SOURCE #${sc.cal_source} (RANK_TOL = 1e-10)</span>
+            <span class="badge badge-amber">rank EEG=${fe.eeg.rank} Joint=${fe.joint.rank}</span>
+          </div>
+          <div class="well-box" style="padding:4px">${svgSvdSpectrum(fe.eeg.singular_values, fe.joint.singular_values)}</div>
+          <div class="tnum muted" style="font-size:11px">Y: log₁₀(s/s_max) 0→−12 · Amber = EEG (${fe.eeg.singular_values.length} cols) · Cyan = Joint (${fe.joint.singular_values.length} cols) · Coral = 1e-10 · Prior/Data: ${fmtInfo(fe.joint.prior_cost)} / ${fmtInfo(fe.joint.data_cost)}</div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow c-emerald">SCHUR ANGLE θ (ZOOMED 0°–${angleMaxDeg(fe.eeg.angle_deg, fe.joint.angle_deg)}° SECTOR)</span>
+          <div class="well-box">${svgAngleMeter(fe.eeg.angle_deg, fe.joint.angle_deg, 220, 165)}</div>
+          <div class="tnum" style="font-size:11.5px">EEG: ${(fe.eeg.angle_deg||0).toFixed(2)}° (ret ${((fe.eeg.retained||0)*100).toFixed(2)}%) → Joint: ${(fe.joint.angle_deg||0).toFixed(2)}° (ret ${((fe.joint.retained||0)*100).toFixed(2)}%) · G = ${fmtMult(fe.gain_g)}</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow c-cyan">OPM SENSOR PLACEMENT CURVE (STUDY 2 · RETAINED FRACTION I(k)/I(64))</span>
+          <span class="badge badge-emerald">k90 = ${curve.k90} · k95 = ${curve.k95} · Active k=${state.params.opm_k} (${(curve.retained_median[Math.max(0,Math.min(63,state.params.opm_k-1))]*100).toFixed(1)}%)</span>
+        </div>
+        <div class="well-box" style="padding:4px">${svgDesignCurve(curve, state.params.opm_k)}</div>
+        <div class="topbar-row tnum" style="font-size:11px">
+          <span class="dim">X: k = 1 → 64 OPM sites (greedy order) · Y: 0% → 100% retained information</span>
+          <span class="muted">Green = 90% (k90) · Violet = 95% (k95) · Amber = active k</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow">ALL 64 CORTICAL SOURCES · ${esc(state.data.dataset_name)} (CLICK ROW TO INSPECT)</span>
+          <div class="presets-bar">
+            ${[['all','All (64)'],['bug2','Bug #2'],['unmasked','Unmasked Dec'],['unlock','Unlock G≥2×']].map(([id, lbl]) =>
+              `<button type="button" class="chip ${state.srcFilter===id?'active':''}" data-src-filter="${id}">${lbl}</button>`
+            ).join('')}
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Src</th><th>Status</th><th class="c-amber">I_eeg</th><th class="c-cyan">I_joint</th><th class="c-emerald">Gain G</th><th class="c-violet">Synergy S</th><th>θ_Jnt</th></tr></thead>
+            <tbody>
+              ${rows.map(m => {
+                const st = m.bug2_affected ? ['BUG2-BOUNDARY','c-coral'] : !m.oct_valid ? ['UNMASKED-DEC','c-amber'] : ['CLEAN','c-emerald'];
+                return `<tr class="clickable ${m.source===sc.cal_source?'selected':''}" data-pick-cal="${m.source}">
+                  <td>#${String(m.source).padStart(2,'0')}</td>
+                  <td class="${st[1]}">${st[0]}</td>
+                  <td class="c-amber">${fmtInfo(m.i_eeg)}</td>
+                  <td class="c-cyan">${fmtInfo(m.i_joint)}</td>
+                  <td class="c-emerald">${fmtMult(m.gain_g)}</td>
+                  <td class="c-violet">${fmtMult(m.synergy_s)}</td>
+                  <td class="muted">${(m.angle_joint_deg||0).toFixed(1)}°</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function renderMixedRank(mr) {
+    const ok = mr.dof_rv_unbiased;
+    const p = state.params;
+    const card = (title, sub, mode, fooled) => {
+      const { vals, svg } = svgMixedRankBars(mr, mode);
+      return `<div class="card" style="border-color:${fooled ? 'rgba(251,113,133,0.65)' : 'rgba(52,211,153,0.55)'}">
+        <div class="card-head"><h2 class="h2">${title}</h2><span class="badge ${fooled?'badge-coral':'badge-emerald'}">${fooled?'FOOLED':'WINS'}</span></div>
+        <div class="kpi-sub">${sub}</div>
+        <div class="well-box" style="padding:4px">${svg}</div>
+        <div class="topbar-row tnum" style="font-size:11px">
+          <span class="c-emerald">True r=${p.mr_r0}<br>${vals[0].toFixed(3)}</span>
+          <span class="muted">False r=1<br>${vals[1].toFixed(3)}</span>
+          <span class="muted">False r=2<br>${vals[2].toFixed(3)}</span>
+          <span class="muted">False r=3<br>${vals[3].toFixed(3)}</span>
+        </div>
+      </div>`;
+    };
+    return `
+      <div class="card" style="border-color:${ok ? 'rgba(52,211,153,0.55)' : 'rgba(251,113,133,0.75)'}">
+        <div class="card-head">
+          <span class="eyebrow c-violet">LEAN 4 KERNEL-VERIFIED THEOREM 5 · MIXED-RANK UNBIASED DIPOLE SCANNING</span>
+          <span class="badge ${ok?'badge-emerald':'badge-coral'}">${ok?'dofRv: UNBIASED (mixed_rank_if)':'dofRv: FOOLED! (mixed_rank_only_if triggered)'}</span>
+        </div>
+        <h1 class="h1">Why raw residual variance cheats toward higher rank — and why C = ρ N⁻¹ is both necessary and sufficient</h1>
+        <p class="muted" style="margin:0">When scanning brain locations whose leadfields have different ranks r ∈ {1, 2, 3} (fixed cortical orientation vs tangential MEG vs free 3D EEG), raw rv = ||(I − P_L)d||²_C has noise expectation (m − r)ρ — so higher-rank candidates unfairly win! Dividing by degrees of freedom dofRv = rv / (m − r) is exact-expectation unbiased IF AND ONLY IF C = ρ N⁻¹ (8 MixedRank theorems, 25/25 suite-wide in Lean 4, zero sorryAx).</p>
+        <div class="tab-bar">
+          <button type="button" class="act-btn emerald" id="mr-exact-btn">Set α = 0.0 (Exact C = ρ N⁻¹ → Unbiased)</button>
+          <button type="button" class="act-btn coral" id="mr-break-btn">Break Whitening: Set α = 0.70 (Trigger only_if!)</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        ${card('Raw rv (lower wins)', 'Unnormalized residual — higher rank r=3 absorbs extra noise degrees of freedom.', 0, mr.raw_rv_fooled)}
+        ${card('Scale-free dofRv = rv/(m−r)', 'Exact Theorem 5 functional (bars auto-zoomed around baseline): unbiased for ALL m, r₀, ρ iff α = 0.', 1, !mr.dof_rv_unbiased)}
+        ${card('Naive (||d||²−rv)/r (higher wins)', 'Dividing explained energy by rank penalizes higher true ranks unfairly.', 2, mr.naive_fooled)}
+      </div>
+
+      <div class="card">
+        <span class="eyebrow c-cyan">CLOSED-FORM DECOMPOSITION (SIGNAL + NOISE TRACE)</span>
+        ${svgDualBar(mr.true_row.noise_term, mr.competitors[2].noise_term + mr.competitors[2].signal_term, '#34D399', '#FB7185',
+          `True (r₀=${p.mr_r0}): signal=${mr.true_row.signal_term.toFixed(3)} + noise=${mr.true_row.noise_term.toFixed(3)} = raw ${mr.true_row.raw_rv.toFixed(3)} | dofRv=${mr.true_row.dof_rv.toFixed(4)} | Mallows-Cp=${mr.true_row.mallows_cp.toFixed(3)}`,
+          `False r=3: signal=${mr.competitors[2].signal_term.toFixed(3)} + noise=${mr.competitors[2].noise_term.toFixed(3)} = raw ${mr.competitors[2].raw_rv.toFixed(3)} | dofRv=${mr.competitors[2].dof_rv.toFixed(4)}`)}
+        <div class="tnum c-cyan" style="font-size:14px;font-weight:600">Live parameters: m = ${p.mr_m} sensors · r₀ = ${p.mr_r0} · E[s²] = ${p.mr_sig.toFixed(1)} · ρ = ${p.mr_rho.toFixed(1)} · whitening mismatch α = ${p.mr_alpha.toFixed(2)}</div>
+      </div>`;
+  }
+
+  function renderMain() {
+    if (!state.data || !state.meta) return;
+    const body = document.getElementById('main-body');
+    const { scenario, field_lab, design_curve, mixed_rank } = state.data;
+
+    // Preserve #hero-delta-slider DOM node while dragging on Field Lab for silky 60 FPS continuous drag!
+    const existingFlDyn = state.tab === 'fieldlab' ? document.getElementById('fl-dynamic') : null;
+    if (existingFlDyn) {
+      const mag = field_lab.is_squid ? 'SQUID' : 'OPM';
+      const eb = document.getElementById('fl-eyebrow');
+      if (eb) eb.textContent = `FIELD & DIPOLE TOPOMAP LAB · ${state.data.dataset_name} · SOURCE #${field_lab.source} (q = ${state.params.q_nam.toFixed(1)} nA·m)`;
+      const sub = document.getElementById('fl-subtitle');
+      if (sub) sub.textContent = `Top row: an EEG-only solver fakes the skull shift with a shifted dipole (δr, δq). Bottom row: ${mag}s barely feel bone, exposing the fake dipole!`;
+      const sl = document.getElementById('hero-delta-slider');
+      if (sl && document.activeElement !== sl) sl.value = String(field_lab.delta_ln_skull);
+      const ro = document.getElementById('hero-delta-readout');
+      if (ro) ro.textContent = `${field_lab.delta_ln_skull >= 0 ? '+' : ''}${field_lab.delta_ln_skull.toFixed(2)} (${field_lab.skull_ratio.toFixed(2)}×)`;
+      document.querySelectorAll('[data-fl-delta]').forEach(b => {
+        b.classList.toggle('active', Math.abs(field_lab.delta_ln_skull - Number(b.dataset.flDelta)) < 0.025);
+      });
+      existingFlDyn.innerHTML = renderFieldLabDynamic(field_lab);
+      drawTopomapCanvas(document.getElementById('topo-eeg-true'), field_lab.eeg_xy, field_lab.eeg_true_uv, field_lab.eeg_scale_uv);
+      drawTopomapCanvas(document.getElementById('topo-eeg-fake'), field_lab.eeg_xy, field_lab.eeg_fake_uv, field_lab.eeg_scale_uv);
+      drawTopomapCanvas(document.getElementById('topo-opm-true'), field_lab.opm_xy, field_lab.opm_true_ft, field_lab.opm_scale_ft);
+      drawTopomapCanvas(document.getElementById('topo-opm-fake'), field_lab.opm_xy, field_lab.opm_fake_ft, field_lab.opm_scale_ft);
+      return;
+    }
+
+    if (state.tab === 'walkthrough') body.innerHTML = renderWalkthrough(scenario, design_curve);
+    else if (state.tab === 'fieldlab') body.innerHTML = renderFieldLab(field_lab);
+    else if (state.tab === 'clinic') body.innerHTML = renderClinic(scenario);
+    else if (state.tab === 'inspector') body.innerHTML = renderInspector(scenario, design_curve);
+    else body.innerHTML = renderMixedRank(mixed_rank);
+
+    // Wire dynamic handlers
+    body.querySelectorAll('[data-wstep]').forEach(b => b.addEventListener('click', () => applyWalkStep(Number(b.dataset.wstep))));
+    body.querySelectorAll('[data-jump-tab]').forEach(b => b.addEventListener('click', () => openTab(b.dataset.jumpTab)));
+    body.querySelectorAll('[data-pick-cal]').forEach(el => el.addEventListener('click', () => {
+      state.params.cal_source = Number(el.dataset.pickCal); syncDrawerValues(); scheduleEval(true);
+    }));
+    body.querySelectorAll('[data-pick-pool]').forEach(el => el.addEventListener('click', () => {
+      state.params.pool_k = Number(el.dataset.pickPool); syncDrawerValues(); scheduleEval(true);
+    }));
+    body.querySelectorAll('[data-src-filter]').forEach(b => b.addEventListener('click', () => {
+      state.srcFilter = b.dataset.srcFilter; renderMain();
+    }));
+    body.querySelectorAll('[data-fl-delta]').forEach(b => b.addEventListener('click', () => {
+      state.params.delta_ln_skull = Number(b.dataset.flDelta); syncDrawerValues(); scheduleEval(true);
+    }));
+
+    const heroDelta = document.getElementById('hero-delta-slider');
+    if (heroDelta) {
+      heroDelta.addEventListener('input', () => {
+        const v = Number(heroDelta.value);
+        state.params.delta_ln_skull = v;
+        const ro = document.getElementById('hero-delta-readout');
+        if (ro) ro.textContent = `${v >= 0 ? '+' : ''}${v.toFixed(2)} (${Math.exp(v).toFixed(2)}×)`;
+        syncDrawerValues();
+        scheduleEval(false);
+      });
+    }
+
+    const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+    bind('w-toggle-zero', () => { state.params.meg_skull_idx = state.params.meg_skull_idx ? 0 : 1; syncDrawerValues(); scheduleEval(true); });
+    bind('w-toggle-pool', () => { state.params.pool_k = state.params.pool_k === 4 ? 1 : 4; syncDrawerValues(); scheduleEval(true); });
+    bind('w-try-gen3', applyStep4Gen3Demo);
+    bind('w-toggle-bug2', () => { state.params.bug2_idx = state.params.bug2_idx ? 0 : 1; syncDrawerValues(); scheduleEval(true); });
+    bind('insp-bug2-btn', () => { state.params.bug2_idx = state.params.bug2_idx ? 0 : 1; syncDrawerValues(); scheduleEval(true); });
+    bind('insp-zero-btn', () => { state.params.meg_skull_idx = state.params.meg_skull_idx ? 0 : 1; syncDrawerValues(); scheduleEval(true); });
+    bind('insp-greedy-btn', recomputeGreedy);
+    bind('mr-exact-btn', () => { state.params.mr_alpha = 0.0; state.params.mr_sig = 4.0; syncDrawerValues(); scheduleEval(true); });
+    bind('mr-break-btn', () => { state.params.mr_alpha = 0.7; state.params.mr_sig = 1.0; syncDrawerValues(); scheduleEval(true); });
+
+    // Mount HTML5 Canvases
+    if (state.tab === 'fieldlab') {
+      drawTopomapCanvas(document.getElementById('topo-eeg-true'), field_lab.eeg_xy, field_lab.eeg_true_uv, field_lab.eeg_scale_uv);
+      drawTopomapCanvas(document.getElementById('topo-eeg-fake'), field_lab.eeg_xy, field_lab.eeg_fake_uv, field_lab.eeg_scale_uv);
+      drawTopomapCanvas(document.getElementById('topo-opm-true'), field_lab.opm_xy, field_lab.opm_true_ft, field_lab.opm_scale_ft);
+      drawTopomapCanvas(document.getElementById('topo-opm-fake'), field_lab.opm_xy, field_lab.opm_fake_ft, field_lab.opm_scale_ft);
+    }
+    if (state.tab === 'clinic') {
+      mountHead3D(document.getElementById('head-3d-canvas'), document.getElementById('head-3d-tip'));
+    }
+  }
+
+  // Global controls & keyboard shortcuts
+  document.getElementById('knobs-toggle-btn').addEventListener('click', () => {
+    state.drawerOpen = !state.drawerOpen; renderDrawer();
+  });
+  document.getElementById('close-drawer-btn').addEventListener('click', () => {
+    state.drawerOpen = false; renderDrawer();
+  });
+  document.getElementById('reset-sep-btn').addEventListener('click', () => applyQuickPreset('sep'));
+  document.getElementById('knob-filter').addEventListener('input', renderDrawer);
+  document.getElementById('share-btn').addEventListener('click', async () => {
+    const hash = buildShareHash();
+    history.replaceState(null, '', hash);
+    const btn = document.getElementById('share-btn');
+    try { await navigator.clipboard.writeText(location.href); btn.textContent = 'Copied URL!'; }
+    catch { btn.textContent = 'URL Updated!'; }
+    setTimeout(() => { btn.textContent = 'Share URL'; }, 1400);
+  });
+  window.addEventListener('keydown', e => {
+    const inInput = ['INPUT','TEXTAREA','SELECT'].includes((document.activeElement||{}).tagName);
+    if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'k') {
+      e.preventDefault(); state.drawerOpen = !state.drawerOpen; renderDrawer();
+    } else if (!inInput && e.key === '/') {
+      e.preventDefault(); state.drawerOpen = true; renderDrawer();
+      const inp = document.getElementById('knob-filter'); if (inp) inp.focus();
+    } else if (!inInput && !e.metaKey && !e.ctrlKey && e.key >= '1' && e.key <= '5') {
+      openTab(TABS[Number(e.key) - 1].id);
+    }
+  });
+
+  // Boot
+  parseHash();
+  renderTabBar();
+  updatePresetsBar();
+  fetchMeta().then(() => runEval()).catch(err => {
+    const wb = document.getElementById('warn-banner');
+    wb.textContent = 'Failed to connect to bioem-view backend: ' + err.message;
+    wb.style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>

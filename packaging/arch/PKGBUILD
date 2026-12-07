@@ -1,0 +1,60 @@
+# Maintainer: Hemang Kumawat <82896249+HemangKumawat@users.noreply.github.com>
+# Arch Linux / Omarchy package recipe for BioEM-RS.
+pkgname=bioem-rs
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Pure-Rust GPU Local Subtraction, Vulkan RT geometry, invariant-subspace SKF, and 107-theorem Lean 4 bioEM suite"
+arch=('x86_64')
+url="https://github.com/HemangKumawat/bioem-rs"
+license=('MIT' 'Apache-2.0')
+depends=('glibc' 'gcc-libs' 'python' 'python-numpy' 'python-scipy')
+makedepends=('cargo' 'rust')
+checkdepends=('python' 'python-numpy' 'python-scipy')
+optdepends=(
+  'cuda: NVIDIA CUDA / AMGX GPU solver acceleration for duneuro-amgx'
+  'vulkan-icd-loader: Vulkan 1.4 ray-query acceleration for bioem-rt'
+  'elan-lean: Lean 4 kernel verification of the 107-theorem EegOpenProblems suite'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "${srcdir}/${pkgname}-${pkgver}/workbench"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "${srcdir}/${pkgname}-${pkgver}/workbench"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release --workspace
+}
+
+check() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  ./bin/test
+}
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  local share="${pkgdir}/usr/share/${pkgname}"
+
+  install -Dm755 bin/bioem "${pkgdir}/usr/bin/bioem"
+  for bin_name in subspace-skf duneuro-amgx bioem-rt opm_design_bounds bioem-view; do
+    if [[ -x "workbench/target/release/${bin_name}" ]]; then
+      install -Dm755 "workbench/target/release/${bin_name}" "${pkgdir}/usr/bin/${bin_name}"
+    fi
+  done
+
+  install -dm755 "${share}"
+  cp -a python registry skills lean patches results "${share}/"
+
+  install -Dm644 packaging/bioem.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/bioem.svg"
+  sed "s|@EXEC@|/usr/bin/bioem|g" packaging/bioem.desktop \
+    | install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/bioem.desktop"
+
+  install -Dm644 LICENSE-MIT "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-MIT"
+  install -Dm644 LICENSE-APACHE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-APACHE"
+}

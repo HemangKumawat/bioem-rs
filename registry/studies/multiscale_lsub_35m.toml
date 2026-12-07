@@ -1,0 +1,19 @@
+[study]
+id = "multiscale_lsub_35m"
+title = "Multi-Scale 4.08M -> 5.34M -> 34.66M Tet Full-Cortex LSUB + RT-Core d_CSF Scaling Study"
+head = "ernie_refined"
+runner = "run_multiscale_lsub_study"
+solvers = ["pcg_classical"]
+heads = ["malte_9c", "wwu_6c", "ernie_refined"]
+models = ["pi", "lsub0", "lsub1", "lsub2", "lsub3", "lsub2_unrest"]
+
+[gates]
+max_transfer_true_rel = 1e-11
+max_charge_conservation_err = 1e-12
+vram_spillover = false
+host_spillover = false
+
+[telemetry]
+interval_s = 0.25
+baseline_s = 5.0
+cooldown_s = 5.0

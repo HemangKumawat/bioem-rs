@@ -1,0 +1,11 @@
+[study]
+id = "sphere4_ultrashallow_restrict"
+title = "Exact Analytical LFPykit 4-Sphere Ultra-Shallow Crossover Study (restrict=true vs restrict=false)"
+head = "schrader_4sphere"
+runner = "run_ultrashallow_analytical_restrict_test"
+solvers = ["pcg_classical"]
+models = ["pi", "lsub0", "lsub1", "lsub2", "lsub3", "lsub1_unrest", "lsub2_unrest"]
+
+[gates]
+lfpykit_gatekeep_max_rdm = 1e-6
+max_charge_conservation_err = 1e-12

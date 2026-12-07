@@ -1,0 +1,17 @@
+[study]
+id = "wave3b_stationary_ou_and_matern32_rts_cure"
+title = "Stationary OU-RTS & Matérn-3/2 C1 Velocity-RTS Cure across 223k NYHead, UCL OPM M100 & 344-Ch EMEG"
+head = "wwu_6c"
+runner = "run_wave3b_stationary_ou_rts_cure"
+solvers = ["pcg_classical"]
+model = "lsub2"
+
+[gates]
+ou_rts_vs_dense_max_z_diff = 1e-11
+m32_rts_vs_dense_max_z_diff = 1e-10
+lean_theorems = [
+  "EegOpenProblems.SubspaceKalman.stationary_ou_prior_invariant",
+  "EegOpenProblems.SubspaceKalman.stationary_ou_rts_complement_invariant",
+  "EegOpenProblems.SubspaceKalman.stationary_ou_rts_cov_gap",
+  "EegOpenProblems.SubspaceKalman.matern32_stationary_lyapunov_pos",
+]

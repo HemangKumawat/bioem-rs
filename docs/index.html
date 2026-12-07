@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioEM-RS — Verified GPU Bioelectromagnetism, Invariant-Subspace SKF &amp; Lean 4 Proofs</title>
+  <meta name="description" content="Pure-Rust GPU Local Subtraction FEM, Vulkan ray-traced cortical geometry, exact invariant-subspace Kalman smoothing, delta-calibrated confidence ellipsoids, and 107 machine-checked Lean 4 theorems for EEG, MEG, and OPM-MEG.">
+  <link rel="icon" href="bioem.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+
+      --canvas: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #d8e0ea;
+      --border-strong: #b8c6d8;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+
+      --brand: #0f4c81;
+      --brand-hover: #0a365c;
+      --brand-tint: #e8f1f9;
+      --ok: #0d7a5f;
+      --ok-tint: #e6f6f0;
+      --warn: #9a4a06;
+      --warn-tint: #fef3e2;
+
+      --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --dur-micro: 150ms;
+      --dur-move: 220ms;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --max-w: 1240px;
+    }
+
+    :root[data-theme="dark"] {
+      --canvas: #0c1118;
+      --surface: #131b26;
+      --surface-subtle: #192433;
+      --border: #253447;
+      --border-strong: #374b66;
+      --ink: #eef4fb;
+      --ink-secondary: #a4b4c9;
+      --ink-muted: #7b8fa8;
+
+      --brand: #58b4ff;
+      --brand-hover: #82c8ff;
+      --brand-tint: #152a3f;
+      --ok: #34d399;
+      --ok-tint: #0f2d24;
+      --warn: #fbbf24;
+      --warn-tint: #2f230e;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        --dur-micro: 0ms;
+        --dur-move: 0ms;
+      }
+      * {
+        scroll-behavior: auto !important;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--brand-hover);
+      text-decoration: underline;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    /* Sticky minimal header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--canvas) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 60px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-link:hover {
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-version {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px 7px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--ink-secondary);
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--dur-micro), border-color var(--dur-micro), color var(--dur-micro);
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+    :root[data-theme="dark"] .btn-primary {
+      color: #09131f;
+    }
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: #ffffff;
+    }
+    :root[data-theme="dark"] .btn-primary:hover {
+      color: #09131f;
+    }
+
+    /* Editorial hero */
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .hero h1 {
+      margin: 0 0 var(--space-md);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      max-width: 24ch;
+    }
+
+    .hero-lead {
+      margin: 0 0 var(--space-lg);
+      max-width: 68ch;
+      color: var(--ink-secondary);
+      font-size: 1.03rem;
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px var(--space-lg);
+      margin-bottom: var(--space-lg);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+    .hero-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .install-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 8px 10px 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      max-width: 100%;
+    }
+    .install-bar code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .install-bar code::-webkit-scrollbar {
+      display: none;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .kpi-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .kpi-note {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    section.band {
+      padding: var(--space-2xl) 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 76px;
+    }
+    section.band:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+    }
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--ink-secondary);
+      max-width: 70ch;
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Figure Explorer (Focal Point) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--dur-micro), border-color var(--dur-micro), color var(--dur-micro);
+    }
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+    :root[data-theme="dark"] .tab-btn[aria-selected="true"] {
+      color: #09131f;
+    }
+
+    .figure-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: var(--space-md);
+    }
+    .fig-pill {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fig-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .fig-pill[aria-pressed="true"] {
+      background: var(--brand-tint);
+      border-color: var(--brand);
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .explorer-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .figure-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .figure-stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 0.85rem;
+    }
+    .figure-stage-bar strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .figure-stage-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .figure-canvas {
+      padding: 16px;
+      background: var(--surface);
+    }
+    .figure-canvas img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .evidence-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .evidence-panel h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+
+    .evidence-summary {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .fact-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .fact-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 8px;
+      font-size: 0.86rem;
+      align-items: baseline;
+    }
+    .fact-row dt {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .fact-row dd {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      word-break: break-word;
+    }
+
+    .limit-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-tint);
+      border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .limit-box strong {
+      color: var(--warn);
+      font-weight: 600;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .counter-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    thead th {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+    td.mono, th.mono {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--ok-tint);
+      color: var(--ok);
+    }
+
+    /* Architecture & Patch split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .item-list li {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .item-list li:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+    .item-list code {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .item-desc {
+      margin: 4px 0 0;
+      color: var(--ink-secondary);
+      font-size: 0.87rem;
+    }
+
+    /* Code block & BibTeX */
+    .code-box {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .code-box-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .explorer-shell,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .fact-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="#top">
+        <img src="bioem.svg" alt="" width="24" height="24">
+        <span>BioEM-RS</span>
+        <span class="brand-version">v0.1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#explorer">Results</a>
+        <a href="#integrity">Integrity audit</a>
+        <a href="#lean">Lean 4 proofs</a>
+        <a href="#architecture">Crates &amp; patches</a>
+        <a href="#bibtex">Cite</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a class="btn btn-primary" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Verified GPU bioelectromagnetism in Rust and Lean 4</h1>
+          <p class="hero-lead">
+            Pure-Rust FP64 Local Subtraction FEM, Vulkan hardware ray-traced cortical geometry, exact invariant-subspace Kalman smoothing with parameter-free Gavish&ndash;Donoho SVD conditioning, and delta-calibrated confidence ellipsoids &mdash; audited end-to-end against C++ DUNEuro, analytical spheres, human EMEG, physical phantoms, and 107 machine-checked Lean 4 theorems.
+          </p>
+          <div class="hero-meta">
+            <span><strong>Author:</strong> Hemang Kumawat</span>
+            <span><strong>License:</strong> MIT OR Apache-2.0</span>
+            <span><strong>Upstream bridges:</strong> DUNEuro &amp; Zeffiro Interface</span>
+          </div>
+          <div class="install-bar">
+            <code id="installCmd">git clone https://github.com/HemangKumawat/bioem-rs &amp;&amp; bioem-rs/bin/test</code>
+            <button class="btn" type="button" data-copy-target="installCmd">Copy</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" aria-label="Key verification metrics">
+          <div class="kpi-cell">
+            <div class="kpi-value">107 / 107</div>
+            <div class="kpi-label">Lean 4 theorems</div>
+            <div class="kpi-note">21 modules, 0 sorryAx, standard axioms only.</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-value">5 / 5</div>
+            <div class="kpi-label">Integrity audit</div>
+            <div class="kpi-note">Kernel, UQ, 19/19 DOIs, code alignment, 0 leaks.</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-value">42 / 42</div>
+            <div class="kpi-label">Rust unit tests</div>
+            <div class="kpi-note">5 crates, clippy -D warnings clean, 34 crates.io deps.</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-value">0.553 kWh</div>
+            <div class="kpi-label">Measured campaign energy</div>
+            <div class="kpi-note">13 GPU/CPU waves logged at 4 Hz, 0.0 MiB swap.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="explorer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Empirical results and figure gallery</h2>
+            <p>Each panel links directly to its dual-theme vector figure, numerical gatekeep, paired Lean 4 theorem module, and observed limitation.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tab-row" role="tablist" aria-label="Filter results by domain" id="domainTabs">
+            <button class="tab-btn" role="tab" aria-selected="true" data-domain="all" type="button">All (10)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-domain="forward" type="button">Forward FEM &amp; RT (4)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-domain="inverse" type="button">Inverse SKF &amp; Phantoms (3)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-domain="uq" type="button">OPM Design, Population &amp; UQ (3)</button>
+          </div>
+          <div class="nav-controls">
+            <button class="btn" id="prevFig" type="button">Previous</button>
+            <span class="counter-mono" id="figCounter">1 / 10</span>
+            <button class="btn" id="nextFig" type="button">Next</button>
+          </div>
+        </div>
+
+        <div class="figure-strip" id="figureStrip" aria-label="Select a result figure"></div>
+
+        <div class="explorer-shell">
+          <div class="figure-stage">
+            <div class="figure-stage-bar">
+              <strong id="stageTitle">Population validation across 6 TetMesHeads anatomies</strong>
+              <div class="figure-stage-links">
+                <a id="openSvgLink" href="figures/fig10_population_tetmesheads_9c_pub.svg" target="_blank" rel="noopener noreferrer">Open SVG</a>
+                <button class="btn" id="copyHashBtn" type="button" style="min-height: 28px; padding: 0 10px; font-size: 0.78rem;">Copy link</button>
+              </div>
+            </div>
+            <div class="figure-canvas">
+              <img id="stageImg" src="figures/fig10_population_tetmesheads_9c_pub.svg" alt="Selected BioEM-RS publication figure">
+            </div>
+          </div>
+
+          <aside class="evidence-panel" aria-live="polite">
+            <h3 id="panelHeading">Adult lifespan 9-compartment population validation</h3>
+            <p class="evidence-summary" id="panelSummary"></p>
+            <dl class="fact-list" id="panelFacts"></dl>
+            <div class="limit-box" id="panelLimit"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="integrity">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Five-check scientific integrity audit</h2>
+            <p>Every claim is checked mechanically via <code>./bin/bioem audit --json</code> and offscreen CI (<code>./bin/test</code>).</p>
+          </div>
+          <span class="status-pill">5 / 5 PASS</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Check</th>
+                <th>Status</th>
+                <th>Command</th>
+                <th>Verified evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Lean 4 kernel proofs</strong></td>
+                <td><span class="status-pill">PASS</span></td>
+                <td class="mono">bioem verify --lean</td>
+                <td>107 / 107 declarations across 21 modules in <code>lean/AxiomCheck.lean</code>; 0 <code>sorryAx</code>; strictly <code>[propext, Classical.choice, Quot.sound]</code> under <code>warningAsError = true</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Executable tests &amp; registry</strong></td>
+                <td><span class="status-pill">PASS</span></td>
+                <td class="mono">./bin/test</td>
+                <td>42 / 42 Rust unit tests across 5 crates, <code>clippy -D warnings</code> clean, 27 / 27 declarative studies validated, <code>bioem.uq</code> delta ellipsoid containment verified, 8 / 8 offscreen CLI contract tests passing.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Citation &amp; DOI grounding</strong></td>
+                <td><span class="status-pill">PASS</span></td>
+                <td class="mono">bioem audit --json</td>
+                <td>19 / 19 entries in <code>papers/joss/paper.bib</code> verified (18 DOIs + 1 PMID), 0 unresolved citations, 0 duplicate BibTeX keys.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Method&ndash;code alignment</strong></td>
+                <td><span class="status-pill">PASS</span></td>
+                <td class="mono">bioem audit --json</td>
+                <td>All 5 shipped crates, 6 SPDX-separated upstream patches, 20 dual-theme SVGs, bundled agent skill, and Arch <code>PKGBUILD</code> verified present and matched to documentation.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Sanitization &amp; SHA-256 ledger</strong></td>
+                <td><span class="status-pill">PASS</span></td>
+                <td class="mono">bioem audit --json</td>
+                <td>0 leaks across staged text files (no private paths, Tailscale IPs, secrets, or unreachable git deps); 202 SHA-256 provenance entries sealed in <code>results/WEEKEND_SHA256_LEDGER.json</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="lean">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Lean 4 formal verification suite (21 modules, 107 theorems)</h2>
+            <p>Compiled with <code>leanprover/lean4:v4.36.0-rc2</code> + Mathlib, zero custom axioms, <code>formalization.yaml v0.4</code> compliant.</p>
+          </div>
+          <div class="tab-row" role="tablist" aria-label="Filter Lean modules" id="leanTabs">
+            <button class="tab-btn" role="tab" aria-selected="true" data-lean-domain="all" type="button">All (21)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="forward" type="button">Forward &amp; FEM (8)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="inverse" type="button">Inverse &amp; SKF (6)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="uq" type="button">OPM, UQ &amp; tES (7)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th class="mono">Theorems</th>
+                <th>Domain</th>
+                <th>Machine-checked results</th>
+              </tr>
+            </thead>
+            <tbody id="leanTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Rust crates, Omarchy CLI, and upstream patch kits</h2>
+            <p>Five crates locking 34 crates.io dependencies total, paired with clean SPDX-separated patches for upstream C++ DUNEuro and MATLAB Zeffiro Interface.</p>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <h3>Pure-Rust workspace &amp; Python UQ</h3>
+            <ul class="item-list">
+              <li>
+                <code>duneuro-amgx</code>
+                <p class="item-desc">Zero external Rust deps. Linear P1 tetrahedral stiffness assembly, FP64 NVIDIA AMGX 2.5 transfer solves, analytical Local Subtraction (PI, lsub0&ndash;3) with 2nd-order MEG multipoles, setup-reusing discrete adjoints, and streaming POD&ndash;Galerkin ROMs.</p>
+              </li>
+              <li>
+                <code>bioem-rt</code>
+                <p class="item-desc">Vulkan 1.4 hardware ray-query (<code>VK_KHR_ray_query</code>) cortical-to-CSF distance and point-in-tet engine (0.808 ms for 5,000 cortical positions on 34.66M-tet Ernie).</p>
+              </li>
+              <li>
+                <code>subspace-skf</code>
+                <p class="item-desc"><code>#![forbid(unsafe_code)]</code> exact invariant-subspace RW-SKF, BDF2-CR-SKF, stationary OU-RTS, Mat&eacute;rn-3/2 C1 RTS, 3&times;3 block-sLORETA, and parameter-free Gavish&ndash;Donoho SVD selection (<code>--sv-tol auto</code>).</p>
+              </li>
+              <li>
+                <code>bioem-cal</code> &amp; <code>bioem-view</code>
+                <p class="item-desc"><code>#![forbid(unsafe_code)]</code> convex OPM array design bounds (<code>opm_design_bounds</code>), mixed-rank scan analysis, and local HTTP results viewer.</p>
+              </li>
+              <li>
+                <code>bioem.uq</code> &amp; <code>bin/bioem</code>
+                <p class="item-desc">NumPy/SciPy delta-calibrated dipole ellipsoids, MNE Forward adapter, executable L5 regime engine, agent-drivable CLI (<code>--json</code>, <code>bioem skill install</code>), and Arch <code>PKGBUILD</code>.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>SPDX-separated upstream patch kits</h3>
+            <ul class="item-list">
+              <li>
+                <code>duneuro / 0001-fix-meg-subtraction-quadrature-and-patch-volume.patch</code>
+                <p class="item-desc">Fixes inverted <code>(a/d)^2</code> adaptive quadrature table in <code>local_subtraction_source_model.hh:284</code> and restores omitted heterogeneous <code>fluxFromPatchVolume</code> in <code>fitted_subtraction_source_model.hh:150</code> for <code>restrict=false</code>, with C++ test.</p>
+              </li>
+              <li>
+                <code>duneuro / 0002-configurable-initial-vector-cg-dg-solver.patch</code>
+                <p class="item-desc">Supports <code>solver.initialization.type=constant</code> in <code>cg_solver.hh:106</code> and <code>dg_solver.hh:107</code>, removing <code>~1e-3</code> random-start jitter on small SI dipole moments while preserving default behavior.</p>
+              </li>
+              <li>
+                <code>duneuro / 0003-gpu-csr-rhs-export-hook.patch</code>
+                <p class="item-desc">Adds <code>exportStiffnessCSR</code>, <code>exportEEGRHS</code>, and <code>exportMEGRHS</code> hooks so external GPU AMG solvers reproduce DUNEuro linear systems at machine precision.</p>
+              </li>
+              <li>
+                <code>duneuro-py / 0001 &amp; 0002</code>
+                <p class="item-desc">Fixes <code>collections.abc.Iterable</code> (Python 3.10+) in <code>src/metadict.py:5</code>, adds missing <code>&lt;cstring&gt;</code> for GCC 15/16, and exposes GPU export hooks via pybind11.</p>
+              </li>
+              <li>
+                <code>zeffiro / 0001-fix-kf-sl-update-missing-sqrt.patch</code>
+                <p class="item-desc">Restores missing <code>sqrt(...)</code> in <code>+plugins/+ClassKF/kf_sL_update.m:18</code> (<code>method == '2'</code>), matching line 8 and Lean theorem <code>zeffiro_sloreta_sqrt_vs_omitted_sqrt</code>.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="bibtex">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Citation and headless CLI reference</h2>
+            <p>Every subcommand runs headlessly without a display and supports <code>--json</code>.</p>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="code-box">
+            <div class="code-box-bar">
+              <span>BibTeX (v0.1.0)</span>
+              <button class="btn" type="button" data-copy-target="bibtexText" style="min-height: 28px; padding: 0 10px; font-size: 0.78rem;">Copy</button>
+            </div>
+            <pre id="bibtexText">@software{kumawat2026bioemrs,
+  author       = {Kumawat, Hemang},
+  title        = {BioEM-RS: Pure-Rust GPU Local Subtraction, Vulkan Ray-Traced Geometry, and Exact Invariant-Subspace Kalman Smoothing with Lean 4 Verification},
+  version      = {0.1.0},
+  year         = {2026},
+  month        = dec,
+  license      = {MIT OR Apache-2.0},
+  url          = {https://github.com/HemangKumawat/bioem-rs}
+}</pre>
+          </div>
+
+          <div class="code-box">
+            <div class="code-box-bar">
+              <span>Omarchy / Linux CLI quickstart</span>
+              <button class="btn" type="button" data-copy-target="cliText" style="min-height: 28px; padding: 0 10px; font-size: 0.78rem;">Copy</button>
+            </div>
+            <pre id="cliText">./bin/build
+./bin/test
+./bin/bioem doctor --json
+./bin/bioem audit --json
+./bin/bioem verify --lean --json
+./bin/bioem regime --modality eeg_opm_tri --json
+./bin/bioem skill install</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>BioEM-RS v0.1.0 &mdash; MIT OR Apache-2.0 (upstream patches SPDX-separated).</span>
+      <span>Static showcase &middot; zero telemetry &middot; zero runtime dependencies.</span>
+    </div>
+  </footer>
+
+  <script>
+    const FIGURES = [
+      {
+        slug: "population-9c",
+        domain: "uq",
+        short: "Fig 10: 9-head population",
+        title: "Adult lifespan 9-compartment validation (TetMesHeads, N = 6 + 3)",
+        base: "fig10_population_tetmesheads_9c",
+        summary: "Six age- and sex-stratified 9-compartment heads (21.6–74.0 y, 24.82M tets combined) confirm cross-subject stability of joint triaxial OPM skull calibration, convex sensor bounds, and 9-tissue POD–Galerkin Sobol sensitivity.",
+        facts: [
+          ["Dataset", "TetMesHeads doi:10.57745/PAHNKA (CC BY-SA 4.0)"],
+          ["Joint CRLB", "71.2 ± 2.9% vs EEG-only 338.4 ± 55.4% (19x tighter SD)"],
+          ["Convex OPM", "k_tri* = 13–16/72 at 99.79–99.91% UB efficiency, 0 violations"],
+          ["POD-ROM", "0.25–0.36% held-out median rel L2 (66,000 Sobol heads)"],
+          ["Lean proofs", "OptimalDesign, NuisanceInformation, PodGalerkinRom"]
+        ],
+        limit: "Isotropic 9-compartment conductivities; DTI white-matter anisotropy is formalized in AnisotropicTensorFem.lean and queued for v0.2."
+      },
+      {
+        slug: "lsub-35m",
+        domain: "forward",
+        short: "Fig 1: 35M-tet GPU lsub & RT",
+        title: "Multi-scale GPU Local Subtraction (4M–35M tets) & Vulkan RT",
+        base: "fig1_multiscale_lsub_rt_35m",
+        summary: "Pure-Rust FP64 NVIDIA AMGX transfer solves and analytical Local Subtraction scale cleanly to 34.66M-tet SimNIBS Ernie with Vulkan 1.4 ray-query cortical-to-CSF geometry probing.",
+        facts: [
+          ["C++ parity", "1.90e-8 EEG lsub2; 4.14e-7 MEG PI secondary on 5.34M WWU-6c"],
+          ["Speedup", "17.0x EEG / 22.8x MEG GPU transfer vs CPU DUNEuro"],
+          ["Vulkan RT", "0.808 ms dispatch for 5,000 cortical probes on 34.66M Ernie"],
+          ["Lean proofs", "WeakFormWellPosed, AmgGershgorin, TwoGridAmg"]
+        ],
+        limit: "FP32-AMG + FP64-IR reached 8.73e-13 residual on 34.66M Ernie but ran slower than pure FP64 (47.9 s vs 36.8 s), showing Blackwell SpMV is GDDR7 bandwidth-limited."
+      },
+      {
+        slug: "pod-rom-sobol",
+        domain: "forward",
+        short: "Fig 2: POD-ROM & conformal UQ",
+        title: "9-tissue POD–Galerkin ROM, Sobol sensitivity & conformal UQ",
+        base: "fig2_pod_rom_sobol_conformal_uq",
+        summary: "Matrix-free POD–Galerkin reduced-order forward models evaluate multi-compartment conductivity sensitivity in milliseconds within < 5 GiB RSS and feed distribution-free split-conformal coverage.",
+        facts: [
+          ["Offline-online", "Exact affine stiffness projection V^T K(sigma) V"],
+          ["Memory cap", "< 5 GiB host RSS on 34.66M-tet Ernie; 0.0 MiB swap"],
+          ["Lean proofs", "PodGalerkinRom (6 theorems), ConformalLocalization (3)"]
+        ],
+        limit: "Split-conformal coverage assumes exchangeability between calibration and target dipole populations."
+      },
+      {
+        slug: "meg-adjoints",
+        domain: "forward",
+        short: "Fig 3: MEG Sarvas & adjoints",
+        title: "MEG Biot–Savart parity, Sarvas silence & setup-reusing adjoints",
+        base: "fig3_meg_sarvas_and_3head_opm_adjoints",
+        summary: "Second-order element-local MEG multipole decoupling resolves ultra-shallow dipoles while discrete adjoints compute conductivity derivatives for all tissues reusing the existing GPU AMG hierarchy.",
+        facts: [
+          ["Euler gatekeep", "max EEG/MEG Euler homogeneity <= 6.5e-12 across 9 heads"],
+          ["Ultra-shallow", "ecc = 0.985 4-sphere RDM 4.63% vs default DUNEuro 9.95%"],
+          ["Lean proofs", "AdjointSensitivity (4), MegBiotSavart (5), AnisotropicTensorFem (8)"]
+        ],
+        limit: "Upstream DUNEuro C++ required two bugfixes (inverted (a/d)^2 table and missing fluxFromPatchVolume) shipped in patches/upstream/duneuro/."
+      },
+      {
+        slug: "emeg-rts",
+        domain: "inverse",
+        short: "Fig 4: Human 344-ch EMEG RTS",
+        title: "Simultaneous 344-channel human SEP/SEF invariant-subspace RTS",
+        base: "fig4_joint_emeg_sep_sef_rts_smoother",
+        summary: "Exact invariant-subspace Kalman smoothing combines 73 EEG + 271 CTF MEG channels on 5.34M-tet WWU-6c with +2,467.6 nats Matérn-3/2 log-evidence gain over random-walk dynamics.",
+        facts: [
+          ["Dataset", "WWU-6c real human simultaneous SEP+SEF (344 ch)"],
+          ["Evidence gain", "+2,467.6 nats Matérn-3/2 vs RW (tau = 5.0 ms)"],
+          ["N20 dispersion", "28.32 mm -> 14.65 mm with stationary OU-RTS"],
+          ["Lean proofs", "SubspaceKalman (16), FactoredSubspacePrior (7)"]
+        ],
+        limit: "Single human subject for simultaneous SEP+SEF; multi-subject OpenNeuro ds000117 expansion is scheduled for the v0.2 campaign."
+      },
+      {
+        slug: "nyhead-opm-bae",
+        domain: "inverse",
+        short: "Fig 5: 223k NYHead & OPM BAE",
+        title: "223k-DOF New York Head RTS compression & low-rank BAE whitening",
+        base: "fig5_nyhead_223k_and_opm_bae_skf",
+        summary: "Exact invariant-subspace state compression reduces 223,146-DOF RTS memory from 14.49 TiB to 5.0 MiB while low-rank Bayesian Approximation Error whitening corrects 3x skull misspecification.",
+        facts: [
+          ["Memory drop", "14.49 TiB (RW) / 57.97 TiB (CR) -> 5.0 MiB (3.56 GiB peak RSS)"],
+          ["Dense parity", "3.2e-14 – 1.05e-13 vs dense O(T (2n)^3) reference (380.1x faster)"],
+          ["Zenodo BAE", "Hybrid-vs-FEM chi2/dof 2.07 -> 1.28, median LE 1.96 -> 1.33 mm"],
+          ["Lean proofs", "SubspaceKalman, FactoredSubspacePrior"]
+        ],
+        limit: "Isotropic spatial prior P_0 = theta_0 I in v0.1 binary; factored anatomical prior P_0 = B B^T is now formally proved in FactoredSubspacePrior.lean for v0.2."
+      },
+      {
+        slug: "energy-lean",
+        domain: "forward",
+        short: "Fig 6: 4 Hz telemetry & Lean",
+        title: "Hardware energy accounting (4 Hz telemetry) & Lean 4 audit",
+        base: "fig6_hardware_energy_and_lean_verification",
+        summary: "Every benchmark wave runs under 4 Hz idle-subtracted GPU power, VRAM, RSS, and swap logging paired with SHA-256 provenance hashing and strict Lean 4 axiom verification.",
+        facts: [
+          ["Total energy", "553.03 Wh (0.553 kWh) across 13 dedicated GPU/CPU waves"],
+          ["Memory safety", "0.0 MiB process swap across every wave"],
+          ["Lean suite", "107 / 107 verified theorems across 21 modules, 0 sorryAx"]
+        ],
+        limit: "Wall times and energy reflect a single RTX 5070 Ti (16 GiB GDDR7, Blackwell SM 12.0) host and will vary on other GPUs."
+      },
+      {
+        slug: "coupled-cal-matern",
+        domain: "uq",
+        short: "Fig 7: Coupled EMEG cal & M32",
+        title: "Coupled 24-snapshot MEG+EEG calibration & stationary Matérn-3/2 cure",
+        base: "fig7_wave3_emeg_cal_and_matern32_rts",
+        summary: "A 24-snapshot 5.34M-tet CTF-271 MEG surrogate removes fixed-MEG chi-square bias (0.038% vs exact full FEM) and breaks scalp–skull collinearity; stationary OU/Matérn-3/2 cures O(t^3) CR-RTS drift.",
+        facts: [
+          ["MEG surrogate", "5.27e-4 optimum / 1.04e-3 unseen 5-tissue rel L2 (38x tighter)"],
+          ["2D region", "P22 (comp x scalp) 95% region contracts 8.00x (1,472 -> 184)"],
+          ["UCL OPM M100", "CR-RTS 64.24 mm -> Matérn-3/2-RTS 15.03 mm (-76.6%)"],
+          ["Lean proofs", "FactoredSubspacePrior (RW growth vs OU invariance), DeltaEllipsoid"]
+        ],
+        limit: "Holding fixed scalp conductivity mis-specified by ±20% still shifts 1D joint EMEG compacta optimum by [-21.2%, +21.0%]; scalp must be co-estimated or prior-constrained."
+      },
+      {
+        slug: "ernie-phantoms",
+        domain: "inverse",
+        short: "Fig 8: 35M ROM & hardware phantoms",
+        title: "34.66M-tet Ernie ROM & physical 4D/BTi SQUID + Kernel Flux OPM phantoms",
+        base: "fig8_wave3_ernie35m_rom_and_phantoms",
+        summary: "Parameter-free Gavish–Donoho SVD conditioning (--sv-tol auto) removes manual singular-value tuning across real 245-ch SQUID and 121-ch wearable OPM hardware phantoms.",
+        facts: [
+          ["4D/BTi SQUID", "GD auto improves all 4 smoothers (OU-RTS 2.18 mm vs 2.40 mm)"],
+          ["Kernel Flux OPM", "HFC=2, 8/8 dipoles: M32-RTS 9.14 mm vs CR-RTS 20.16 mm (>2x)"],
+          ["Conformal real", "4D/BTi empirical 95% coverage: 0.0% plug-in -> 90.0% conformal"],
+          ["Lean proofs", "FactoredSubspacePrior (truncated_svd_projection_idempotent), ConformalLocalization"]
+        ],
+        limit: "Gavish–Donoho auto on Kernel Flux OPM (9.14 mm) trails tuned fixed 0.01 (8.16 mm) by 0.98 mm without parameter tuning."
+      },
+      {
+        slug: "convex-opm-bounds",
+        domain: "uq",
+        short: "Fig 9: Global convex OPM bounds",
+        title: "Global convex Frank–Wolfe bounds & Kiefer–Wolfowitz OPM design",
+        base: "fig9_convex_opm_design_bounds",
+        summary: "Barzilai–Borwein projected gradient ascent over B_k with Frank–Wolfe duality gaps certifies discrete triaxial OPM helmet placement within 0.21% of the global combinatorial optimum.",
+        facts: [
+          ["Global gap", "max FW duality gap <= 9.9e-8; 0 UB violations across 9 heads"],
+          ["Sensor reduction", "k_tri* = 13–17/72 mounts (4.5x–5.5x fewer) at >= 99.79% UB"],
+          ["Carathéodory", "120/120 KW designs satisfy p=4 (<=8) and p=5 (<=9) bounds"],
+          ["Lean proofs", "OptimalDesign (10 theorems)"]
+        ],
+        limit: "Tangential OPM channels give 1.40x–1.73x more total skull Fisher information across 144 channels, corresponding to 0.70x–0.86x per individual channel (two axes per site)."
+      }
+    ];
+
+    const LEAN_MODULES = [
+      { mod: "WeakFormWellPosed", count: 1, domain: "forward", desc: "Abstract Hilbert-space Lax–Milgram existence and uniqueness for coercive FEM weak forms." },
+      { mod: "ForwardDerivatives", count: 1, domain: "forward", desc: "Fréchet differentiability of transfer-matrix lead fields with respect to conductivity." },
+      { mod: "AdjointSensitivity", count: 4, domain: "forward", desc: "Helmholtz reciprocity, discrete resolvent identity, setup-reusing EEG adjoint, degree-(-1) Euler homogeneity." },
+      { mod: "MegBiotSavart", count: 5, domain: "forward", desc: "MEG transfer reciprocity, degree-0 scale invariance, discrete MEG adjoint, Euler zero-homogeneity, Sarvas radial silence." },
+      { mod: "AnisotropicTensorFem", count: 8, domain: "forward", desc: "3x3 SPD tensor FEM symmetry, PSD, uniform ellipticity coercivity lift, AMG spectral equivalence, reciprocity, affine POD–Galerkin Céa optimality, tensor Euler scaling." },
+      { mod: "AmgGershgorin", count: 3, domain: "forward", desc: "Symmetric Schur-test spectral upper bound (lambda_max <= 1) for l1-Jacobi AMG smoothing." },
+      { mod: "TwoGridAmg", count: 4, domain: "forward", desc: "Galerkin coarse projection idempotency, K-orthogonality, coarse energy non-increase, geometric k-cycle contraction." },
+      { mod: "PodGalerkinRom", count: 6, domain: "forward", desc: "Offline-online affine projection, Galerkin orthogonality, energy Pythagoras, Céa optimality, computable a-posteriori residual bound, exact span reproduction." },
+      { mod: "SubspaceKalman", count: 16, domain: "inverse", desc: "Exact invariant-subspace SKF predict/update/invSqrt/standardization, BDF2 noise cross-cov, 3x3 Block-sLORETA zero-bias & scale-invariance, RTS smoother, stationary OU & Matérn-3/2 Lyapunov invariance." },
+      { mod: "FactoredSubspacePrior", count: 7, domain: "inverse", desc: "Factored spatial priors P_0 = B B^T, truncated-SVD / Gavish–Donoho projectors, unbounded random-walk variance growth vs stationary OU invariance, exact Zeffiro kf_sL_update.m:18 omitted-sqrt defect." },
+      { mod: "MixedRank", count: 8, domain: "inverse", desc: "Complete iff theory of mixed-rank dipole scan unbiasedness (DOF-normalized & additive) plus strict bias counterexamples." },
+      { mod: "DipoleScan", count: 3, domain: "inverse", desc: "Single-dipole scan least-squares residual, sLORETA score equivalence, and two-source ghost counterexample." },
+      { mod: "InverseIdentifiability", count: 3, domain: "inverse", desc: "Silent source existence, observational indistinguishability, and 2k-spark sparse uniqueness." },
+      { mod: "Regularisation", count: 2, domain: "inverse", desc: "Positive definiteness of Tikhonov normal matrix and unique solvability for lambda > 0." },
+      { mod: "OptimalDesign", count: 10, domain: "uq", desc: "Weighted Fisher PSD, triaxial dominance, cardinality-k top-k LMO bound, Schur concavity, Frank–Wolfe duality certificate, Kiefer–Wolfowitz D-optimal bound, Carathéodory support bounds." },
+      { mod: "NuisanceInformation", count: 9, domain: "uq", desc: "Schur-complement efficient Fisher information, scalar CRB inflation, modality monotonicity, exact superadditivity excess & strictness iff, finite-sum superadditivity." },
+      { mod: "DeltaEllipsoid", count: 7, domain: "uq", desc: "Variable-projection moment orthogonality & Fisher monotonicity, rank-1 delta SPD & Loewner dominance, exact Sherman–Morrison inverse, Mahalanobis monotonicity, geometric ellipsoid containment E_plug <= E_delta." },
+      { mod: "GaussianCrlb", count: 4, domain: "uq", desc: "Linear-Gaussian Slepian–Bangs Fisher PSD, multimodal block additivity, Gauss–Markov / CRLB Loewner bound, joint EMEG tightening." },
+      { mod: "ConformalLocalization", count: 3, domain: "uq", desc: "Finite-sample distribution-free split-conformal coverage lower bound >= 1 - alpha and injective rank equality." },
+      { mod: "RobustStimulation", count: 2, domain: "uq", desc: "Convexity of tES electrode current constraints and convexity of worst-case robust misfit." },
+      { mod: "EmpiricalCriteria", count: 1, domain: "uq", desc: "Transfer-matrix Lipschitz residual bound and empirical gatekeep predicates." }
+    ];
+
+    const state = {
+      theme: "light",
+      domain: "all",
+      slug: FIGURES[0].slug,
+      leanDomain: "all"
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    function filteredFigures() {
+      return state.domain === "all" ? FIGURES : FIGURES.filter((f) => f.domain === state.domain);
+    }
+
+    function svgPath(base) {
+      return `figures/${base}_${state.theme === "dark" ? "dark" : "pub"}.svg`;
+    }
+
+    function renderFigureStrip() {
+      const items = filteredFigures();
+      if (!items.some((f) => f.slug === state.slug)) {
+        state.slug = items[0].slug;
+      }
+      const strip = $("#figureStrip");
+      strip.innerHTML = "";
+      items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fig-pill";
+        btn.textContent = item.short;
+        btn.setAttribute("aria-pressed", String(item.slug === state.slug));
+        btn.addEventListener("click", () => {
+          state.slug = item.slug;
+          window.history.replaceState(null, "", `#figures/${item.slug}`);
+          renderExplorer();
+        });
+        strip.appendChild(btn);
+      });
+    }
+
+    function renderExplorer() {
+      renderFigureStrip();
+      const items = filteredFigures();
+      const idx = Math.max(0, items.findIndex((f) => f.slug === state.slug));
+      const cur = items[idx];
+
+      $("#figCounter").textContent = `${idx + 1} / ${items.length}`;
+      const src = svgPath(cur.base);
+      $("#stageTitle").textContent = `${cur.short} · ${src}`;
+      const img = $("#stageImg");
+      img.src = src;
+      img.alt = cur.title;
+      $("#openSvgLink").href = src;
+
+      $("#panelHeading").textContent = cur.title;
+      $("#panelSummary").textContent = cur.summary;
+
+      const dl = $("#panelFacts");
+      dl.innerHTML = "";
+      cur.facts.forEach(([k, v]) => {
+        const row = document.createElement("div");
+        row.className = "fact-row";
+        const dt = document.createElement("dt");
+        dt.textContent = k;
+        const dd = document.createElement("dd");
+        dd.textContent = v;
+        row.append(dt, dd);
+        dl.appendChild(row);
+      });
+
+      const lim = $("#panelLimit");
+      lim.innerHTML = "";
+      const strong = document.createElement("strong");
+      strong.textContent = "Scope & observed limit: ";
+      lim.append(strong, document.createTextNode(cur.limit));
+    }
+
+    function renderLeanTable() {
+      const rows = state.leanDomain === "all"
+        ? LEAN_MODULES
+        : LEAN_MODULES.filter((m) => m.domain === state.leanDomain);
+      const tbody = $("#leanTableBody");
+      tbody.innerHTML = "";
+      rows.forEach((m) => {
+        const tr = document.createElement("tr");
+        const href = `https://github.com/HemangKumawat/bioem-rs/blob/main/lean/EegOpenProblems/${m.mod}.lean`;
+        tr.innerHTML = `
+          <td class="mono"><a href="${href}" target="_blank" rel="noopener noreferrer">${m.mod}.lean</a></td>
+          <td class="mono">${m.count}</td>
+          <td>${m.domain === "forward" ? "Forward & FEM" : m.domain === "inverse" ? "Inverse & SKF" : "OPM, UQ & tES"}</td>
+          <td>${m.desc}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      $("#themeToggle").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+      renderExplorer();
+    }
+
+    function applyHash() {
+      const h = decodeURIComponent(window.location.hash || "");
+      if (h.startsWith("#figures/")) {
+        const slug = h.slice("#figures/".length);
+        const match = FIGURES.find((f) => f.slug === slug);
+        if (match) {
+          state.domain = "all";
+          state.slug = match.slug;
+          $$("#domainTabs .tab-btn").forEach((b) => {
+            b.setAttribute("aria-selected", String(b.dataset.domain === "all"));
+          });
+          renderExplorer();
+        }
+      }
+    }
+
+    $("#themeToggle").addEventListener("click", () => {
+      applyTheme(state.theme === "light" ? "dark" : "light");
+    });
+
+    $$("#domainTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.domain = btn.dataset.domain;
+        $$("#domainTabs .tab-btn").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        renderExplorer();
+      });
+    });
+
+    $$("#leanTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.leanDomain = btn.dataset.leanDomain;
+        $$("#leanTabs .tab-btn").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        renderLeanTable();
+      });
+    });
+
+    $("#prevFig").addEventListener("click", () => {
+      const items = filteredFigures();
+      const idx = items.findIndex((f) => f.slug === state.slug);
+      const next = items[(idx - 1 + items.length) % items.length];
+      state.slug = next.slug;
+      window.history.replaceState(null, "", `#figures/${next.slug}`);
+      renderExplorer();
+    });
+
+    $("#nextFig").addEventListener("click", () => {
+      const items = filteredFigures();
+      const idx = items.findIndex((f) => f.slug === state.slug);
+      const next = items[(idx + 1) % items.length];
+      state.slug = next.slug;
+      window.history.replaceState(null, "", `#figures/${next.slug}`);
+      renderExplorer();
+    });
+
+    $("#copyHashBtn").addEventListener("click", async (ev) => {
+      const url = `${window.location.origin}${window.location.pathname}#figures/${state.slug}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        ev.currentTarget.textContent = "Copied";
+        setTimeout(() => { ev.currentTarget.textContent = "Copy link"; }, 1400);
+      } catch (_) {
+        window.location.hash = `figures/${state.slug}`;
+      }
+    });
+
+    $$("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.copyTarget);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent.trim());
+          const prev = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        } catch (_) {}
+      });
+    });
+
+    window.addEventListener("hashchange", applyHash);
+    applyHash();
+    renderExplorer();
+    renderLeanTable();
+  </script>
+</body>
+</html>

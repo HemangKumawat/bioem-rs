@@ -1,0 +1,4 @@
+{"mode":"adjoint-sigma","mesh":"$BIOEM_DATA_ROOT/published_heads/ernie_refined.msh","n_nodes":5973146,"n_tets":34657055,"n_tissues":5,"n_rhs":7,"preset":"pcg_classical","amg_setup_s":0.2368,"adjoint_re_setup_s":0.0,"base_gpu_s":4.099,"adjoint_all_tissues_gpu_s":21.963,"adjoint_spmv_s":1.873,"max_euler_rel_err":8.869e-12,"fd_check_tag":4,"max_fd_rel_err":3.425e-7}
+AMGX version 2.5.0
+Built on Dec  5 2026, 00:12:45
+Compiled with CUDA Runtime 13.4, using CUDA driver 13.5

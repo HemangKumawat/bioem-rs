@@ -1,0 +1,13 @@
+[study]
+id = "real_sep_subspace_skf"
+title = "Muenster 5.34M-Tet LSUB-N2 (30k-DOF) + Tampere Exact Subspace RW/BDF2-CR SKF on Real Human 1200 Hz SEP"
+head = "wwu_6c"
+runner = "run_real_sep_subspace_skf"
+solvers = ["pcg_classical"]
+n_cortical_locs = 10000
+n_dofs = 30000
+sfreq_hz = 1200.0
+
+[gates]
+icp_median_mm_max = 2.5
+lean_theorem = "EegOpenProblems.SubspaceKalman.subspaceCov_std_operator"

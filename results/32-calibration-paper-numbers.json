@@ -1,0 +1,1029 @@
+{
+  "tokens": {
+    "source_id": {
+      "dataset": "sources",
+      "file": "sources.csv",
+      "row": 18,
+      "filters": {
+        "source_id": "17"
+      },
+      "field": "source_id",
+      "raw": "17",
+      "format": "s",
+      "doc": "18",
+      "scope": "WWU secondary, interim",
+      "sha256": "8644906a8a7e42afd54bb2e5928674dafde4c4f9267cc84d4eab7eeb771443a8",
+      "value": "17"
+    },
+    "source17_gain": {
+      "dataset": "sources",
+      "file": "sources.csv",
+      "row": 18,
+      "filters": {
+        "source_id": "17"
+      },
+      "field": "joint_gain_G",
+      "raw": "2.295021558141677",
+      "format": ".3f",
+      "doc": "18",
+      "scope": "WWU secondary, interim",
+      "sha256": "8644906a8a7e42afd54bb2e5928674dafde4c4f9267cc84d4eab7eeb771443a8",
+      "value": "2.295"
+    },
+    "source17_eeg": {
+      "dataset": "sources",
+      "file": "sources.csv",
+      "row": 18,
+      "filters": {
+        "source_id": "17"
+      },
+      "field": "eeg_info",
+      "raw": "0.0002383860085741027",
+      "format": ".6g",
+      "doc": "18",
+      "scope": "WWU secondary, interim",
+      "sha256": "8644906a8a7e42afd54bb2e5928674dafde4c4f9267cc84d4eab7eeb771443a8",
+      "value": "0.000238386"
+    },
+    "source17_joint": {
+      "dataset": "sources",
+      "file": "sources.csv",
+      "row": 18,
+      "filters": {
+        "source_id": "17"
+      },
+      "field": "joint_info",
+      "raw": "0.0005471010288369124",
+      "format": ".6g",
+      "doc": "18",
+      "scope": "WWU secondary, interim",
+      "sha256": "8644906a8a7e42afd54bb2e5928674dafde4c4f9267cc84d4eab7eeb771443a8",
+      "value": "0.000547101"
+    },
+    "design_k90": {
+      "dataset": "design_curve",
+      "file": "design_curve.csv",
+      "row": 28,
+      "filters": {
+        "k": "28"
+      },
+      "field": "k",
+      "raw": "28",
+      "format": "s",
+      "doc": "25",
+      "scope": "WWU secondary, interim",
+      "sha256": "0ae03fd4f1658c44cf10459916af7a8a77b40d1c8261389134a1bfb8a1918a3b",
+      "value": "28"
+    },
+    "design_retained": {
+      "dataset": "design_curve",
+      "file": "design_curve.csv",
+      "row": 28,
+      "filters": {
+        "k": "28"
+      },
+      "field": "greedy_frac",
+      "raw": "0.9002961843569423",
+      "format": ".4f",
+      "doc": "25",
+      "scope": "WWU secondary, interim",
+      "sha256": "0ae03fd4f1658c44cf10459916af7a8a77b40d1c8261389134a1bfb8a1918a3b",
+      "value": "0.9003"
+    },
+    "design_full_k": {
+      "dataset": "design_curve",
+      "file": "design_curve.csv",
+      "row": 64,
+      "filters": {
+        "k": "64"
+      },
+      "field": "k",
+      "raw": "64",
+      "format": "s",
+      "doc": "25",
+      "scope": "WWU secondary, interim",
+      "sha256": "0ae03fd4f1658c44cf10459916af7a8a77b40d1c8261389134a1bfb8a1918a3b",
+      "value": "64"
+    },
+    "budget_target": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 4,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg"
+      },
+      "field": "n_tgt",
+      "raw": "100",
+      "format": "s",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "100"
+    },
+    "pool_k": {
+      "dataset": "pooling",
+      "file": "pooling.csv",
+      "row": 26,
+      "filters": {
+        "scenario": "archive",
+        "gain_mode": "shared",
+        "modality": "eeg_opm64",
+        "K": "16"
+      },
+      "field": "K",
+      "raw": "16",
+      "format": "s",
+      "doc": "31",
+      "scope": "WWU secondary, interim",
+      "sha256": "a13314323798c58a5ca7e31737ce493c29e4707bfdb2069e32c8b9b03d9919ef",
+      "value": "16"
+    },
+    "budget_eeg_n10": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 4,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg"
+      },
+      "field": "n10",
+      "raw": "316227.7660168379",
+      "format": "sci2",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "3.2 x 10^5"
+    },
+    "budget_eeg_n10_lo": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 4,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg"
+      },
+      "field": "n10_lo",
+      "raw": "177827.94100389228",
+      "format": "sci2",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "1.8 x 10^5"
+    },
+    "budget_eeg_n10_hi": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 4,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg"
+      },
+      "field": "n10_hi",
+      "raw": "562341.3251903491",
+      "format": "sci2",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "5.6 x 10^5"
+    },
+    "budget_eeg_saving": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 4,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg"
+      },
+      "field": "saving",
+      "raw": "1",
+      "format": "2sf",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "1.0"
+    },
+    "minutes_eeg": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4341,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg"
+      },
+      "field": "minutes",
+      "raw": "46861.78333333333",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "47,000"
+    },
+    "minutes_eeg_lo": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4341,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg"
+      },
+      "field": "minutes_lo",
+      "raw": "26352.316666666666",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "26,000"
+    },
+    "minutes_eeg_hi": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4341,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg"
+      },
+      "field": "minutes_hi",
+      "raw": "46861.78333333333",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "47,000"
+    },
+    "minutes_eeg_epochs": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4341,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg"
+      },
+      "field": "epochs",
+      "raw": "5623414",
+      "format": "sci2",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "5.6 x 10^6"
+    },
+    "minutes_eeg_brain05": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4395,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg"
+      },
+      "field": "minutes",
+      "raw": "14819",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "15,000"
+    },
+    "minutes_eeg_brain05_lo": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4395,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg"
+      },
+      "field": "minutes_lo",
+      "raw": "8333.333333333334",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "8,300"
+    },
+    "minutes_eeg_brain05_hi": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4395,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg"
+      },
+      "field": "minutes_hi",
+      "raw": "14819",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "15,000"
+    },
+    "minutes_eeg_brain05_epochs": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4395,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg"
+      },
+      "field": "epochs",
+      "raw": "1778280",
+      "format": "sci2",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "1.8 x 10^6"
+    },
+    "budget_opm_n10": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 5,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg_opm64"
+      },
+      "field": "n10",
+      "raw": "31622.776601683792",
+      "format": "sci2",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "3.2 x 10^4"
+    },
+    "budget_opm_n10_lo": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 5,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg_opm64"
+      },
+      "field": "n10_lo",
+      "raw": "17782.794100389227",
+      "format": "sci2",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "1.8 x 10^4"
+    },
+    "budget_opm_n10_hi": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 5,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg_opm64"
+      },
+      "field": "n10_hi",
+      "raw": "31622.776601683792",
+      "format": "sci2",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "3.2 x 10^4"
+    },
+    "budget_opm_saving": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 5,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg_opm64"
+      },
+      "field": "saving",
+      "raw": "10",
+      "format": "2sf",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "10"
+    },
+    "minutes_opm": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "minutes",
+      "raw": "2635.233333333333",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "2,600"
+    },
+    "minutes_opm_lo": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "minutes_lo",
+      "raw": "1481.9",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "1,500"
+    },
+    "minutes_opm_hi": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "minutes_hi",
+      "raw": "2635.233333333333",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "2,600"
+    },
+    "minutes_opm_epochs": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "epochs",
+      "raw": "316228",
+      "format": "sci2",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "3.2 x 10^5"
+    },
+    "minutes_opm_brain05": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4401,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "minutes",
+      "raw": "1481.9",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "1,500"
+    },
+    "minutes_opm_brain05_lo": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4401,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "minutes_lo",
+      "raw": "833.3333333333334",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "830"
+    },
+    "minutes_opm_brain05_hi": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4401,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "minutes_hi",
+      "raw": "1481.9",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "1,500"
+    },
+    "minutes_opm_brain05_epochs": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4401,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "epochs",
+      "raw": "177828",
+      "format": "sci2",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "1.8 x 10^5"
+    },
+    "budget_prefix_n10": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 6,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg_prefix28"
+      },
+      "field": "n10",
+      "raw": "31622.776601683792",
+      "format": "sci2",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "3.2 x 10^4"
+    },
+    "budget_prefix_n10_lo": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 6,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg_prefix28"
+      },
+      "field": "n10_lo",
+      "raw": "31622.776601683792",
+      "format": "sci2",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "3.2 x 10^4"
+    },
+    "budget_prefix_n10_hi": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 6,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg_prefix28"
+      },
+      "field": "n10_hi",
+      "raw": "56234.13251903491",
+      "format": "sci2",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "5.6 x 10^4"
+    },
+    "budget_prefix_saving": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 6,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg_prefix28"
+      },
+      "field": "saving",
+      "raw": "10",
+      "format": "2sf",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "10"
+    },
+    "minutes_prefix": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4353,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_prefix28"
+      },
+      "field": "minutes",
+      "raw": "2635.233333333333",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "2,600"
+    },
+    "minutes_prefix_lo": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4353,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_prefix28"
+      },
+      "field": "minutes_lo",
+      "raw": "1481.9",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "1,500"
+    },
+    "minutes_prefix_hi": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4353,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_prefix28"
+      },
+      "field": "minutes_hi",
+      "raw": "4686.183333333333",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "4,700"
+    },
+    "minutes_prefix_epochs": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4353,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_prefix28"
+      },
+      "field": "epochs",
+      "raw": "316228",
+      "format": "sci2",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "3.2 x 10^5"
+    },
+    "minutes_prefix_brain05": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4407,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_prefix28"
+      },
+      "field": "minutes",
+      "raw": "1481.9",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "1,500"
+    },
+    "minutes_prefix_brain05_lo": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4407,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_prefix28"
+      },
+      "field": "minutes_lo",
+      "raw": "1481.9",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "1,500"
+    },
+    "minutes_prefix_brain05_hi": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4407,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_prefix28"
+      },
+      "field": "minutes_hi",
+      "raw": "2635.233333333333",
+      "format": "2sf",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "2,600"
+    },
+    "minutes_prefix_brain05_epochs": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4407,
+      "filters": {
+        "scenario_id": "central_brain05",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_prefix28"
+      },
+      "field": "epochs",
+      "raw": "177828",
+      "format": "sci2",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "1.8 x 10^5"
+    },
+    "minutes_rate": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "rate_hz",
+      "raw": "2",
+      "format": "s",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "2"
+    },
+    "minutes_retention": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "retention",
+      "raw": "1",
+      "format": "s",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "1"
+    },
+    "minutes_moment": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "q_nAm",
+      "raw": "20.5",
+      "format": "s",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "20.5"
+    },
+    "minutes_eeg_noise": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "eeg_rms_uV",
+      "raw": "5",
+      "format": "s",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "5"
+    },
+    "minutes_opm_noise": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "opm_rms_fT",
+      "raw": "300",
+      "format": "s",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "300"
+    },
+    "minutes_samples": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "samples_per_epoch",
+      "raw": "2",
+      "format": "s",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "2"
+    },
+    "pool_gain": {
+      "dataset": "pooling",
+      "file": "pooling.csv",
+      "row": 26,
+      "filters": {
+        "scenario": "archive",
+        "gain_mode": "shared",
+        "modality": "eeg_opm64",
+        "K": "16"
+      },
+      "field": "pooling_gain",
+      "raw": "3.162277660168379",
+      "format": "2sf",
+      "doc": "31",
+      "scope": "WWU secondary, interim",
+      "sha256": "a13314323798c58a5ca7e31737ce493c29e4707bfdb2069e32c8b9b03d9919ef",
+      "value": "3.2"
+    },
+    "pool_gain_lo": {
+      "dataset": "pooling",
+      "file": "pooling.csv",
+      "row": 26,
+      "filters": {
+        "scenario": "archive",
+        "gain_mode": "shared",
+        "modality": "eeg_opm64",
+        "K": "16"
+      },
+      "field": "pooling_gain_lo",
+      "raw": "1.7782794100389228",
+      "format": "2sf",
+      "doc": "31",
+      "scope": "WWU secondary, interim",
+      "sha256": "a13314323798c58a5ca7e31737ce493c29e4707bfdb2069e32c8b9b03d9919ef",
+      "value": "1.8"
+    },
+    "pool_gain_hi": {
+      "dataset": "pooling",
+      "file": "pooling.csv",
+      "row": 26,
+      "filters": {
+        "scenario": "archive",
+        "gain_mode": "shared",
+        "modality": "eeg_opm64",
+        "K": "16"
+      },
+      "field": "pooling_gain_hi",
+      "raw": "5.623413251903491",
+      "format": "2sf",
+      "doc": "31",
+      "scope": "WWU secondary, interim",
+      "sha256": "a13314323798c58a5ca7e31737ce493c29e4707bfdb2069e32c8b9b03d9919ef",
+      "value": "5.6"
+    },
+    "pool_eeg_gain": {
+      "dataset": "pooling",
+      "file": "pooling.csv",
+      "row": 25,
+      "filters": {
+        "scenario": "archive",
+        "gain_mode": "shared",
+        "modality": "eeg",
+        "K": "16"
+      },
+      "field": "pooling_gain",
+      "raw": "5.62341325190349",
+      "format": "2sf",
+      "doc": "31",
+      "scope": "WWU secondary, interim",
+      "sha256": "a13314323798c58a5ca7e31737ce493c29e4707bfdb2069e32c8b9b03d9919ef",
+      "value": "5.6"
+    },
+    "scope_sources": {
+      "dataset": "sources",
+      "file": "sources.csv",
+      "row": 18,
+      "filters": {
+        "source_id": "17"
+      },
+      "field": "scope",
+      "raw": "WWU secondary, interim",
+      "format": "s",
+      "doc": "18",
+      "scope": "WWU secondary, interim",
+      "sha256": "8644906a8a7e42afd54bb2e5928674dafde4c4f9267cc84d4eab7eeb771443a8",
+      "value": "WWU secondary, interim"
+    },
+    "scope_design": {
+      "dataset": "design_curve",
+      "file": "design_curve.csv",
+      "row": 28,
+      "filters": {
+        "k": "28"
+      },
+      "field": "scope",
+      "raw": "WWU secondary, interim",
+      "format": "s",
+      "doc": "25",
+      "scope": "WWU secondary, interim",
+      "sha256": "0ae03fd4f1658c44cf10459916af7a8a77b40d1c8261389134a1bfb8a1918a3b",
+      "value": "WWU secondary, interim"
+    },
+    "scope_budget": {
+      "dataset": "budget_n10",
+      "file": "budget_n10.csv",
+      "row": 4,
+      "filters": {
+        "n_tgt": "100",
+        "modality": "eeg"
+      },
+      "field": "scope",
+      "raw": "WWU secondary, interim",
+      "format": "s",
+      "doc": "27",
+      "scope": "WWU secondary, interim",
+      "sha256": "7da64f0972a5e7bb8c47f50f969fd6d081928d7089edb0438b7fce2649f09a87",
+      "value": "WWU secondary, interim"
+    },
+    "scope_minutes": {
+      "dataset": "minutes",
+      "file": "minutes.csv",
+      "row": 4347,
+      "filters": {
+        "scenario_id": "central_white",
+        "rate_hz": "2",
+        "retention": "1",
+        "modality": "eeg_opm64"
+      },
+      "field": "scope",
+      "raw": "WWU secondary, interim",
+      "format": "s",
+      "doc": "29",
+      "scope": "WWU secondary, interim",
+      "sha256": "688c7473723249f8fb319dc53e2fee808704ecd9152406abe8c0c9285191f6bd",
+      "value": "WWU secondary, interim"
+    },
+    "scope_pooling": {
+      "dataset": "pooling",
+      "file": "pooling.csv",
+      "row": 26,
+      "filters": {
+        "scenario": "archive",
+        "gain_mode": "shared",
+        "modality": "eeg_opm64",
+        "K": "16"
+      },
+      "field": "scope",
+      "raw": "WWU secondary, interim",
+      "format": "s",
+      "doc": "31",
+      "scope": "WWU secondary, interim",
+      "sha256": "a13314323798c58a5ca7e31737ce493c29e4707bfdb2069e32c8b9b03d9919ef",
+      "value": "WWU secondary, interim"
+    }
+  }
+}

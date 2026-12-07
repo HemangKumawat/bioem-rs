@@ -1,0 +1,14 @@
+[study]
+id = "adjoint_sigma_ernie35m"
+title = "World-First 34.66M-Tet Zero-Setup GPU Discrete Adjoint Across All 5 Tissues (SimNIBS Ernie)"
+head = "ernie_refined"
+runner = "duneuro_amgx_adjoint"
+solvers = ["pcg_classical"]
+n_electrodes = 8
+fd_check_tag = 4
+
+[gates]
+max_euler_rel_err = 1e-10
+max_fd_rel_err = 1e-7
+adjoint_re_setup_s = 0.0
+lean_theorem = "EegOpenProblems.AdjointSensitivity.euler_scaling_transfer_identity"

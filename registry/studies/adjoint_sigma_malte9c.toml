@@ -1,0 +1,14 @@
+[study]
+id = "adjoint_sigma_malte9c"
+title = "Zero-Setup GPU Discrete Adjoint Across All 9 Tissues of Hoeltershinken SISC 2025 Head (Malte-9c)"
+head = "malte_9c"
+runner = "duneuro_amgx_adjoint"
+solvers = ["pcg_classical"]
+n_electrodes = 16
+fd_check_tag = 5
+
+[gates]
+max_euler_rel_err = 1e-11
+max_fd_rel_err = 1e-7
+adjoint_re_setup_s = 0.0
+lean_theorem = "EegOpenProblems.AdjointSensitivity.euler_scaling_transfer_identity"

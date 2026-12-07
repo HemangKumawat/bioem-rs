@@ -1,0 +1,27 @@
+[study]
+id = "pod_rom_wwu6c_uq"
+title = "Lean-Proved 5.34M-Tet WWU-6c POD-Galerkin ROM + Split-Conformal UQ, BAE & Robust tES"
+head = "wwu_6c"
+runner = "run_pod_rom_realistic_uq"
+solvers = ["pcg_classical"]
+model = "lsub2"
+n_train_snapshots = 24
+n_test_heldout = 10
+n_uq_draws = 2000
+
+[gates]
+heldout_median_rel_l2 = 1e-2
+test0_full_mesh_res_rel = 1e-3
+conformal_95_coverage_min = 0.94
+bae_chi2_dof_max = 1.15
+lean_theorems = [
+  "EegOpenProblems.PodGalerkinRom.pod_cea_optimality",
+  "EegOpenProblems.PodGalerkinRom.pod_aposteriori_energy_bound",
+  "EegOpenProblems.ConformalLocalization.conformal_coverage_ge",
+  "EegOpenProblems.RobustStimulation.worstCase_convex",
+]
+
+[telemetry]
+interval_s = 0.25
+baseline_s = 5.0
+cooldown_s = 5.0

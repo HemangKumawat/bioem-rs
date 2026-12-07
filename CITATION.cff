@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "BioEM-RS: Pure-Rust GPU Local Subtraction, Vulkan Ray-Traced Geometry, and Exact Invariant-Subspace Kalman Smoothing with Lean 4 Verification"
+message: "If you use this software, Lean 4 formalization, or benchmark datasets, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Kumawat"
+    given-names: "Hemang"
+version: "0.1.0"
+date-released: "2026-12-07"
+license: "MIT OR Apache-2.0"
+repository-code: "https://github.com/HemangKumawat/bioem-rs"
+keywords:
+  - "bioelectromagnetism"
+  - "EEG"
+  - "MEG"
+  - "OPM-MEG"
+  - "finite element method"
+  - "local subtraction"
+  - "Kalman smoothing"
+  - "Lean 4"
+  - "Rust"
+  - "CUDA"
+  - "Vulkan"

@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "eeg-open-problems"
+  description: >-
+    Machine-checked Lean 4 formalization (107 theorems across 21 modules, zero sorry,
+    standard Lean axioms only) of core mathematical foundations for EEG/MEG/OPM
+    bioelectromagnetism: finite-element well-posedness, anisotropic 3x3 SPD conductivity
+    tensor FEM (coercivity, spectral equivalence, Helmholtz reciprocity, affine POD-Galerkin
+    Céa optimality, and Euler scaling), discrete adjoint sensitivities (EEG degree -1 and
+    MEG Biot-Savart degree 0 Euler homogeneity, Sarvas radial silence), POD-Galerkin model
+    reduction (Céa optimality and computable a-posteriori energy bounds), l1-Jacobi AMG
+    spectral bounds and Galerkin two-grid energy-norm contraction, linear-Gaussian
+    Slepian-Bangs / Gauss-Markov Cramér-Rao bounds, Schur-complement nuisance Fisher
+    information superadditivity, variable-projection and rank-1 Sherman-Morrison delta
+    confidence ellipsoid containment (bioem.uq), global convex bounds / Kiefer-Wolfowitz
+    D-optimal equivalence / Carathéodory support bounds for triaxial OPM sensor placement,
+    mixed-rank dipole scan unbiasedness, exact invariant-subspace Standardized Kalman
+    Filtering (RW, BDF2-CR, factored spatial priors P0 = B B^T, truncated-SVD / Gavish-Donoho
+    projectors, unbounded RW growth vs stationary OU invariance, Zeffiro kf_sL_update.m:18
+    omitted-sqrt defect, 3x3 Block-sLORETA zero-bias & scale invariance, exact RTS smoothing,
+    and Matérn-3/2 Lyapunov prior invariance), split-conformal localization coverage, and
+    convex minimax robust transcranial electrical stimulation.
+  authors:
+    - "Hemang Kumawat"
+  responsible_maintainers:
+    - "Hemang Kumawat"
+  license: "MIT OR Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Computational Bioelectromagnetism Technical Report (IBB Münster / Tampere University)"
+    authors:
+      - "Hemang Kumawat"
+    type: "original-proof"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Primary original proofs for Papers A (SIAM J. Sci. Comput. target) and B
+      (Imaging Neuroscience target): Schur-complement nuisance superadditivity,
+      mixed-rank DOF-normalized dipole scan unbiasedness (if and only if),
+      exact invariant-subspace SKF, 3x3 Block-sLORETA zero-bias/scale-invariance,
+      exact invariant-subspace RTS smoothing, zero-setup discrete EEG/MEG adjoints,
+      and POD-Galerkin a-posteriori energy bounds.
+  - title: "The Local Subtraction Approach for EEG and MEG Forward Modeling"
+    authors:
+      - "Malte B. Höltershinken"
+      - "Pia Lange"
+      - "Tim Erdbrügger"
+      - "Yvonne Buschermöhle"
+      - "Fabrice Wallois"
+      - "Alena Buyx"
+      - "Sampsa Pursiainen"
+      - "Johannes Vorwerk"
+      - "Christian Engwer"
+      - "Carsten H. Wolters"
+    id: "https://doi.org/10.1137/23M1582874"
+    type: "article"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Abstract Lax-Milgram well-posedness, transfer-matrix differentiation, and Biot-Savart reciprocity foundations."
+  - title: "Stable EEG Source Estimation for Standardized Kalman Filter using Change Rate Tracking"
+    authors:
+      - "Joonas Lahtinen"
+    id: "https://arxiv.org/abs/2504.01984"
+    type: "article"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves exact invariant-subspace equivalence (eliminating O(n^3) dense matrices),
+      BDF2 velocity measurement noise & cross-covariance, 3x3 dipole-block Hotelling
+      sLORETA zero-bias/scale-invariance, and exact backward RTS smoother invariance.
+  - title: "Basic mathematical and electromagnetic concepts of the biomagnetic inverse problem"
+    authors:
+      - "Jukka Sarvas"
+    id: "https://doi.org/10.1088/0031-9155/32/1/004"
+    type: "article"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Radial-dipole primary magnetic silence and degree-0 conductivity scale invariance in MegBiotSavart.lean."
+  - title: "Standardized low-resolution brain electromagnetic tomography (sLORETA): technical details"
+    authors:
+      - "Roberto D. Pascual-Marqui"
+    id: "https://pubmed.ncbi.nlm.nih.gov/12575463/"
+    type: "article"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: "Single-dipole scan equivalence (DipoleScan.lean) and exact 3x3 block sLORETA zero-bias in SubspaceKalman.lean."
+
+classification:
+  arxiv:
+    - "math.NA"
+    - "stat.ME"
+    - "q-bio.NC"
+    - "cs.NA"
+  msc2020:
+    - "65N30"
+    - "65N21"
+    - "62F10"
+    - "62G15"
+    - "93E11"
+    - "92C55"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: "Pinned to Mathlib v4.36.0-rc2 in lake-manifest.json; zero custom or megatheorem axioms."
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+        - "Claude"
+      framework: "Antigravity CLI"
+      tool_setup: "Lean 4.36.0-rc2 + Mathlib4 with warningAsError=true, warn.sorry=true, autoImplicit=false, and automated AxiomCheck.lean verification."
+      cost:
+        hardware: "CPU-only Lean kernel verification on Linux workstation; paired empirical FEM/MEG/SKF verification on RTX 5070 Ti (ROGBEAST)."
+      prompting_notes: "Iterative formalization driven by open-problem research ontology and paired numerical falsifiers (zero sorry, zero custom axioms)."
+  notes: >-
+    Every theorem in AxiomCheck.lean (107/107) compiles cleanly with warn.sorry=true and
+    warningAsError=true, and depends solely on the three standard Lean axioms
+    (propext, Classical.choice, Quot.sound).
+
+status:
+  scope: >-
+    Complete algebraic, variational, statistical, and finite-dimensional operator
+    foundations for EEG/MEG/OPM forward modeling, discrete adjoints, POD-Galerkin
+    ROM, AMG smoothing, mixed-rank scans, nuisance Fisher geometry, exact invariant-subspace
+    SKF/RTS smoothing, split-conformal UQ, and robust tES optimization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "EegOpenProblems.WeakForm.weak_form_exists_unique"
+      file: "EegOpenProblems/WeakFormWellPosed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.AdjointSensitivity.discrete_adjoint_transfer_sens"
+      file: "EegOpenProblems/AdjointSensitivity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.AdjointSensitivity.euler_scaling_transfer_identity"
+      file: "EegOpenProblems/AdjointSensitivity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.MegBiotSavart.meg_discrete_adjoint_perturbation"
+      file: "EegOpenProblems/MegBiotSavart.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.MegBiotSavart.meg_euler_zero_homogeneity"
+      file: "EegOpenProblems/MegBiotSavart.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.MegBiotSavart.sarvas_radial_dipole_silent"
+      file: "EegOpenProblems/MegBiotSavart.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.AmgGershgorin.l1_jacobi_eigenvalue_le_one"
+      file: "EegOpenProblems/AmgGershgorin.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.PodGalerkinRom.pod_cea_optimality"
+      file: "EegOpenProblems/PodGalerkinRom.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.PodGalerkinRom.pod_aposteriori_energy_bound"
+      file: "EegOpenProblems/PodGalerkinRom.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.Nuisance.efficientInfo_superadditive"
+      file: "EegOpenProblems/NuisanceInformation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.Nuisance.efficientInfo_superadditive_strict_iff"
+      file: "EegOpenProblems/NuisanceInformation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.MixedRank.mixed_rank_dof_unbiased"
+      file: "EegOpenProblems/MixedRank.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.MixedRank.mixed_rank_only_if"
+      file: "EegOpenProblems/MixedRank.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.SubspaceKalman.subspaceCov_update"
+      file: "EegOpenProblems/SubspaceKalman.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.SubspaceKalman.subspace_block_sloreta_zero_bias"
+      file: "EegOpenProblems/SubspaceKalman.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.SubspaceKalman.subspace_rts_gain_eq"
+      file: "EegOpenProblems/SubspaceKalman.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.SubspaceKalman.subspace_rts_mean_in_subspace"
+      file: "EegOpenProblems/SubspaceKalman.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.SubspaceKalman.subspace_rts_cov_in_subspace"
+      file: "EegOpenProblems/SubspaceKalman.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.SubspaceKalman.stationary_ou_prior_invariant"
+      file: "EegOpenProblems/SubspaceKalman.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.SubspaceKalman.stationary_ou_rts_cov_gap"
+      file: "EegOpenProblems/SubspaceKalman.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.SubspaceKalman.matern32_stationary_lyapunov_pos"
+      file: "EegOpenProblems/SubspaceKalman.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.GaussianCrlb.gauss_markov_crlb_loewner"
+      file: "EegOpenProblems/GaussianCrlb.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.GaussianCrlb.crlb_joint_emeg_scalar_tighter"
+      file: "EegOpenProblems/GaussianCrlb.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.TwoGridAmg.galerkin_coarse_error_k_orthogonal"
+      file: "EegOpenProblems/TwoGridAmg.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.TwoGridAmg.two_grid_energy_contraction"
+      file: "EegOpenProblems/TwoGridAmg.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.ConformalLocalization.conformal_coverage_ge"
+      file: "EegOpenProblems/ConformalLocalization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.RobustStimulation.worstCase_convex"
+      file: "EegOpenProblems/RobustStimulation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.OptimalDesign.box_log_efficientInfo_fw_gap"
+      file: "EegOpenProblems/OptimalDesign.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.OptimalDesign.kiefer_wolfowitz_d_optimal_bound"
+      file: "EegOpenProblems/OptimalDesign.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.OptimalDesign.caratheodory_fisher_support_le"
+      file: "EegOpenProblems/OptimalDesign.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.OptimalDesign.caratheodory_d_optimal_support_le"
+      file: "EegOpenProblems/OptimalDesign.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.FactoredSubspacePrior.factored_subspace_cov_update"
+      file: "EegOpenProblems/FactoredSubspacePrior.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.FactoredSubspacePrior.random_walk_cov_unbounded_growth"
+      file: "EegOpenProblems/FactoredSubspacePrior.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.FactoredSubspacePrior.zeffiro_sloreta_sqrt_vs_omitted_sqrt"
+      file: "EegOpenProblems/FactoredSubspacePrior.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.AnisotropicTensorFem.aniso_stiffness_coercive_of_uniform_lower"
+      file: "EegOpenProblems/AnisotropicTensorFem.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.AnisotropicTensorFem.aniso_pod_cea_optimality"
+      file: "EegOpenProblems/AnisotropicTensorFem.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.AnisotropicTensorFem.aniso_euler_scaling_homogeneity"
+      file: "EegOpenProblems/AnisotropicTensorFem.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.DeltaEllipsoid.delta_sherman_morrison_inv"
+      file: "EegOpenProblems/DeltaEllipsoid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.DeltaEllipsoid.plugin_ellipsoid_subset_delta"
+      file: "EegOpenProblems/DeltaEllipsoid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Verified via Lean 4.36.0-rc2 kernel with warn.sorry=true, warningAsError=true,
+    autoImplicit=false, AxiomCheck.lean audit (107/107 theorems across 21 modules use strictly
+    standard Lean axioms), and paired numerical gatekeeping against C++ DUNEuro, LFPykit/Sarvas,
+    dense LAPACK, and exhaustive combinatorial brute-force checks.

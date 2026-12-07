@@ -1,0 +1,17 @@
+[study]
+id = "cert_ernie35m"
+title = "SimNIBS Ernie-Refined 34.66M-Tet Extreme GPU Scaling & Energy Proof"
+head = "ernie_refined"
+runner = "rust_p1_solve"
+solvers = ["pcg_classical", "pcg_aggregation"]
+n_electrodes = 64
+batch_rhs = 4
+
+[gates]
+max_true_rel_residual = 1e-11
+max_host_swap_pages_out = 0
+
+[telemetry]
+interval_s = 0.25
+baseline_s = 5.0
+cooldown_s = 5.0

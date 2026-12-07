@@ -1,0 +1,65 @@
+{
+  "study": "campaign_h_external_zenodo_22042624_hybrid_vs_fem_audit",
+  "timestamp_utc": "2026-12-05T23:56:11Z",
+  "dataset": {
+    "source": "Zenodo 22042624 (External Published Hybrid vs FEM Leadfields)",
+    "n_sources": 18426,
+    "n_well_conditioned": 18333,
+    "n_electrodes": 64,
+    "stl_corroboration": {
+      "corroborated": true,
+      "chosen_order": "stl_first_appearance",
+      "checks": {
+        "stl_lex_sorted": {
+          "median_dist_to_peak_elec_mm": 103.68,
+          "shuffled_baseline_mm": 104.23,
+          "alignment_ratio": 1.005
+        },
+        "stl_first_appearance": {
+          "median_dist_to_peak_elec_mm": 37.88,
+          "shuffled_baseline_mm": 103.99,
+          "alignment_ratio": 2.745
+        }
+      }
+    }
+  },
+  "forward_discrepancy": {
+    "hybrid_vs_fem_ref": {
+      "median_rdm_pct": 7.418,
+      "p95_rdm_pct": 23.429,
+      "median_mag_pct": 6.24,
+      "p95_mag_pct": 28.182,
+      "bae_modes_for_90pct_var": 8,
+      "bae_modes_for_95pct_var": 18,
+      "bae_top5_var_pct": 84.52
+    },
+    "fem_jittered_vs_fem_ref": {
+      "median_rdm_pct": 3.551,
+      "p95_rdm_pct": 9.038,
+      "median_mag_pct": 2.381,
+      "bae_modes_for_90pct_var": 21,
+      "bae_modes_for_95pct_var": 34,
+      "bae_top5_var_pct": 69.51
+    }
+  },
+  "inverse_mismatch_benchmark_18426dof": {
+    "n_trials": 20,
+    "snr_db": 15.0,
+    "naive_chi2_per_dof_median": 2.07,
+    "bae_chi2_per_dof_median": 1.28,
+    "delta_log_evidence_bae_vs_naive": -29.7,
+    "naive_filt_median_rank": 0.5,
+    "naive_rts_median_rank": 1.0,
+    "bae_filt_median_rank": 1.0,
+    "bae_rts_median_rank": 1.0,
+    "naive_filt_mean_abs_lag_ms": 2.0,
+    "naive_rts_mean_abs_lag_ms": 0.0,
+    "bae_rts_mean_abs_lag_ms": 0.0,
+    "naive_filt_topography_cos_med": 0.999,
+    "bae_rts_topography_cos_med": 0.9962,
+    "naive_filt_median_mm": 0.43,
+    "naive_rts_median_mm": 1.96,
+    "bae_filt_median_mm": 0.96,
+    "bae_rts_median_mm": 1.33
+  }
+}

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# User-local Omarchy/Linux installer (`~/.local` by default, zero sudo required).
+# Records every installed path into `$PREFIX/share/bioem/install_manifest.txt` for clean removal.
+set -euo pipefail
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+PREFIX="${1:-$HOME/.local}"
+
+mkdir -p "$PREFIX/bin" "$PREFIX/share/bioem" "$PREFIX/share/applications" "$PREFIX/share/icons/hicolor/scalable/apps"
+
+MANIFEST="$PREFIX/share/bioem/install_manifest.txt"
+: > "$MANIFEST"
+
+install -m 755 "$ROOT/bin/bioem" "$PREFIX/bin/bioem"
+echo "$PREFIX/bin/bioem" >> "$MANIFEST"
+
+printf '%s\n' "$ROOT" > "$PREFIX/share/bioem/root"
+echo "$PREFIX/share/bioem/root" >> "$MANIFEST"
+
+for bin_name in subspace-skf duneuro-amgx bioem-rt opm_design_bounds bioem-view; do
+  src="$ROOT/workbench/target/release/$bin_name"
+  if [[ -x "$src" ]]; then
+    install -m 755 "$src" "$PREFIX/bin/$bin_name"
+    echo "$PREFIX/bin/$bin_name" >> "$MANIFEST"
+  fi
+done
+
+install -m 644 "$ROOT/packaging/bioem.svg" "$PREFIX/share/icons/hicolor/scalable/apps/bioem.svg"
+echo "$PREFIX/share/icons/hicolor/scalable/apps/bioem.svg" >> "$MANIFEST"
+
+sed "s|@EXEC@|$PREFIX/bin/bioem|g" "$ROOT/packaging/bioem.desktop" > "$PREFIX/share/applications/bioem.desktop"
+echo "$PREFIX/share/applications/bioem.desktop" >> "$MANIFEST"
+
+echo "Installed bioem -> $PREFIX/bin/bioem (manifest: $MANIFEST)"
+echo "To remove later: xargs rm -f < '$MANIFEST'"

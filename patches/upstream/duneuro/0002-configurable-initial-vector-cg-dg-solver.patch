@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hemang Kumawat <82896249+HemangKumawat@users.noreply.github.com>
+Date: Sun, 18 Oct 2026 19:00:00 +0200
+Subject: [PATCH] Allow configurable initial vectors in fitted CG and DG solves
+
+Reuse the existing vector initialization helper for fitted forward solves.
+An absent initialization subtree retains the random [-1, 1] default.
+Setting solver.initialization.type=constant (value defaults to zero) makes
+relative defect reduction scale with the physical right-hand side rather
+than an unrelated random vector, including for small SI dipole moments.
+
+The no-RHS DG overload uses the same setting. Transfer matrix construction
+and its stopping rule are unchanged.
+
+---
+diff --git a/duneuro/common/cg_solver.hh b/duneuro/common/cg_solver.hh
+--- a/duneuro/common/cg_solver.hh
++++ b/duneuro/common/cg_solver.hh
+@@ -18,7 +18,7 @@
+ #include <duneuro/common/kdtree.hh>
+ #include <duneuro/common/linear_problem_solver.hh>
+ #include <duneuro/common/make_dof_vector.hh>
+-#include <duneuro/common/random.hh>
++#include <duneuro/common/vector_initialization.hh>
+ #include <duneuro/io/data_tree.hh>
+ 
+ namespace duneuro
+@@ -103,7 +103,9 @@
+                DataTree dataTree = DataTree())
+     {
+       Dune::Timer timer;
+-      randomize_uniform(Dune::PDELab::Backend::native(solution), DF(-1.0), DF(1.0));
++      initialize(Dune::PDELab::Backend::native(solution), config.hasSub("initialization") ?
++                                                              config.sub("initialization") :
++                                                              Dune::ParameterTree());
+       linearSolver_.apply(solverBackend, solution, rightHandSide, config, dataTree);
+       dataTree.set("time", timer.elapsed());
+     }
+diff --git a/duneuro/common/dg_solver.hh b/duneuro/common/dg_solver.hh
+--- a/duneuro/common/dg_solver.hh
++++ b/duneuro/common/dg_solver.hh
+@@ -15,7 +15,7 @@
+ #include <duneuro/common/kdtree.hh>
+ #include <duneuro/common/linear_problem_solver.hh>
+ #include <duneuro/common/penalty_flux_weighting.hh>
+-#include <duneuro/common/random.hh>
++#include <duneuro/common/vector_initialization.hh>
+ #include <duneuro/io/data_tree.hh>
+ 
+ namespace duneuro
+@@ -104,7 +104,9 @@
+                DataTree dataTree = DataTree())
+     {
+       Dune::Timer timer;
+-      randomize_uniform(Dune::PDELab::Backend::native(solution), DF(-1.0), DF(1.0));
++      initialize(Dune::PDELab::Backend::native(solution), config.hasSub("initialization") ?
++                                                              config.sub("initialization") :
++                                                              Dune::ParameterTree());
+       linearSolver_.apply(solverBackend, solution, rightHandSide, config, dataTree);
+       dataTree.set("time", timer.elapsed());
+     }
+@@ -114,7 +116,9 @@
+                const Dune::ParameterTree& config, DataTree dataTree = DataTree())
+     {
+       Dune::Timer timer;
+-      randomize_uniform(Dune::PDELab::Backend::native(solution), DF(-1.0), DF(1.0));
++      initialize(Dune::PDELab::Backend::native(solution), config.hasSub("initialization") ?
++                                                              config.sub("initialization") :
++                                                              Dune::ParameterTree());
+       linearSolver_.apply(solverBackend, solution, config, dataTree);
+       dataTree.set("time", timer.elapsed());
+     }
+-- 
+2.53.0

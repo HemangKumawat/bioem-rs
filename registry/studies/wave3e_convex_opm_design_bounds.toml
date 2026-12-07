@@ -1,0 +1,26 @@
+[study]
+id = "wave3e_convex_opm_design_bounds"
+title = "Wave 3E: Global Convex Upper Bounds, Kiefer-Wolfowitz D-Optimality, and Caratheodory Support for Triaxial OPM Sensor Placement"
+head = "ernie_refined"
+heads = ["malte_9c", "wwu_6c", "ernie_refined"]
+runner = "run_wave3e_convex_opm_design_bounds"
+solvers = ["pcg_classical"]
+n_opm_sites = 72
+n_opm_channels = 216
+
+[gates]
+max_fw_gap = 1e-6
+max_kw_gap = 1e-4
+caratheodory_p4_bound = 10
+caratheodory_p5_bound = 15
+lean_theorems = [
+  "EegOpenProblems.OptimalDesign.box_log_efficientInfo_fw_gap",
+  "EegOpenProblems.OptimalDesign.triaxial_dominates_radial_info",
+  "EegOpenProblems.OptimalDesign.kiefer_wolfowitz_d_optimal_bound",
+  "EegOpenProblems.OptimalDesign.caratheodory_d_optimal_support_le",
+]
+
+[telemetry]
+interval_s = 0.25
+baseline_s = 5.0
+cooldown_s = 5.0

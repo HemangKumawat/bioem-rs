@@ -1,0 +1,167 @@
+{
+  "timestamp_utc": "2026-12-05T19:44:07Z",
+  "head": "wwu_6c",
+  "model": "lsub2",
+  "pod_rom_gatekeep": {
+    "mode": "pod-rom",
+    "mesh": "$BIOEM_DATA_ROOT/data/wwu-3888381/realistic_tet_mesh_6c.msh",
+    "model": "lsub2",
+    "n_nodes": 885214,
+    "n_tets": 5335615,
+    "n_elec": 73,
+    "n_rhs": 72,
+    "n_tags": 6,
+    "tags": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "n_train": 24,
+    "n_test": 10,
+    "n_dip": 360,
+    "r_max": 24,
+    "r_min": 24,
+    "load_s": 0.891,
+    "unit_asm_s": 1.571,
+    "dip_prep_s": 0.327,
+    "train_snaps_gpu_s": 284.489,
+    "proj_s": 147.88,
+    "gatekeep_s": 72.446,
+    "ms_per_rom_eval": 9.684,
+    "max_train_fem_rel": 9.992e-13,
+    "test0_full_mesh_res_rel": 0.0003836,
+    "heldout_median_rel_l2": 0.004074,
+    "heldout_max_rel_l2": 0.0647,
+    "heldout_max_rdm": 0.04272,
+    "heldout_max_mag_err": 0.05743
+  },
+  "b1_realistic_conformal_uq": {
+    "target_loc_idx": 29,
+    "target_pos_mm": [
+      2.52,
+      -14.77,
+      118.68
+    ],
+    "n_cal": 1000,
+    "n_test": 1000,
+    "rom_2000_eval_and_localize_s": 2.438,
+    "log_sigma_sds": [
+      0.15,
+      0.45,
+      0.35,
+      0.08,
+      0.15,
+      0.15
+    ],
+    "test_localization_err_mm": {
+      "median": 1.087,
+      "p95": 8.101,
+      "max": 19.201
+    },
+    "target_nominal_coverage": 0.95,
+    "plugin_95_empirical_coverage": 0.242,
+    "linearized_delta_95_empirical_coverage": 0.242,
+    "split_conformal_delta_95_empirical_coverage": 0.958,
+    "conformal_radius_scale_factor": 21.0176,
+    "lean_theorem": "EegOpenProblems.ConformalLocalization.conformal_coverage_ge"
+  },
+  "b2_realistic_bae": {
+    "n_draws": 1000,
+    "rom_1000_full_lf_eval_s": 1.123,
+    "ms_per_realistic_head_draw": 1.123,
+    "modeling_error_rel_rms": 0.3385,
+    "bae_vs_sensor_noise_variance_ratio": 25.78,
+    "bae_modes_for_95pct_var": 2,
+    "bae_modes_for_99pct_var": 2,
+    "sensor_chi2_dof": 72,
+    "naive_mean_chi2_over_dof": 28.002,
+    "bae_mean_chi2_over_dof": 1.012,
+    "naive_95pct_envelope_coverage": 0.014,
+    "bae_95pct_envelope_coverage": 0.909
+  },
+  "b3_realistic_robust_tes": {
+    "n_train_heads": 500,
+    "n_heldout_heads": 500,
+    "bipolar": {
+      "nominal_e_rel": 0.000173,
+      "heldout_median_e": 0.000176,
+      "heldout_p05_worst_e": 0.000119,
+      "heldout_min_worst_e": 8e-05,
+      "heldout_cv_pct": 21.29,
+      "off_target_power_ratio_vs_nom": 305.362
+    },
+    "nominal_focal": {
+      "nominal_e_rel": 1.6e-05,
+      "heldout_median_e": 1.6e-05,
+      "heldout_p05_worst_e": 1.1e-05,
+      "heldout_min_worst_e": 7e-06,
+      "heldout_cv_pct": 24.13,
+      "off_target_power_ratio_vs_nom": 1.0
+    },
+    "robust_minimax": {
+      "nominal_e_rel": 1.7e-05,
+      "heldout_median_e": 1.7e-05,
+      "heldout_p05_worst_e": 1.1e-05,
+      "heldout_min_worst_e": 7e-06,
+      "heldout_cv_pct": 22.88,
+      "off_target_power_ratio_vs_nom": 1.152
+    },
+    "worst_case_p05_gain_vs_nominal_pct": 0.0,
+    "worst_case_min_gain_vs_nominal_pct": 0.0,
+    "lean_theorem": "EegOpenProblems.RobustStimulation.worstCase_convex"
+  },
+  "b1_realistic_conformal_uq_refined": {
+    "n_cal": 1000,
+    "n_test": 1000,
+    "log_sigma_sds": [
+      0.15,
+      0.5,
+      0.35,
+      0.08,
+      0.15,
+      0.15
+    ],
+    "eval_s": 2.325,
+    "smooth_spatial_centroid": {
+      "plugin_95_coverage": 0.301,
+      "linearized_delta_95_coverage": 0.805,
+      "split_conformal_delta_95_coverage": 0.96,
+      "conformal_radius_scale_factor": 2.1628,
+      "delta_vs_plugin_vol_ratio": 7.05
+    },
+    "dipole_moment_vector": {
+      "plugin_95_coverage": 0.013,
+      "linearized_delta_95_coverage": 0.917,
+      "split_conformal_delta_95_coverage": 0.965,
+      "conformal_radius_scale_factor": 1.2294,
+      "delta_vs_plugin_vol_ratio": 439.01
+    },
+    "lean_theorem": "EegOpenProblems.ConformalLocalization.conformal_coverage_ge"
+  },
+  "b3_realistic_robust_tes_refined": {
+    "n_train_heads": 500,
+    "n_heldout_heads": 500,
+    "nominal_focal": {
+      "current_l2_ma": 2.0,
+      "off_target_power_ratio": 1.0,
+      "heldout_median_e_mv_m": 0.015764,
+      "heldout_p05_worst_e_mv_m": 0.009451,
+      "heldout_min_worst_e_mv_m": 0.006572,
+      "heldout_cv_pct": 26.72
+    },
+    "robust_minimax": {
+      "current_l2_ma": 1.9496,
+      "off_target_power_ratio": 1.0,
+      "heldout_median_e_mv_m": 0.015515,
+      "heldout_p05_worst_e_mv_m": 0.009902,
+      "heldout_min_worst_e_mv_m": 0.007193,
+      "heldout_cv_pct": 24.23
+    },
+    "worst_case_p05_gain_pct": 4.77,
+    "worst_case_min_gain_pct": 9.44,
+    "lean_theorem": "EegOpenProblems.RobustStimulation.worstCase_convex"
+  }
+}

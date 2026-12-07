@@ -1,0 +1,19 @@
+[study]
+id = "cert_malte9c"
+title = "Hoeltershinken SISC 2025 9c CHARM Head Full Verification"
+head = "malte_9c"
+runner = "duneuro_cert_9cell"
+solvers = ["pcg_classical", "pcg_aggregation", "pcg_classical_cheb"]
+source_models = ["lsub_n2", "lsub_n3", "lsub_n4", "venant", "partial_integration", "openmeeg_bem_3c"]
+reference_model = "subtraction"
+n_per_stratum = 30
+snrs = ["oracle", "20dB", "10dB"]
+
+[gates]
+max_true_rel_residual = 1e-11
+max_reciprocity_rel_err = 1e-9
+
+[telemetry]
+interval_s = 0.25
+baseline_s = 5.0
+cooldown_s = 5.0

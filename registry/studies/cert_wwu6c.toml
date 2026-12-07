@@ -1,0 +1,17 @@
+[study]
+id = "cert_wwu6c"
+title = "Schrader 2021 WWU-6c Full Head + Pure-Rust P1 Energy Proof"
+head = "wwu_6c"
+runner = "rust_p1_solve"
+solvers = ["pcg_classical"]
+n_electrodes = 73
+batch_rhs = 16
+
+[gates]
+max_true_rel_residual = 1e-11
+max_host_swap_pages_out = 0
+
+[telemetry]
+interval_s = 0.25
+baseline_s = 5.0
+cooldown_s = 5.0

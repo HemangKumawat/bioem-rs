@@ -1,0 +1,1471 @@
+{
+  "timestamp_utc": "2026-12-06T23:44:50Z",
+  "campaign": "wave4a_tetmesheads_population",
+  "dataset_doi": "10.57745/PAHNKA",
+  "dataset_license": "CC-BY-SA-4.0",
+  "nominal_conductivities_sm": {
+    "wm": 0.126,
+    "gm": 0.275,
+    "csf": 1.654,
+    "scalp": 0.465,
+    "eyes": 0.5,
+    "compacta": 0.008,
+    "spongiosa": 0.025,
+    "blood": 0.6,
+    "muscle": 0.16
+  },
+  "population_summary": {
+    "n_subjects": 6,
+    "total_tetrahedra_across_cohort": 24824506,
+    "total_sobol_head_evals": 66000,
+    "age_years": {
+      "min": 21.57,
+      "median": 41.255,
+      "max": 74.03,
+      "mean": 44.6333,
+      "std": 21.5608
+    },
+    "skull_thickness_mm": {
+      "min": 6.2,
+      "median": 8.13,
+      "max": 9.34,
+      "mean": 7.9283,
+      "std": 1.0738
+    },
+    "csf_volume_cm3": {
+      "min": 236.36,
+      "median": 309.26,
+      "max": 402.53,
+      "mean": 317.4967,
+      "std": 55.7215
+    },
+    "max_eeg_euler_rel_across_cohort": 6.414e-12,
+    "max_meg_euler_rel_across_cohort": 6.494e-12,
+    "all_superadditivity_100pct": true,
+    "all_zero_bound_violations": true,
+    "crlb_eeg_only_pct": {
+      "min": 288.099,
+      "median": 313.5685,
+      "max": 422.406,
+      "mean": 338.3787,
+      "std": 55.4131
+    },
+    "crlb_joint_tri_pct": {
+      "min": 68.152,
+      "median": 71.0335,
+      "max": 75.307,
+      "mean": 71.2327,
+      "std": 2.9262
+    },
+    "skull_crlb_reduction_x": {
+      "min": 3.993,
+      "median": 4.652,
+      "max": 5.469,
+      "mean": 4.7553,
+      "std": 0.5571
+    },
+    "tan_over_rad_info_x": {
+      "min": 0.64,
+      "median": 0.654,
+      "max": 0.708,
+      "mean": 0.6672,
+      "std": 0.0281
+    },
+    "k_tri_star_beats_72_rad": {
+      "min": 13.0,
+      "median": 14.0,
+      "max": 16.0,
+      "mean": 14.0,
+      "std": 1.0954
+    },
+    "sensor_reduction_factor": {
+      "min": 4.5,
+      "median": 5.143,
+      "max": 5.538,
+      "mean": 5.1675,
+      "std": 0.38
+    },
+    "certified_efficiency_pct": {
+      "min": 99.79,
+      "median": 99.8445,
+      "max": 99.914,
+      "mean": 99.847,
+      "std": 0.0498
+    },
+    "kw_p4_support_max_across_cohort": 8,
+    "kw_p5_support_max_across_cohort": 9,
+    "tri_vs_rad_dopt_det_root4_x": {
+      "min": 2.401,
+      "median": 2.8435,
+      "max": 3.402,
+      "mean": 2.8372,
+      "std": 0.3568
+    },
+    "rom_heldout_median_rel_l2": {
+      "min": 0.0025,
+      "median": 0.0033,
+      "max": 0.0036,
+      "mean": 0.0032,
+      "std": 0.0004
+    },
+    "sobol_mag_ST_compacta": {
+      "min": 0.561,
+      "median": 0.5773,
+      "max": 0.6332,
+      "mean": 0.5866,
+      "std": 0.0294
+    },
+    "sobol_mag_ST_scalp": {
+      "min": 0.2321,
+      "median": 0.2359,
+      "max": 0.2574,
+      "mean": 0.2418,
+      "std": 0.0121
+    },
+    "sobol_mag_ST_wm": {
+      "min": 0.0002,
+      "median": 0.0003,
+      "max": 0.0014,
+      "mean": 0.0005,
+      "std": 0.0005
+    },
+    "sobol_rdm_ST_wm": {
+      "min": 0.0882,
+      "median": 0.1142,
+      "max": 0.1366,
+      "mean": 0.1156,
+      "std": 0.0176
+    },
+    "sobol_rdm_ST_csf": {
+      "min": 0.019,
+      "median": 0.0219,
+      "max": 0.0275,
+      "mean": 0.0222,
+      "std": 0.0033
+    },
+    "sobol_mag_nonlinear_interaction_sum": {
+      "min": 0.0201,
+      "median": 0.0785,
+      "max": 0.1643,
+      "mean": 0.0832,
+      "std": 0.048
+    }
+  },
+  "subjects": [
+    {
+      "subject_id": "f22y165h64w",
+      "demographics": {
+        "Gender": "female",
+        "Age": 21.57,
+        "Height_cm": 165.0,
+        "Weight_kg": 64.0,
+        "Origin": "IXI-021",
+        "file_id": 727130
+      },
+      "morphometry": {
+        "n_nodes": 804927,
+        "n_tets": 4515441,
+        "n_flipped_orient": 0,
+        "bbox_min_mm": [
+          -80.32,
+          -110.29,
+          -118.08
+        ],
+        "bbox_max_mm": [
+          80.32,
+          110.29,
+          118.08
+        ],
+        "upper_scalp_radius_median_mm": 75.0,
+        "skull_thickness_median_mm": 7.34,
+        "skull_thickness_iqr_mm": [
+          5.9,
+          9.31
+        ],
+        "spongiosa_volume_fraction_of_skull": 0.1599,
+        "tissue_volumes_cm3": {
+          "wm": 573.86,
+          "gm": 683.64,
+          "csf": 308.41,
+          "scalp": 1822.55,
+          "eyes": 10.63,
+          "compacta": 484.43,
+          "spongiosa": 92.23,
+          "blood": 39.79,
+          "muscle": 2.47
+        },
+        "quality": {
+          "avg_min_sicn": 0.7642,
+          "pct_sicn_lt_0p2": 0.0,
+          "avg_min_sige": 0.8066,
+          "avg_gamma": 0.7157,
+          "ixi_t1": "IXI021-Guys-0703-T1.nii.gz"
+        },
+        "convert_s": 6.47,
+        "output_mb": 148.97
+      },
+      "adjoint_gpu": {
+        "wall_s": 270.18,
+        "amg_setup_s": 0.055,
+        "max_eeg_euler_rel": 6.414e-12,
+        "max_meg_euler_rel": 4.181e-12,
+        "fd_eeg_max_rel": 3.239e-08,
+        "fd_meg_max_rel": 2.431e-07
+      },
+      "crlb_and_schur": {
+        "eeg_only_crlb_median_pct": 288.099,
+        "joint_rad_crlb_median_pct": 82.036,
+        "joint_tri_crlb_median_pct": 68.152,
+        "skull_crlb_reduction_tri_vs_eeg_x": 3.993,
+        "superadditivity_fraction": 1.0,
+        "tan_over_rad_info_median_x": 0.708
+      },
+      "convex_opm_design": {
+        "wall_s": 1.24,
+        "all_72_rad_gain_x": 10.3471,
+        "all_72_tri_gain_x": 16.6613,
+        "k_tri_star_beats_72_rad": 13,
+        "sensor_reduction_factor": 5.538,
+        "median_certified_efficiency_pct": 99.836,
+        "min_certified_efficiency_pct": 94.189,
+        "max_fw_gap": 8.718e-08,
+        "n_bound_violations": 0,
+        "kw_p4_support_median": 4.0,
+        "kw_p4_support_max": 5,
+        "kw_p5_support_median": 5.0,
+        "kw_p5_support_max": 7,
+        "tri_vs_rad_dopt_det_root4_median_x": 2.914,
+        "bounds_by_k": [
+          {
+            "k": 4,
+            "best_discrete_gain_x": 6.8589,
+            "certified_ub_gain_x": 7.2821,
+            "certified_efficiency_pct": 94.189,
+            "fw_gap": 6.998e-08
+          },
+          {
+            "k": 8,
+            "best_discrete_gain_x": 8.8471,
+            "certified_ub_gain_x": 8.9601,
+            "certified_efficiency_pct": 98.738,
+            "fw_gap": 6.651e-08
+          },
+          {
+            "k": 12,
+            "best_discrete_gain_x": 10.1614,
+            "certified_ub_gain_x": 10.2066,
+            "certified_efficiency_pct": 99.557,
+            "fw_gap": 8.718e-08
+          },
+          {
+            "k": 16,
+            "best_discrete_gain_x": 11.1965,
+            "certified_ub_gain_x": 11.2274,
+            "certified_efficiency_pct": 99.725,
+            "fw_gap": 5.845e-08
+          },
+          {
+            "k": 20,
+            "best_discrete_gain_x": 12.0606,
+            "certified_ub_gain_x": 12.0804,
+            "certified_efficiency_pct": 99.836,
+            "fw_gap": 6.038e-08
+          },
+          {
+            "k": 24,
+            "best_discrete_gain_x": 12.7929,
+            "certified_ub_gain_x": 12.8021,
+            "certified_efficiency_pct": 99.928,
+            "fw_gap": 8.635e-08
+          },
+          {
+            "k": 32,
+            "best_discrete_gain_x": 13.9091,
+            "certified_ub_gain_x": 13.9103,
+            "certified_efficiency_pct": 99.992,
+            "fw_gap": 1.366e-08
+          },
+          {
+            "k": 48,
+            "best_discrete_gain_x": 15.4135,
+            "certified_ub_gain_x": 15.4155,
+            "certified_efficiency_pct": 99.987,
+            "fw_gap": 5.534e-08
+          },
+          {
+            "k": 72,
+            "best_discrete_gain_x": 16.6613,
+            "certified_ub_gain_x": 16.6613,
+            "certified_efficiency_pct": 100.0,
+            "fw_gap": 1.11e-16
+          }
+        ]
+      },
+      "pod_rom_and_sobol_9c": {
+        "wall_s": 330.65,
+        "n_train": 32,
+        "n_test": 6,
+        "heldout_median_rel_l2": 0.0033,
+        "heldout_max_rel_l2": 0.05039,
+        "heldout_max_rdm": 0.04049,
+        "test0_full_mesh_res_rel": 0.0007416,
+        "ms_per_rom_eval": 17.383,
+        "sobol_total_head_evals": 11000,
+        "sobol_eval_s": 16.404,
+        "tissue_order": [
+          "wm",
+          "gm",
+          "csf",
+          "scalp",
+          "eyes",
+          "compacta",
+          "spongiosa",
+          "blood",
+          "muscle"
+        ],
+        "mag_S1": {
+          "wm": -0.00032,
+          "gm": 0.1858,
+          "csf": 0.01205,
+          "scalp": 0.27449,
+          "eyes": 0.00012,
+          "compacta": 0.62146,
+          "spongiosa": -0.00951,
+          "blood": 0.00564,
+          "muscle": -1e-05
+        },
+        "mag_ST": {
+          "wm": 0.00038,
+          "gm": 0.19034,
+          "csf": 0.01432,
+          "scalp": 0.23206,
+          "eyes": 0.0,
+          "compacta": 0.58936,
+          "spongiosa": 0.00308,
+          "blood": 0.00028,
+          "muscle": 0.0
+        },
+        "rdm_S1": {
+          "wm": 0.06193,
+          "gm": 0.11915,
+          "csf": -0.00734,
+          "scalp": -0.00743,
+          "eyes": -0.0004,
+          "compacta": 0.4814,
+          "spongiosa": -0.0019,
+          "blood": -0.00278,
+          "muscle": 6e-05
+        },
+        "rdm_ST": {
+          "wm": 0.08824,
+          "gm": 0.14036,
+          "csf": 0.02752,
+          "scalp": 0.25009,
+          "eyes": 2e-05,
+          "compacta": 0.82691,
+          "spongiosa": 0.00407,
+          "blood": 0.00059,
+          "muscle": 0.0
+        },
+        "mag_nonlinear_interaction_sum": 0.02011
+      },
+      "wall_s": 602.37
+    },
+    {
+      "subject_id": "m24y181h90w",
+      "demographics": {
+        "Gender": "male",
+        "Age": 24.28,
+        "Height_cm": 181.0,
+        "Weight_kg": 90.0,
+        "Origin": "IXI-015",
+        "file_id": 727127
+      },
+      "morphometry": {
+        "n_nodes": 732779,
+        "n_tets": 4081522,
+        "n_flipped_orient": 0,
+        "bbox_min_mm": [
+          -79.39,
+          -115.43,
+          -108.87
+        ],
+        "bbox_max_mm": [
+          79.39,
+          115.43,
+          108.87
+        ],
+        "upper_scalp_radius_median_mm": 77.21,
+        "skull_thickness_median_mm": 8.43,
+        "skull_thickness_iqr_mm": [
+          6.7,
+          9.9
+        ],
+        "spongiosa_volume_fraction_of_skull": 0.1485,
+        "tissue_volumes_cm3": {
+          "wm": 572.34,
+          "gm": 607.18,
+          "csf": 310.11,
+          "scalp": 1897.4,
+          "eyes": 12.06,
+          "compacta": 514.09,
+          "spongiosa": 89.66,
+          "blood": 44.45,
+          "muscle": 2.25
+        },
+        "quality": {
+          "avg_min_sicn": 0.7619,
+          "pct_sicn_lt_0p2": 0.16,
+          "avg_min_sige": 0.8048,
+          "avg_gamma": 0.7131,
+          "ixi_t1": "IXI015-HH-1258-T1.nii.gz"
+        },
+        "convert_s": 5.0,
+        "output_mb": 134.8
+      },
+      "adjoint_gpu": {
+        "wall_s": 394.82,
+        "amg_setup_s": 0.053,
+        "max_eeg_euler_rel": 2.058e-12,
+        "max_meg_euler_rel": 6.494e-12,
+        "fd_eeg_max_rel": 7.765e-07,
+        "fd_meg_max_rel": 4.278e-07
+      },
+      "crlb_and_schur": {
+        "eeg_only_crlb_median_pct": 321.738,
+        "joint_rad_crlb_median_pct": 86.841,
+        "joint_tri_crlb_median_pct": 73.682,
+        "skull_crlb_reduction_tri_vs_eeg_x": 4.748,
+        "superadditivity_fraction": 1.0,
+        "tan_over_rad_info_median_x": 0.65
+      },
+      "convex_opm_design": {
+        "wall_s": 1.48,
+        "all_72_rad_gain_x": 15.2681,
+        "all_72_tri_gain_x": 25.0208,
+        "k_tri_star_beats_72_rad": 16,
+        "sensor_reduction_factor": 4.5,
+        "median_certified_efficiency_pct": 99.853,
+        "min_certified_efficiency_pct": 95.297,
+        "max_fw_gap": 9.934e-08,
+        "n_bound_violations": 0,
+        "kw_p4_support_median": 3.0,
+        "kw_p4_support_max": 5,
+        "kw_p5_support_median": 5.0,
+        "kw_p5_support_max": 9,
+        "tri_vs_rad_dopt_det_root4_median_x": 2.401,
+        "bounds_by_k": [
+          {
+            "k": 4,
+            "best_discrete_gain_x": 9.4549,
+            "certified_ub_gain_x": 9.9215,
+            "certified_efficiency_pct": 95.297,
+            "fw_gap": 6.306e-08
+          },
+          {
+            "k": 8,
+            "best_discrete_gain_x": 12.1014,
+            "certified_ub_gain_x": 12.2985,
+            "certified_efficiency_pct": 98.398,
+            "fw_gap": 8.469e-08
+          },
+          {
+            "k": 12,
+            "best_discrete_gain_x": 14.0205,
+            "certified_ub_gain_x": 14.1242,
+            "certified_efficiency_pct": 99.266,
+            "fw_gap": 6.063e-08
+          },
+          {
+            "k": 16,
+            "best_discrete_gain_x": 15.569,
+            "certified_ub_gain_x": 15.6048,
+            "certified_efficiency_pct": 99.77,
+            "fw_gap": 5.551e-08
+          },
+          {
+            "k": 20,
+            "best_discrete_gain_x": 16.8475,
+            "certified_ub_gain_x": 16.8723,
+            "certified_efficiency_pct": 99.853,
+            "fw_gap": 9.934e-08
+          },
+          {
+            "k": 24,
+            "best_discrete_gain_x": 17.9726,
+            "certified_ub_gain_x": 17.9986,
+            "certified_efficiency_pct": 99.856,
+            "fw_gap": 4.898e-08
+          },
+          {
+            "k": 32,
+            "best_discrete_gain_x": 19.8397,
+            "certified_ub_gain_x": 19.8502,
+            "certified_efficiency_pct": 99.947,
+            "fw_gap": 7.257e-08
+          },
+          {
+            "k": 48,
+            "best_discrete_gain_x": 22.5819,
+            "certified_ub_gain_x": 22.5825,
+            "certified_efficiency_pct": 99.998,
+            "fw_gap": 4.758e-08
+          },
+          {
+            "k": 72,
+            "best_discrete_gain_x": 25.0208,
+            "certified_ub_gain_x": 25.0208,
+            "certified_efficiency_pct": 100.0,
+            "fw_gap": 0.0
+          }
+        ]
+      },
+      "pod_rom_and_sobol_9c": {
+        "wall_s": 414.77,
+        "n_train": 32,
+        "n_test": 6,
+        "heldout_median_rel_l2": 0.003619,
+        "heldout_max_rel_l2": 0.0595,
+        "heldout_max_rdm": 0.03798,
+        "test0_full_mesh_res_rel": 0.0003021,
+        "ms_per_rom_eval": 17.555,
+        "sobol_total_head_evals": 11000,
+        "sobol_eval_s": 18.292,
+        "tissue_order": [
+          "wm",
+          "gm",
+          "csf",
+          "scalp",
+          "eyes",
+          "compacta",
+          "spongiosa",
+          "blood",
+          "muscle"
+        ],
+        "mag_S1": {
+          "wm": -0.00358,
+          "gm": 0.16165,
+          "csf": 0.00398,
+          "scalp": 0.10456,
+          "eyes": 0.00012,
+          "compacta": 0.75211,
+          "spongiosa": -0.0061,
+          "blood": -0.0001,
+          "muscle": 4e-05
+        },
+        "mag_ST": {
+          "wm": 0.00019,
+          "gm": 0.17174,
+          "csf": 0.01442,
+          "scalp": 0.23542,
+          "eyes": 0.0,
+          "compacta": 0.60783,
+          "spongiosa": 0.00271,
+          "blood": 0.00024,
+          "muscle": 0.0
+        },
+        "rdm_S1": {
+          "wm": 0.03996,
+          "gm": 0.05867,
+          "csf": 0.00772,
+          "scalp": -0.03811,
+          "eyes": 0.00082,
+          "compacta": 0.52503,
+          "spongiosa": 0.01646,
+          "blood": 1e-05,
+          "muscle": -0.00111
+        },
+        "rdm_ST": {
+          "wm": 0.11262,
+          "gm": 0.14603,
+          "csf": 0.02371,
+          "scalp": 0.18928,
+          "eyes": 2e-05,
+          "compacta": 0.86168,
+          "spongiosa": 0.00487,
+          "blood": 0.00035,
+          "muscle": 0.00013
+        },
+        "mag_nonlinear_interaction_sum": 0.16431
+      },
+      "wall_s": 811.34
+    },
+    {
+      "subject_id": "f36y164h58w",
+      "demographics": {
+        "Gender": "female",
+        "Age": 35.8,
+        "Height_cm": 164.0,
+        "Weight_kg": 58.0,
+        "Origin": "IXI-002",
+        "file_id": 727129
+      },
+      "morphometry": {
+        "n_nodes": 731892,
+        "n_tets": 4093939,
+        "n_flipped_orient": 0,
+        "bbox_min_mm": [
+          -83.02,
+          -110.84,
+          -104.69
+        ],
+        "bbox_max_mm": [
+          83.02,
+          110.84,
+          104.69
+        ],
+        "upper_scalp_radius_median_mm": 77.36,
+        "skull_thickness_median_mm": 9.34,
+        "skull_thickness_iqr_mm": [
+          7.36,
+          10.68
+        ],
+        "spongiosa_volume_fraction_of_skull": 0.1447,
+        "tissue_volumes_cm3": {
+          "wm": 548.93,
+          "gm": 596.88,
+          "csf": 236.36,
+          "scalp": 1616.24,
+          "eyes": 11.8,
+          "compacta": 525.23,
+          "spongiosa": 88.88,
+          "blood": 39.38,
+          "muscle": 2.01
+        },
+        "quality": {
+          "avg_min_sicn": 0.7628,
+          "pct_sicn_lt_0p2": 0.18,
+          "avg_min_sige": 0.8055,
+          "avg_gamma": 0.7145,
+          "ixi_t1": "IXI002-Guys-0828-T1.nii.gz"
+        },
+        "convert_s": 5.03,
+        "output_mb": 135.12
+      },
+      "adjoint_gpu": {
+        "wall_s": 334.86,
+        "amg_setup_s": 0.052,
+        "max_eeg_euler_rel": 1.323e-12,
+        "max_meg_euler_rel": 1.816e-12,
+        "fd_eeg_max_rel": 1.571e-07,
+        "fd_meg_max_rel": 6.44e-07
+      },
+      "crlb_and_schur": {
+        "eeg_only_crlb_median_pct": 300.088,
+        "joint_rad_crlb_median_pct": 81.11,
+        "joint_tri_crlb_median_pct": 68.188,
+        "skull_crlb_reduction_tri_vs_eeg_x": 4.442,
+        "superadditivity_fraction": 1.0,
+        "tan_over_rad_info_median_x": 0.652
+      },
+      "convex_opm_design": {
+        "wall_s": 1.15,
+        "all_72_rad_gain_x": 12.2855,
+        "all_72_tri_gain_x": 20.2692,
+        "k_tri_star_beats_72_rad": 14,
+        "sensor_reduction_factor": 5.143,
+        "median_certified_efficiency_pct": 99.79,
+        "min_certified_efficiency_pct": 95.75,
+        "max_fw_gap": 9.233e-08,
+        "n_bound_violations": 0,
+        "kw_p4_support_median": 3.0,
+        "kw_p4_support_max": 5,
+        "kw_p5_support_median": 4.0,
+        "kw_p5_support_max": 6,
+        "tri_vs_rad_dopt_det_root4_median_x": 2.998,
+        "bounds_by_k": [
+          {
+            "k": 4,
+            "best_discrete_gain_x": 7.6612,
+            "certified_ub_gain_x": 8.0013,
+            "certified_efficiency_pct": 95.75,
+            "fw_gap": 1.799e-08
+          },
+          {
+            "k": 8,
+            "best_discrete_gain_x": 9.897,
+            "certified_ub_gain_x": 10.075,
+            "certified_efficiency_pct": 98.233,
+            "fw_gap": 3.425e-08
+          },
+          {
+            "k": 12,
+            "best_discrete_gain_x": 11.6283,
+            "certified_ub_gain_x": 11.6872,
+            "certified_efficiency_pct": 99.496,
+            "fw_gap": 3.197e-08
+          },
+          {
+            "k": 16,
+            "best_discrete_gain_x": 12.9267,
+            "certified_ub_gain_x": 12.9578,
+            "certified_efficiency_pct": 99.76,
+            "fw_gap": 7.86e-08
+          },
+          {
+            "k": 20,
+            "best_discrete_gain_x": 13.9926,
+            "certified_ub_gain_x": 14.022,
+            "certified_efficiency_pct": 99.79,
+            "fw_gap": 8.174e-08
+          },
+          {
+            "k": 24,
+            "best_discrete_gain_x": 14.9601,
+            "certified_ub_gain_x": 14.9706,
+            "certified_efficiency_pct": 99.93,
+            "fw_gap": 8.628e-08
+          },
+          {
+            "k": 32,
+            "best_discrete_gain_x": 16.5452,
+            "certified_ub_gain_x": 16.5505,
+            "certified_efficiency_pct": 99.968,
+            "fw_gap": 2.629e-08
+          },
+          {
+            "k": 48,
+            "best_discrete_gain_x": 18.6157,
+            "certified_ub_gain_x": 18.617,
+            "certified_efficiency_pct": 99.993,
+            "fw_gap": 9.233e-08
+          },
+          {
+            "k": 72,
+            "best_discrete_gain_x": 20.2692,
+            "certified_ub_gain_x": 20.2692,
+            "certified_efficiency_pct": 100.0,
+            "fw_gap": 2.22e-16
+          }
+        ]
+      },
+      "pod_rom_and_sobol_9c": {
+        "wall_s": 369.79,
+        "n_train": 32,
+        "n_test": 6,
+        "heldout_median_rel_l2": 0.003351,
+        "heldout_max_rel_l2": 0.09089,
+        "heldout_max_rdm": 0.07791,
+        "test0_full_mesh_res_rel": 0.0005187,
+        "ms_per_rom_eval": 17.626,
+        "sobol_total_head_evals": 11000,
+        "sobol_eval_s": 16.46,
+        "tissue_order": [
+          "wm",
+          "gm",
+          "csf",
+          "scalp",
+          "eyes",
+          "compacta",
+          "spongiosa",
+          "blood",
+          "muscle"
+        ],
+        "mag_S1": {
+          "wm": -0.00178,
+          "gm": 0.11856,
+          "csf": -0.00642,
+          "scalp": 0.2139,
+          "eyes": -0.00054,
+          "compacta": 0.75999,
+          "spongiosa": 0.00499,
+          "blood": 0.00044,
+          "muscle": 0.0
+        },
+        "mag_ST": {
+          "wm": 0.00145,
+          "gm": 0.17197,
+          "csf": 0.00982,
+          "scalp": 0.23242,
+          "eyes": 0.0,
+          "compacta": 0.63324,
+          "spongiosa": 0.00142,
+          "blood": 0.00019,
+          "muscle": 0.0
+        },
+        "rdm_S1": {
+          "wm": 0.04483,
+          "gm": 0.0573,
+          "csf": -0.00558,
+          "scalp": -0.05021,
+          "eyes": 0.00028,
+          "compacta": 0.59597,
+          "spongiosa": -0.00211,
+          "blood": 0.0,
+          "muscle": 2e-05
+        },
+        "rdm_ST": {
+          "wm": 0.11579,
+          "gm": 0.13894,
+          "csf": 0.01903,
+          "scalp": 0.21705,
+          "eyes": 2e-05,
+          "compacta": 0.79602,
+          "spongiosa": 0.00225,
+          "blood": 0.00044,
+          "muscle": 0.0
+        },
+        "mag_nonlinear_interaction_sum": 0.09194
+      },
+      "wall_s": 706.06
+    },
+    {
+      "subject_id": "m47y182h70w",
+      "demographics": {
+        "Gender": "male",
+        "Age": 46.71,
+        "Height_cm": 182.0,
+        "Weight_kg": 70.0,
+        "Origin": "IXI-013",
+        "file_id": 727131
+      },
+      "morphometry": {
+        "n_nodes": 783126,
+        "n_tets": 4378835,
+        "n_flipped_orient": 0,
+        "bbox_min_mm": [
+          -80.96,
+          -120.48,
+          -110.88
+        ],
+        "bbox_max_mm": [
+          80.96,
+          120.48,
+          110.88
+        ],
+        "upper_scalp_radius_median_mm": 77.63,
+        "skull_thickness_median_mm": 6.2,
+        "skull_thickness_iqr_mm": [
+          5.12,
+          7.94
+        ],
+        "spongiosa_volume_fraction_of_skull": 0.134,
+        "tissue_volumes_cm3": {
+          "wm": 579.62,
+          "gm": 599.61,
+          "csf": 351.12,
+          "scalp": 2040.26,
+          "eyes": 12.88,
+          "compacta": 542.02,
+          "spongiosa": 83.86,
+          "blood": 48.95,
+          "muscle": 2.98
+        },
+        "quality": {
+          "avg_min_sicn": 0.7619,
+          "pct_sicn_lt_0p2": 0.16,
+          "avg_min_sige": 0.8044,
+          "avg_gamma": 0.7129,
+          "ixi_t1": "IXI013-HH-1212-T1.nii.gz"
+        },
+        "convert_s": 8.78,
+        "output_mb": 144.54
+      },
+      "adjoint_gpu": {
+        "wall_s": 396.08,
+        "amg_setup_s": 0.054,
+        "max_eeg_euler_rel": 1.275e-12,
+        "max_meg_euler_rel": 8.892e-13,
+        "fd_eeg_max_rel": 1.488e-07,
+        "fd_meg_max_rel": 3.134e-07
+      },
+      "crlb_and_schur": {
+        "eeg_only_crlb_median_pct": 305.399,
+        "joint_rad_crlb_median_pct": 79.908,
+        "joint_tri_crlb_median_pct": 70.205,
+        "skull_crlb_reduction_tri_vs_eeg_x": 4.556,
+        "superadditivity_fraction": 1.0,
+        "tan_over_rad_info_median_x": 0.697
+      },
+      "convex_opm_design": {
+        "wall_s": 0.94,
+        "all_72_rad_gain_x": 12.1202,
+        "all_72_tri_gain_x": 20.322,
+        "k_tri_star_beats_72_rad": 14,
+        "sensor_reduction_factor": 5.143,
+        "median_certified_efficiency_pct": 99.892,
+        "min_certified_efficiency_pct": 93.204,
+        "max_fw_gap": 8.963e-08,
+        "n_bound_violations": 0,
+        "kw_p4_support_median": 3.0,
+        "kw_p4_support_max": 5,
+        "kw_p5_support_median": 4.0,
+        "kw_p5_support_max": 6,
+        "tri_vs_rad_dopt_det_root4_median_x": 3.402,
+        "bounds_by_k": [
+          {
+            "k": 4,
+            "best_discrete_gain_x": 7.5662,
+            "certified_ub_gain_x": 8.1179,
+            "certified_efficiency_pct": 93.204,
+            "fw_gap": 3.376e-08
+          },
+          {
+            "k": 8,
+            "best_discrete_gain_x": 9.9139,
+            "certified_ub_gain_x": 10.1325,
+            "certified_efficiency_pct": 97.842,
+            "fw_gap": 7.636e-09
+          },
+          {
+            "k": 12,
+            "best_discrete_gain_x": 11.6628,
+            "certified_ub_gain_x": 11.7249,
+            "certified_efficiency_pct": 99.471,
+            "fw_gap": 4.27e-08
+          },
+          {
+            "k": 16,
+            "best_discrete_gain_x": 12.9904,
+            "certified_ub_gain_x": 13.015,
+            "certified_efficiency_pct": 99.811,
+            "fw_gap": 5.183e-08
+          },
+          {
+            "k": 20,
+            "best_discrete_gain_x": 14.0547,
+            "certified_ub_gain_x": 14.0699,
+            "certified_efficiency_pct": 99.892,
+            "fw_gap": 8.834e-08
+          },
+          {
+            "k": 24,
+            "best_discrete_gain_x": 14.9629,
+            "certified_ub_gain_x": 14.9724,
+            "certified_efficiency_pct": 99.936,
+            "fw_gap": 1.728e-08
+          },
+          {
+            "k": 32,
+            "best_discrete_gain_x": 16.419,
+            "certified_ub_gain_x": 16.4268,
+            "certified_efficiency_pct": 99.952,
+            "fw_gap": 8.963e-08
+          },
+          {
+            "k": 48,
+            "best_discrete_gain_x": 18.4443,
+            "certified_ub_gain_x": 18.4467,
+            "certified_efficiency_pct": 99.987,
+            "fw_gap": 7.798e-08
+          },
+          {
+            "k": 72,
+            "best_discrete_gain_x": 20.322,
+            "certified_ub_gain_x": 20.322,
+            "certified_efficiency_pct": 100.0,
+            "fw_gap": 0.0
+          }
+        ]
+      },
+      "pod_rom_and_sobol_9c": {
+        "wall_s": 429.4,
+        "n_train": 32,
+        "n_test": 6,
+        "heldout_median_rel_l2": 0.002957,
+        "heldout_max_rel_l2": 0.0231,
+        "heldout_max_rdm": 0.01766,
+        "test0_full_mesh_res_rel": 0.0003076,
+        "ms_per_rom_eval": 17.477,
+        "sobol_total_head_evals": 11000,
+        "sobol_eval_s": 17.888,
+        "tissue_order": [
+          "wm",
+          "gm",
+          "csf",
+          "scalp",
+          "eyes",
+          "compacta",
+          "spongiosa",
+          "blood",
+          "muscle"
+        ],
+        "mag_S1": {
+          "wm": -0.00325,
+          "gm": 0.10905,
+          "csf": 0.01057,
+          "scalp": 0.24464,
+          "eyes": -0.00021,
+          "compacta": 0.55331,
+          "spongiosa": -0.00571,
+          "blood": -0.00036,
+          "muscle": 0.0001
+        },
+        "mag_ST": {
+          "wm": 0.00019,
+          "gm": 0.14664,
+          "csf": 0.01421,
+          "scalp": 0.2363,
+          "eyes": 0.0,
+          "compacta": 0.5628,
+          "spongiosa": 0.00204,
+          "blood": 0.00047,
+          "muscle": 0.0
+        },
+        "rdm_S1": {
+          "wm": 0.01927,
+          "gm": 0.0218,
+          "csf": -0.01317,
+          "scalp": -0.02587,
+          "eyes": -0.00032,
+          "compacta": 0.50872,
+          "spongiosa": 0.00053,
+          "blood": -0.00228,
+          "muscle": 5e-05
+        },
+        "rdm_ST": {
+          "wm": 0.10762,
+          "gm": 0.14754,
+          "csf": 0.02312,
+          "scalp": 0.21793,
+          "eyes": 1e-05,
+          "compacta": 0.78456,
+          "spongiosa": 0.00311,
+          "blood": 0.00072,
+          "muscle": 0.0
+        },
+        "mag_nonlinear_interaction_sum": 0.06295
+      },
+      "wall_s": 826.69
+    },
+    {
+      "subject_id": "f65y160h61w",
+      "demographics": {
+        "Gender": "female",
+        "Age": 65.41,
+        "Height_cm": 160.0,
+        "Weight_kg": 61.0,
+        "Origin": "IXI-114",
+        "file_id": 732806
+      },
+      "morphometry": {
+        "n_nodes": 684468,
+        "n_tets": 3840052,
+        "n_flipped_orient": 0,
+        "bbox_min_mm": [
+          -76.45,
+          -101.55,
+          -115.58
+        ],
+        "bbox_max_mm": [
+          76.45,
+          101.55,
+          115.58
+        ],
+        "upper_scalp_radius_median_mm": 73.37,
+        "skull_thickness_median_mm": 7.9,
+        "skull_thickness_iqr_mm": [
+          6.58,
+          8.77
+        ],
+        "spongiosa_volume_fraction_of_skull": 0.1713,
+        "tissue_volumes_cm3": {
+          "wm": 454.84,
+          "gm": 481.75,
+          "csf": 296.45,
+          "scalp": 1701.3,
+          "eyes": 10.57,
+          "compacta": 427.8,
+          "spongiosa": 88.42,
+          "blood": 32.15,
+          "muscle": 3.54
+        },
+        "quality": {
+          "avg_min_sicn": 0.7626,
+          "pct_sicn_lt_0p2": 0.14,
+          "avg_min_sige": 0.8049,
+          "avg_gamma": 0.7136,
+          "ixi_t1": "IXI114-Guys-0737-T1.nii.gz"
+        },
+        "convert_s": 13.94,
+        "output_mb": 126.69
+      },
+      "adjoint_gpu": {
+        "wall_s": 308.33,
+        "amg_setup_s": 0.05,
+        "max_eeg_euler_rel": 1.21e-12,
+        "max_meg_euler_rel": 4.638e-13,
+        "fd_eeg_max_rel": 7.142e-09,
+        "fd_meg_max_rel": 5.141e-07
+      },
+      "crlb_and_schur": {
+        "eeg_only_crlb_median_pct": 392.542,
+        "joint_rad_crlb_median_pct": 86.61,
+        "joint_tri_crlb_median_pct": 71.862,
+        "skull_crlb_reduction_tri_vs_eeg_x": 5.469,
+        "superadditivity_fraction": 1.0,
+        "tan_over_rad_info_median_x": 0.64
+      },
+      "convex_opm_design": {
+        "wall_s": 1.23,
+        "all_72_rad_gain_x": 18.0579,
+        "all_72_tri_gain_x": 30.1353,
+        "k_tri_star_beats_72_rad": 14,
+        "sensor_reduction_factor": 5.143,
+        "median_certified_efficiency_pct": 99.914,
+        "min_certified_efficiency_pct": 95.863,
+        "max_fw_gap": 9.763e-08,
+        "n_bound_violations": 0,
+        "kw_p4_support_median": 3.0,
+        "kw_p4_support_max": 8,
+        "kw_p5_support_median": 5.0,
+        "kw_p5_support_max": 6,
+        "tri_vs_rad_dopt_det_root4_median_x": 2.535,
+        "bounds_by_k": [
+          {
+            "k": 4,
+            "best_discrete_gain_x": 11.3465,
+            "certified_ub_gain_x": 11.8361,
+            "certified_efficiency_pct": 95.863,
+            "fw_gap": 9.541e-08
+          },
+          {
+            "k": 8,
+            "best_discrete_gain_x": 14.9629,
+            "certified_ub_gain_x": 15.1695,
+            "certified_efficiency_pct": 98.638,
+            "fw_gap": 8.182e-08
+          },
+          {
+            "k": 12,
+            "best_discrete_gain_x": 17.4112,
+            "certified_ub_gain_x": 17.5504,
+            "certified_efficiency_pct": 99.207,
+            "fw_gap": 9.763e-08
+          },
+          {
+            "k": 16,
+            "best_discrete_gain_x": 19.4508,
+            "certified_ub_gain_x": 19.4989,
+            "certified_efficiency_pct": 99.753,
+            "fw_gap": 2.934e-08
+          },
+          {
+            "k": 20,
+            "best_discrete_gain_x": 21.138,
+            "certified_ub_gain_x": 21.1562,
+            "certified_efficiency_pct": 99.914,
+            "fw_gap": 8.314e-08
+          },
+          {
+            "k": 24,
+            "best_discrete_gain_x": 22.5888,
+            "certified_ub_gain_x": 22.6038,
+            "certified_efficiency_pct": 99.934,
+            "fw_gap": 6.785e-08
+          },
+          {
+            "k": 32,
+            "best_discrete_gain_x": 24.7539,
+            "certified_ub_gain_x": 24.7639,
+            "certified_efficiency_pct": 99.96,
+            "fw_gap": 4.969e-08
+          },
+          {
+            "k": 48,
+            "best_discrete_gain_x": 27.5797,
+            "certified_ub_gain_x": 27.5818,
+            "certified_efficiency_pct": 99.992,
+            "fw_gap": 6.654e-08
+          },
+          {
+            "k": 72,
+            "best_discrete_gain_x": 30.1353,
+            "certified_ub_gain_x": 30.1353,
+            "certified_efficiency_pct": 100.0,
+            "fw_gap": 2.22e-16
+          }
+        ]
+      },
+      "pod_rom_and_sobol_9c": {
+        "wall_s": 354.76,
+        "n_train": 32,
+        "n_test": 6,
+        "heldout_median_rel_l2": 0.003202,
+        "heldout_max_rel_l2": 0.05367,
+        "heldout_max_rdm": 0.03663,
+        "test0_full_mesh_res_rel": 0.000327,
+        "ms_per_rom_eval": 17.482,
+        "sobol_total_head_evals": 11000,
+        "sobol_eval_s": 16.886,
+        "tissue_order": [
+          "wm",
+          "gm",
+          "csf",
+          "scalp",
+          "eyes",
+          "compacta",
+          "spongiosa",
+          "blood",
+          "muscle"
+        ],
+        "mag_S1": {
+          "wm": 0.0009,
+          "gm": 0.15178,
+          "csf": -0.0008,
+          "scalp": 0.24023,
+          "eyes": -4e-05,
+          "compacta": 0.53439,
+          "spongiosa": 0.00895,
+          "blood": 0.00267,
+          "muscle": -8e-05
+        },
+        "mag_ST": {
+          "wm": 0.00022,
+          "gm": 0.14734,
+          "csf": 0.01606,
+          "scalp": 0.25743,
+          "eyes": 0.0,
+          "compacta": 0.56532,
+          "spongiosa": 0.00515,
+          "blood": 0.00027,
+          "muscle": 0.0
+        },
+        "rdm_S1": {
+          "wm": 0.1198,
+          "gm": 0.00875,
+          "csf": 0.00385,
+          "scalp": -0.05896,
+          "eyes": -0.00124,
+          "compacta": 0.46671,
+          "spongiosa": 0.0085,
+          "blood": -0.00283,
+          "muscle": 0.00022
+        },
+        "rdm_ST": {
+          "wm": 0.13663,
+          "gm": 0.14178,
+          "csf": 0.02072,
+          "scalp": 0.1981,
+          "eyes": 8e-05,
+          "compacta": 0.73293,
+          "spongiosa": 0.0076,
+          "blood": 0.00088,
+          "muscle": 1e-05
+        },
+        "mag_nonlinear_interaction_sum": 0.06511
+      },
+      "wall_s": 664.57
+    },
+    {
+      "subject_id": "m74y172h70w",
+      "demographics": {
+        "Gender": "male",
+        "Age": 74.03,
+        "Height_cm": 172.0,
+        "Weight_kg": 70.0,
+        "Origin": "IXI-028",
+        "file_id": 727468
+      },
+      "morphometry": {
+        "n_nodes": 702823,
+        "n_tets": 3914717,
+        "n_flipped_orient": 0,
+        "bbox_min_mm": [
+          -84.86,
+          -107.99,
+          -107.5
+        ],
+        "bbox_max_mm": [
+          84.86,
+          107.99,
+          107.5
+        ],
+        "upper_scalp_radius_median_mm": 79.84,
+        "skull_thickness_median_mm": 8.36,
+        "skull_thickness_iqr_mm": [
+          7.27,
+          9.5
+        ],
+        "spongiosa_volume_fraction_of_skull": 0.1614,
+        "tissue_volumes_cm3": {
+          "wm": 503.35,
+          "gm": 538.67,
+          "csf": 402.53,
+          "scalp": 1867.97,
+          "eyes": 11.1,
+          "compacta": 541.54,
+          "spongiosa": 104.19,
+          "blood": 41.64,
+          "muscle": 2.69
+        },
+        "quality": {
+          "avg_min_sicn": 0.7627,
+          "pct_sicn_lt_0p2": 0.11,
+          "avg_min_sige": 0.805,
+          "avg_gamma": 0.713,
+          "ixi_t1": "IXI028-Guys-1038-T1.nii.gz"
+        },
+        "convert_s": 6.63,
+        "output_mb": 129.29
+      },
+      "adjoint_gpu": {
+        "wall_s": 269.93,
+        "amg_setup_s": 0.081,
+        "max_eeg_euler_rel": 1.277e-12,
+        "max_meg_euler_rel": 5.669e-13,
+        "fd_eeg_max_rel": 4.165e-08,
+        "fd_meg_max_rel": 5.107e-07
+      },
+      "crlb_and_schur": {
+        "eeg_only_crlb_median_pct": 422.406,
+        "joint_rad_crlb_median_pct": 94.349,
+        "joint_tri_crlb_median_pct": 75.307,
+        "skull_crlb_reduction_tri_vs_eeg_x": 5.324,
+        "superadditivity_fraction": 1.0,
+        "tan_over_rad_info_median_x": 0.656
+      },
+      "convex_opm_design": {
+        "wall_s": 1.11,
+        "all_72_rad_gain_x": 19.1394,
+        "all_72_tri_gain_x": 32.278,
+        "k_tri_star_beats_72_rad": 13,
+        "sensor_reduction_factor": 5.538,
+        "median_certified_efficiency_pct": 99.797,
+        "min_certified_efficiency_pct": 94.413,
+        "max_fw_gap": 9.736e-08,
+        "n_bound_violations": 0,
+        "kw_p4_support_median": 4.0,
+        "kw_p4_support_max": 6,
+        "kw_p5_support_median": 5.0,
+        "kw_p5_support_max": 7,
+        "tri_vs_rad_dopt_det_root4_median_x": 2.773,
+        "bounds_by_k": [
+          {
+            "k": 4,
+            "best_discrete_gain_x": 11.9741,
+            "certified_ub_gain_x": 12.6826,
+            "certified_efficiency_pct": 94.413,
+            "fw_gap": 1.716e-08
+          },
+          {
+            "k": 8,
+            "best_discrete_gain_x": 15.9266,
+            "certified_ub_gain_x": 16.2837,
+            "certified_efficiency_pct": 97.807,
+            "fw_gap": 5.757e-08
+          },
+          {
+            "k": 12,
+            "best_discrete_gain_x": 18.7919,
+            "certified_ub_gain_x": 18.9835,
+            "certified_efficiency_pct": 98.991,
+            "fw_gap": 7.786e-08
+          },
+          {
+            "k": 16,
+            "best_discrete_gain_x": 21.0484,
+            "certified_ub_gain_x": 21.1283,
+            "certified_efficiency_pct": 99.622,
+            "fw_gap": 9.283e-08
+          },
+          {
+            "k": 20,
+            "best_discrete_gain_x": 22.8669,
+            "certified_ub_gain_x": 22.9134,
+            "certified_efficiency_pct": 99.797,
+            "fw_gap": 5.494e-08
+          },
+          {
+            "k": 24,
+            "best_discrete_gain_x": 24.3834,
+            "certified_ub_gain_x": 24.4177,
+            "certified_efficiency_pct": 99.859,
+            "fw_gap": 5.463e-09
+          },
+          {
+            "k": 32,
+            "best_discrete_gain_x": 26.814,
+            "certified_ub_gain_x": 26.8368,
+            "certified_efficiency_pct": 99.915,
+            "fw_gap": 9.736e-08
+          },
+          {
+            "k": 48,
+            "best_discrete_gain_x": 29.8602,
+            "certified_ub_gain_x": 29.864,
+            "certified_efficiency_pct": 99.987,
+            "fw_gap": 4.604e-08
+          },
+          {
+            "k": 72,
+            "best_discrete_gain_x": 32.278,
+            "certified_ub_gain_x": 32.278,
+            "certified_efficiency_pct": 100.0,
+            "fw_gap": 1.11e-16
+          }
+        ]
+      },
+      "pod_rom_and_sobol_9c": {
+        "wall_s": 313.85,
+        "n_train": 32,
+        "n_test": 6,
+        "heldout_median_rel_l2": 0.002549,
+        "heldout_max_rel_l2": 0.02497,
+        "heldout_max_rdm": 0.02264,
+        "test0_full_mesh_res_rel": 0.0002412,
+        "ms_per_rom_eval": 17.527,
+        "sobol_total_head_evals": 11000,
+        "sobol_eval_s": 18.345,
+        "tissue_order": [
+          "wm",
+          "gm",
+          "csf",
+          "scalp",
+          "eyes",
+          "compacta",
+          "spongiosa",
+          "blood",
+          "muscle"
+        ],
+        "mag_S1": {
+          "wm": 0.00398,
+          "gm": 0.17571,
+          "csf": 0.03085,
+          "scalp": 0.22146,
+          "eyes": 0.00021,
+          "compacta": 0.50858,
+          "spongiosa": 0.01054,
+          "blood": -0.00556,
+          "muscle": 6e-05
+        },
+        "mag_ST": {
+          "wm": 0.00068,
+          "gm": 0.17619,
+          "csf": 0.02115,
+          "scalp": 0.25727,
+          "eyes": 0.0,
+          "compacta": 0.56102,
+          "spongiosa": 0.00291,
+          "blood": 0.0003,
+          "muscle": 0.0
+        },
+        "rdm_S1": {
+          "wm": 0.02035,
+          "gm": 0.04498,
+          "csf": -0.0413,
+          "scalp": 0.02749,
+          "eyes": -0.00022,
+          "compacta": 0.50132,
+          "spongiosa": 0.01665,
+          "blood": 0.01213,
+          "muscle": -9e-05
+        },
+        "rdm_ST": {
+          "wm": 0.13257,
+          "gm": 0.16083,
+          "csf": 0.01897,
+          "scalp": 0.21529,
+          "eyes": 1e-05,
+          "compacta": 0.76497,
+          "spongiosa": 0.0043,
+          "blood": 0.00178,
+          "muscle": 0.0
+        },
+        "mag_nonlinear_interaction_sum": 0.09459
+      },
+      "wall_s": 585.17
+    }
+  ],
+  "wall_s": 4196.25
+}

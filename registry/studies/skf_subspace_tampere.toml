@@ -1,0 +1,14 @@
+[study]
+id = "skf_subspace_tampere"
+title = "Exact Invariant-Subspace SKF & BDF2-CR-SKF (Tampere arXiv:2504.01984 Gatekeep + 150k Scale)"
+head = "wwu_6c"
+runner = "subspace_skf"
+solvers = ["pcg_classical"]
+n_channels = 74
+n_sources_scale = 150000
+t_steps = 50
+
+[gates]
+max_rw_dense_diff = 1e-11
+max_ev_dense_diff = 1e-10
+lean_theorem = "EegOpenProblems.SubspaceKalman.subspaceCov_std_operator"

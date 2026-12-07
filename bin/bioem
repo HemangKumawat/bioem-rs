@@ -1,0 +1,544 @@
+#!/usr/bin/env python3
+"""bioem — Unified headless & agent-drivable CLI for BioEM-RS.
+
+Follows Omarchy CLI conventions:
+  - Every command runs headlessly without a display (GUI explorer lives behind `bioem open`).
+  - Every inspection/verification command supports `--json`, exits 0 or 1, and writes errors to stderr.
+  - Missing tools or optional accelerators are reported explicitly, never silently skipped.
+  - `bioem skill install` installs the bundled agent SKILL.md so coding agents can drive `bioem`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from typing import Any
+
+VERSION = "0.1.0"
+EXPECTED_LEAN_THEOREMS = 107
+
+
+def _resolve_root() -> Path:
+    env = os.environ.get("BIOEM_ROOT")
+    if env and Path(env).is_dir():
+        return Path(env).resolve()
+    here = Path(__file__).resolve()
+    # Inside repo checkout: <root>/bin/bioem
+    if (here.parent.parent / "workbench").is_dir() or (here.parent.parent / "registry").is_dir():
+        return here.parent.parent
+    # Installed to <prefix>/bin/bioem with pointer file <prefix>/share/bioem/root
+    for marker in (
+        here.parent.parent / "share" / "bioem" / "root",
+        Path.home() / ".local" / "share" / "bioem" / "root",
+    ):
+        if marker.is_file():
+            candidate = Path(marker.read_text(encoding="utf-8").strip())
+            if candidate.is_dir():
+                return candidate.resolve()
+    # Arch/system package layout: /usr/share/bioem-rs
+    sys_share = Path("/usr/share/bioem-rs")
+    if sys_share.is_dir():
+        return sys_share
+    return here.parent.parent
+
+
+def _maybe_reexec_venv(root: Path) -> None:
+    """Honor BIOEM_PYTHON or an adjacent .venv/bin/python so numpy/scipy resolve cleanly."""
+    if os.environ.get("_BIOEM_REEXEC") == "1":
+        return
+    preferred = os.environ.get("BIOEM_PYTHON")
+    if not preferred:
+        venv_py = root / ".venv" / "bin" / "python"
+        if venv_py.is_file() and os.access(venv_py, os.X_OK):
+            preferred = str(venv_py)
+    if preferred and Path(preferred).resolve() != Path(sys.executable).resolve():
+        env = os.environ.copy()
+        env["_BIOEM_REEXEC"] = "1"
+        os.execve(preferred, [preferred, __file__, *sys.argv[1:]], env)
+
+
+def _bootstrap_pythonpath(root: Path) -> None:
+    for rel in ("python", "src"):
+        cand = root / rel
+        if cand.is_dir() and str(cand) not in sys.path:
+            sys.path.insert(0, str(cand))
+
+
+def _find_rust_binary(root: Path, name: str) -> str | None:
+    candidates = [
+        root / "workbench" / "target" / "release" / name,
+        root / "workbench" / "target" / "debug" / name,
+        root / "workbench" / "dist" / name,
+    ]
+    for path in candidates:
+        if path.is_file() and os.access(path, os.X_OK):
+            return str(path)
+    return shutil.which(name)
+
+
+def _find_tool(name: str) -> str | None:
+    found = shutil.which(name)
+    if found:
+        return found
+    for extra in (Path.home() / ".elan" / "bin", Path.home() / ".cargo" / "bin", Path.home() / ".local" / "bin"):
+        cand = extra / name
+        if cand.is_file() and os.access(cand, os.X_OK):
+            return str(cand)
+    return None
+
+
+def _emit(payload: dict[str, Any], as_json: bool, text_lines: list[str]) -> None:
+    if as_json:
+        print(json.dumps(payload, indent=2))
+    else:
+        for line in text_lines:
+            print(line)
+
+
+def cmd_version(args: argparse.Namespace, root: Path) -> int:
+    payload = {"name": "bioem", "version": VERSION, "root": str(root)}
+    _emit(payload, args.json, [f"bioem {VERSION} ({root})"])
+    return 0
+
+
+def cmd_doctor(args: argparse.Namespace, root: Path) -> int:
+    _bootstrap_pythonpath(root)
+    py_ok = sys.version_info >= (3, 11)
+    mods: dict[str, bool] = {}
+    for mod in ("numpy", "scipy", "bioem.uq", "bioem.registry"):
+        try:
+            __import__(mod)
+            mods[mod] = True
+        except Exception:
+            mods[mod] = False
+
+    tools = {
+        name: _find_tool(name)
+        for name in ("cargo", "rustc", "lake", "lean", "nvidia-smi")
+    }
+    rust_bins = {
+        name: _find_rust_binary(root, name)
+        for name in ("subspace-skf", "duneuro-amgx", "bioem-rt", "opm_design_bounds", "bioem-view")
+    }
+    registry_dir = root / "registry"
+    lean_dir = root / "lean" if (root / "lean").is_dir() else root / "docs" / "open-problems" / "lean"
+    skill_src = root / "skills" / "bioem" / "SKILL.md"
+
+    core_ok = py_ok and mods["bioem.registry"] and registry_dir.is_dir()
+    payload = {
+        "ok": core_ok,
+        "version": VERSION,
+        "root": str(root),
+        "python": {
+            "executable": sys.executable,
+            "version": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
+            "supported": py_ok,
+            "modules": mods,
+        },
+        "toolchains": {k: (v is not None) for k, v in tools.items()},
+        "toolchain_paths": tools,
+        "rust_binaries": rust_bins,
+        "paths": {
+            "registry": str(registry_dir) if registry_dir.is_dir() else None,
+            "lean": str(lean_dir) if lean_dir.is_dir() else None,
+            "skill": str(skill_src) if skill_src.is_file() else None,
+        },
+    }
+
+    lines = [
+        f"bioem {VERSION} doctor ({'OK' if core_ok else 'FAIL'})",
+        f"  root       : {root}",
+        f"  python     : {payload['python']['version']} ({'ok' if py_ok else 'need >=3.11'})",
+        "  modules    : " + ", ".join(f"{k}={'ok' if v else 'missing'}" for k, v in mods.items()),
+        "  toolchains : " + ", ".join(f"{k}={'ok' if v else 'missing'}" for k, v in payload["toolchains"].items()),
+        "  binaries   : " + ", ".join(f"{k}={'built' if v else 'not-built'}" for k, v in rust_bins.items()),
+        f"  registry   : {payload['paths']['registry'] or 'missing'}",
+        f"  lean suite : {payload['paths']['lean'] or 'missing'}",
+    ]
+    _emit(payload, args.json, lines)
+    return 0 if core_ok else 1
+
+
+def _verify_registry(root: Path) -> dict[str, Any]:
+    from bioem.registry import validate_registry
+
+    reg_root = root / "registry"
+    report = validate_registry(reg_root)
+    inv = report["inventory"]
+    return {
+        "ok": bool(report["ok"]) and len(inv["studies"]) > 0,
+        "hosts": len(inv["hosts"]),
+        "heads": len(inv["heads"]),
+        "solvers": len(inv["solvers"]),
+        "studies": len(inv["studies"]),
+        "errors": report["errors"],
+    }
+
+
+def _verify_uq() -> dict[str, Any]:
+    import numpy as np
+    from bioem.uq import confidence_regions, select_method, RegimeSpec
+
+    rng = np.random.default_rng(20261207)
+    jp = rng.normal(size=(32, 3))
+    jm = rng.normal(size=(32, 2))  # rank-2 spherical MEG moment test
+    jk = rng.normal(size=(32,))
+    reg = confidence_regions(
+        position=[0.01, -0.02, 0.04],
+        position_jacobian=jp,
+        conductivity_derivative=jk,
+        conductivity_variance=0.04,
+        moment_jacobian=jm,
+    )
+    probe = np.array([0.012, -0.018, 0.041])
+    d_plug = reg.plugin.distance_squared(probe)
+    d_delta = reg.delta.distance_squared(probe)
+    rec = select_method(RegimeSpec(anatomy="adult", source="superficial", modality="eeg_opm_tri"))
+    ok = (
+        d_delta <= d_plug + 1e-12
+        and reg.delta.volume >= reg.plugin.volume
+        and rec.evidence_status in {"proved_lean4", "verified_1head"}
+        and len(rec.lean_theorems) >= 3
+    )
+    return {
+        "ok": bool(ok),
+        "plugin_volume": float(reg.plugin.volume),
+        "delta_volume": float(reg.delta.volume),
+        "d_delta_le_d_plugin": bool(d_delta <= d_plug + 1e-12),
+        "regime_status": rec.evidence_status,
+    }
+
+
+def _verify_lean(root: Path) -> dict[str, Any]:
+    lean_dir = root / "lean" if (root / "lean").is_dir() else root / "docs" / "open-problems" / "lean"
+    lake = _find_tool("lake")
+    if not lean_dir.is_dir():
+        return {"ok": False, "error": f"Lean directory not found under {root}"}
+    if lake is None:
+        return {"ok": False, "error": "lake binary not found on PATH or ~/.elan/bin"}
+    if not (lean_dir / ".lake" / "packages" / "mathlib").is_dir():
+        return {
+            "ok": False,
+            "error": f"Mathlib cache missing in {lean_dir}/.lake — run `lake exe cache get && lake build` first",
+        }
+    proc = subprocess.run(
+        [lake, "env", "lean", "AxiomCheck.lean"],
+        cwd=lean_dir,
+        capture_output=True,
+        text=True,
+    )
+    combined = proc.stdout + "\n" + proc.stderr
+    matches = re.findall(r"'(EegOpenProblems\.[^']+)' depends on axioms: \[([^\]]+)\]", combined)
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    bad = [
+        {"theorem": t, "axioms": ax}
+        for t, ax in matches
+        if "sorry" in ax.lower() or not {a.strip() for a in ax.split(",")}.issubset(allowed)
+    ]
+    ok = proc.returncode == 0 and len(matches) == EXPECTED_LEAN_THEOREMS and len(bad) == 0
+    return {
+        "ok": ok,
+        "returncode": proc.returncode,
+        "verified_theorems": len(matches),
+        "expected_theorems": EXPECTED_LEAN_THEOREMS,
+        "nonstandard_axioms": bad,
+    }
+
+
+def _verify_rust(root: Path) -> dict[str, Any]:
+    cargo = _find_tool("cargo")
+    wb = root / "workbench"
+    if cargo is None:
+        return {"ok": False, "error": "cargo not found on PATH or ~/.cargo/bin"}
+    if not (wb / "Cargo.toml").is_file():
+        return {"ok": False, "error": f"workbench/Cargo.toml not found under {root}"}
+    proc = subprocess.run(
+        [cargo, "test", "--workspace", "--release"],
+        cwd=wb,
+        capture_output=True,
+        text=True,
+    )
+    return {
+        "ok": proc.returncode == 0,
+        "returncode": proc.returncode,
+        "tail": (proc.stdout + "\n" + proc.stderr).splitlines()[-12:],
+    }
+
+
+def cmd_verify(args: argparse.Namespace, root: Path) -> int:
+    _bootstrap_pythonpath(root)
+    checks: dict[str, Any] = {}
+    checks["registry"] = _verify_registry(root)
+    if args.python or not (args.lean or args.rust):
+        checks["bioem_uq"] = _verify_uq()
+    if args.lean:
+        checks["lean"] = _verify_lean(root)
+    if args.rust:
+        checks["rust"] = _verify_rust(root)
+
+    all_ok = all(item.get("ok", False) for item in checks.values())
+    payload = {"ok": all_ok, "checks": checks}
+    lines = [f"bioem verify ({'PASS' if all_ok else 'FAIL'})"]
+    for name, res in checks.items():
+        status = "PASS" if res.get("ok") else "FAIL"
+        detail = ""
+        if name == "registry":
+            detail = f" ({res.get('studies', 0)} studies, {res.get('heads', 0)} heads)"
+        elif name == "lean":
+            detail = f" ({res.get('verified_theorems', 0)}/{res.get('expected_theorems', EXPECTED_LEAN_THEOREMS)} theorems)"
+        elif name == "bioem_uq":
+            detail = f" (delta_vol={res.get('delta_volume', 0):.3e} >= plugin_vol={res.get('plugin_volume', 0):.3e})"
+        if not res.get("ok") and res.get("error"):
+            detail = f" — {res['error']}"
+        lines.append(f"  [{status}] {name}{detail}")
+    _emit(payload, args.json, lines)
+    if not all_ok:
+        for name, res in checks.items():
+            if not res.get("ok") and res.get("error"):
+                print(f"error: {name}: {res['error']}", file=sys.stderr)
+    return 0 if all_ok else 1
+
+
+def cmd_audit(args: argparse.Namespace, root: Path) -> int:
+    scripts_dir = root / "scripts"
+    if scripts_dir.is_dir() and str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    import integrity_audit
+
+    report = integrity_audit.run_audit(root, check_lean=args.lean, check_rust=args.rust)
+    lines = [f"bioem audit {report['score']} ({'PASS' if report['ok'] else 'FAIL'})"]
+    for name, res in report["checks"].items():
+        tag = "PASS" if res.get("ok") else "FAIL"
+        lines.append(f"  [{tag}] {name}")
+    _emit(report, args.json, lines)
+    if not report["ok"]:
+        print("error: one or more integrity audit checks failed", file=sys.stderr)
+    return 0 if report["ok"] else 1
+
+
+def cmd_regime(args: argparse.Namespace, root: Path) -> int:
+    _bootstrap_pythonpath(root)
+    from bioem.uq.regime import RegimeSpec, select_method
+
+    spec = RegimeSpec(
+        anatomy=args.anatomy,
+        source=args.source,
+        modality=args.modality,
+        rank_regime=args.rank_regime,
+        calibration=args.calibration,
+        snr_db=args.snr_db,
+    )
+    rec = select_method(spec)
+    payload = {"ok": True, "spec": vars(args) if False else {
+        "anatomy": spec.anatomy,
+        "source": spec.source,
+        "modality": spec.modality,
+        "rank_regime": spec.rank_regime,
+        "calibration": spec.calibration,
+        "snr_db": spec.snr_db,
+    }, "recommendation": rec.to_dict()}
+    lines = [
+        f"Evidence status : {rec.evidence_status}",
+        f"Forward model   : {rec.forward_model}",
+        f"Calibration     : {rec.calibration_rule}",
+        f"Inverse rule    : {rec.inverse_rule}",
+        f"UQ rule         : {rec.uq_rule}",
+        f"Lean theorems   : {', '.join(rec.lean_theorems)}",
+    ]
+    for w in rec.downgrade_warnings:
+        lines.append(f"Warning         : {w}")
+    _emit(payload, args.json, lines)
+    return 0
+
+
+def cmd_ellipsoid(args: argparse.Namespace, root: Path) -> int:
+    _bootstrap_pythonpath(root)
+    from bioem.uq import confidence_regions
+
+    in_path = Path(args.input)
+    if not in_path.is_file():
+        print(f"error: input file not found: {in_path}", file=sys.stderr)
+        return 1
+    try:
+        data = json.loads(in_path.read_text(encoding="utf-8"))
+        res = confidence_regions(
+            position=data["position"],
+            position_jacobian=data["position_jacobian"],
+            conductivity_derivative=data["conductivity_derivative"],
+            conductivity_variance=float(data["conductivity_variance"]),
+            moment_jacobian=data.get("moment_jacobian"),
+            noise_covariance=data.get("noise_covariance"),
+            confidence=float(data.get("confidence", 0.95)),
+        )
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+    payload = {
+        "ok": True,
+        "confidence": res.plugin.confidence,
+        "plugin": {
+            "center": res.plugin.center.tolist(),
+            "radii": res.plugin.radii.tolist(),
+            "volume": res.plugin.volume,
+        },
+        "delta": {
+            "center": res.delta.center.tolist(),
+            "radii": res.delta.radii.tolist(),
+            "volume": res.delta.volume,
+        },
+        "volume_ratio": res.delta.volume / res.plugin.volume,
+        "sensitivity": res.sensitivity.tolist(),
+    }
+    lines = [
+        f"Confidence     : {res.plugin.confidence:.2%}",
+        f"Plug-in radii  : {[round(x, 6) for x in res.plugin.radii.tolist()]} (vol={res.plugin.volume:.6e})",
+        f"Delta radii    : {[round(x, 6) for x in res.delta.radii.tolist()]} (vol={res.delta.volume:.6e})",
+        f"Inflation ratio: {payload['volume_ratio']:.3f}x",
+    ]
+    _emit(payload, args.json, lines)
+    return 0
+
+
+def cmd_delegate(bin_name: str, extra_args: list[str], root: Path) -> int:
+    exe = _find_rust_binary(root, bin_name)
+    if exe is None:
+        print(f"error: Rust binary '{bin_name}' is not built; run `bin/build` first.", file=sys.stderr)
+        return 1
+    return subprocess.call([exe, *extra_args])
+
+
+def cmd_open(args: argparse.Namespace, root: Path) -> int:
+    exe = _find_rust_binary(root, "bioem-view")
+    if exe is None:
+        print("error: 'bioem-view' binary is not built; run `bin/build` first.", file=sys.stderr)
+        return 1
+    docs_dir = root / "results" if (root / "results").is_dir() else root / "docs"
+    cmd = [exe, "--bind", args.bind, "--docs-dir", str(docs_dir)]
+    bundle = root / "workbench" / "data" / "bioem_tensors.wlt1"
+    if bundle.is_file():
+        cmd.extend(["--bundle", str(bundle)])
+    track_a = root / "workbench" / "data" / "track_a_viz_bundle.json"
+    if track_a.is_file():
+        cmd.extend(["--track-a-bundle", str(track_a)])
+    telem = root / "workbench" / "data" / "telemetry"
+    if telem.is_dir():
+        cmd.extend(["--telemetry-dir", str(telem)])
+    if args.dry_run:
+        payload = {"ok": True, "url": f"http://{args.bind}/breakthroughs", "cmd": cmd}
+        _emit(payload, args.json, [f"url: {payload['url']}", f"cmd: {' '.join(cmd)}"])
+        return 0
+    return subprocess.call(cmd)
+
+
+def cmd_skill(args: argparse.Namespace, root: Path) -> int:
+    src = root / "skills" / "bioem" / "SKILL.md"
+    if not src.is_file():
+        print(f"error: bundled skill not found at {src}", file=sys.stderr)
+        return 1
+    if args.skill_action == "path":
+        payload = {"ok": True, "path": str(src)}
+        _emit(payload, args.json, [str(src)])
+        return 0
+    dest_dir = Path(args.dest).expanduser() if args.dest else (Path.home() / ".agents" / "skills" / "bioem")
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dst = dest_dir / "SKILL.md"
+    shutil.copy2(src, dst)
+    payload = {"ok": True, "installed": str(dst), "source": str(src)}
+    _emit(payload, args.json, [f"Installed bioem skill -> {dst}"])
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="bioem",
+        description="BioEM-RS: pure-Rust GPU FEM, invariant-subspace SKF, delta-calibrated UQ, and 107-theorem Lean 4 suite.",
+    )
+    parser.add_argument("--version", action="version", version=f"bioem {VERSION}")
+    sub = parser.add_subparsers(dest="command")
+
+    p_ver = sub.add_parser("version", help="Print version and resolved workspace root")
+    p_ver.add_argument("--json", action="store_true", help="Emit JSON output")
+
+    p_doc = sub.add_parser("doctor", help="Audit Python, Rust binaries, Lean 4 toolchain, and GPU availability")
+    p_doc.add_argument("--json", action="store_true", help="Emit JSON output")
+
+    p_chk = sub.add_parser("verify", help="Verify registry manifests, bioem.uq delta ellipsoids, and optionally Lean/Rust")
+    p_chk.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_chk.add_argument("--python", action="store_true", help="Verify Python bioem.uq + registry checks")
+    p_chk.add_argument("--lean", action="store_true", help="Audit all 107 Lean 4 theorems via AxiomCheck.lean")
+    p_chk.add_argument("--rust", action="store_true", help="Run `cargo test --workspace`")
+
+    p_aud = sub.add_parser("audit", help="Run the 5-check scientific integrity audit across code, proofs, citations, and leaks")
+    p_aud.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_aud.add_argument("--lean", action="store_true", help="Run live Lean 4 AxiomCheck kernel check")
+    p_aud.add_argument("--rust", action="store_true", help="Run cargo test --workspace --release")
+
+    p_reg = sub.add_parser("regime", help="Executable L5 clinical/experimental regime -> valid method selector")
+    p_reg.add_argument("--anatomy", default="adult", choices=["adult", "pediatric", "skull_defect", "post_surgical"])
+    p_reg.add_argument("--source", default="superficial", choices=["superficial", "sulcal", "near_interface", "deep", "extended"])
+    p_reg.add_argument("--modality", default="eeg_opm_tri", choices=["eeg", "eeg_squid", "eeg_opm_rad", "eeg_opm_tan", "eeg_opm_tri"])
+    p_reg.add_argument("--rank-regime", default="equal", choices=["equal", "mixed"])
+    p_reg.add_argument("--calibration", default="independent", choices=["fixed", "independent", "joint"])
+    p_reg.add_argument("--snr-db", type=float, default=20.0)
+    p_reg.add_argument("--json", action="store_true", help="Emit JSON output")
+
+    p_ell = sub.add_parser("ellipsoid", help="Compute plug-in and delta-calibrated dipole confidence ellipsoids")
+    p_ell.add_argument("--input", required=True, help="Path to JSON payload with position, Jacobians, and conductivity variance")
+    p_ell.add_argument("--json", action="store_true", help="Emit JSON output")
+
+    p_open = sub.add_parser("open", help="Start the local bioem-view explorer")
+    p_open.add_argument("--bind", default="127.0.0.1:10480", help="Host:port to bind")
+    p_open.add_argument("--dry-run", action="store_true", help="Print resolved launch command without starting server")
+    p_open.add_argument("--json", action="store_true", help="Emit JSON output (with --dry-run)")
+
+    p_sk = sub.add_parser("skill", help="Manage the bundled coding-agent SKILL.md")
+    p_sk.add_argument("skill_action", choices=["install", "path"], help="Install SKILL.md or print its path")
+    p_sk.add_argument("--dest", default=None, help="Target directory (default: ~/.agents/skills/bioem)")
+    p_sk.add_argument("--json", action="store_true", help="Emit JSON output")
+
+    sub.add_parser("skf", help="Delegate to the Rust `subspace-skf` binary", add_help=False)
+    sub.add_parser("opm-design", help="Delegate to the Rust `opm_design_bounds` binary", add_help=False)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    raw = list(sys.argv[1:] if argv is None else argv)
+    root = _resolve_root()
+    _maybe_reexec_venv(root)
+    if raw and raw[0] in ("skf", "opm-design"):
+        target = "subspace-skf" if raw[0] == "skf" else "opm_design_bounds"
+        return cmd_delegate(target, raw[1:], root)
+
+    parser = build_parser()
+    if not raw:
+        parser.print_help()
+        return 0
+    args = parser.parse_args(raw)
+    if args.command == "version":
+        return cmd_version(args, root)
+    if args.command == "doctor":
+        return cmd_doctor(args, root)
+    if args.command == "verify":
+        return cmd_verify(args, root)
+    if args.command == "audit":
+        return cmd_audit(args, root)
+    if args.command == "regime":
+        return cmd_regime(args, root)
+    if args.command == "ellipsoid":
+        return cmd_ellipsoid(args, root)
+    if args.command == "open":
+        return cmd_open(args, root)
+    if args.command == "skill":
+        return cmd_skill(args, root)
+    parser.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

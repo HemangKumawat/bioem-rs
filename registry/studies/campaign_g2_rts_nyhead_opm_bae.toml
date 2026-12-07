@@ -1,0 +1,14 @@
+[study]
+id = "campaign_g2_rts_nyhead_opm_bae"
+title = "223k-DOF NYHead RTS (14.8 TiB Avoided), Real Human UCL OPM M100 RTS & 5.34M WWU-6c BAE-Whitened SKF"
+head = "wwu_6c"
+runner = "run_campaign_g2_rts_nyhead_opm_bae"
+solvers = ["pcg_classical"]
+
+[gates]
+rts_vs_dense_max_x_diff = 1e-12
+lean_theorems = [
+  "EegOpenProblems.SubspaceKalman.subspace_rts_gain_eq",
+  "EegOpenProblems.SubspaceKalman.subspace_rts_mean_in_subspace",
+  "EegOpenProblems.SubspaceKalman.subspace_rts_cov_in_subspace",
+]

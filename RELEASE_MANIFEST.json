@@ -1,0 +1,14 @@
+{
+  "bundle": "bioem-rs-v0.1.0",
+  "files_staged": 212,
+  "shipped_crates": [
+    "bioem-cal",
+    "bioem-view",
+    "duneuro-amgx",
+    "subspace-skf",
+    "bioem-rt"
+  ],
+  "lean_theorems": 107,
+  "lean_modules": 21,
+  "sanitization_leaks": []
+}

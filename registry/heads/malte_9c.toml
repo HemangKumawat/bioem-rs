@@ -1,0 +1,39 @@
+[head]
+id = "malte_9c"
+title = "Hoeltershinken SISC 2025 9-Compartment CHARM Head"
+citation = "Hoeltershinken et al., SIAM J. Sci. Comput. 47(1):B160-B189, 2025 (DOI: 10.1137/23M1582874)"
+format = "npz_charm"
+mesh = "${data_root}/published_heads/malte_9c/realistic_volume_conductor.npz"
+length_unit = "mm"
+conductivity_unit = "S/mm"
+n_nodes = 730588
+n_tets = 4078555
+default_n_electrodes = 74
+
+[tissues]
+0 = { name = "wm",        sigma = 0.000126 }
+1 = { name = "gm",        sigma = 0.000275 }
+2 = { name = "csf",       sigma = 0.001654 }
+3 = { name = "scalp",     sigma = 0.000465 }
+4 = { name = "eyes",      sigma = 0.000500 }
+5 = { name = "compacta",  sigma = 0.000008 }
+6 = { name = "spongiosa", sigma = 0.000025 }
+7 = { name = "blood",     sigma = 0.000600 }
+8 = { name = "muscle",    sigma = 0.000160 }
+
+[compartments]
+scalp_tags = [3, 4, 8]
+skull_tags = [5, 6]
+csf_tags = [2]
+gm_tags = [1]
+wm_tags = [0]
+
+[bem_3c]
+conductivities_sm = [0.275, 0.010, 0.465]
+voxel_mm = 3.0
+step_size = 3
+
+[reference_dipole]
+label = "SISC 2025 Figs 5.4-5.5 Post-Central Gyrus Anterior Wall"
+pos_mm = [-38.42198332, -1.76773663, 58.75119099]
+moment_nam = [10.1047952, 16.1037822, 6.2097756]

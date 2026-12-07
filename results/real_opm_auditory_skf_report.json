@@ -1,0 +1,166 @@
+{
+  "timestamp_utc": "2026-12-05T19:54:12Z",
+  "dataset": "UCL FIL Stationary Auditory Wearable QuSpin OPM-MEG (sub-002, MNE-Python)",
+  "n_epochs": 572,
+  "n_cortical_sources": 8196,
+  "n_dofs": 24588,
+  "prep_and_fwd_s": 23.94,
+  "subsets": {
+    "rad_only": {
+      "subset": "RAD",
+      "n_channels": 43,
+      "n_dofs": 24588,
+      "m100_latency_ms": 108.0,
+      "m100_gfp_snr_db": -19.01,
+      "whitened_leadfield_eff_rank_95pct": 29,
+      "whitened_leadfield_fro_norm": 7086804886.4714,
+      "subspace_skf_wall_s": 1.77,
+      "subspace_skf_meta": {
+        "mode": "run-real",
+        "m": 43,
+        "n": 24588,
+        "t_steps": 101,
+        "dt": 0.002,
+        "threads": 16,
+        "load_s": 0.012,
+        "qr_s": 0.109,
+        "ev_grid_49_s": 0.3295,
+        "theta_ref": 1.4924e-20,
+        "best_theta0": 1.4924e-22,
+        "best_q": 1.4924e-26,
+        "best_log_evidence": 119749.57,
+        "rw_s": 0.53,
+        "cr_s": 0.732,
+        "rw_log_ev": 119749.57,
+        "cr_log_ev": 209306.37,
+        "avoided_dense_rw_gib": 4.5
+      },
+      "m100_rw_skf": {
+        "peak_pos_mri_mm": [
+          48.1,
+          8.89,
+          10.25
+        ],
+        "peak_z": 24.285,
+        "focal_contrast": 2.91,
+        "top1pct_dispersion_mm": 16.66
+      },
+      "m100_bdf2_cr_skf": {
+        "peak_pos_mri_mm": [
+          57.75,
+          5.0,
+          13.05
+        ],
+        "peak_z": 44.634,
+        "focal_contrast": 3.84,
+        "top1pct_dispersion_mm": 16.58
+      }
+    },
+    "tan_only": {
+      "subset": "TAN",
+      "n_channels": 43,
+      "n_dofs": 24588,
+      "m100_latency_ms": 92.0,
+      "m100_gfp_snr_db": -14.95,
+      "whitened_leadfield_eff_rank_95pct": 31,
+      "whitened_leadfield_fro_norm": 9747694449.7066,
+      "subspace_skf_wall_s": 1.823,
+      "subspace_skf_meta": {
+        "mode": "run-real",
+        "m": 43,
+        "n": 24588,
+        "t_steps": 101,
+        "dt": 0.002,
+        "threads": 16,
+        "load_s": 0.013,
+        "qr_s": 0.035,
+        "ev_grid_49_s": 0.3598,
+        "theta_ref": 1.2281e-20,
+        "best_theta0": 1.2281e-21,
+        "best_q": 1.2281e-23,
+        "best_log_evidence": 119240.92,
+        "rw_s": 0.628,
+        "cr_s": 0.721,
+        "rw_log_ev": 119240.92,
+        "cr_log_ev": 208204.36,
+        "avoided_dense_rw_gib": 4.5
+      },
+      "m100_rw_skf": {
+        "peak_pos_mri_mm": [
+          59.14,
+          2.13,
+          14.02
+        ],
+        "peak_z": 21.259,
+        "focal_contrast": 3.44,
+        "top1pct_dispersion_mm": 17.01
+      },
+      "m100_bdf2_cr_skf": {
+        "peak_pos_mri_mm": [
+          59.14,
+          2.13,
+          14.02
+        ],
+        "peak_z": 13.876,
+        "focal_contrast": 3.7,
+        "top1pct_dispersion_mm": 84.72
+      }
+    },
+    "rad_plus_tan": {
+      "subset": "RAD+TAN",
+      "n_channels": 86,
+      "n_dofs": 24588,
+      "m100_latency_ms": 92.0,
+      "m100_gfp_snr_db": -16.46,
+      "whitened_leadfield_eff_rank_95pct": 47,
+      "whitened_leadfield_fro_norm": 11593027560.3896,
+      "subspace_skf_wall_s": 6.047,
+      "subspace_skf_meta": {
+        "mode": "run-real",
+        "m": 86,
+        "n": 24588,
+        "t_steps": 101,
+        "dt": 0.002,
+        "threads": 16,
+        "load_s": 0.025,
+        "qr_s": 0.149,
+        "ev_grid_49_s": 1.8925,
+        "theta_ref": 1.2871e-20,
+        "best_theta0": 1.2871e-21,
+        "best_q": 1.2871e-24,
+        "best_log_evidence": 239460.3,
+        "rw_s": 1.41,
+        "cr_s": 2.504,
+        "rw_log_ev": 239460.3,
+        "cr_log_ev": 418458.01,
+        "avoided_dense_rw_gib": 4.5
+      },
+      "m100_rw_skf": {
+        "peak_pos_mri_mm": [
+          57.75,
+          5.0,
+          13.05
+        ],
+        "peak_z": 22.972,
+        "focal_contrast": 3.46,
+        "top1pct_dispersion_mm": 18.56
+      },
+      "m100_bdf2_cr_skf": {
+        "peak_pos_mri_mm": [
+          48.14,
+          1.16,
+          29.54
+        ],
+        "peak_z": 15.326,
+        "focal_contrast": 4.29,
+        "top1pct_dispersion_mm": 12.29
+      }
+    }
+  },
+  "dual_axis_vs_rad_only": {
+    "whitened_leadfield_fro_gain": 1.6359,
+    "eff_rank_95pct_gain": 18,
+    "cr_m100_contrast_ratio": 1.117,
+    "cr_m100_dispersion_ratio": 0.741
+  }
+}

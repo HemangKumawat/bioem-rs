@@ -1,0 +1,35 @@
+[study]
+id = "wave4a_tetmesheads_population"
+title = "Wave 4A: Six-Subject Adult Lifespan 9-Compartment TetMesHeads Population Validation (Adjoints, Convex OPM Bounds, POD-ROM & 66,000-Head Sobol UQ)"
+head = "malte_9c"
+runner = "run_wave4a_tetmesheads_population"
+solvers = ["pcg_classical"]
+dataset_doi = "10.57745/PAHNKA"
+dataset_license = "CC-BY-SA-4.0"
+n_subjects = 6
+n_opm_sites = 72
+n_opm_channels = 216
+n_train_pod = 32
+n_test_pod = 6
+n_sobol_base = 1000
+
+[gates]
+max_eeg_euler_rel = 1e-9
+max_meg_euler_rel = 1e-9
+max_fw_gap = 1e-6
+caratheodory_p4_bound = 10
+caratheodory_p5_bound = 15
+max_rom_heldout_median_rel_l2 = 1.5e-2
+lean_theorems = [
+  "EegOpenProblems.EulerHomogeneity.eeg_euler_homogeneity_neg_one",
+  "EegOpenProblems.EulerHomogeneity.meg_euler_homogeneity_zero",
+  "EegOpenProblems.NuisanceInformation.efficientInfo_superadditive",
+  "EegOpenProblems.OptimalDesign.box_log_efficientInfo_fw_gap",
+  "EegOpenProblems.OptimalDesign.caratheodory_d_optimal_support_le",
+  "EegOpenProblems.PodGalerkinRom.pod_cea_optimality",
+]
+
+[telemetry]
+interval_s = 0.25
+baseline_s = 5.0
+cooldown_s = 5.0

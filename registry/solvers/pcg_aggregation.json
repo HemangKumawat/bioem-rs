@@ -1,0 +1,37 @@
+{
+  "config_version": 2,
+  "determinism_flag": 1,
+  "solver": {
+    "scope": "main",
+    "solver": "PCG",
+    "convergence": "RELATIVE_INI",
+    "tolerance": 1e-13,
+    "max_iters": 800,
+    "norm": "L2",
+    "monitor_residual": 1,
+    "print_solve_stats": 0,
+    "obtain_timings": 0,
+    "preconditioner": {
+      "scope": "amg",
+      "solver": "AMG",
+      "algorithm": "AGGREGATION",
+      "selector": "SIZE_4",
+      "cycle": "V",
+      "max_levels": 50,
+      "max_iters": 1,
+      "presweeps": 1,
+      "postsweeps": 1,
+      "coarse_solver": "NOSOLVER",
+      "monitor_residual": 0,
+      "print_solve_stats": 0,
+      "print_grid_stats": 0,
+      "smoother": {
+        "scope": "jacobi",
+        "solver": "JACOBI_L1",
+        "relaxation_factor": 0.85,
+        "monitor_residual": 0,
+        "print_solve_stats": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+[package]
+name = "duneuro-amgx"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Zero-dependency pure-Rust FP64 NVIDIA AMGX GPU solver, affine CSR combiner, and resourced yield/heartbeat engine for DUNEuro"
+
+[lib]
+name = "duneuro_amgx"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "duneuro-amgx"
+path = "src/main.rs"
+
+[lints]
+workspace = true

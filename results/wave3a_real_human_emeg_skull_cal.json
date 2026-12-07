@@ -1,0 +1,773 @@
+{
+  "timestamp_utc": "2026-12-06T22:19:33Z",
+  "campaign": "wave3a_real_human_emeg_skull_cal",
+  "meg_coupling_mode": "coupled_24snap_lsub2_surrogate",
+  "coupled_meg_surrogate": {
+    "cached": false,
+    "n_train_snapshots": 24,
+    "train_max_rel_l2": 0.0006357,
+    "unseen_corner_rel_l2": 0.0010384,
+    "unseen_corner_vs_nom_rel_l2": 0.0389864,
+    "build_gpu_wall_s": 1611.85
+  },
+  "head": "wwu_6c",
+  "n_tets": 5335615,
+  "modalities": {
+    "eeg_ch": 73,
+    "ctf_meg_ch": 271,
+    "joint_ch": 344,
+    "n_trials": 1198
+  },
+  "icp_alignment": {
+    "n_matched": 73,
+    "median_mm": 1.693,
+    "mean_mm": 2.231,
+    "max_mm": 7.473
+  },
+  "nominal_sigmas_sm": {
+    "scalp": 0.43,
+    "compacta": 0.0042,
+    "spongiosa": 0.01512,
+    "csf": 1.79,
+    "gm": 0.33,
+    "wm": 0.14
+  },
+  "windows": {
+    "N20_cortical": {
+      "label": "N20_cortical",
+      "latencies_ms": [
+        22.5
+      ],
+      "s1_loc_idx": 17,
+      "s1_pos_mm": [
+        -2.78,
+        33.69,
+        92.12
+      ],
+      "dist_to_track_a_mm": 21.06,
+      "nominal_eeg_raw_gof_pct": 72.264,
+      "nominal_meg_raw_gof_pct": 73.005,
+      "nominal_meg_pred_eeg_amp_ratio": 0.6491,
+      "calibration_1d": {
+        "runtime_ms": 663.62,
+        "eeg_only_comp_opt_sm": 0.015,
+        "eeg_only_ci95_range_sm": [
+          0.00254,
+          0.015
+        ],
+        "eeg_only_ci95_ratio": 5.904,
+        "joint_emeg_comp_opt_sm": 0.0014,
+        "joint_emeg_fixed_meg_comp_opt_sm": 0.0014,
+        "coupled_vs_fixed_meg_shift_pct": 0.0,
+        "joint_emeg_spong_opt_sm": 0.00504,
+        "joint_emeg_ci95_range_sm": [
+          0.0014,
+          0.002422
+        ],
+        "joint_emeg_ci95_ratio": 1.73,
+        "ci95_log_width_reduction_factor": 3.239,
+        "eeg_chi2_nom": 172.27,
+        "eeg_chi2_opt": 165.78,
+        "joint_chi2_nom": 1650.51,
+        "joint_chi2_opt": 1565.12,
+        "curve_compacta_sm": [
+          0.0014,
+          0.001486,
+          0.001577,
+          0.001674,
+          0.001777,
+          0.001886,
+          0.002002,
+          0.002125,
+          0.002255,
+          0.002394,
+          0.00254,
+          0.002696,
+          0.002862,
+          0.003038,
+          0.003224,
+          0.003422,
+          0.003632,
+          0.003855,
+          0.004092,
+          0.004343,
+          0.00461,
+          0.004893,
+          0.005193,
+          0.005512,
+          0.005851,
+          0.00621,
+          0.006591,
+          0.006996,
+          0.007425,
+          0.007881,
+          0.008365,
+          0.008879,
+          0.009424,
+          0.010003,
+          0.010617,
+          0.011269,
+          0.011961,
+          0.012695,
+          0.013474,
+          0.014302
+        ],
+        "curve_eeg_chi2": [
+          177.99,
+          177.71,
+          177.43,
+          177.14,
+          176.85,
+          176.55,
+          176.25,
+          175.94,
+          175.63,
+          175.32,
+          175.01,
+          174.69,
+          174.37,
+          174.05,
+          173.73,
+          173.4,
+          173.08,
+          172.75,
+          172.42,
+          172.08,
+          171.75,
+          171.42,
+          171.09,
+          170.75,
+          170.42,
+          170.09,
+          169.76,
+          169.43,
+          169.11,
+          168.79,
+          168.48,
+          168.17,
+          167.87,
+          167.57,
+          167.28,
+          167.0,
+          166.73,
+          166.47,
+          166.22,
+          165.97
+        ],
+        "curve_joint_chi2": [
+          1565.12,
+          1565.59,
+          1566.31,
+          1567.33,
+          1568.68,
+          1570.4,
+          1572.53,
+          1575.11,
+          1578.19,
+          1581.81,
+          1586.01,
+          1590.84,
+          1596.34,
+          1602.55,
+          1609.51,
+          1617.26,
+          1625.83,
+          1635.26,
+          1645.58,
+          1656.82,
+          1668.99,
+          1682.13,
+          1696.23,
+          1711.32,
+          1727.4,
+          1744.46,
+          1762.5,
+          1781.51,
+          1801.48,
+          1822.37,
+          1844.16,
+          1866.81,
+          1890.29,
+          1914.54,
+          1939.51,
+          1965.15,
+          1991.39,
+          2018.0,
+          2044.57,
+          2071.47
+        ]
+      },
+      "calibration_2d_2500_heads": {
+        "runtime_s": 10.651,
+        "eeg_only_opt_sm": [
+          0.015,
+          0.045
+        ],
+        "joint_emeg_opt_sm": [
+          0.0014,
+          0.028739
+        ],
+        "eeg_only_conf95_pts_of_2500": 2499,
+        "joint_emeg_conf95_pts_of_2500": 709,
+        "conf95_area_reduction_factor": 3.525,
+        "eeg_only_ridge_plus02rv_pts": 60,
+        "joint_emeg_ridge_plus02rv_pts": 414
+      },
+      "calibration_2d_comp_x_scalp_2500_heads": {
+        "eeg_only_opt_sm": [
+          0.015,
+          0.25
+        ],
+        "joint_emeg_opt_sm": [
+          0.002062,
+          0.65
+        ],
+        "eeg_only_conf95_pts_of_2500": 2498,
+        "joint_emeg_conf95_pts_of_2500": 535,
+        "conf95_area_reduction_factor": 4.669
+      },
+      "nuisance_sensitivity": {
+        "scalp_-20pct": {
+          "eeg_only_comp_opt": 0.015,
+          "eeg_only_shift_pct": 0.0,
+          "joint_emeg_comp_opt": 0.0014,
+          "joint_emeg_shift_pct": 0.0
+        },
+        "scalp_+20pct": {
+          "eeg_only_comp_opt": 0.015,
+          "eeg_only_shift_pct": 0.0,
+          "joint_emeg_comp_opt": 0.001577,
+          "joint_emeg_shift_pct": 12.66
+        },
+        "gm_-20pct": {
+          "eeg_only_comp_opt": 0.015,
+          "eeg_only_shift_pct": 0.0,
+          "joint_emeg_comp_opt": 0.0014,
+          "joint_emeg_shift_pct": 0.0
+        },
+        "gm_+20pct": {
+          "eeg_only_comp_opt": 0.015,
+          "eeg_only_shift_pct": 0.0,
+          "joint_emeg_comp_opt": 0.0014,
+          "joint_emeg_shift_pct": 0.0
+        },
+        "csf_-10pct": {
+          "eeg_only_comp_opt": 0.015,
+          "eeg_only_shift_pct": 0.0,
+          "joint_emeg_comp_opt": 0.0014,
+          "joint_emeg_shift_pct": 0.0
+        },
+        "csf_+10pct": {
+          "eeg_only_comp_opt": 0.015,
+          "eeg_only_shift_pct": 0.0,
+          "joint_emeg_comp_opt": 0.0014,
+          "joint_emeg_shift_pct": 0.0
+        }
+      },
+      "local_fisher_crlb": {
+        "crlb_ln_comp_given_q_eeg_pct": 166.326,
+        "crlb_ln_comp_given_q_emeg_pct": 18.959,
+        "info_gain_given_q_x": 76.968,
+        "crlb_ln_comp_given_q_scalp_eeg_pct": 727.012,
+        "crlb_ln_comp_given_q_scalp_emeg_pct": 44.608,
+        "info_gain_given_q_scalp_x": 265.623
+      }
+    },
+    "P22_N25": {
+      "label": "P22_N25",
+      "latencies_ms": [
+        25.83
+      ],
+      "s1_loc_idx": 5,
+      "s1_pos_mm": [
+        26.62,
+        42.87,
+        91.61
+      ],
+      "dist_to_track_a_mm": 12.41,
+      "nominal_eeg_raw_gof_pct": 96.413,
+      "nominal_meg_raw_gof_pct": 95.517,
+      "nominal_meg_pred_eeg_amp_ratio": 0.7825,
+      "calibration_1d": {
+        "runtime_ms": 622.28,
+        "eeg_only_comp_opt_sm": 0.003902,
+        "eeg_only_ci95_range_sm": [
+          0.001886,
+          0.006831
+        ],
+        "eeg_only_ci95_ratio": 3.622,
+        "joint_emeg_comp_opt_sm": 0.006513,
+        "joint_emeg_fixed_meg_comp_opt_sm": 0.005512,
+        "coupled_vs_fixed_meg_shift_pct": 18.157,
+        "joint_emeg_spong_opt_sm": 0.023447,
+        "joint_emeg_ci95_range_sm": [
+          0.004721,
+          0.008774
+        ],
+        "joint_emeg_ci95_ratio": 1.858,
+        "ci95_log_width_reduction_factor": 2.077,
+        "eeg_chi2_nom": 405.53,
+        "eeg_chi2_opt": 405.26,
+        "joint_chi2_nom": 10864.64,
+        "joint_chi2_opt": 10652.15,
+        "curve_compacta_sm": [
+          0.0014,
+          0.001486,
+          0.001577,
+          0.001674,
+          0.001777,
+          0.001886,
+          0.002002,
+          0.002125,
+          0.002255,
+          0.002394,
+          0.00254,
+          0.002696,
+          0.002862,
+          0.003038,
+          0.003224,
+          0.003422,
+          0.003632,
+          0.003855,
+          0.004092,
+          0.004343,
+          0.00461,
+          0.004893,
+          0.005193,
+          0.005512,
+          0.005851,
+          0.00621,
+          0.006591,
+          0.006996,
+          0.007425,
+          0.007881,
+          0.008365,
+          0.008879,
+          0.009424,
+          0.010003,
+          0.010617,
+          0.011269,
+          0.011961,
+          0.012695,
+          0.013474,
+          0.014302
+        ],
+        "curve_eeg_chi2": [
+          444.43,
+          440.95,
+          437.54,
+          434.21,
+          430.96,
+          427.82,
+          424.8,
+          421.91,
+          419.19,
+          416.64,
+          414.29,
+          412.15,
+          410.26,
+          408.63,
+          407.29,
+          406.27,
+          405.58,
+          405.27,
+          405.36,
+          405.88,
+          406.86,
+          408.34,
+          410.34,
+          412.9,
+          416.04,
+          419.8,
+          424.2,
+          429.27,
+          435.03,
+          441.48,
+          448.66,
+          456.55,
+          465.16,
+          474.5,
+          484.54,
+          495.27,
+          506.66,
+          518.76,
+          531.64,
+          545.06
+        ],
+        "curve_joint_chi2": [
+          12288.88,
+          12209.67,
+          12128.76,
+          12046.4,
+          11962.89,
+          11878.53,
+          11793.66,
+          11708.66,
+          11623.91,
+          11539.82,
+          11456.81,
+          11375.34,
+          11295.85,
+          11218.8,
+          11144.66,
+          11073.91,
+          11007.01,
+          10944.44,
+          10886.66,
+          10834.15,
+          10787.36,
+          10746.76,
+          10712.8,
+          10685.93,
+          10666.58,
+          10655.21,
+          10652.25,
+          10658.12,
+          10673.24,
+          10698.04,
+          10732.89,
+          10778.18,
+          10834.28,
+          10901.51,
+          10980.18,
+          11070.53,
+          11172.8,
+          11286.92,
+          11412.71,
+          11550.92
+        ]
+      },
+      "calibration_2d_2500_heads": {
+        "runtime_s": 12.333,
+        "eeg_only_opt_sm": [
+          0.00406,
+          0.045
+        ],
+        "joint_emeg_opt_sm": [
+          0.006588,
+          0.017549
+        ],
+        "eeg_only_conf95_pts_of_2500": 1457,
+        "joint_emeg_conf95_pts_of_2500": 823,
+        "conf95_area_reduction_factor": 1.77,
+        "eeg_only_ridge_plus02rv_pts": 290,
+        "joint_emeg_ridge_plus02rv_pts": 704
+      },
+      "calibration_2d_comp_x_scalp_2500_heads": {
+        "eeg_only_opt_sm": [
+          0.005428,
+          0.65
+        ],
+        "joint_emeg_opt_sm": [
+          0.010184,
+          0.65
+        ],
+        "eeg_only_conf95_pts_of_2500": 1472,
+        "joint_emeg_conf95_pts_of_2500": 184,
+        "conf95_area_reduction_factor": 8.0
+      },
+      "nuisance_sensitivity": {
+        "scalp_-20pct": {
+          "eeg_only_comp_opt": 0.003263,
+          "eeg_only_shift_pct": -16.37,
+          "joint_emeg_comp_opt": 0.005132,
+          "joint_emeg_shift_pct": -21.21
+        },
+        "scalp_+20pct": {
+          "eeg_only_comp_opt": 0.004555,
+          "eeg_only_shift_pct": 16.76,
+          "joint_emeg_comp_opt": 0.007881,
+          "joint_emeg_shift_pct": 21.01
+        },
+        "gm_-20pct": {
+          "eeg_only_comp_opt": 0.003855,
+          "eeg_only_shift_pct": -1.18,
+          "joint_emeg_comp_opt": 0.00636,
+          "joint_emeg_shift_pct": -2.36
+        },
+        "gm_+20pct": {
+          "eeg_only_comp_opt": 0.003948,
+          "eeg_only_shift_pct": 1.2,
+          "joint_emeg_comp_opt": 0.00675,
+          "joint_emeg_shift_pct": 3.64
+        },
+        "csf_-10pct": {
+          "eeg_only_comp_opt": 0.003855,
+          "eeg_only_shift_pct": -1.18,
+          "joint_emeg_comp_opt": 0.005851,
+          "joint_emeg_shift_pct": -10.17
+        },
+        "csf_+10pct": {
+          "eeg_only_comp_opt": 0.003948,
+          "eeg_only_shift_pct": 1.2,
+          "joint_emeg_comp_opt": 0.007251,
+          "joint_emeg_shift_pct": 11.32
+        }
+      },
+      "local_fisher_crlb": {
+        "crlb_ln_comp_given_q_eeg_pct": 10.207,
+        "crlb_ln_comp_given_q_emeg_pct": 3.071,
+        "info_gain_given_q_x": 11.043,
+        "crlb_ln_comp_given_q_scalp_eeg_pct": 82.652,
+        "crlb_ln_comp_given_q_scalp_emeg_pct": 7.072,
+        "info_gain_given_q_scalp_x": 136.594
+      }
+    },
+    "N20_P22_pooled": {
+      "label": "N20_P22_pooled",
+      "latencies_ms": [
+        21.67,
+        22.5,
+        23.33,
+        25.0,
+        25.83
+      ],
+      "s1_loc_idx": 5,
+      "s1_pos_mm": [
+        26.62,
+        42.87,
+        91.61
+      ],
+      "dist_to_track_a_mm": 12.41,
+      "nominal_eeg_raw_gof_pct": 92.378,
+      "nominal_meg_raw_gof_pct": 95.17,
+      "nominal_meg_pred_eeg_amp_ratio": 1.1531,
+      "calibration_1d": {
+        "runtime_ms": 915.55,
+        "eeg_only_comp_opt_sm": 0.004778,
+        "eeg_only_ci95_range_sm": [
+          0.003342,
+          0.006513
+        ],
+        "eeg_only_ci95_ratio": 1.949,
+        "joint_emeg_comp_opt_sm": 0.005256,
+        "joint_emeg_fixed_meg_comp_opt_sm": 0.004501,
+        "coupled_vs_fixed_meg_shift_pct": 16.757,
+        "joint_emeg_spong_opt_sm": 0.018921,
+        "joint_emeg_ci95_range_sm": [
+          0.004395,
+          0.006284
+        ],
+        "joint_emeg_ci95_ratio": 1.43,
+        "ci95_log_width_reduction_factor": 1.867,
+        "eeg_chi2_nom": 1382.6,
+        "eeg_chi2_opt": 1380.66,
+        "joint_chi2_nom": 29154.45,
+        "joint_chi2_opt": 29063.54,
+        "curve_compacta_sm": [
+          0.0014,
+          0.001486,
+          0.001577,
+          0.001674,
+          0.001777,
+          0.001886,
+          0.002002,
+          0.002125,
+          0.002255,
+          0.002394,
+          0.00254,
+          0.002696,
+          0.002862,
+          0.003038,
+          0.003224,
+          0.003422,
+          0.003632,
+          0.003855,
+          0.004092,
+          0.004343,
+          0.00461,
+          0.004893,
+          0.005193,
+          0.005512,
+          0.005851,
+          0.00621,
+          0.006591,
+          0.006996,
+          0.007425,
+          0.007881,
+          0.008365,
+          0.008879,
+          0.009424,
+          0.010003,
+          0.010617,
+          0.011269,
+          0.011961,
+          0.012695,
+          0.013474,
+          0.014302
+        ],
+        "curve_eeg_chi2": [
+          1500.45,
+          1492.0,
+          1483.58,
+          1475.21,
+          1466.93,
+          1458.78,
+          1450.79,
+          1443.02,
+          1435.49,
+          1428.24,
+          1421.33,
+          1414.79,
+          1408.67,
+          1403.02,
+          1397.87,
+          1393.29,
+          1389.33,
+          1386.04,
+          1383.48,
+          1381.7,
+          1380.78,
+          1380.77,
+          1381.74,
+          1383.74,
+          1386.83,
+          1391.08,
+          1396.54,
+          1403.26,
+          1411.28,
+          1420.63,
+          1431.35,
+          1443.45,
+          1456.93,
+          1471.81,
+          1488.05,
+          1505.64,
+          1524.53,
+          1544.82,
+          1566.7,
+          1589.67
+        ],
+        "curve_joint_chi2": [
+          30693.47,
+          30607.04,
+          30518.46,
+          30427.98,
+          30335.89,
+          30242.56,
+          30148.38,
+          30053.82,
+          29959.39,
+          29865.66,
+          29773.26,
+          29682.87,
+          29595.23,
+          29511.12,
+          29431.37,
+          29356.88,
+          29288.55,
+          29227.35,
+          29174.27,
+          29130.34,
+          29096.6,
+          29074.12,
+          29063.99,
+          29067.31,
+          29085.18,
+          29118.71,
+          29169.0,
+          29237.13,
+          29324.17,
+          29431.15,
+          29559.06,
+          29708.84,
+          29881.35,
+          30077.38,
+          30297.63,
+          30542.66,
+          30812.92,
+          31108.52,
+          31429.74,
+          31777.65
+        ]
+      },
+      "calibration_2d_2500_heads": {
+        "runtime_s": 10.575,
+        "eeg_only_opt_sm": [
+          0.004695,
+          0.045
+        ],
+        "joint_emeg_opt_sm": [
+          0.005172,
+          0.018354
+        ],
+        "eeg_only_conf95_pts_of_2500": 470,
+        "joint_emeg_conf95_pts_of_2500": 458,
+        "conf95_area_reduction_factor": 1.026,
+        "eeg_only_ridge_plus02rv_pts": 246,
+        "joint_emeg_ridge_plus02rv_pts": 822
+      },
+      "calibration_2d_comp_x_scalp_2500_heads": {
+        "eeg_only_opt_sm": [
+          0.006588,
+          0.65
+        ],
+        "joint_emeg_opt_sm": [
+          0.007995,
+          0.65
+        ],
+        "eeg_only_conf95_pts_of_2500": 339,
+        "joint_emeg_conf95_pts_of_2500": 54,
+        "conf95_area_reduction_factor": 6.278
+      },
+      "nuisance_sensitivity": {
+        "scalp_-20pct": {
+          "eeg_only_comp_opt": 0.003948,
+          "eeg_only_shift_pct": -17.36,
+          "joint_emeg_comp_opt": 0.004141,
+          "joint_emeg_shift_pct": -21.21
+        },
+        "scalp_+20pct": {
+          "eeg_only_comp_opt": 0.005512,
+          "eeg_only_shift_pct": 15.37,
+          "joint_emeg_comp_opt": 0.00636,
+          "joint_emeg_shift_pct": 21.01
+        },
+        "gm_-20pct": {
+          "eeg_only_comp_opt": 0.00461,
+          "eeg_only_shift_pct": -3.51,
+          "joint_emeg_comp_opt": 0.005193,
+          "joint_emeg_shift_pct": -1.18
+        },
+        "gm_+20pct": {
+          "eeg_only_comp_opt": 0.004835,
+          "eeg_only_shift_pct": 1.2,
+          "joint_emeg_comp_opt": 0.005382,
+          "joint_emeg_shift_pct": 2.41
+        },
+        "csf_-10pct": {
+          "eeg_only_comp_opt": 0.004665,
+          "eeg_only_shift_pct": -2.36,
+          "joint_emeg_comp_opt": 0.004778,
+          "joint_emeg_shift_pct": -9.09
+        },
+        "csf_+10pct": {
+          "eeg_only_comp_opt": 0.004778,
+          "eeg_only_shift_pct": 0.0,
+          "joint_emeg_comp_opt": 0.005781,
+          "joint_emeg_shift_pct": 10.0
+        }
+      },
+      "local_fisher_crlb": {
+        "crlb_ln_comp_given_q_eeg_pct": 7.381,
+        "crlb_ln_comp_given_q_emeg_pct": 2.212,
+        "info_gain_given_q_x": 11.129,
+        "crlb_ln_comp_given_q_scalp_eeg_pct": 64.664,
+        "crlb_ln_comp_given_q_scalp_emeg_pct": 4.96,
+        "info_gain_given_q_scalp_x": 169.937
+      }
+    }
+  },
+  "full_fem_gatekeep_at_p22_emeg_opt": {
+    "sigma_compacta_opt_sm": 0.006513,
+    "sigma_spongiosa_opt_sm": 0.023447,
+    "gpu_wall_s": 224.4,
+    "eeg_rom_vs_full_fem_rel_l2": 0.000691,
+    "meg_coupled_surr_vs_full_fem_rel_l2": 0.0005271,
+    "meg_full_fem_opt_vs_nom_rel_l2": 0.011199,
+    "joint_chi2_coupled_rom": 10652.148,
+    "joint_chi2_rom_nom_meg": 10821.144,
+    "joint_chi2_exact_full_fem_both": 10648.11
+  },
+  "wall_s": 1916.71
+}

@@ -1,0 +1,15 @@
+[study]
+id = "malte9c_sobol_9tissue"
+title = "World-First 22,000-Head 9-Compartment Saltelli Sobol Global Sensitivity via POD-Galerkin ROM (Malte-9c)"
+head = "malte_9c"
+runner = "run_malte9c_sobol_9tissue_rom"
+solvers = ["pcg_classical"]
+model = "lsub2"
+n_train_snapshots = 32
+n_test_heldout = 10
+n_sobol_evals = 22000
+
+[gates]
+heldout_median_rel_l2 = 1e-2
+test0_full_mesh_res_rel = 1e-3
+lean_theorem = "EegOpenProblems.PodGalerkinRom.pod_cea_optimality"

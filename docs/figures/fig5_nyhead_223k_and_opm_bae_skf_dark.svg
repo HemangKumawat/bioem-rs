@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460" style="font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;">
+  <rect width="1080" height="460" fill="#0A1017" rx="8"/>
+  <text x="24.0" y="30.0" fill="#EAF0F6" font-size="15" font-weight="700" text-anchor="start">Fig. 5 — 223,146-DOF New York Head Subspace RTS (14.49 TiB Avoided) &amp; BAE-Whitened SKF</text>
+  <text x="24.0" y="48.0" fill="#93A7BC" font-size="11.5" font-weight="500" text-anchor="start">Exact invariant-subspace RTS eliminates causal phase lag · Empirical BAE covariance improves calibration under 3x skull &amp; Hybrid mismatch</text>
+  <rect x="24" y="68" width="505" height="365" rx="6" fill="#101822" stroke="#1E2D3E"/>
+  <text x="38.0" y="92.0" fill="#EAF0F6" font-size="12.2" font-weight="650" text-anchor="start">A. 223,146-DOF New York Head: Filter vs Exact Subspace RTS</text>
+  <text x="38.0" y="113.0" fill="#2DD4BF" font-size="10" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">Subspace RTS RAM: 5.0 MiB  vs  Dense: 14.49 TiB RW / 57.97 TiB CR</text>
+  <rect x="38" y="132" width="477" height="44" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="48.0" y="150.0" fill="#EAF0F6" font-size="11.5" font-weight="650" text-anchor="start">RW Scalar Filter</text>
+  <text x="48.0" y="167.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10 dB: 21.28 mm (lag +4.0 ms, r=0.781)</text>
+  <text x="505.0" y="158.0" fill="#F59E0B" font-size="11.5" font-weight="700" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">15 dB: 21.28 mm</text>
+  <rect x="38" y="186" width="477" height="44" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="48.0" y="204.0" fill="#EAF0F6" font-size="11.5" font-weight="650" text-anchor="start">RW Block3 Filter</text>
+  <text x="48.0" y="221.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10 dB: 1.68 mm (lag +4.0 ms, r=0.781)</text>
+  <text x="505.0" y="212.0" fill="#F59E0B" font-size="11.5" font-weight="700" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">15 dB: 8.43 mm</text>
+  <rect x="38" y="240" width="477" height="44" rx="5" fill="#0A1017" stroke="#2DD4BF"/>
+  <text x="48.0" y="258.0" fill="#2DD4BF" font-size="11.5" font-weight="650" text-anchor="start">RW Block3 RTS</text>
+  <text x="48.0" y="275.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10 dB: 17.29 mm (lag +0.0 ms, r=0.952)</text>
+  <text x="505.0" y="266.0" fill="#2DD4BF" font-size="11.5" font-weight="700" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">15 dB: 17.89 mm</text>
+  <rect x="38" y="294" width="477" height="44" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
+  <text x="48.0" y="312.0" fill="#EAF0F6" font-size="11.5" font-weight="650" text-anchor="start">CR Block3 Filter</text>
+  <text x="48.0" y="329.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10 dB: 13.58 mm (lag +4.0 ms, r=0.788)</text>
+  <text x="505.0" y="320.0" fill="#F59E0B" font-size="11.5" font-weight="700" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">15 dB: 16.45 mm</text>
+  <rect x="38" y="348" width="477" height="44" rx="5" fill="#0A1017" stroke="#2DD4BF"/>
+  <text x="48.0" y="366.0" fill="#2DD4BF" font-size="11.5" font-weight="650" text-anchor="start">CR Block3 RTS</text>
+  <text x="48.0" y="383.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10 dB: 22.78 mm (lag +0.0 ms, r=0.958)</text>
+  <text x="505.0" y="374.0" fill="#2DD4BF" font-size="11.5" font-weight="700" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">15 dB: 71.18 mm</text>
+  <rect x="548" y="68" width="508" height="365" rx="6" fill="#101822" stroke="#1E2D3E"/>
+  <text x="562.0" y="92.0" fill="#EAF0F6" font-size="12.2" font-weight="650" text-anchor="start">B. BAE-Whitened SKF Calibration (chi^2 / dof, Target = 1.0)</text>
+  <line x1="604" y1="363.0" x2="1032" y2="363.0" stroke="#1B2938" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="598.0" y="367.0" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">0.5</text>
+  <line x1="604" y1="325.8" x2="1032" y2="325.8" stroke="#4ADE80" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="598.0" y="329.8" fill="#4ADE80" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">1</text>
+  <line x1="604" y1="288.7" x2="1032" y2="288.7" stroke="#1B2938" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="598.0" y="292.7" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">2</text>
+  <line x1="604" y1="239.5" x2="1032" y2="239.5" stroke="#1B2938" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="598.0" y="243.5" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">5</text>
+  <line x1="604" y1="202.3" x2="1032" y2="202.3" stroke="#1B2938" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="598.0" y="206.3" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10</text>
+  <line x1="604" y1="165.2" x2="1032" y2="165.2" stroke="#1B2938" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="598.0" y="169.2" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">20</text>
+  <line x1="604" y1="128.0" x2="1032" y2="128.0" stroke="#1B2938" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="598.0" y="132.0" fill="#93A7BC" font-size="10" font-weight="600" text-anchor="end" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">40</text>
+  <rect x="659.0" y="164.9" width="46" height="198.1" rx="3" fill="#FB7185"/>
+  <text x="682.0" y="158.9" fill="#FB7185" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">20.1</text>
+  <rect x="717.0" y="262.5" width="46" height="100.5" rx="3" fill="#2DD4BF"/>
+  <text x="740.0" y="256.5" fill="#2DD4BF" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">3.26</text>
+  <text x="711.0" y="381.0" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="middle">WWU-6c 5.34M</text>
+  <text x="711.0" y="395.0" fill="#93A7BC" font-size="11" font-weight="400" text-anchor="middle">3x Skull Misspec</text>
+  <rect x="873.0" y="286.8" width="46" height="76.2" rx="3" fill="#FB7185"/>
+  <text x="896.0" y="280.8" fill="#FB7185" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">2.1</text>
+  <rect x="931.0" y="312.6" width="46" height="50.4" rx="3" fill="#2DD4BF"/>
+  <text x="954.0" y="306.6" fill="#2DD4BF" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">1.28</text>
+  <text x="925.0" y="381.0" fill="#EAF0F6" font-size="11" font-weight="600" text-anchor="middle">Zenodo 22042624</text>
+  <text x="925.0" y="395.0" fill="#93A7BC" font-size="11" font-weight="400" text-anchor="middle">Hybrid vs FEM (18.4k)</text>
+  <rect x="604" y="411" width="11" height="11" rx="2" fill="#FB7185"/>
+  <text x="620.0" y="421.0" fill="#93A7BC" font-size="10.5" font-weight="500" text-anchor="start">Naive R (sensor noise only)</text>
+  <rect x="819" y="411" width="11" height="11" rx="2" fill="#2DD4BF"/>
+  <text x="835.0" y="421.0" fill="#93A7BC" font-size="10.5" font-weight="500" text-anchor="start">BAE-Whitened R_eff = R + Gamma_BAE</text>
+</svg>

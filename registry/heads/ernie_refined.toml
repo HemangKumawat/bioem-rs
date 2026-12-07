@@ -1,0 +1,25 @@
+[head]
+id = "ernie_refined"
+title = "SimNIBS Ernie Ultra-Refined 5-Compartment Head"
+citation = "SimNIBS / Puonti et al. (2020) NeuroImage 219:117044"
+format = "gmsh2_binary"
+mesh = "${data_root}/published_heads/ernie_refined.msh"
+length_unit = "mm"
+conductivity_unit = "S/m"
+n_nodes = 5973146
+n_tets = 34657055
+default_n_electrodes = 64
+
+[tissues]
+1 = { name = "wm",    sigma = 0.126 }
+2 = { name = "gm",    sigma = 0.275 }
+3 = { name = "csf",   sigma = 1.654 }
+4 = { name = "skull", sigma = 0.010 }
+5 = { name = "scalp", sigma = 0.465 }
+
+[compartments]
+scalp_tags = [5]
+skull_tags = [4]
+csf_tags = [3]
+gm_tags = [2]
+wm_tags = [1]

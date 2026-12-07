@@ -1,0 +1,24 @@
+[study]
+id = "gatekeep_rust_meg_duneuro"
+title = "Pure-Rust GPU MEG/OPM Biot-Savart & Joint EMEG Adjoint Gatekeep vs Sarvas & C++ DUNEuro"
+head = "wwu_6c"
+runner = "gatekeep_rust_meg_vs_duneuro"
+solvers = ["pcg_classical"]
+models = ["pi", "lsub2", "lsub2_unrest"]
+quad_orders = ["2", "5", "adaptive"]
+
+[gates]
+sarvas_vs_lfpykit_max_rel_l2 = 1e-14
+sphere4_pi_vs_duneuro_max_rel_l2 = 1e-7
+wwu6c_pi_vs_duneuro_max_rel_l2 = 1e-6
+eeg_euler_homogeneity_max_rel = 1e-11
+meg_euler_homogeneity_max_rel = 1e-11
+eeg_fd_max_rel = 1e-6
+meg_fd_max_rel = 1e-5
+lean_theorems = [
+  "EegOpenProblems.MegBiotSavart.meg_transfer_reciprocity",
+  "EegOpenProblems.MegBiotSavart.meg_global_scale_invariance",
+  "EegOpenProblems.MegBiotSavart.meg_discrete_adjoint_perturbation",
+  "EegOpenProblems.MegBiotSavart.meg_euler_zero_homogeneity",
+  "EegOpenProblems.MegBiotSavart.sarvas_radial_dipole_silent",
+]

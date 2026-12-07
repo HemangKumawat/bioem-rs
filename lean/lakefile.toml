@@ -1,0 +1,25 @@
+name = "eeg-open-problems"
+version = "0.2.0"
+keywords = ["math", "bioelectromagnetism", "fem", "kalman-filter", "inverse-problems"]
+defaultTargets = ["EegOpenProblems"]
+platformIndependent = true
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+warn.sorry = true
+warningAsError = true
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+weak.linter.style.longFile = 1500
+weak.linter.style.longFileDefValue = 1500
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0-rc2"
+
+[[lean_lib]]
+name = "EegOpenProblems"

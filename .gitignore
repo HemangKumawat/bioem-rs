@@ -1,0 +1,19 @@
+# Rust
+/workbench/target/
+**/target/
+
+# Lean 4
+/lean/.lake/
+/lean/build/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Local data and outputs
+/data/
+/out/
+.env
+*.local.toml

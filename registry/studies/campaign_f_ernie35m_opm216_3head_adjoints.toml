@@ -1,0 +1,26 @@
+[study]
+id = "campaign_f_ernie35m_opm216_3head_adjoints"
+title = "34.66M-Tet SimNIBS Ernie 216-Ch Triaxial OPM-MEG & 3-Head Multi-Anatomy Joint EMEG Zero-Setup Adjoints"
+head = "ernie_refined"
+heads = ["malte_9c", "wwu_6c", "ernie_refined"]
+runner = "run_campaign_f_opm_3head_adjoints"
+solvers = ["pcg_classical"]
+n_opm_sites = 72
+n_opm_channels = 216
+n_ernie_dipoles = 10000
+
+[gates]
+adjoint_re_setup_s = 0.0
+eeg_euler_homogeneity_max_rel = 1e-11
+meg_euler_homogeneity_max_rel = 1e-11
+schur_superadditivity_min_excess = -1e-9
+lean_theorems = [
+  "EegOpenProblems.MegBiotSavart.meg_euler_zero_homogeneity",
+  "EegOpenProblems.AdjointSensitivity.euler_scaling_transfer_identity",
+  "EegOpenProblems.Nuisance.efficientInfo_superadditive",
+]
+
+[telemetry]
+interval_s = 0.25
+baseline_s = 5.0
+cooldown_s = 5.0

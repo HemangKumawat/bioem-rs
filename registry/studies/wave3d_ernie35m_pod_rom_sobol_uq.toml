@@ -1,0 +1,21 @@
+[study]
+id = "wave3d_ernie35m_pod_rom_sobol_uq"
+title = "34.66M-Tet SimNIBS Ernie Matrix-Free POD-Galerkin ROM + 14,000-Head 5-Tissue Sobol & Split-Conformal UQ"
+head = "ernie_refined"
+runner = "run_wave3d_ernie35m_pod_rom_sobol_uq"
+solvers = ["pcg_classical"]
+model = "lsub2"
+n_train = 20
+n_test = 6
+n_sobol_heads = 14000
+n_conformal_heads = 2000
+
+[gates]
+heldout_median_rel_l2_max = 5e-3
+proc_swap_mib_max = 1.0
+lean_theorems = [
+  "EegOpenProblems.PodGalerkinRom.pod_cea_optimality",
+  "EegOpenProblems.PodGalerkinRom.pod_aposteriori_energy_bound",
+  "EegOpenProblems.ConformalLocalization.conformal_coverage_ge",
+  "EegOpenProblems.TwoGridAmg.two_grid_energy_contraction",
+]

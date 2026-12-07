@@ -1,0 +1,183 @@
+{
+  "timestamp_utc": "2026-12-05T19:45:51Z",
+  "head": "wwu_6c",
+  "reference_pipeline": "IBB Muenster D_calibrate_skull_cond.m (Zenodo 14864487)",
+  "latency_ms": 25.83,
+  "icp_alignment": {
+    "n_matched": 73,
+    "median_mm": 1.693,
+    "mean_mm": 2.231,
+    "max_mm": 7.473,
+    "dropped_channels": [
+      "P7",
+      "LO2",
+      "SO2",
+      "IO2",
+      "LO1",
+      "SO1",
+      "IO1",
+      "ECG"
+    ]
+  },
+  "s1_dipole_loc_idx": 5,
+  "s1_dipole_pos_mm": [
+    26.62,
+    42.87,
+    91.61
+  ],
+  "dist_to_track_a_fullsub_mm": 12.41,
+  "nominal_compacta_sm": 0.0042,
+  "nominal_gof_pct": 96.4129,
+  "calibration_1d": {
+    "n_points": 200,
+    "runtime_ms": 264.02,
+    "sigma_compacta_opt_sm": 0.005512,
+    "sigma_spongiosa_opt_sm": 0.019844,
+    "gof_opt_pct": 96.4842,
+    "rv_opt": 0.035158,
+    "curve_compacta_sm": [
+      0.0014,
+      0.001486,
+      0.001577,
+      0.001674,
+      0.001777,
+      0.001886,
+      0.002002,
+      0.002125,
+      0.002255,
+      0.002394,
+      0.00254,
+      0.002696,
+      0.002862,
+      0.003038,
+      0.003224,
+      0.003422,
+      0.003632,
+      0.003855,
+      0.004092,
+      0.004343,
+      0.00461,
+      0.004893,
+      0.005193,
+      0.005512,
+      0.005851,
+      0.00621,
+      0.006591,
+      0.006996,
+      0.007425,
+      0.007881,
+      0.008365,
+      0.008879,
+      0.009424,
+      0.010003,
+      0.010617,
+      0.011269,
+      0.011961,
+      0.012695,
+      0.013474,
+      0.014302
+    ],
+    "curve_gof_pct": [
+      94.9923,
+      95.1113,
+      95.2256,
+      95.3354,
+      95.4404,
+      95.5407,
+      95.6361,
+      95.7268,
+      95.8127,
+      95.8937,
+      95.9699,
+      96.0413,
+      96.1077,
+      96.1692,
+      96.2257,
+      96.2771,
+      96.3232,
+      96.364,
+      96.3993,
+      96.4288,
+      96.4523,
+      96.4696,
+      96.4803,
+      96.4842,
+      96.4808,
+      96.4698,
+      96.4507,
+      96.4233,
+      96.387,
+      96.3414,
+      96.2861,
+      96.2207,
+      96.1448,
+      96.058,
+      95.96,
+      95.8504,
+      95.729,
+      95.5949,
+      95.4464,
+      95.2857
+    ]
+  },
+  "calibration_2d_surface": {
+    "grid_shape": [
+      50,
+      50
+    ],
+    "n_heads_evaluated": 2500,
+    "runtime_s": 2.935,
+    "sigma_compacta_opt_sm": 0.005428,
+    "sigma_spongiosa_opt_sm": 0.045,
+    "gof_opt_pct": 96.517,
+    "near_opt_ridge_plus_0.2pct_rv": {
+      "n_grid_points": 755,
+      "compacta_range_sm": [
+        0.003512,
+        0.007995
+      ],
+      "spongiosa_range_sm": [
+        0.005,
+        0.045
+      ]
+    }
+  },
+  "nuisance_conductivity_bias": {
+    "scalp_-20pct": {
+      "sigma_comp_opt": 0.004665,
+      "shift_pct_vs_nominal_nuisance": -15.37,
+      "gof_pct": 96.447
+    },
+    "scalp_+20pct": {
+      "sigma_comp_opt": 0.00636,
+      "shift_pct_vs_nominal_nuisance": 15.37,
+      "gof_pct": 96.513
+    },
+    "gm_-20pct": {
+      "sigma_comp_opt": 0.005447,
+      "shift_pct_vs_nominal_nuisance": -1.18,
+      "gof_pct": 96.511
+    },
+    "gm_+20pct": {
+      "sigma_comp_opt": 0.005578,
+      "shift_pct_vs_nominal_nuisance": 1.2,
+      "gof_pct": 96.448
+    },
+    "csf_-10pct": {
+      "sigma_comp_opt": 0.005447,
+      "shift_pct_vs_nominal_nuisance": -1.18,
+      "gof_pct": 96.461
+    },
+    "csf_+10pct": {
+      "sigma_comp_opt": 0.005578,
+      "shift_pct_vs_nominal_nuisance": 1.2,
+      "gof_pct": 96.504
+    }
+  },
+  "independent_full_5.34M_fem_verification_at_opt": {
+    "rom_vs_full_fem_rel_l2": 0.0004992066230549348,
+    "rom_gof_pct": 96.4842,
+    "full_fem_gof_pct": 96.485,
+    "gof_diff_pct": 0.00086
+  }
+}

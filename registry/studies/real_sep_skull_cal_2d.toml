@@ -1,0 +1,13 @@
+[study]
+id = "real_sep_skull_cal_2d"
+title = "Muenster D_calibrate_skull_cond.m Upgraded to 2,500-Head 2D POD-ROM + Full-FEM Gatekeep on Real Human SEP"
+head = "wwu_6c"
+runner = "run_real_sep_skull_calibration_rom"
+solvers = ["pcg_classical"]
+n_1d_grid = 200
+n_2d_grid = 2500
+
+[gates]
+rom_vs_full_fem_opt_rel_l2 = 1e-3
+gof_diff_pct_max = 0.01
+lean_theorem = "EegOpenProblems.NuisanceInformation.efficientInfo_le"
