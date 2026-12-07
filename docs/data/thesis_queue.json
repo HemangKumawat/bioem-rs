@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T21:46:24Z",
-  "updated_utc": "2026-12-07T22:21:51Z",
+  "updated_utc": "2026-12-07T22:35:28Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 5738,
+    "vram_used_mib": 5834,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 88,
-    "temp_c": 56.7,
-    "power_w": 142.9
+    "gpu_util_pct": 91,
+    "temp_c": 56.1,
+    "power_w": 78.1
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 1,
-    "overall_pct": 77.5
+    "overall_pct": 80.2
   },
   "runs": [
     {
@@ -70,21 +70,21 @@
           "id": "t1_eeg_inv",
           "label": "4. EEG inverse dipole fits (6 models x 3 SNRs)",
           "detail": "Sub-mm VarPro fits across all 14 CSF depths (77 -> 1 mm), radial & tangential, for LSUB N=2..4, Full Sub, Venant, PI",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T22:19:31Z",
-          "finished_utc": null,
-          "duration_s": null,
-          "note": "Active EEG model: subtraction (4/6 EEG models)"
+          "finished_utc": "2026-12-07T22:35:28Z",
+          "duration_s": 957,
+          "note": "Active EEG model: partial_integration (6/6 EEG models)"
         },
         {
           "id": "t1_meg_inv",
           "label": "5. OPM/SQUID MEG inverse fits (5 models x 3 arrays x 3 SNRs)",
           "detail": "Compare 6 mm triaxial OPM, 6 mm radial OPM, and 25 mm SQUID across LSUB N=2..3, Full Sub, Venant, PI",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T22:35:28Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "Active MEG model: venant (1/5 MEG models)"
         },
         {
           "id": "t1_tost_fig",
@@ -105,7 +105,8 @@
         "GPU AMGX EEG / MEG residual": "1.0e-12 / 1.0e-12",
         "Sarvas MEG gatekeep": "med RDM = 0.34% (< 3% PASS)",
         "Coarse inverse grid": "5261 brain voxels (spacing 7.5 mm)",
-        "Active phase": "EEG inverse \u2014 subtraction"
+        "Active phase": "MEG/OPM inverse \u2014 venant",
+        "EEG LSUB2 oracle LE (done)": "0.79 mm"
       },
       "stage_history": [
         {
@@ -142,15 +143,30 @@
           "utc": "2026-12-07T22:21:51Z",
           "pct": 42.3,
           "stage": "EEG 4-sphere inverse (4/11): subtraction across 14 CSF depths x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T22:35:26Z",
+          "pct": 48.6,
+          "stage": "EEG 4-sphere inverse (5/11): venant across 14 CSF depths x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T22:35:27Z",
+          "pct": 55.0,
+          "stage": "EEG 4-sphere inverse (6/11): partial_integration across 14 CSF depths x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-07T22:35:28Z",
+          "pct": 61.4,
+          "stage": "OPM/SQUID 4-sphere inverse (7/11): venant across 6mm Tri / 6mm Rad / 25mm SQUID"
         }
       ],
       "status": "running",
-      "stage": "EEG 4-sphere inverse (4/11): subtraction across 14 CSF depths x 3 SNRs",
-      "progress_pct": 42.3,
+      "stage": "OPM/SQUID 4-sphere inverse (7/11): venant across 6mm Tri / 6mm Rad / 25mm SQUID",
+      "progress_pct": 61.4,
       "started_utc": "2026-12-07T22:19:07Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T22:21:51Z",
-      "elapsed_s": 164,
+      "updated_utc": "2026-12-07T22:35:28Z",
+      "elapsed_s": 981,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
