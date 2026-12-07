@@ -396,7 +396,7 @@ pub fn solve_n10_trials(
     Some(10.0_f64.powf(hi))
 }
 
-/// Per-source summary metric for the 3D head map and sortable nerd table.
+/// Per-source summary metric for the 3D head map and sortable source table.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SourceMetric {
     /// Source ID in `0..64`.
