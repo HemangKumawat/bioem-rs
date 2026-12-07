@@ -2,22 +2,22 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-07T21:46:24Z",
-  "updated_utc": "2026-12-07T22:12:45Z",
+  "updated_utc": "2026-12-07T22:19:09Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 5579,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 88,
-    "temp_c": 59.2,
-    "power_w": 154.2
+    "gpu_util_pct": 83,
+    "temp_c": 56.9,
+    "power_w": 150.3
   },
   "summary": {
     "total": 7,
-    "completed": 4,
+    "completed": 5,
     "running": 1,
     "failed": 0,
-    "queued": 2,
-    "overall_pct": 66.0
+    "queued": 1,
+    "overall_pct": 73.6
   },
   "runs": [
     {
@@ -40,18 +40,18 @@
           "id": "t1_mesh_ana",
           "label": "1. Mesh & analytical gatekeep",
           "detail": "Verify De Munck EEG vs. Schrader benchmark (max RDM < 1e-4) and evaluate exact analytical EEG/MEG targets",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-07T22:19:07Z",
+          "finished_utc": "2026-12-07T22:19:09Z",
+          "duration_s": 2,
           "note": null
         },
         {
           "id": "t1_gpu_tm",
           "label": "2. GPU AMGX EEG & MEG transfer matrices",
           "detail": "Assemble 4-sphere FEM stiffness CSR and solve PCG-AMG transfer matrices to true rel. residual < 1e-11",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-07T22:19:09Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -97,15 +97,31 @@
           "note": null
         }
       ],
-      "live_details": {},
-      "stage_history": [],
-      "status": "queued",
-      "stage": "Queued on RTX 5070 Ti",
-      "progress_pct": 0.0,
-      "started_utc": null,
+      "live_details": {
+        "Mode": "full (14 CSF depths x 3 dirs x 2 ori = 84 dipoles)",
+        "De Munck analytical gatekeep": "max RDM = 9.97e-09 (< 1e-4 PASS)",
+        "Dipoles (EEG / MEG tan)": "84 / 42",
+        "Arrays": "70 EEG + 72x3 OPM (6 mm) + 72 SQUID (25 mm)"
+      },
+      "stage_history": [
+        {
+          "utc": "2026-12-07T22:19:07Z",
+          "pct": 5.0,
+          "stage": "Loading 4-sphere mesh (306,439 tets) & verifying De Munck / Sarvas analytical ground truth"
+        },
+        {
+          "utc": "2026-12-07T22:19:09Z",
+          "pct": 15.0,
+          "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices"
+        }
+      ],
+      "status": "running",
+      "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices",
+      "progress_pct": 15.0,
+      "started_utc": "2026-12-07T22:19:07Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-07T21:46:24Z",
-      "elapsed_s": null,
+      "updated_utc": "2026-12-07T22:19:09Z",
+      "elapsed_s": 2,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
@@ -715,21 +731,21 @@
           "id": "t6_opm_normals",
           "label": "3. OPM/SQUID inverse by exact cortical CSF surface normal",
           "detail": "Compare 6 mm triaxial OPM, radial OPM, and 25 mm SQUID across normal-radial, oblique, and sulcal-tangential dipoles",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-07T22:12:45Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-07T22:19:06Z",
+          "duration_s": 381,
           "note": "EEG oracle LE: 6c=2.57, 3c=4.46, BEM=8.17 mm"
         },
         {
           "id": "t6_fig",
           "label": "4. CSF-normal & OpenMEEG BEM vector figure + JSON",
           "detail": "Render dual-theme SVG and seal paired TOST & stratified metrics",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
-          "note": null
+          "status": "completed",
+          "started_utc": "2026-12-07T22:19:06Z",
+          "finished_utc": "2026-12-07T22:19:06Z",
+          "duration_s": 0,
+          "note": "EEG oracle 6c=2.57, 3c=4.46, BEM=8.17 mm; CSF-normal radial Tri=3.11 vs SQUID=3.32 mm"
         }
       ],
       "live_details": {
@@ -754,18 +770,28 @@
           "utc": "2026-12-07T22:12:45Z",
           "pct": 62.0,
           "stage": "OPM/SQUID exact CSF-normal inverse (72x3 OPM + 72 SQUID): 6c-FEM (LSUB2, PI) & 3c-FEM (LSUB2)"
+        },
+        {
+          "utc": "2026-12-07T22:19:06Z",
+          "pct": 100.0,
+          "stage": "Verified: exact CSF-normal OPM & 3-Shell OpenMEEG BEM figure published"
         }
       ],
-      "status": "running",
-      "stage": "OPM/SQUID exact CSF-normal inverse (72x3 OPM + 72 SQUID): 6c-FEM (LSUB2, PI) & 3c-FEM (LSUB2)",
-      "progress_pct": 62.0,
+      "status": "completed",
+      "stage": "Verified: exact CSF-normal OPM & 3-Shell OpenMEEG BEM figure published",
+      "progress_pct": 100.0,
       "started_utc": "2026-12-07T22:04:28Z",
-      "finished_utc": null,
-      "updated_utc": "2026-12-07T22:12:45Z",
-      "elapsed_s": 497,
-      "metrics": {},
-      "figure_stem": null,
-      "report_name": null,
+      "finished_utc": "2026-12-07T22:19:06Z",
+      "updated_utc": "2026-12-07T22:19:06Z",
+      "elapsed_s": 878,
+      "metrics": {
+        "EEG oracle (6c LSUB2 / 3c-FEM / 3-Shell BEM)": "2.57 / 4.46 / 8.17 mm",
+        "CSF-normal radial 20dB (Tri / Rad / SQUID)": "3.11 / 3.38 / 3.32 mm",
+        "EEG fwd RDM (6c LSUB2 / 3c / BEM)": "0.30% / 23.61% / 23.57%",
+        "Wall time": "877.9 s"
+      },
+      "figure_stem": "fig_t6_cortical_normal_opm_bem",
+      "report_name": "thesis_t6_cortical_normal_opm_bem.json",
       "error": null
     },
     {
