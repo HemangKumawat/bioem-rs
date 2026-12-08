@@ -2,22 +2,22 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T00:45:55Z",
+  "updated_utc": "2026-12-08T01:06:20Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 4545,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 95,
-    "temp_c": 56.8,
-    "power_w": 151.6
+    "gpu_util_pct": 90,
+    "temp_c": 62.3,
+    "power_w": 154.9
   },
   "summary": {
     "total": 7,
-    "completed": 2,
+    "completed": 3,
     "running": 1,
     "failed": 0,
-    "queued": 4,
-    "overall_pct": 36.9
+    "queued": 3,
+    "overall_pct": 46.0
   },
   "runs": [
     {
@@ -543,18 +543,18 @@
           "id": "t5_icp_data",
           "label": "1. Load 1,198-trial SEP/SEF, 24-rot ICP & RT-core GM grid",
           "detail": "Align 73 EEG + 542 CTF gradiometer coils into WWU-6c mesh coordinates and sample 10,000 cortical GM sites",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-08T01:06:10Z",
+          "finished_utc": "2026-12-08T01:06:20Z",
+          "duration_s": 10,
           "note": null
         },
         {
           "id": "t5_eeg_fem_bem",
           "label": "2. EEG leadfields: 6c-FEM, 3c-FEM & genus-0 OpenMEEG BEM (0.0042/0.0080)",
           "detail": "Compute SI V/(A*m) leadfields via pure-Rust GPU AMGX (6c & 3c) and genus-0 (Euler \u03c7=2) OpenMEEG 2.6.0 symmetric BEM",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-08T01:06:20Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -590,15 +590,31 @@
           "note": null
         }
       ],
-      "live_details": {},
-      "stage_history": [],
-      "status": "queued",
-      "stage": "Queued on RTX 5070 Ti",
-      "progress_pct": 0.0,
-      "started_utc": null,
+      "live_details": {
+        "Dataset": "Real human median-nerve SEP (73 EEG) + SEF (271 CTF MEG), 1,198 trials @ 1200 Hz",
+        "ICP electrode alignment": "med 1.693 mm (n=73)",
+        "CTF min scalp clearance": "17.37 mm (271 axial grads)",
+        "Cortical GM grid": "10,000 RT-core GM locations + continuous sub-mm refinement"
+      },
+      "stage_history": [
+        {
+          "utc": "2026-12-08T01:06:10Z",
+          "pct": 8.0,
+          "stage": "Loading 1,198-trial real human SEP/SEF evoked data, running 24-rot ICP & RT-core cortical sampling"
+        },
+        {
+          "utc": "2026-12-08T01:06:20Z",
+          "pct": 22.0,
+          "stage": "Computing EEG leadfields (10,000 cortical GM locs): 6c-FEM, 3c-FEM & genus-0 OpenMEEG BEM (0.0042 & 0.0080 S/m)"
+        }
+      ],
+      "status": "running",
+      "stage": "Computing EEG leadfields (10,000 cortical GM locs): 6c-FEM, 3c-FEM & genus-0 OpenMEEG BEM (0.0042 & 0.0080 S/m)",
+      "progress_pct": 22.0,
+      "started_utc": "2026-12-08T01:06:10Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-08T00:21:35Z",
-      "elapsed_s": null,
+      "updated_utc": "2026-12-08T01:06:20Z",
+      "elapsed_s": 10,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
@@ -643,21 +659,21 @@
           "id": "t6_opm_normals",
           "label": "3. Continuous sub-mm OPM/SQUID by Piastra gyral-crown vs. sulcal-wall angle",
           "detail": "Compare 6 mm triaxial OPM, radial OPM, and 25 mm SQUID + Goldenholz/Piastra leadfield singular-value sensitivity",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-08T00:45:55Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-08T01:06:10Z",
+          "duration_s": 1215,
           "note": "EEG continuous oracle LE: 6c=0.20, PI=1.16, 3c=4.86, BEM42=11.07 mm"
         },
         {
           "id": "t6_fig",
           "label": "4. Piastra cortical-normal & genus-0 BEM vector figure + JSON",
           "detail": "Render dual-theme SVG and seal paired TOST & stratified metrics",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
-          "note": null
+          "status": "completed",
+          "started_utc": "2026-12-08T01:06:10Z",
+          "finished_utc": "2026-12-08T01:06:10Z",
+          "duration_s": 0,
+          "note": "EEG oracle 6c=0.20, PI=1.16, 3c=4.86, BEM42=11.07; Gyral 20dB Tri=0.62 vs SQUID=2.13 mm"
         }
       ],
       "live_details": {
@@ -683,18 +699,29 @@
           "utc": "2026-12-08T00:45:55Z",
           "pct": 58.0,
           "stage": "OPM/SQUID continuous sub-mm inverse (72x3 OPM + 72 SQUID): gyral-crown vs sulcal-wall (Piastra 2021)"
+        },
+        {
+          "utc": "2026-12-08T01:06:10Z",
+          "pct": 100.0,
+          "stage": "Verified: Piastra (2021) cortical-normal OPM & continuous genus-0 BEM (0.0042/0.0080) published"
         }
       ],
-      "status": "running",
-      "stage": "OPM/SQUID continuous sub-mm inverse (72x3 OPM + 72 SQUID): gyral-crown vs sulcal-wall (Piastra 2021)",
-      "progress_pct": 58.0,
+      "status": "completed",
+      "stage": "Verified: Piastra (2021) cortical-normal OPM & continuous genus-0 BEM (0.0042/0.0080) published",
+      "progress_pct": 100.0,
       "started_utc": "2026-12-08T00:21:36Z",
-      "finished_utc": null,
-      "updated_utc": "2026-12-08T00:45:55Z",
-      "elapsed_s": 1459,
-      "metrics": {},
-      "figure_stem": null,
-      "report_name": null,
+      "finished_utc": "2026-12-08T01:06:10Z",
+      "updated_utc": "2026-12-08T01:06:10Z",
+      "elapsed_s": 2674,
+      "metrics": {
+        "EEG continuous oracle (6c LSUB2 / 6c PI / 3c-FEM)": "0.20 / 1.16 / 4.86 mm",
+        "EEG genus-0 BEM oracle (0.0042 / 0.0080 S/m)": "11.07 / 9.61 mm",
+        "Gyral-crown normal 20dB (Tri / Rad / SQUID)": "0.62 / 0.79 / 2.13 mm",
+        "Genus-0 BEM Euler (inner / outer / scalp)": "2 / 2 / 2",
+        "Wall time": "2673.6 s"
+      },
+      "figure_stem": "fig_t6_cortical_normal_opm_bem",
+      "report_name": "thesis_t6_cortical_normal_opm_bem.json",
       "error": null
     },
     {
