@@ -1,0 +1,186 @@
+{
+  "run_id": "unit4",
+  "result_json": "docs/wolters-lab/unit4_tetmesheads_n30_population.json",
+  "topics": [
+    "opm_population",
+    "source_model"
+  ],
+  "freshness": {
+    "as_of_date": "2026-12-08",
+    "topics": [
+      "opm_population",
+      "source_model"
+    ],
+    "relevant_steps": [
+      "electrode_and_sensor_model",
+      "inverse_solver_and_regularization",
+      "mesh_and_geometry",
+      "numerical_gatekeeps",
+      "source_model",
+      "source_space_and_dipoles"
+    ],
+    "online_checked": true,
+    "lookback_days": 365,
+    "overall_fresh": true,
+    "needs_preference_review": false,
+    "groups": {
+      "muenster_wolters": {
+        "status": "FRESH",
+        "last_verified_date": "2026-12-08",
+        "age_days": 0,
+        "max_age_days": 30,
+        "pinned_ids_count": 17,
+        "topic_keywords_used": [
+          "OPM",
+          "optically pumped",
+          "triaxial",
+          "skull thickness",
+          "calibration",
+          "aging",
+          "local subtraction",
+          "mixed moments",
+          "venant",
+          "multipole",
+          "CutFEM",
+          "dipole",
+          "duneuro"
+        ],
+        "unpinned_recent_works": [],
+        "recent_upstream_commits": [],
+        "network_errors": []
+      },
+      "tampere_pursiainen": {
+        "status": "FRESH",
+        "last_verified_date": "2026-12-08",
+        "age_days": 0,
+        "max_age_days": 30,
+        "pinned_ids_count": 26,
+        "topic_keywords_used": [
+          "OPM",
+          "MEG",
+          "sensor",
+          "multi-compartment",
+          "subcortical",
+          "uncertainty",
+          "H(div)",
+          "whitney",
+          "PBO",
+          "local subtraction",
+          "zeffiro",
+          "position-based",
+          "dipole"
+        ],
+        "unpinned_recent_works": [],
+        "recent_upstream_commits": [],
+        "network_errors": []
+      }
+    }
+  },
+  "counts": {
+    "PASS": 4,
+    "GROUP_DIFF": 0,
+    "WARN": 1,
+    "FAIL": 0
+  },
+  "overall_ok": true,
+  "checks": [
+    {
+      "study": "UNIT4",
+      "step": "freshness",
+      "check_id": "unit4_lab_preferences_up_to_date",
+      "status": "PASS",
+      "observed": "topics=['opm_population', 'source_model'], statuses={'muenster_wolters': 'FRESH', 'tampere_pursiainen': 'FRESH'}, unpinned_recent_works=0, recent_commits=0",
+      "expected": "All group profiles within max_age_days and 0 unreviewed recent topic publications/commits",
+      "group_notes": {
+        "muenster_wolters": "FRESH (verified 2026-12-08, 0 unpinned)",
+        "tampere_pursiainen": "FRESH (verified 2026-12-08, 0 unpinned)"
+      },
+      "citations": []
+    },
+    {
+      "study": "UNIT4",
+      "step": "numerical_gatekeeps",
+      "check_id": "unit4_cohort_completion_and_numerical_gatekeeps",
+      "status": "PASS",
+      "observed": "N=30 (15F/15M), total_tets=124176241, max_Euler EEG=1.90e-11 MEG=1.19e-11, superadd=100%(True), max_ROM_L2=0.88%",
+      "expected": "N=30 sex-balanced lifespan cohort, Euler < 1e-10 (9-tissue sum), 100% Schur superadditivity, POD-ROM held-out L2 < 2%",
+      "group_notes": {
+        "muenster_wolters": "Full 9-compartment CHARM tetrahedral FEM with zero-setup adjoints",
+        "tampere_pursiainen": "Population-scale forward/UQ gatekeep across 330,000 head evaluations"
+      },
+      "citations": [
+        "Schrader et al., PLOS ONE 2021 (doi:10.1371/journal.pone.0252431)",
+        "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
+        "Galaz Prieto et al., PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
+        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+      ]
+    },
+    {
+      "study": "UNIT4",
+      "step": "inverse_solver_and_regularization",
+      "check_id": "unit4_convex_opm_design_and_caratheodory_bounds",
+      "status": "PASS",
+      "observed": "zero_UB_violations=True, k_tri* med=14.0/72, indiv_eff=99.49-99.83% (min-med), univ_k16_med=81.16%, KW p=4 max=7<=10, p=5 max=10<=15",
+      "expected": "0 convex UB violations, Carath\u00e9odory support <= p(p+1)/2, certified efficiency >= 99% across all 30 heads",
+      "group_notes": {
+        "muenster_wolters": "Full 3-DOF triaxial OPM (Vorwerk 2025) beats 72 radial sites in 11-18 mounts",
+        "tampere_pursiainen": "Global convex optimality certificate across lifespan anatomy"
+      },
+      "citations": [
+        "Wolters et al., Brain Topogr. 1999 (doi:10.1023/a:1022281005608)",
+        "H\u00f6ltershinken, Erdbr\u00fcgger & Wolters, arXiv:2409.07459 (2024) & Inverse Problems 2026 (doi:10.1088/1361-6420/ae9f8d)",
+        "Erdbr\u00fcgger et al., HBM 2024 (doi:10.1002/hbm.26810)",
+        "Vorwerk et al., NeuroImage 323 (2025) (doi:10.1016/j.neuroimage.2025.121618)",
+        "Rezaei et al., NeuroImage 2021 (doi:10.1016/j.neuroimage.2021.118726)",
+        "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233) & arXiv:2507.23450 (2025)",
+        "Lahtinen, CMPB 2026 (doi:10.1016/j.cmpb.2026.109280)",
+        "Piispa, Prasikala, Lahtinen, Koulouri & Pursiainen, arXiv:2511.10877 (2025)",
+        "Lahtinen, arXiv:2609.31410 (2026)",
+        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.05913 (2026)"
+      ]
+    },
+    {
+      "study": "UNIT4",
+      "step": "volume_conductor",
+      "check_id": "unit4_piastra_aging_and_zarrin_nia_skull_layering",
+      "status": "PASS",
+      "observed": "Piastra_2021_all30=True, Sobol_evals=330000, ZarrinNia2026 skull-collapse RDM=1.31-3.49% (med 2.67%), MAG=1.02-5.83% (med 3.38%)",
+      "expected": "Piastra (2021) cortical stratification + Zarrin Nia et al. (NeuroImage 2026) skull-layering collapse quantified across all 30 heads",
+      "group_notes": {
+        "muenster_wolters": "Distinguishes compacta vs spongiosa skull layers across adult lifespan",
+        "tampere_pursiainen": "Quantifies Zarrin Nia et al. (2026) skull-layering sensitivity (r=0.71 vs spongiosa volume)"
+      },
+      "citations": [
+        "Vorwerk et al., NeuroImage 2014 (doi:10.1016/j.neuroimage.2014.06.040)",
+        "Aydin et al., PLOS ONE 2014 (doi:10.1371/journal.pone.0093154)",
+        "Antonakakis et al., HBM 2019 (doi:10.1002/hbm.24754)",
+        "Erdbr\u00fcgger, H\u00f6ltershinken & Wolters, HBM 2024 (doi:10.1002/hbm.26810)",
+        "Galaz Prieto, Lahtinen, Samavaki & Pursiainen, PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
+        "Koulouri et al., Appl. Numer. Math. 2016 (doi:10.1016/j.apnum.2016.01.005)",
+        "Rimpil\u00e4inen, Koulouri, Lucka, Kaipio & Wolters, NeuroImage 2019 (doi:10.1016/j.neuroimage.2018.11.058)",
+        "Zarrin Nia, Olatunji & Pursiainen, NeuroImage 2026 (doi:10.1016/j.neuroimage.2026.122058)",
+        "Zarrin Nia, Olatunji, Prasikala & Pursiainen, IEEE MetroXRAINE 2026 (doi:10.1109/metroxraine70721.2026.11808085)"
+      ]
+    },
+    {
+      "study": "UNIT4",
+      "step": "mesh_and_geometry",
+      "check_id": "unit4_lanfer_2012_neck_cutoff_empirical_audit",
+      "status": "WARN",
+      "observed": "TetMesHeads neck below skull base: 0.48-2.41 cm (med 1.10 cm); >=4.0 cm count=0/30",
+      "expected": "Lanfer et al. (2012) >=4.0 cm neck cutoff guideline empirically audited on published TetMesHeads dataset",
+      "group_notes": {
+        "muenster_wolters": "Empirical finding: published TetMesHeads CHARM meshes truncate 0.5-2.4 cm below skull base (<4 cm Lanfer guideline); disclosed transparently",
+        "tampere_pursiainen": "Boundary-fitted tetrahedral CHARM geometry preserved verbatim from doi:10.57745/PAHNKA"
+      },
+      "citations": [
+        "Wolters et al., IEEE TBME 2007",
+        "Lanfer et al., NeuroImage 2012",
+        "Schrader et al., PLOS ONE 2021 (doi:10.1371/journal.pone.0252431)",
+        "Erdbr\u00fcgger et al., HBM 2024 (doi:10.1002/hbm.26810)",
+        "Galaz Prieto et al., PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
+        "He, Rezaei & Pursiainen, Neuroinformatics 2020 (doi:10.1007/s12021-019-09436-9)"
+      ]
+    }
+  ]
+}

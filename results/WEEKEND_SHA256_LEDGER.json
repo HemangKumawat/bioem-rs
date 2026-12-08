@@ -4,7 +4,7 @@
   "lean_modules_count": 21,
   "registry_studies_count": 27,
   "lean_sorry_count": 0,
-  "total_hashed_files": 202,
+  "total_hashed_files": 207,
   "category_counts": {
     "binaries": 7,
     "lean_proofs": 27,
@@ -1079,5 +1079,25 @@
   "results/figures/fig12_unit3_tampere_factored_emd_pub.svg": {
     "sha256": "be61a387f0dc6ae6d53d63746fa69a2c014dff22cef1414b05815cde4e0cb393",
     "bytes": 11524
+  },
+  "results/unit4_tetmesheads_n30_population.json": {
+    "sha256": "252547055ebca83d8ca5c566a5e740429b3db56bc346c308946ca8accac94150",
+    "bytes": 252276
+  },
+  "results/unit4_methodology_audit.json": {
+    "sha256": "b51286297e2db0b36fdc300b16ee32ead9962aa55c26dee25d639d1eea3c8565",
+    "bytes": 8006
+  },
+  "results/telemetry_unit4_tetmesheads_n30_summary.json": {
+    "sha256": "dc178c1443e695bf4695d7599ed094a9ab8f090077c7fdf33fe8c8787bb3b002",
+    "bytes": 2132
+  },
+  "results/figures/fig13_unit4_tetmesheads_n30_dark.svg": {
+    "sha256": "7a3127385f80433a9ee668148541aeb1cb3d4180d821073226878481700db562",
+    "bytes": 103353
+  },
+  "results/figures/fig13_unit4_tetmesheads_n30_pub.svg": {
+    "sha256": "6846880362e63cb4a5f2ac92ceb5f2ecea2c2e0088e9f2a821e4974e8b6a2972",
+    "bytes": 103353
   }
 }

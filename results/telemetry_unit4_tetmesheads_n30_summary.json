@@ -1,0 +1,109 @@
+{
+  "run_name": "unit4_tetmesheads_n30_final",
+  "hostname": "workstation-gpu",
+  "n_samples": 44334,
+  "duration_s": 12407.258,
+  "gpu_vram_used_mib": {
+    "min": 311.0,
+    "median": 1173.0,
+    "max": 1764.0,
+    "n": 44334
+  },
+  "proc_gpu_vram_mib": {
+    "min": 0.0,
+    "median": 856.0,
+    "max": 1422.0,
+    "n": 44334
+  },
+  "gpu_vram_delta_mib": 1453.0,
+  "gpu_vram_headroom_pct": 89.18,
+  "gpu_temp_c": {
+    "min": 45.27,
+    "median": 65.41,
+    "max": 68.47,
+    "n": 44334
+  },
+  "gpu_power_w": {
+    "min": 16.07,
+    "median": 195.66,
+    "max": 214.4,
+    "n": 44334
+  },
+  "cpu_rapl_power_w": null,
+  "gpu_util_pct": {
+    "min": 0.0,
+    "median": 91.0,
+    "max": 98.0,
+    "n": 44334
+  },
+  "gpu_sm_mhz": {
+    "min": 202.0,
+    "median": 2827.0,
+    "max": 2857.0,
+    "n": 44334
+  },
+  "gpu_energy_kj": 2052.3616,
+  "gpu_energy_wh": 570.1005,
+  "dedicated_compute_power": {
+    "has_explicit_idle_window": false,
+    "idle_gpu_power_w": 16.07,
+    "peak_excess_gpu_w": 198.33,
+    "dedicated_gpu_energy_kj": 1852.977,
+    "dedicated_gpu_energy_wh": 514.7158,
+    "idle_cpu_rapl_w": null,
+    "total_cpu_rapl_energy_kj": null,
+    "dedicated_cpu_rapl_energy_kj": null
+  },
+  "ram_used_mib": {
+    "min": 8698.15,
+    "median": 11121.3,
+    "max": 19622.2,
+    "n": 44334
+  },
+  "proc_rss_mib": {
+    "min": 15.62,
+    "median": 1424.97,
+    "max": 2290.15,
+    "n": 44334
+  },
+  "cpu_util_pct": {
+    "min": 0.0,
+    "median": 9.43,
+    "max": 100.0,
+    "n": 44334
+  },
+  "cpu_pkg_temp_c": {
+    "min": 61.0,
+    "median": 77.0,
+    "max": 100.0,
+    "n": 44334
+  },
+  "ddr5_temp_c": {
+    "min": 41.75,
+    "median": 56.0,
+    "max": 59.0,
+    "n": 44334
+  },
+  "nvme_temp_c": {
+    "min": 53.85,
+    "median": 63.85,
+    "max": 65.85,
+    "n": 44334
+  },
+  "spillover": {
+    "vram_spillover_likely": false,
+    "host_swap_delta_mib": 39.44,
+    "proc_swap_peak_mib": 0.0,
+    "swap_pages_in": 1958,
+    "swap_pages_out": 12511,
+    "host_spillover_detected": true
+  },
+  "phases": [
+    {
+      "phase": "exec",
+      "t_start_s": 0.151,
+      "t_end_s": 12407.409,
+      "dur_s": 12407.258
+    }
+  ]
+}
