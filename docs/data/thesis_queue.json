@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T01:51:36Z",
+  "updated_utc": "2026-12-08T02:02:26Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 4321,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 60.9,
-    "power_w": 97.8
+    "temp_c": 57.2,
+    "power_w": 58.4
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 2,
-    "overall_pct": 58.6
+    "overall_pct": 62.4
   },
   "runs": [
     {
@@ -473,18 +473,18 @@
           "id": "t4_wwu6c",
           "label": "1. WWU-6c (5.34M tets, 6 tissues, h=1.82 mm)",
           "detail": "Pure-Rust GPU AMGX EEG (PI, LSUB2, LSUB3) + 216-ch triaxial OPM (PI, LSUB2) forward & inverse",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-08T01:51:36Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-08T02:02:26Z",
+          "duration_s": 650,
           "note": null
         },
         {
           "id": "t4_malte9c",
           "label": "2. Malte-9c (4.08M tets, 9 tissues, h=1.63 mm)",
           "detail": "Convert CHARM .npz to Gmsh v2 binary, run pure-Rust GPU EEG + 216-ch OPM generalization test",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-08T02:02:26Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -512,7 +512,7 @@
       ],
       "live_details": {
         "Heads queued": "wwu_6c, malte_9c, ernie_refined",
-        "Active head": "wwu_6c (1/3)"
+        "Active head": "malte_9c (2/3)"
       },
       "stage_history": [
         {
@@ -524,15 +524,20 @@
           "utc": "2026-12-08T01:51:36Z",
           "pct": 10.0,
           "stage": "Head 1/3 (wwu_6c): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)"
+        },
+        {
+          "utc": "2026-12-08T02:02:26Z",
+          "pct": 36.7,
+          "stage": "Head 2/3 (malte_9c): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)"
         }
       ],
       "status": "running",
-      "stage": "Head 1/3 (wwu_6c): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)",
-      "progress_pct": 10.0,
+      "stage": "Head 2/3 (malte_9c): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)",
+      "progress_pct": 36.7,
       "started_utc": "2026-12-08T01:51:36Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-08T01:51:36Z",
-      "elapsed_s": 0,
+      "updated_utc": "2026-12-08T02:02:26Z",
+      "elapsed_s": 650,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
