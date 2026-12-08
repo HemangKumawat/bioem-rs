@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T00:29:24Z",
+  "updated_utc": "2026-12-08T00:45:55Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 5236,
+    "vram_used_mib": 4545,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 91,
-    "temp_c": 54.2,
-    "power_w": 144.7
+    "gpu_util_pct": 95,
+    "temp_c": 56.8,
+    "power_w": 151.6
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 4,
-    "overall_pct": 32.1
+    "overall_pct": 36.9
   },
   "runs": [
     {
@@ -633,21 +633,21 @@
           "id": "t6_eeg_bem",
           "label": "2. Continuous sub-mm EEG: 6c-FEM, 3c-FEM & genus-0 BEM (0.0042/0.0080)",
           "detail": "Global GM scan + 3-stage continuous sub-mm refinement for LSUB2, PI, 3c-FEM, and genus-0 OpenMEEG BEM + paired TOST",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-08T00:29:24Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-08T00:45:55Z",
+          "duration_s": 991,
           "note": null
         },
         {
           "id": "t6_opm_normals",
           "label": "3. Continuous sub-mm OPM/SQUID by Piastra gyral-crown vs. sulcal-wall angle",
           "detail": "Compare 6 mm triaxial OPM, radial OPM, and 25 mm SQUID + Goldenholz/Piastra leadfield singular-value sensitivity",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-08T00:45:55Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "EEG continuous oracle LE: 6c=0.20, PI=1.16, 3c=4.86, BEM42=11.07 mm"
         },
         {
           "id": "t6_fig",
@@ -664,7 +664,9 @@
         "Orientation protocol": "Piastra et al. (2021, HBM): q = n_ctx stratified by angle \u03b8(n_ctx, n_inner_skull)",
         "Inverse protocol": "14,000-pt GM dipole scan + 3-stage continuous sub-mm moving-dipole refinement",
         "Cortical test dipoles": "90 (q = n_ctx; 3 d_csf x 3 Piastra inner-skull angle classes)",
-        "Genus-0 BEM Euler": "{'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2} (nested=True)"
+        "Genus-0 BEM Euler": "{'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2} (nested=True)",
+        "EEG continuous oracle (6c / PI / 3c)": "0.20 / 1.16 / 4.86 mm",
+        "BEM oracle (0.0042 / 0.0080 S/m)": "11.07 / 9.61 mm"
       },
       "stage_history": [
         {
@@ -676,15 +678,20 @@
           "utc": "2026-12-08T00:29:24Z",
           "pct": 25.0,
           "stage": "EEG continuous sub-mm inverse (90 Piastra-normal dipoles x 3 SNRs): 6c, 3c & genus-0 BEM (0.0042/0.0080)"
+        },
+        {
+          "utc": "2026-12-08T00:45:55Z",
+          "pct": 58.0,
+          "stage": "OPM/SQUID continuous sub-mm inverse (72x3 OPM + 72 SQUID): gyral-crown vs sulcal-wall (Piastra 2021)"
         }
       ],
       "status": "running",
-      "stage": "EEG continuous sub-mm inverse (90 Piastra-normal dipoles x 3 SNRs): 6c, 3c & genus-0 BEM (0.0042/0.0080)",
-      "progress_pct": 25.0,
+      "stage": "OPM/SQUID continuous sub-mm inverse (72x3 OPM + 72 SQUID): gyral-crown vs sulcal-wall (Piastra 2021)",
+      "progress_pct": 58.0,
       "started_utc": "2026-12-08T00:21:36Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-08T00:29:24Z",
-      "elapsed_s": 468,
+      "updated_utc": "2026-12-08T00:45:55Z",
+      "elapsed_s": 1459,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
