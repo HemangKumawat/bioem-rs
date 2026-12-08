@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T02:02:26Z",
+  "updated_utc": "2026-12-08T02:11:33Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 4321,
     "vram_total_mib": 16303,
     "gpu_util_pct": 0,
-    "temp_c": 57.2,
-    "power_w": 58.4
+    "temp_c": 55.2,
+    "power_w": 47.3
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 2,
-    "overall_pct": 62.4
+    "overall_pct": 66.2
   },
   "runs": [
     {
@@ -483,18 +483,18 @@
           "id": "t4_malte9c",
           "label": "2. Malte-9c (4.08M tets, 9 tissues, h=1.63 mm)",
           "detail": "Convert CHARM .npz to Gmsh v2 binary, run pure-Rust GPU EEG + 216-ch OPM generalization test",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-08T02:02:26Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-08T02:11:33Z",
+          "duration_s": 547,
           "note": null
         },
         {
           "id": "t4_ernie35m",
           "label": "3. SimNIBS Ernie (34.66M tets, 5 tissues, h=0.69 mm)",
           "detail": "Ultra-refined 35M-tet mesh convergence run on RTX 5070 Ti (streaming batch=4 for <6 GiB RAM)",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-08T02:11:33Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -512,7 +512,7 @@
       ],
       "live_details": {
         "Heads queued": "wwu_6c, malte_9c, ernie_refined",
-        "Active head": "malte_9c (2/3)"
+        "Active head": "ernie_refined (3/3)"
       },
       "stage_history": [
         {
@@ -529,15 +529,20 @@
           "utc": "2026-12-08T02:02:26Z",
           "pct": 36.7,
           "stage": "Head 2/3 (malte_9c): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)"
+        },
+        {
+          "utc": "2026-12-08T02:11:33Z",
+          "pct": 63.3,
+          "stage": "Head 3/3 (ernie_refined): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)"
         }
       ],
       "status": "running",
-      "stage": "Head 2/3 (malte_9c): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)",
-      "progress_pct": 36.7,
+      "stage": "Head 3/3 (ernie_refined): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)",
+      "progress_pct": 63.3,
       "started_utc": "2026-12-08T01:51:36Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-08T02:02:26Z",
-      "elapsed_s": 650,
+      "updated_utc": "2026-12-08T02:11:33Z",
+      "elapsed_s": 1197,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
