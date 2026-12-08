@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T03:23:10Z",
+  "updated_utc": "2026-12-08T03:25:30Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 4801,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 69,
-    "temp_c": 56.9,
-    "power_w": 139.5
+    "gpu_util_pct": 87,
+    "temp_c": 54.6,
+    "power_w": 145.7
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 1,
-    "overall_pct": 82.9
+    "overall_pct": 83.8
   },
   "runs": [
     {
@@ -84,7 +84,7 @@
           "started_utc": "2026-12-08T03:17:26Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": "Active MEG model: lsub_n3 (4/5 MEG models)"
+          "note": "Active MEG model: subtraction (5/5 MEG models)"
         },
         {
           "id": "t1_tost_fig",
@@ -105,7 +105,7 @@
         "GPU AMGX EEG / MEG residual": "1.0e-12 / 1.0e-12",
         "Sarvas MEG gatekeep": "med RDM = 0.34% (< 3% PASS)",
         "Coarse inverse grid": "5261 brain voxels (spacing 7.5 mm)",
-        "Active phase": "MEG/OPM inverse \u2014 lsub_n3",
+        "Active phase": "MEG/OPM inverse \u2014 subtraction",
         "EEG LSUB2 oracle LE (done)": "0.79 mm"
       },
       "stage_history": [
@@ -173,15 +173,20 @@
           "utc": "2026-12-08T03:23:10Z",
           "pct": 80.5,
           "stage": "OPM/SQUID 4-sphere inverse (10/11): lsub_n3 across 6mm Tri / 6mm Rad / 25mm SQUID"
+        },
+        {
+          "utc": "2026-12-08T03:25:30Z",
+          "pct": 86.8,
+          "stage": "OPM/SQUID 4-sphere inverse (11/11): subtraction across 6mm Tri / 6mm Rad / 25mm SQUID"
         }
       ],
       "status": "running",
-      "stage": "OPM/SQUID 4-sphere inverse (10/11): lsub_n3 across 6mm Tri / 6mm Rad / 25mm SQUID",
-      "progress_pct": 80.5,
+      "stage": "OPM/SQUID 4-sphere inverse (11/11): subtraction across 6mm Tri / 6mm Rad / 25mm SQUID",
+      "progress_pct": 86.8,
       "started_utc": "2026-12-08T03:00:57Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-08T03:23:10Z",
-      "elapsed_s": 1333,
+      "updated_utc": "2026-12-08T03:25:30Z",
+      "elapsed_s": 1473,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
