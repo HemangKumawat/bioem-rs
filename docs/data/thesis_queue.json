@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T00:21:36Z",
+  "updated_utc": "2026-12-08T00:29:24Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 4545,
+    "vram_used_mib": 5236,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 92,
-    "temp_c": 56.4,
-    "power_w": 152.2
+    "gpu_util_pct": 91,
+    "temp_c": 54.2,
+    "power_w": 144.7
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 4,
-    "overall_pct": 29.7
+    "overall_pct": 32.1
   },
   "runs": [
     {
@@ -623,18 +623,18 @@
           "id": "t6_rt_normals",
           "label": "1. Genus-0 inner-skull normals & RT-core cortical normal sampling",
           "detail": "Build Euler \u03c7=2 inner-skull surface (Piastra 2021), sample 14,000 cortical GM sites via bioem-rt, stratify 90 q=n_ctx dipoles",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-08T00:21:36Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-08T00:29:24Z",
+          "duration_s": 468,
           "note": null
         },
         {
           "id": "t6_eeg_bem",
           "label": "2. Continuous sub-mm EEG: 6c-FEM, 3c-FEM & genus-0 BEM (0.0042/0.0080)",
           "detail": "Global GM scan + 3-stage continuous sub-mm refinement for LSUB2, PI, 3c-FEM, and genus-0 OpenMEEG BEM + paired TOST",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-08T00:29:24Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -662,22 +662,29 @@
       ],
       "live_details": {
         "Orientation protocol": "Piastra et al. (2021, HBM): q = n_ctx stratified by angle \u03b8(n_ctx, n_inner_skull)",
-        "Inverse protocol": "14,000-pt GM dipole scan + 3-stage continuous sub-mm moving-dipole refinement"
+        "Inverse protocol": "14,000-pt GM dipole scan + 3-stage continuous sub-mm moving-dipole refinement",
+        "Cortical test dipoles": "90 (q = n_ctx; 3 d_csf x 3 Piastra inner-skull angle classes)",
+        "Genus-0 BEM Euler": "{'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2} (nested=True)"
       },
       "stage_history": [
         {
           "utc": "2026-12-08T00:21:36Z",
           "pct": 8.0,
           "stage": "Building genus-0 inner-skull normals (Piastra 2021) & RT-core cortical GM normals (bioem-rt)"
+        },
+        {
+          "utc": "2026-12-08T00:29:24Z",
+          "pct": 25.0,
+          "stage": "EEG continuous sub-mm inverse (90 Piastra-normal dipoles x 3 SNRs): 6c, 3c & genus-0 BEM (0.0042/0.0080)"
         }
       ],
       "status": "running",
-      "stage": "Building genus-0 inner-skull normals (Piastra 2021) & RT-core cortical GM normals (bioem-rt)",
-      "progress_pct": 8.0,
+      "stage": "EEG continuous sub-mm inverse (90 Piastra-normal dipoles x 3 SNRs): 6c, 3c & genus-0 BEM (0.0042/0.0080)",
+      "progress_pct": 25.0,
       "started_utc": "2026-12-08T00:21:36Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-08T00:21:36Z",
-      "elapsed_s": 0,
+      "updated_utc": "2026-12-08T00:29:24Z",
+      "elapsed_s": 468,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
