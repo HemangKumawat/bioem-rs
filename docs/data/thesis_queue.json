@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T03:02:44Z",
+  "updated_utc": "2026-12-08T03:03:10Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 4800,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 86,
-    "temp_c": 60.9,
-    "power_w": 142.2
+    "gpu_util_pct": 89,
+    "temp_c": 57.4,
+    "power_w": 124.7
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 1,
-    "overall_pct": 75.6
+    "overall_pct": 76.6
   },
   "runs": [
     {
@@ -74,7 +74,7 @@
           "started_utc": "2026-12-08T03:01:49Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": "Active EEG model: lsub_n3 (2/6 EEG models)"
+          "note": "Active EEG model: lsub_n4 (3/6 EEG models)"
         },
         {
           "id": "t1_meg_inv",
@@ -105,7 +105,7 @@
         "GPU AMGX EEG / MEG residual": "1.0e-12 / 1.0e-12",
         "Sarvas MEG gatekeep": "med RDM = 0.34% (< 3% PASS)",
         "Coarse inverse grid": "5261 brain voxels (spacing 7.5 mm)",
-        "Active phase": "EEG inverse \u2014 lsub_n3"
+        "Active phase": "EEG inverse \u2014 lsub_n4"
       },
       "stage_history": [
         {
@@ -132,15 +132,20 @@
           "utc": "2026-12-08T03:02:44Z",
           "pct": 29.5,
           "stage": "EEG 4-sphere inverse (2/11): lsub_n3 across 14 CSF depths x 3 SNRs"
+        },
+        {
+          "utc": "2026-12-08T03:03:10Z",
+          "pct": 35.9,
+          "stage": "EEG 4-sphere inverse (3/11): lsub_n4 across 14 CSF depths x 3 SNRs"
         }
       ],
       "status": "running",
-      "stage": "EEG 4-sphere inverse (2/11): lsub_n3 across 14 CSF depths x 3 SNRs",
-      "progress_pct": 29.5,
+      "stage": "EEG 4-sphere inverse (3/11): lsub_n4 across 14 CSF depths x 3 SNRs",
+      "progress_pct": 35.9,
       "started_utc": "2026-12-08T03:00:57Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-08T03:02:44Z",
-      "elapsed_s": 107,
+      "updated_utc": "2026-12-08T03:03:10Z",
+      "elapsed_s": 133,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
