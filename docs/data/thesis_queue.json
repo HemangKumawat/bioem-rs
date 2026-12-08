@@ -2,22 +2,22 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T02:11:33Z",
+  "updated_utc": "2026-12-08T03:00:59Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 4321,
+    "vram_used_mib": 4545,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 0,
-    "temp_c": 55.2,
-    "power_w": 47.3
+    "gpu_util_pct": 85,
+    "temp_c": 66.5,
+    "power_w": 158.3
   },
   "summary": {
     "total": 7,
-    "completed": 4,
+    "completed": 5,
     "running": 1,
     "failed": 0,
-    "queued": 2,
-    "overall_pct": 66.2
+    "queued": 1,
+    "overall_pct": 73.6
   },
   "runs": [
     {
@@ -40,18 +40,18 @@
           "id": "t1_mesh_ana",
           "label": "1. Mesh & analytical gatekeep",
           "detail": "Verify De Munck EEG vs. Schrader benchmark (max RDM < 1e-4) and evaluate exact analytical EEG/MEG targets",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-08T03:00:57Z",
+          "finished_utc": "2026-12-08T03:00:59Z",
+          "duration_s": 2,
           "note": null
         },
         {
           "id": "t1_gpu_tm",
           "label": "2. GPU AMGX EEG & MEG transfer matrices",
           "detail": "Assemble 4-sphere FEM stiffness CSR and solve PCG-AMG transfer matrices to true rel. residual < 1e-11",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-08T03:00:59Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -97,15 +97,31 @@
           "note": null
         }
       ],
-      "live_details": {},
-      "stage_history": [],
-      "status": "queued",
-      "stage": "Queued on RTX 5070 Ti",
-      "progress_pct": 0.0,
-      "started_utc": null,
+      "live_details": {
+        "Mode": "full (14 CSF depths x 3 dirs x 2 ori = 84 dipoles)",
+        "De Munck analytical gatekeep": "max RDM = 9.97e-09 (< 1e-4 PASS)",
+        "Dipoles (EEG / MEG tan)": "84 / 42",
+        "Arrays": "70 EEG + 72x3 OPM (6 mm) + 72 SQUID (25 mm)"
+      },
+      "stage_history": [
+        {
+          "utc": "2026-12-08T03:00:57Z",
+          "pct": 5.0,
+          "stage": "Loading 4-sphere mesh (306,439 tets) & verifying De Munck / Sarvas analytical ground truth"
+        },
+        {
+          "utc": "2026-12-08T03:00:59Z",
+          "pct": 15.0,
+          "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices"
+        }
+      ],
+      "status": "running",
+      "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices",
+      "progress_pct": 15.0,
+      "started_utc": "2026-12-08T03:00:57Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-08T00:21:35Z",
-      "elapsed_s": null,
+      "updated_utc": "2026-12-08T03:00:59Z",
+      "elapsed_s": 2,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
@@ -493,20 +509,20 @@
           "id": "t4_ernie35m",
           "label": "3. SimNIBS Ernie (34.66M tets, 5 tissues, h=0.69 mm)",
           "detail": "Ultra-refined 35M-tet mesh convergence run on RTX 5070 Ti (streaming batch=4 for <6 GiB RAM)",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-08T02:11:33Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-08T03:00:56Z",
+          "duration_s": 2963,
           "note": null
         },
         {
           "id": "t4_fig",
           "label": "4. Cross-anatomy convergence figure & JSON report",
           "detail": "Plot EEG forward RDM convergence vs. h and cross-anatomy quasi-radial triaxial OPM advantage",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-08T03:00:56Z",
+          "finished_utc": "2026-12-08T03:00:56Z",
+          "duration_s": 0,
           "note": null
         }
       ],
@@ -534,18 +550,27 @@
           "utc": "2026-12-08T02:11:33Z",
           "pct": 63.3,
           "stage": "Head 3/3 (ernie_refined): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)"
+        },
+        {
+          "utc": "2026-12-08T03:00:56Z",
+          "pct": 100.0,
+          "stage": "Verified: cross-anatomy mesh convergence figure published"
         }
       ],
-      "status": "running",
-      "stage": "Head 3/3 (ernie_refined): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)",
-      "progress_pct": 63.3,
+      "status": "completed",
+      "stage": "Verified: cross-anatomy mesh convergence figure published",
+      "progress_pct": 100.0,
       "started_utc": "2026-12-08T01:51:36Z",
-      "finished_utc": null,
-      "updated_utc": "2026-12-08T02:11:33Z",
-      "elapsed_s": 1197,
-      "metrics": {},
-      "figure_stem": null,
-      "report_name": null,
+      "finished_utc": "2026-12-08T03:00:56Z",
+      "updated_utc": "2026-12-08T03:00:56Z",
+      "elapsed_s": 4160,
+      "metrics": {
+        "Heads verified": "wwu_6c (1.819mm), malte_9c (1.629mm), ernie_refined (0.723mm)",
+        "EEG LSUB2 vs PI RDM (%)": "0.39% vs 5.08%, 0.41% vs 4.68%, 0.27% vs 2.70%",
+        "Wall time": "4160.2 s"
+      },
+      "figure_stem": "fig_t4_multihead_convergence",
+      "report_name": "thesis_t4_multihead_convergence.json",
       "error": null
     },
     {
