@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T03:00:59Z",
+  "updated_utc": "2026-12-08T03:01:49Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 4545,
+    "vram_used_mib": 4576,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 85,
-    "temp_c": 66.5,
-    "power_w": 158.3
+    "gpu_util_pct": 84,
+    "temp_c": 59.6,
+    "power_w": 123.9
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 1,
-    "overall_pct": 73.6
+    "overall_pct": 74.7
   },
   "runs": [
     {
@@ -50,31 +50,31 @@
           "id": "t1_gpu_tm",
           "label": "2. GPU AMGX EEG & MEG transfer matrices",
           "detail": "Assemble 4-sphere FEM stiffness CSR and solve PCG-AMG transfer matrices to true rel. residual < 1e-11",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-08T03:00:59Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-08T03:01:49Z",
+          "duration_s": 50,
           "note": null
         },
         {
           "id": "t1_sarvas_gk",
           "label": "3. Sarvas MEG forward gatekeep",
           "detail": "Verify FEM LSUB N=2 tangential MEG leadfields against exact Sarvas formula (med RDM < 3%)",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
-          "note": null
+          "status": "completed",
+          "started_utc": "2026-12-08T03:01:49Z",
+          "finished_utc": "2026-12-08T03:01:49Z",
+          "duration_s": 0,
+          "note": "Sarvas vs. FEM LSUB2 med RDM = 0.34% (< 3% PASS)"
         },
         {
           "id": "t1_eeg_inv",
           "label": "4. EEG inverse dipole fits (6 models x 3 SNRs)",
           "detail": "Sub-mm VarPro fits across all 14 CSF depths (77 -> 1 mm), radial & tangential, for LSUB N=2..4, Full Sub, Venant, PI",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-08T03:01:49Z",
           "finished_utc": null,
           "duration_s": null,
-          "note": null
+          "note": "Active EEG model: lsub_n2 (1/6 EEG models)"
         },
         {
           "id": "t1_meg_inv",
@@ -101,7 +101,11 @@
         "Mode": "full (14 CSF depths x 3 dirs x 2 ori = 84 dipoles)",
         "De Munck analytical gatekeep": "max RDM = 9.97e-09 (< 1e-4 PASS)",
         "Dipoles (EEG / MEG tan)": "84 / 42",
-        "Arrays": "70 EEG + 72x3 OPM (6 mm) + 72 SQUID (25 mm)"
+        "Arrays": "70 EEG + 72x3 OPM (6 mm) + 72 SQUID (25 mm)",
+        "GPU AMGX EEG / MEG residual": "1.0e-12 / 1.0e-12",
+        "Sarvas MEG gatekeep": "med RDM = 0.34% (< 3% PASS)",
+        "Coarse inverse grid": "5261 brain voxels (spacing 7.5 mm)",
+        "Active phase": "EEG inverse \u2014 lsub_n2"
       },
       "stage_history": [
         {
@@ -113,15 +117,25 @@
           "utc": "2026-12-08T03:00:59Z",
           "pct": 15.0,
           "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices"
+        },
+        {
+          "utc": "2026-12-08T03:01:49Z",
+          "pct": 20.0,
+          "stage": "Sarvas MEG gatekeep PASS (med RDM=0.34%); starting 4-sphere EEG inverse fits"
+        },
+        {
+          "utc": "2026-12-08T03:01:49Z",
+          "pct": 23.2,
+          "stage": "EEG 4-sphere inverse (1/11): lsub_n2 across 14 CSF depths x 3 SNRs"
         }
       ],
       "status": "running",
-      "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices",
-      "progress_pct": 15.0,
+      "stage": "EEG 4-sphere inverse (1/11): lsub_n2 across 14 CSF depths x 3 SNRs",
+      "progress_pct": 23.2,
       "started_utc": "2026-12-08T03:00:57Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-08T03:00:59Z",
-      "elapsed_s": 2,
+      "updated_utc": "2026-12-08T03:01:49Z",
+      "elapsed_s": 52,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
