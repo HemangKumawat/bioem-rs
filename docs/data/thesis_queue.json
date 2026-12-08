@@ -2,22 +2,22 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T03:25:30Z",
+  "updated_utc": "2026-12-08T03:56:12Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 4801,
+    "vram_used_mib": 4321,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 87,
-    "temp_c": 54.6,
-    "power_w": 145.7
+    "gpu_util_pct": 0,
+    "temp_c": 47.4,
+    "power_w": 19.3
   },
   "summary": {
     "total": 7,
-    "completed": 5,
-    "running": 1,
+    "completed": 7,
+    "running": 0,
     "failed": 0,
-    "queued": 1,
-    "overall_pct": 83.8
+    "queued": 0,
+    "overall_pct": 100.0
   },
   "runs": [
     {
@@ -80,21 +80,21 @@
           "id": "t1_meg_inv",
           "label": "5. OPM/SQUID MEG inverse fits (5 models x 3 arrays x 3 SNRs)",
           "detail": "Compare 6 mm triaxial OPM, 6 mm radial OPM, and 25 mm SQUID across LSUB N=2..3, Full Sub, Venant, PI",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-08T03:17:26Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-08T03:56:11Z",
+          "duration_s": 2325,
           "note": "Active MEG model: subtraction (5/5 MEG models)"
         },
         {
           "id": "t1_tost_fig",
           "label": "6. Paired TOST equivalence & Slide 48/51 vector figure",
           "detail": "Compute paired TOST (LSUB N=2 vs. Full Sub at delta = 0.5 / 1.0 mm), export dual-theme SVG & JSON",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
-          "note": null
+          "status": "completed",
+          "started_utc": "2026-12-08T03:56:11Z",
+          "finished_utc": "2026-12-08T03:56:11Z",
+          "duration_s": 0,
+          "note": "TOST delta=0.5mm p=2.22e-16"
         }
       ],
       "live_details": {
@@ -178,18 +178,28 @@
           "utc": "2026-12-08T03:25:30Z",
           "pct": 86.8,
           "stage": "OPM/SQUID 4-sphere inverse (11/11): subtraction across 6mm Tri / 6mm Rad / 25mm SQUID"
+        },
+        {
+          "utc": "2026-12-08T03:56:11Z",
+          "pct": 100.0,
+          "stage": "Verified: paired TOST & Slide 48/51 vector figure published"
         }
       ],
-      "status": "running",
-      "stage": "OPM/SQUID 4-sphere inverse (11/11): subtraction across 6mm Tri / 6mm Rad / 25mm SQUID",
-      "progress_pct": 86.8,
+      "status": "completed",
+      "stage": "Verified: paired TOST & Slide 48/51 vector figure published",
+      "progress_pct": 100.0,
       "started_utc": "2026-12-08T03:00:57Z",
-      "finished_utc": null,
-      "updated_utc": "2026-12-08T03:25:30Z",
-      "elapsed_s": 1473,
-      "metrics": {},
-      "figure_stem": null,
-      "report_name": null,
+      "finished_utc": "2026-12-08T03:56:11Z",
+      "updated_utc": "2026-12-08T03:56:11Z",
+      "elapsed_s": 3314,
+      "metrics": {
+        "EEG oracle LSUB2 / Sub / Venant / PI (mm)": "0.79 / 0.93 / 1.52 / 3.83",
+        "OPM 6mm oracle LSUB2 / Sub / Venant / PI (mm)": "0.91 / 0.88 / 2.02 / 2.64",
+        "TOST (LSUB2 vs Sub, 0.5mm oracle)": "mean diff -0.150 mm, p=2.22e-16 (EQUIV)",
+        "Wall time": "3313.5 s"
+      },
+      "figure_stem": "fig_t1_sphere4_slide48_inverse",
+      "report_name": "thesis_t1_sphere4_inverse.json",
       "error": null
     },
     {
@@ -879,45 +889,60 @@
           "id": "t7_load",
           "label": "1. Load & verify T1\u2013T6 JSON reports",
           "detail": "Read all 6 completed experiment summaries and verify gatekeep consistency",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-08T03:56:12Z",
+          "finished_utc": "2026-12-08T03:56:12Z",
+          "duration_s": 0,
           "note": null
         },
         {
           "id": "t7_latex",
           "label": "2. Generate LaTeX macros (thesis_tables.tex)",
           "detail": "Emit compile-safe thesis macros directly from verified T1\u2013T6 numeric JSON fields",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-08T03:56:12Z",
+          "finished_utc": "2026-12-08T03:56:12Z",
+          "duration_s": 0,
           "note": null
         },
         {
           "id": "t7_seal",
           "label": "3. Render unified overview figure & seal SHA-256 ledger",
           "detail": "Export 2-panel dark/light SVG and hash every artifact into thesis_t7_audit_summary.json",
-          "status": "pending",
-          "started_utc": null,
-          "finished_utc": null,
-          "duration_s": null,
+          "status": "completed",
+          "started_utc": "2026-12-08T03:56:12Z",
+          "finished_utc": "2026-12-08T03:56:12Z",
+          "duration_s": 0,
           "note": null
         }
       ],
       "live_details": {},
-      "stage_history": [],
-      "status": "queued",
-      "stage": "Queued on RTX 5070 Ti",
-      "progress_pct": 0.0,
-      "started_utc": null,
-      "finished_utc": null,
-      "updated_utc": "2026-12-08T00:21:35Z",
-      "elapsed_s": null,
-      "metrics": {},
-      "figure_stem": null,
-      "report_name": null,
+      "stage_history": [
+        {
+          "utc": "2026-12-08T03:56:12Z",
+          "pct": 25.0,
+          "stage": "Loading T1\u2013T6 verified JSON reports, generating complete thesis_tables.tex & sealing SHA-256 ledger"
+        },
+        {
+          "utc": "2026-12-08T03:56:12Z",
+          "pct": 100.0,
+          "stage": "LaTeX macros (thesis_tables.tex), T1\u2013T6 overview figure & SHA-256 ledger sealed"
+        }
+      ],
+      "status": "completed",
+      "stage": "LaTeX macros (thesis_tables.tex), T1\u2013T6 overview figure & SHA-256 ledger sealed",
+      "progress_pct": 100.0,
+      "started_utc": "2026-12-08T03:56:12Z",
+      "finished_utc": "2026-12-08T03:56:12Z",
+      "updated_utc": "2026-12-08T03:56:12Z",
+      "elapsed_s": 0,
+      "metrics": {
+        "Sealed thesis artifacts": "23 files",
+        "LaTeX macros": "thesis_tables.tex (T1-T6)",
+        "Wall time": "0.2 s"
+      },
+      "figure_stem": "fig_t7_thesis_overview",
+      "report_name": "thesis_t7_audit_summary.json",
       "error": null
     }
   ]

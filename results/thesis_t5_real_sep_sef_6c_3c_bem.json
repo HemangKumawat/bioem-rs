@@ -1,10 +1,12 @@
 {
   "run_id": "T5_real_sep_sef_6c_3c_bem",
   "smoke": false,
-  "timestamp_utc": "2026-12-07T22:04:27Z",
-  "wall_s": 1082.23,
+  "timestamp_utc": "2026-12-08T01:51:35Z",
+  "wall_s": 2724.76,
   "n_trials": 1198,
-  "n_grid_gm": 10000,
+  "n_grid_gm_init": 10000,
+  "continuous_submm_refinement": true,
+  "sef_primary_svd_rank": 2,
   "icp_head_to_mesh": {
     "n_matched": 73,
     "median_mm": 1.693,
@@ -14,111 +16,129 @@
   "ctf_min_scalp_clearance_mm": 17.37,
   "openmeeg_bem_stats": {
     "vertices_per_shell": {
-      "inner_skull": 1402,
-      "outer_skull": 2253,
-      "outer_scalp": 2390
+      "inner_skull": 1376,
+      "outer_skull": 2088,
+      "outer_scalp": 2368
     },
     "euler_per_shell": {
       "inner_skull": 2,
-      "outer_skull": -6,
+      "outer_skull": 2,
       "outer_scalp": 2
     },
     "is_nested": true,
-    "conductivities_sm": [
+    "genus0_verified": true,
+    "conductivities_matched_sm": [
+      0.33,
+      0.0042,
+      0.43
+    ],
+    "conductivities_effective_sm": [
       0.33,
       0.008,
       0.43
     ],
-    "fwd_rdm_vs_6c_lsub2_med_pct": 22.84
+    "fwd_rdm_vs_6c_lsub2_0042_med_pct": 21.49,
+    "fwd_rdm_vs_6c_lsub2_0080_med_pct": 22.25
   },
   "sep_eeg_fits": {
     "N20_onset": {
       "latency_ms": 20.0,
       "models": {
         "6c_lsub2": {
-          "best_idx": 5511,
           "xyz_mm": [
-            33.11,
-            -36.68,
-            35.55
+            31.63,
+            -39.88,
+            36.0
           ],
           "ori": [
-            0.58898,
-            -0.0488,
-            0.80668
+            0.63094,
+            0.25863,
+            0.73146
           ],
-          "moment_nAm": 25.165,
-          "gof_pct": 86.879,
+          "moment_nAm": 50.45,
+          "gof_pct": 87.037,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
         "6c_lsub3": {
-          "best_idx": 5511,
           "xyz_mm": [
-            33.11,
-            -36.68,
-            35.55
+            31.63,
+            -39.88,
+            36.0
           ],
           "ori": [
-            0.5896,
-            -0.04951,
-            0.80618
+            0.63307,
+            0.25973,
+            0.72922
           ],
-          "moment_nAm": 25.331,
-          "gof_pct": 86.879,
+          "moment_nAm": 51.913,
+          "gof_pct": 87.048,
           "shift_vs_6c_lsub2_mm": 0.0,
-          "ori_shift_vs_6c_lsub2_deg": 0.06
+          "ori_shift_vs_6c_lsub2_deg": 0.19
         },
         "6c_pi": {
-          "best_idx": 5511,
           "xyz_mm": [
-            33.11,
-            -36.68,
-            35.55
+            29.34,
+            -40.0,
+            34.98
           ],
           "ori": [
-            0.5888,
-            -0.07148,
-            0.80511
+            0.55639,
+            0.64058,
+            0.52923
           ],
-          "moment_nAm": 24.729,
-          "gof_pct": 86.804,
-          "shift_vs_6c_lsub2_mm": 0.0,
-          "ori_shift_vs_6c_lsub2_deg": 1.3
+          "moment_nAm": 23.31,
+          "gof_pct": 87.068,
+          "shift_vs_6c_lsub2_mm": 2.51,
+          "ori_shift_vs_6c_lsub2_deg": 25.33
         },
         "3c_lsub2": {
-          "best_idx": 5395,
           "xyz_mm": [
-            33.01,
-            -30.02,
-            31.21
+            31.53,
+            -30.59,
+            31.78
           ],
           "ori": [
-            0.46937,
-            -0.22486,
-            0.85389
+            0.48393,
+            -0.19976,
+            0.852
           ],
-          "moment_nAm": 18.205,
-          "gof_pct": 86.341,
-          "shift_vs_6c_lsub2_mm": 7.95,
-          "ori_shift_vs_6c_lsub2_deg": 12.52
+          "moment_nAm": 17.86,
+          "gof_pct": 86.369,
+          "shift_vs_6c_lsub2_mm": 10.2,
+          "ori_shift_vs_6c_lsub2_deg": 28.73
         },
-        "openmeeg_bem_3c": {
-          "best_idx": 5395,
+        "openmeeg_bem_3c_0042": {
           "xyz_mm": [
-            33.01,
-            -30.02,
-            31.21
+            30.26,
+            -33.1,
+            30.18
           ],
           "ori": [
-            0.44096,
-            -0.12051,
-            0.8894
+            0.39198,
+            -0.10946,
+            0.91344
           ],
-          "moment_nAm": 14.142,
-          "gof_pct": 86.352,
-          "shift_vs_6c_lsub2_mm": 7.95,
-          "ori_shift_vs_6c_lsub2_deg": 10.56
+          "moment_nAm": 21.509,
+          "gof_pct": 86.849,
+          "shift_vs_6c_lsub2_mm": 9.04,
+          "ori_shift_vs_6c_lsub2_deg": 27.48
+        },
+        "openmeeg_bem_3c_0080": {
+          "xyz_mm": [
+            29.96,
+            -28.57,
+            32.27
+          ],
+          "ori": [
+            0.39898,
+            -0.11455,
+            0.90978
+          ],
+          "moment_nAm": 14.994,
+          "gof_pct": 87.117,
+          "shift_vs_6c_lsub2_mm": 12.03,
+          "ori_shift_vs_6c_lsub2_deg": 27.43
         }
       }
     },
@@ -126,89 +146,100 @@
       "latency_ms": 22.5,
       "models": {
         "6c_lsub2": {
-          "best_idx": 1423,
           "xyz_mm": [
-            3.45,
-            42.84,
-            100.71
+            1.4,
+            44.56,
+            100.83
           ],
           "ori": [
-            0.07638,
-            -0.75476,
-            -0.65154
+            0.19946,
+            -0.55723,
+            -0.80605
           ],
-          "moment_nAm": 17.692,
-          "gof_pct": 75.154,
+          "moment_nAm": 19.171,
+          "gof_pct": 75.522,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
         "6c_lsub3": {
-          "best_idx": 1423,
           "xyz_mm": [
-            3.45,
-            42.84,
-            100.71
+            1.4,
+            44.56,
+            100.83
           ],
           "ori": [
-            0.0679,
-            -0.75471,
-            -0.65253
+            0.20105,
+            -0.55351,
+            -0.80821
           ],
-          "moment_nAm": 17.656,
-          "gof_pct": 75.16,
+          "moment_nAm": 19.341,
+          "gof_pct": 75.511,
           "shift_vs_6c_lsub2_mm": 0.0,
-          "ori_shift_vs_6c_lsub2_deg": 0.49
+          "ori_shift_vs_6c_lsub2_deg": 0.26
         },
         "6c_pi": {
-          "best_idx": 1497,
           "xyz_mm": [
-            4.87,
-            46.19,
-            102.29
+            1.1,
+            42.87,
+            99.21
           ],
           "ori": [
-            0.2966,
-            -0.68826,
-            -0.66206
+            0.06005,
+            -0.67691,
+            -0.73361
           ],
-          "moment_nAm": 33.121,
-          "gof_pct": 75.1,
-          "shift_vs_6c_lsub2_mm": 3.97,
-          "ori_shift_vs_6c_lsub2_deg": 13.22
+          "moment_nAm": 19.6,
+          "gof_pct": 75.501,
+          "shift_vs_6c_lsub2_mm": 2.36,
+          "ori_shift_vs_6c_lsub2_deg": 11.33
         },
         "3c_lsub2": {
-          "best_idx": 1423,
           "xyz_mm": [
-            3.45,
-            42.84,
-            100.71
+            1.4,
+            41.81,
+            100.83
           ],
           "ori": [
-            0.04671,
-            -0.92482,
-            -0.37752
+            0.04559,
+            -0.92452,
+            -0.37839
           ],
-          "moment_nAm": 7.363,
-          "gof_pct": 75.266,
-          "shift_vs_6c_lsub2_mm": 0.0,
-          "ori_shift_vs_6c_lsub2_deg": 18.64
+          "moment_nAm": 7.448,
+          "gof_pct": 75.399,
+          "shift_vs_6c_lsub2_mm": 2.75,
+          "ori_shift_vs_6c_lsub2_deg": 33.98
         },
-        "openmeeg_bem_3c": {
-          "best_idx": 949,
+        "openmeeg_bem_3c_0042": {
           "xyz_mm": [
-            7.14,
-            37.38,
-            102.95
+            0.7,
+            43.17,
+            102.88
           ],
           "ori": [
-            0.10574,
-            -0.92661,
-            -0.36085
+            0.07045,
+            -0.90708,
+            -0.41502
           ],
-          "moment_nAm": 5.407,
-          "gof_pct": 76.264,
-          "shift_vs_6c_lsub2_mm": 6.96,
-          "ori_shift_vs_6c_lsub2_deg": 19.52
+          "moment_nAm": 7.849,
+          "gof_pct": 75.784,
+          "shift_vs_6c_lsub2_mm": 2.57,
+          "ori_shift_vs_6c_lsub2_deg": 31.35
+        },
+        "openmeeg_bem_3c_0080": {
+          "xyz_mm": [
+            1.73,
+            39.19,
+            101.16
+          ],
+          "ori": [
+            0.07308,
+            -0.91354,
+            -0.40014
+          ],
+          "moment_nAm": 5.553,
+          "gof_pct": 76.89,
+          "shift_vs_6c_lsub2_mm": 5.39,
+          "ori_shift_vs_6c_lsub2_deg": 32.2
         }
       }
     },
@@ -216,89 +247,100 @@
       "latency_ms": 25.83,
       "models": {
         "6c_lsub2": {
-          "best_idx": 602,
           "xyz_mm": [
-            12.88,
+            13.45,
             36.49,
-            98.09
+            95.92
           ],
           "ori": [
-            0.81528,
-            -0.28834,
-            -0.50217
+            0.78812,
+            -0.312,
+            -0.53058
           ],
-          "moment_nAm": 40.019,
-          "gof_pct": 97.071,
+          "moment_nAm": 37.883,
+          "gof_pct": 97.135,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
         "6c_lsub3": {
-          "best_idx": 602,
           "xyz_mm": [
-            12.88,
+            13.45,
             36.49,
-            98.09
+            95.92
           ],
           "ori": [
-            0.8163,
-            -0.28402,
-            -0.50298
+            0.78873,
+            -0.30624,
+            -0.53303
           ],
-          "moment_nAm": 40.131,
-          "gof_pct": 97.074,
+          "moment_nAm": 37.911,
+          "gof_pct": 97.139,
           "shift_vs_6c_lsub2_mm": 0.0,
-          "ori_shift_vs_6c_lsub2_deg": 0.26
+          "ori_shift_vs_6c_lsub2_deg": 0.36
         },
         "6c_pi": {
-          "best_idx": 593,
           "xyz_mm": [
             12.53,
-            37.18,
-            92.79
+            35.58,
+            94.27
           ],
           "ori": [
-            0.85948,
-            -0.24595,
-            -0.44811
+            0.72707,
+            -0.49766,
+            -0.47297
           ],
-          "moment_nAm": 44.929,
-          "gof_pct": 97.124,
-          "shift_vs_6c_lsub2_mm": 5.36,
-          "ori_shift_vs_6c_lsub2_deg": 4.68
+          "moment_nAm": 36.48,
+          "gof_pct": 97.275,
+          "shift_vs_6c_lsub2_mm": 2.1,
+          "ori_shift_vs_6c_lsub2_deg": 11.69
         },
         "3c_lsub2": {
-          "best_idx": 364,
           "xyz_mm": [
-            18.4,
-            34.37,
-            94.42
+            17.95,
+            37.0,
+            95.69
           ],
           "ori": [
-            0.75871,
-            -0.59751,
-            -0.2595
+            0.75815,
+            -0.59745,
+            -0.26129
           ],
-          "moment_nAm": 26.484,
-          "gof_pct": 96.782,
-          "shift_vs_6c_lsub2_mm": 6.96,
-          "ori_shift_vs_6c_lsub2_deg": 22.9
+          "moment_nAm": 26.145,
+          "gof_pct": 96.919,
+          "shift_vs_6c_lsub2_mm": 4.53,
+          "ori_shift_vs_6c_lsub2_deg": 22.7
         },
-        "openmeeg_bem_3c": {
-          "best_idx": 389,
+        "openmeeg_bem_3c_0042": {
           "xyz_mm": [
-            19.5,
-            36.59,
-            89.86
+            15.67,
+            39.03,
+            93.76
           ],
           "ori": [
-            0.77091,
-            -0.57773,
-            -0.26818
+            0.75548,
+            -0.57215,
+            -0.31921
           ],
-          "moment_nAm": 19.812,
-          "gof_pct": 97.164,
-          "shift_vs_6c_lsub2_mm": 10.56,
-          "ori_shift_vs_6c_lsub2_deg": 21.6
+          "moment_nAm": 28.28,
+          "gof_pct": 97.227,
+          "shift_vs_6c_lsub2_mm": 4.01,
+          "ori_shift_vs_6c_lsub2_deg": 19.39
+        },
+        "openmeeg_bem_3c_0080": {
+          "xyz_mm": [
+            16.18,
+            35.32,
+            90.89
+          ],
+          "ori": [
+            0.76314,
+            -0.57283,
+            -0.29915
+          ],
+          "moment_nAm": 20.224,
+          "gof_pct": 97.389,
+          "shift_vs_6c_lsub2_mm": 5.84,
+          "ori_shift_vs_6c_lsub2_deg": 20.13
         }
       }
     },
@@ -306,89 +348,100 @@
       "latency_ms": 33.33,
       "models": {
         "6c_lsub2": {
-          "best_idx": 622,
           "xyz_mm": [
-            15.1,
-            40.3,
-            93.31
+            12.93,
+            39.27,
+            94.58
           ],
           "ori": [
-            -0.19768,
-            -0.85905,
-            -0.47218
+            -0.22796,
+            -0.93303,
+            -0.27835
           ],
-          "moment_nAm": 20.287,
-          "gof_pct": 90.219,
+          "moment_nAm": 18.166,
+          "gof_pct": 90.302,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
         "6c_lsub3": {
-          "best_idx": 622,
           "xyz_mm": [
             15.1,
-            40.3,
-            93.31
+            39.85,
+            94.46
           ],
           "ori": [
-            -0.1944,
-            -0.85934,
-            -0.47301
+            -0.18864,
+            -0.87001,
+            -0.45553
           ],
-          "moment_nAm": 20.203,
-          "gof_pct": 90.228,
-          "shift_vs_6c_lsub2_mm": 0.0,
-          "ori_shift_vs_6c_lsub2_deg": 0.19
+          "moment_nAm": 20.137,
+          "gof_pct": 90.349,
+          "shift_vs_6c_lsub2_mm": 2.25,
+          "ori_shift_vs_6c_lsub2_deg": 11.02
         },
         "6c_pi": {
-          "best_idx": 593,
           "xyz_mm": [
-            12.53,
-            37.18,
-            92.79
+            11.96,
+            36.61,
+            91.07
           ],
           "ori": [
-            -0.19416,
-            -0.90515,
-            -0.37817
+            -0.34265,
+            -0.7711,
+            -0.53665
           ],
-          "moment_nAm": 20.074,
-          "gof_pct": 90.154,
-          "shift_vs_6c_lsub2_mm": 4.08,
-          "ori_shift_vs_6c_lsub2_deg": 6.01
+          "moment_nAm": 17.162,
+          "gof_pct": 90.337,
+          "shift_vs_6c_lsub2_mm": 4.51,
+          "ori_shift_vs_6c_lsub2_deg": 18.75
         },
         "3c_lsub2": {
-          "best_idx": 427,
           "xyz_mm": [
-            21.04,
-            39.17,
-            94.63
+            18.87,
+            38.6,
+            95.66
           ],
           "ori": [
-            -0.0058,
-            -0.95185,
-            -0.3065
+            -0.01146,
+            -0.95244,
+            -0.3045
           ],
-          "moment_nAm": 8.573,
-          "gof_pct": 90.15,
-          "shift_vs_6c_lsub2_mm": 6.19,
-          "ori_shift_vs_6c_lsub2_deg": 15.52
+          "moment_nAm": 8.61,
+          "gof_pct": 90.249,
+          "shift_vs_6c_lsub2_mm": 6.07,
+          "ori_shift_vs_6c_lsub2_deg": 12.57
         },
-        "openmeeg_bem_3c": {
-          "best_idx": 389,
+        "openmeeg_bem_3c_0042": {
           "xyz_mm": [
-            19.5,
-            36.59,
-            89.86
+            16.82,
+            40.87,
+            95.03
           ],
           "ori": [
-            0.03948,
-            -0.93733,
-            -0.3462
+            -0.00072,
+            -0.92841,
+            -0.37156
           ],
-          "moment_nAm": 6.479,
-          "gof_pct": 91.228,
-          "shift_vs_6c_lsub2_mm": 6.71,
-          "ori_shift_vs_6c_lsub2_deg": 16.08
+          "moment_nAm": 8.949,
+          "gof_pct": 91.273,
+          "shift_vs_6c_lsub2_mm": 4.23,
+          "ori_shift_vs_6c_lsub2_deg": 14.11
+        },
+        "openmeeg_bem_3c_0080": {
+          "xyz_mm": [
+            18.02,
+            37.16,
+            91.79
+          ],
+          "ori": [
+            0.02787,
+            -0.93099,
+            -0.36398
+          ],
+          "moment_nAm": 6.415,
+          "gof_pct": 91.425,
+          "shift_vs_6c_lsub2_mm": 6.18,
+          "ori_shift_vs_6c_lsub2_deg": 15.51
         }
       }
     }
@@ -398,55 +451,52 @@
       "latency_ms": 21.67,
       "models": {
         "6c_lsub2": {
-          "best_idx": 593,
           "xyz_mm": [
-            12.53,
-            37.18,
-            92.79
+            20.02,
+            40.65,
+            98.91
           ],
           "ori": [
-            0.30131,
-            -0.70048,
-            -0.64695
+            0.52944,
+            -0.67351,
+            0.51583
           ],
-          "moment_nAm": 24.509,
-          "gof_pct": 95.786,
+          "moment_nAm": 8.037,
+          "gof_pct": 95.799,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
         "6c_pi": {
-          "best_idx": 1414,
           "xyz_mm": [
-            7.5,
-            49.78,
-            91.69
+            19.22,
+            39.05,
+            97.31
           ],
           "ori": [
-            0.39391,
-            -0.89108,
-            -0.22543
+            0.65816,
+            -0.56955,
+            0.49239
           ],
-          "moment_nAm": 48.57,
-          "gof_pct": 96.141,
-          "shift_vs_6c_lsub2_mm": 13.61,
-          "ori_shift_vs_6c_lsub2_deg": 27.29
+          "moment_nAm": 3.749,
+          "gof_pct": 95.706,
+          "shift_vs_6c_lsub2_mm": 2.4,
+          "ori_shift_vs_6c_lsub2_deg": 9.59
         },
         "3c_lsub2": {
-          "best_idx": 517,
           "xyz_mm": [
-            20.19,
-            40.12,
-            100.22
+            22.19,
+            41.32,
+            100.62
           ],
           "ori": [
-            0.0548,
-            -0.76427,
-            -0.64256
+            0.76963,
+            -0.57358,
+            0.28049
           ],
-          "moment_nAm": 20.406,
-          "gof_pct": 96.844,
-          "shift_vs_6c_lsub2_mm": 11.07,
-          "ori_shift_vs_6c_lsub2_deg": 14.63
+          "moment_nAm": 5.318,
+          "gof_pct": 96.833,
+          "shift_vs_6c_lsub2_mm": 2.84,
+          "ori_shift_vs_6c_lsub2_deg": 20.2
         }
       }
     },
@@ -454,55 +504,52 @@
       "latency_ms": 22.5,
       "models": {
         "6c_lsub2": {
-          "best_idx": 575,
           "xyz_mm": [
-            24.25,
-            43.8,
-            101.54
+            15.5,
+            43.5,
+            96.11
           ],
           "ori": [
-            -0.02236,
-            -0.77245,
-            -0.63468
+            0.84821,
+            -0.51989,
+            0.1013
           ],
-          "moment_nAm": 20.919,
-          "gof_pct": 97.552,
+          "moment_nAm": 10.531,
+          "gof_pct": 97.678,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
         "6c_pi": {
-          "best_idx": 539,
           "xyz_mm": [
-            26.79,
-            44.91,
-            98.45
+            15.5,
+            43.5,
+            96.11
           ],
           "ori": [
-            -0.2371,
-            -0.80351,
-            -0.54604
+            0.82875,
+            -0.54888,
+            0.10908
           ],
-          "moment_nAm": 34.539,
-          "gof_pct": 97.544,
-          "shift_vs_6c_lsub2_mm": 4.15,
-          "ori_shift_vs_6c_lsub2_deg": 13.46
+          "moment_nAm": 10.846,
+          "gof_pct": 97.701,
+          "shift_vs_6c_lsub2_mm": 0.0,
+          "ori_shift_vs_6c_lsub2_deg": 2.05
         },
         "3c_lsub2": {
-          "best_idx": 539,
           "xyz_mm": [
-            26.79,
-            44.91,
-            98.45
+            23.59,
+            43.71,
+            98.05
           ],
           "ori": [
-            -0.01736,
-            -0.80479,
-            -0.5933
+            0.82411,
+            -0.51926,
+            0.22631
           ],
-          "moment_nAm": 22.771,
-          "gof_pct": 97.143,
-          "shift_vs_6c_lsub2_mm": 4.15,
-          "ori_shift_vs_6c_lsub2_deg": 3.02
+          "moment_nAm": 7.827,
+          "gof_pct": 97.675,
+          "shift_vs_6c_lsub2_mm": 8.32,
+          "ori_shift_vs_6c_lsub2_deg": 7.3
         }
       }
     },
@@ -510,72 +557,232 @@
       "latency_ms": 30.0,
       "models": {
         "6c_lsub2": {
-          "best_idx": 234,
           "xyz_mm": [
-            32.13,
-            35.75,
-            103.92
+            18.98,
+            59.98,
+            80.6
           ],
           "ori": [
-            0.41315,
-            0.37881,
-            0.82813
+            0.99165,
+            -0.00125,
+            0.12896
           ],
-          "moment_nAm": 98.323,
-          "gof_pct": 69.739,
+          "moment_nAm": 10.523,
+          "gof_pct": 64.102,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
         "6c_pi": {
-          "best_idx": 650,
-          "xyz_mm": [
-            19.02,
-            37.63,
-            109.43
-          ],
-          "ori": [
-            -0.22091,
-            -0.55015,
-            -0.80531
-          ],
-          "moment_nAm": 326.631,
-          "gof_pct": 75.238,
-          "shift_vs_6c_lsub2_mm": 14.34,
-          "ori_shift_vs_6c_lsub2_deg": 14.85
-        },
-        "3c_lsub2": {
-          "best_idx": 2174,
           "xyz_mm": [
             16.38,
             64.62,
-            80.27
+            81.87
           ],
           "ori": [
-            0.7109,
-            0.48757,
-            0.50685
+            0.82299,
+            -0.19704,
+            0.53278
           ],
-          "moment_nAm": 6.303,
-          "gof_pct": 59.424,
-          "shift_vs_6c_lsub2_mm": 40.51,
-          "ori_shift_vs_6c_lsub2_deg": 26.08
+          "moment_nAm": 4.056,
+          "gof_pct": 63.121,
+          "shift_vs_6c_lsub2_mm": 5.47,
+          "ori_shift_vs_6c_lsub2_deg": 27.74
+        },
+        "3c_lsub2": {
+          "xyz_mm": [
+            16.38,
+            64.62,
+            81.87
+          ],
+          "ori": [
+            0.85119,
+            -0.27318,
+            0.44816
+          ],
+          "moment_nAm": 4.55,
+          "gof_pct": 59.606,
+          "shift_vs_6c_lsub2_mm": 5.47,
+          "ori_shift_vs_6c_lsub2_deg": 25.55
+        }
+      }
+    }
+  },
+  "sef_ctf_meg_fits_rank3": {
+    "N20m": {
+      "latency_ms": 21.67,
+      "models": {
+        "6c_lsub2": {
+          "xyz_mm": [
+            13.73,
+            39.18,
+            96.39
+          ],
+          "ori": [
+            0.23549,
+            -0.83821,
+            -0.49188
+          ],
+          "moment_nAm": 11.899,
+          "gof_pct": 96.361,
+          "shift_vs_6c_lsub2_mm": 0.0,
+          "ori_shift_vs_6c_lsub2_deg": 0.0
+        },
+        "6c_pi": {
+          "xyz_mm": [
+            7.9,
+            48.58,
+            93.29
+          ],
+          "ori": [
+            0.35453,
+            -0.87531,
+            -0.32885
+          ],
+          "moment_nAm": 49.753,
+          "gof_pct": 97.212,
+          "shift_vs_6c_lsub2_mm": 11.49,
+          "ori_shift_vs_6c_lsub2_deg": 11.78
+        },
+        "3c_lsub2": {
+          "xyz_mm": [
+            21.39,
+            41.32,
+            99.82
+          ],
+          "ori": [
+            0.04659,
+            -0.78325,
+            -0.61996
+          ],
+          "moment_nAm": 18.602,
+          "gof_pct": 97.129,
+          "shift_vs_6c_lsub2_mm": 8.66,
+          "ori_shift_vs_6c_lsub2_deg": 13.48
+        }
+      }
+    },
+    "N20m_22p5ms": {
+      "latency_ms": 22.5,
+      "models": {
+        "6c_lsub2": {
+          "xyz_mm": [
+            24.65,
+            43.8,
+            99.94
+          ],
+          "ori": [
+            -0.15299,
+            -0.90602,
+            -0.39461
+          ],
+          "moment_nAm": 22.075,
+          "gof_pct": 97.731,
+          "shift_vs_6c_lsub2_mm": 0.0,
+          "ori_shift_vs_6c_lsub2_deg": 0.0
+        },
+        "6c_pi": {
+          "xyz_mm": [
+            24.79,
+            44.91,
+            100.05
+          ],
+          "ori": [
+            -0.27457,
+            -0.76482,
+            -0.58281
+          ],
+          "moment_nAm": 34.369,
+          "gof_pct": 97.745,
+          "shift_vs_6c_lsub2_mm": 1.12,
+          "ori_shift_vs_6c_lsub2_deg": 15.22
+        },
+        "3c_lsub2": {
+          "xyz_mm": [
+            23.19,
+            43.31,
+            95.65
+          ],
+          "ori": [
+            0.03604,
+            -0.81002,
+            -0.5853
+          ],
+          "moment_nAm": 28.626,
+          "gof_pct": 97.916,
+          "shift_vs_6c_lsub2_mm": 4.56,
+          "ori_shift_vs_6c_lsub2_deg": 16.39
+        }
+      }
+    },
+    "P30m": {
+      "latency_ms": 30.0,
+      "models": {
+        "6c_lsub2": {
+          "xyz_mm": [
+            33.33,
+            32.55,
+            102.72
+          ],
+          "ori": [
+            0.35547,
+            -0.08406,
+            0.9309
+          ],
+          "moment_nAm": 98.184,
+          "gof_pct": 77.263,
+          "shift_vs_6c_lsub2_mm": 0.0,
+          "ori_shift_vs_6c_lsub2_deg": 0.0
+        },
+        "6c_pi": {
+          "xyz_mm": [
+            20.22,
+            38.83,
+            107.83
+          ],
+          "ori": [
+            -0.4676,
+            -0.46294,
+            -0.75302
+          ],
+          "moment_nAm": 148.229,
+          "gof_pct": 85.336,
+          "shift_vs_6c_lsub2_mm": 15.41,
+          "ori_shift_vs_6c_lsub2_deg": 34.08
+        },
+        "3c_lsub2": {
+          "xyz_mm": [
+            16.38,
+            64.62,
+            81.87
+          ],
+          "ori": [
+            0.47607,
+            0.72713,
+            0.49462
+          ],
+          "moment_nAm": 10.624,
+          "gof_pct": 59.731,
+          "shift_vs_6c_lsub2_mm": 41.84,
+          "ori_shift_vs_6c_lsub2_deg": 55.35
         }
       }
     }
   },
   "n20_eeg_vs_n20m_meg_colocalization_mm": {
-    "6c_lsub2": 13.31,
-    "6c_lsub3": 13.31,
-    "6c_pi": 15.17,
-    "3c_lsub2": 13.31,
-    "openmeeg_bem_3c": 11.5
+    "6c_lsub2": 19.12,
+    "6c_lsub3": 19.12,
+    "6c_pi": 19.05,
+    "3c_lsub2": 18.75,
+    "openmeeg_bem_3c_0042": 19.88,
+    "openmeeg_bem_3c_0080": 18.49
   },
   "p22_eeg_vs_n20m_meg_colocalization_mm": {
-    "6c_lsub2": 5.36,
-    "6c_lsub3": 5.36,
-    "6c_pi": 0.0,
-    "3c_lsub2": 6.71,
-    "openmeeg_bem_3c": 7.58
+    "6c_lsub2": 8.33,
+    "6c_lsub3": 8.33,
+    "6c_pi": 10.17,
+    "3c_lsub2": 5.29,
+    "openmeeg_bem_3c_0042": 6.93,
+    "openmeeg_bem_3c_0080": 10.37
   },
   "figure_stem": "fig_t5_real_sep_sef_6c_3c_bem"
 }
