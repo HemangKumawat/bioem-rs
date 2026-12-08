@@ -80,6 +80,71 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-
 .kpi-val { font-size: 21px; font-weight: 700; color: var(--teal); letter-spacing: -0.02em; }
 .kpi-note { font-size: 11.5px; color: var(--dim); }
 
+/* 3-Axis Taxonomy & Filter Bar (Group Track x Scientific Domain x Modality) */
+.filter-bar {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.filter-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.filter-status { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.filter-status strong { color: var(--teal); }
+.filter-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.filter-row {
+  display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 10px; align-items: center;
+}
+.filter-label {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 650;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--dim);
+}
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.fpill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 6px; min-height: 30px;
+  background: var(--well); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 550; color: var(--muted);
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+.fpill:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
+.fpill.active { background: var(--active); border-color: rgba(45, 212, 191, 0.55); color: var(--teal); }
+.fpill.active.g-tampere { background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.55); color: var(--violet); }
+.fpill.active.g-shared { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.55); color: var(--cyan); }
+.fpill .pcnt { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.78; }
+.reset-btn {
+  padding: 4px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 600;
+  background: transparent; border: 1px solid var(--border-hi); color: var(--muted);
+}
+.reset-btn:hover { background: var(--hover); color: var(--ink); }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.tag {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 650;
+  padding: 2px 6px; border-radius: 4px; line-height: 1.3;
+  background: rgba(147, 167, 188, 0.08); color: var(--muted); border: 1px solid var(--border);
+}
+.tag-muenster { background: rgba(45, 212, 191, 0.10); color: var(--teal); border-color: rgba(45, 212, 191, 0.35); }
+.tag-tampere { background: rgba(167, 139, 250, 0.12); color: var(--violet); border-color: rgba(167, 139, 250, 0.38); }
+.tag-shared { background: rgba(56, 189, 248, 0.10); color: var(--cyan); border-color: rgba(56, 189, 248, 0.35); }
+.tag-mod { background: rgba(234, 240, 246, 0.05); color: var(--ink); border-color: var(--border-hi); }
+.tag-diff { background: rgba(245, 158, 11, 0.12); color: var(--amber); border-color: rgba(245, 158, 11, 0.4); }
+
+.group-hdr {
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim);
+  padding: 8px 4px 2px; border-bottom: 1px solid var(--border); margin-top: 4px;
+  display: flex; justify-content: space-between;
+}
+.group-hdr:first-child { margin-top: 0; padding-top: 2px; }
+
+.diff-callout {
+  background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.32);
+  border-radius: 7px; padding: 10px 13px; font-size: 12.5px; color: var(--ink);
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+}
+.diff-callout strong { font-family: var(--font-mono); font-size: 11px; color: var(--amber); text-transform: uppercase; }
+
 /* Main split workbench */
 .workbench {
   display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 18px; align-items: start;
@@ -180,6 +245,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-
 @media (max-width: 980px) {
   .masthead, .workbench { grid-template-columns: 1fr; }
   .pillar-list { position: static; }
+  .filter-row { grid-template-columns: 1fr; gap: 6px; }
 }
 </style>
 </head>
@@ -214,6 +280,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-
     </div>
   </section>
 
+  <section class="filter-bar" id="filter-bar" aria-label="Filter and group studies by research group, scientific domain, and modality">
+    <div class="skel" style="height:108px"></div>
+  </section>
+
   <section class="workbench">
     <aside class="pillar-list" id="pillar-list" aria-label="Study groups">
       <div class="skel" style="height:64px"></div>
@@ -235,6 +305,22 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-
 let DATA = null;
 let ACTIVE = "meg_opm";
 let FIG_THEME = "dark";
+let FILTER_GROUP = "all";
+let FILTER_DOMAIN = "all";
+let FILTER_MOD = "all";
+let GROUP_BY = "group";
+
+const GROUP_LABELS = {
+  muenster: "IBB Münster",
+  tampere: "Tampere",
+  shared: "Shared",
+};
+const DOMAIN_LABELS = {
+  physics: "BioEM Physics & Solvers",
+  brain: "Brain & Source Analysis",
+  hardware: "Hardware & Verification",
+};
+const ALL_MODALITIES = ["EEG", "OPM-MEG", "SQUID-MEG", "Joint EMEG", "tES / TI"];
 
 function fmt(v, suffix = "") {
   if (v === undefined || v === null || Number.isNaN(v)) return "Pending run";
@@ -303,6 +389,10 @@ function buildPillars(d) {
   return [
     {
       id: "meg_opm",
+      group: "muenster",
+      domain: "physics",
+      modalities: ["OPM-MEG", "Joint EMEG"],
+      groupDiff: null,
       name: "Pure-Rust GPU MEG & 3-Head OPM Adjoints",
       badge: wwuMeg.transfer_speedup_vs_duneuro ? `${wwuMeg.transfer_speedup_vs_duneuro}x GPU` : "Gatekept",
       desc: "Biot-Savart transfer, Sarvas validation, 34.66M Ernie 216-ch OPM, and 3-head skull CRLB.",
@@ -331,6 +421,10 @@ function buildPillars(d) {
     },
     {
       id: "joint_emeg_rts",
+      group: "shared",
+      domain: "brain",
+      modalities: ["Joint EMEG", "EEG", "SQUID-MEG"],
+      groupDiff: "Bridges IBB Münster 5.34M-tet LSUB2 forward modeling with Tampere exact invariant-subspace RTS smoothing.",
       name: "Real Human 344-Ch Joint EMEG RTS",
       badge: g1Fals.meg_n20m ? `${g1Fals.meg_n20m.gof_pct}% GOF` : "Campaign G1",
       desc: "Simultaneous 1200 Hz median-nerve 73 EEG + 271 CTF MEG on 5.34M-tet WWU-6c LSUB2.",
@@ -356,6 +450,10 @@ function buildPillars(d) {
     },
     {
       id: "nyhead_bae",
+      group: "tampere",
+      domain: "brain",
+      modalities: ["EEG", "OPM-MEG"],
+      groupDiff: "Tampere distributed Bayesian/Kalman solvers (Subspace SKF/RTS + BAE) vs. Münster focal dipole VarPro fitting.",
       name: "223k NYHead RTS & BAE-Whitened SKF",
       badge: ny.avoided_dense_rw_rts_tib ? `${ny.avoided_dense_rw_rts_tib} TiB cut` : "Campaign G2+H",
       desc: "5.0 MiB vs 14.49 TiB dense RTS smoother, UCL OPM M100 RTS, WWU-6c & Zenodo 22042624 BAE.",
@@ -380,6 +478,10 @@ function buildPillars(d) {
     },
     {
       id: "multiscale_lsub",
+      group: "muenster",
+      domain: "physics",
+      modalities: ["EEG"],
+      groupDiff: "Münster Local Subtraction (DUNEuro) vs. Tampere divergence-conforming H(div)/Whitney/PBO (Lahtinen et al., arXiv:2607.26556).",
       name: "34.66M-Tet LSUB & RT-Core Geometry",
       badge: "360k solves",
       desc: "Multi-scale 4.08M -> 5.34M -> 34.66M-tet full-cortex LSUB + Vulkan 4th-gen RT cores.",
@@ -400,6 +502,10 @@ function buildPillars(d) {
     },
     {
       id: "pod_rom_sobol",
+      group: "shared",
+      domain: "physics",
+      modalities: ["EEG", "tES / TI"],
+      groupDiff: "Adult scalp PEM & tES baseline here; Tampere Complete Electrode Model (CEM) ablation queued in Roadmap Units 5–6.",
       name: "22k-Head POD-ROM Sobol & Conformal UQ",
       badge: "134,000x ROM",
       desc: "9-tissue Malte-9c Saltelli Sobol, 5.34M WWU-6c Split-Conformal UQ, 2D Real SEP Skull Calibration.",
@@ -425,6 +531,10 @@ function buildPillars(d) {
     },
     {
       id: "wave3_cal_m32",
+      group: "shared",
+      domain: "brain",
+      modalities: ["Joint EMEG", "EEG", "SQUID-MEG", "OPM-MEG"],
+      groupDiff: "Pairs Münster coupled MEG+EEG skull+scalp calibration with Tampere Stationary OU & Matérn-3/2 C¹ RTS smoothing.",
       name: "Human EMEG Calibration & Matern-3/2 RTS",
       badge: w3aP22.local_fisher_crlb?.info_gain_given_q_x ? `${w3aP22.local_fisher_crlb.info_gain_given_q_x.toFixed(1)}x info` : "Wave 3A+3B",
       desc: "Simultaneous 344-ch joint EMEG skull/scalp calibration and continuous-time stationary OU and Matern-3/2 C1 RTS.",
@@ -451,6 +561,10 @@ function buildPillars(d) {
     },
     {
       id: "wave3_ernie_phantoms",
+      group: "shared",
+      domain: "hardware",
+      modalities: ["EEG", "SQUID-MEG", "OPM-MEG"],
+      groupDiff: "Wet-lab 245-ch 4D/BTi SQUID + 121-ch Kernel Flux OPM validation pairing GPU LSUB2 with parameter-free Gavish–Donoho SVD RTS.",
       name: "34.66M Ernie ROM & Physical Phantoms",
       badge: w3dRom.heldout_median_rel_l2 ? `${(100 * w3dRom.heldout_median_rel_l2).toFixed(2)}% L2` : "Wave 3D+3C",
       desc: "Matrix-free 34.66M-tet Ernie POD-ROM (14k Sobol, Conformal/BAE) and physical 4D/BTi SQUID + Kernel Flux OPM phantoms.",
@@ -476,6 +590,10 @@ function buildPillars(d) {
     },
     {
       id: "wave3_convex_opm",
+      group: "muenster",
+      domain: "physics",
+      modalities: ["OPM-MEG", "Joint EMEG"],
+      groupDiff: null,
       name: "Convex OPM Bounds & Caratheodory",
       badge: w3eErnie.exact_k_tri_beats_all_72_rad ? `k=${w3eErnie.exact_k_tri_beats_all_72_rad} beats 72 rad` : "Wave 3E",
       desc: "Lean-certified Frank-Wolfe global upper bounds over B_k, triaxial dominance, and Kiefer-Wolfowitz D-optimal support.",
@@ -502,6 +620,10 @@ function buildPillars(d) {
     },
     {
       id: "wave4a_population",
+      group: "muenster",
+      domain: "brain",
+      modalities: ["EEG", "OPM-MEG", "Joint EMEG"],
+      groupDiff: null,
       name: "6-Subject Lifespan Population (9 Heads)",
       badge: w4a.population_summary ? `${w4a.population_summary.n_subjects} TetMesHeads` : "Wave 4A",
       desc: "Six age/sex-stratified 9-compartment adult anatomies (21.6–74.0 y, 24.82M tets, 66k Sobol heads, 9 heads total).",
@@ -527,6 +649,10 @@ function buildPillars(d) {
     },
     {
       id: "lean_hardware",
+      group: "shared",
+      domain: "hardware",
+      modalities: ["EEG", "OPM-MEG", "SQUID-MEG", "Joint EMEG", "tES / TI"],
+      groupDiff: "Formal Lean 4 theorems (0 sorryAx) + 4 Hz GPU telemetry covering both Münster FEM/OptimalDesign and Tampere SubspaceKalman/Zeffiro.",
       name: `${leanThms}/${leanThms} Lean 4 Proofs & 4 Hz Telemetry`,
       badge: "0 sorryAx",
       desc: "Complete formal verification architecture (formalization.yaml v0.4), speedups, and reproducible workstation provenance.",
@@ -571,19 +697,158 @@ function renderKpis(d) {
   `).join("");
 }
 
-function renderAll() {
-  if (!DATA) return;
-  const pillars = buildPillars(DATA);
-  const listEl = document.getElementById("pillar-list");
-  listEl.innerHTML = pillars.map(p => `
+function matchesFilters(p, skipAxis = null) {
+  if (skipAxis !== "group" && FILTER_GROUP !== "all" && p.group !== FILTER_GROUP) return false;
+  if (skipAxis !== "domain" && FILTER_DOMAIN !== "all" && p.domain !== FILTER_DOMAIN) return false;
+  if (skipAxis !== "mod" && FILTER_MOD !== "all" && !(p.modalities || []).includes(FILTER_MOD)) return false;
+  return true;
+}
+
+function renderFilterBar(pillars, visible) {
+  const bar = document.getElementById("filter-bar");
+  const isFiltered = FILTER_GROUP !== "all" || FILTER_DOMAIN !== "all" || FILTER_MOD !== "all";
+  const countFor = (axis, val) => pillars.filter(p => {
+    if (!matchesFilters(p, axis)) return false;
+    if (val === "all") return true;
+    if (axis === "group") return p.group === val;
+    if (axis === "domain") return p.domain === val;
+    return (p.modalities || []).includes(val);
+  }).length;
+
+  const groupPills = [
+    ["all", "All"],
+    ["muenster", GROUP_LABELS.muenster],
+    ["tampere", GROUP_LABELS.tampere],
+    ["shared", GROUP_LABELS.shared],
+  ];
+  const domainPills = [
+    ["all", "All"],
+    ["physics", DOMAIN_LABELS.physics],
+    ["brain", DOMAIN_LABELS.brain],
+    ["hardware", DOMAIN_LABELS.hardware],
+  ];
+  const modPills = [["all", "All"], ...ALL_MODALITIES.map(m => [m, m])];
+
+  bar.innerHTML = `
+    <div class="filter-top">
+      <span class="filter-status">Showing <strong>${visible.length}</strong> of ${pillars.length} research pillars</span>
+      <div class="filter-actions">
+        <div class="theme-toggle" role="group" aria-label="Collect sidebar by">
+          <button type="button" class="theme-btn ${GROUP_BY === "group" ? "active" : ""}" data-gb="group">By Group Track</button>
+          <button type="button" class="theme-btn ${GROUP_BY === "domain" ? "active" : ""}" data-gb="domain">By Domain</button>
+          <button type="button" class="theme-btn ${GROUP_BY === "none" ? "active" : ""}" data-gb="none">Flat</button>
+        </div>
+        ${isFiltered ? `<button type="button" class="reset-btn" id="reset-filters">Reset filters</button>` : ""}
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Group Track</span>
+      <div class="pill-group" role="group" aria-label="Filter by research group">
+        ${groupPills.map(([val, lbl]) => `
+          <button type="button" class="fpill g-${val} ${FILTER_GROUP === val ? "active" : ""}" aria-pressed="${FILTER_GROUP === val}" data-axis="group" data-val="${val}">
+            ${lbl} <span class="pcnt">${countFor("group", val)}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Scientific Domain</span>
+      <div class="pill-group" role="group" aria-label="Filter by scientific domain">
+        ${domainPills.map(([val, lbl]) => `
+          <button type="button" class="fpill ${FILTER_DOMAIN === val ? "active" : ""}" aria-pressed="${FILTER_DOMAIN === val}" data-axis="domain" data-val="${val}">
+            ${lbl} <span class="pcnt">${countFor("domain", val)}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Modality</span>
+      <div class="pill-group" role="group" aria-label="Filter by recording or stimulation modality">
+        ${modPills.map(([val, lbl]) => `
+          <button type="button" class="fpill ${FILTER_MOD === val ? "active" : ""}" aria-pressed="${FILTER_MOD === val}" data-axis="mod" data-val="${val}">
+            ${lbl} <span class="pcnt">${countFor("mod", val)}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  bar.querySelectorAll(".fpill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const axis = btn.dataset.axis;
+      const val = btn.dataset.val;
+      if (axis === "group") FILTER_GROUP = val;
+      else if (axis === "domain") FILTER_DOMAIN = val;
+      else if (axis === "mod") FILTER_MOD = val;
+      renderAll();
+    });
+  });
+  bar.querySelectorAll("[data-gb]").forEach(btn => {
+    btn.addEventListener("click", () => { GROUP_BY = btn.dataset.gb; renderAll(); });
+  });
+  const resetBtn = document.getElementById("reset-filters");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      FILTER_GROUP = "all"; FILTER_DOMAIN = "all"; FILTER_MOD = "all";
+      renderAll();
+    });
+  }
+}
+
+function pillarButtonHtml(p) {
+  const gCls = `tag-${p.group}`;
+  const mods = (p.modalities || []).map(m => `<span class="tag tag-mod">${m}</span>`).join("");
+  const diffTag = p.groupDiff ? `<span class="tag tag-diff">GROUP_DIFF</span>` : "";
+  return `
     <button type="button" class="pillar-btn ${p.id === ACTIVE ? "active" : ""}" data-id="${p.id}">
       <div class="pillar-head">
         <span class="pillar-name">${p.name}</span>
         <span class="badge">${p.badge}</span>
       </div>
       <span class="pillar-desc">${p.desc}</span>
+      <div class="tag-row">
+        <span class="tag ${gCls}">${GROUP_LABELS[p.group] || p.group}</span>
+        ${mods}
+        ${diffTag}
+      </div>
     </button>
-  `).join("");
+  `;
+}
+
+function renderAll() {
+  if (!DATA) return;
+  const pillars = buildPillars(DATA);
+  const visible = pillars.filter(p => matchesFilters(p));
+  renderFilterBar(pillars, visible);
+
+  const listEl = document.getElementById("pillar-list");
+  if (!visible.length) {
+    listEl.innerHTML = `<div class="ev-cell"><span class="ev-key">No pillars match this combination</span><span class="ev-note">Click "Reset filters" above to view all ${pillars.length} pillars.</span></div>`;
+    document.getElementById("stage").innerHTML = `<div class="stage-body"><p style="color:var(--muted)">No study matches the active Group Track + Scientific Domain + Modality filter combination.</p></div>`;
+    return;
+  }
+  if (!visible.some(p => p.id === ACTIVE)) {
+    ACTIVE = visible[0].id;
+  }
+
+  if (GROUP_BY === "group") {
+    const order = ["muenster", "tampere", "shared"];
+    listEl.innerHTML = order.map(gk => {
+      const items = visible.filter(p => p.group === gk);
+      if (!items.length) return "";
+      return `<div class="group-hdr"><span>${GROUP_LABELS[gk]}</span><span>${items.length}</span></div>` + items.map(pillarButtonHtml).join("");
+    }).join("");
+  } else if (GROUP_BY === "domain") {
+    const order = ["physics", "brain", "hardware"];
+    listEl.innerHTML = order.map(dk => {
+      const items = visible.filter(p => p.domain === dk);
+      if (!items.length) return "";
+      return `<div class="group-hdr"><span>${DOMAIN_LABELS[dk]}</span><span>${items.length}</span></div>` + items.map(pillarButtonHtml).join("");
+    }).join("");
+  } else {
+    listEl.innerHTML = visible.map(pillarButtonHtml).join("");
+  }
+
   listEl.querySelectorAll(".pillar-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       ACTIVE = btn.dataset.id;
@@ -592,14 +857,23 @@ function renderAll() {
     });
   });
 
-  const cur = pillars.find(p => p.id === ACTIVE) || pillars[0];
+  const cur = visible.find(p => p.id === ACTIVE) || visible[0];
   const figUrl = `../figures/${cur.fig}_${FIG_THEME}.svg`;
   const stage = document.getElementById("stage");
+  const curTags = `
+    <div class="tag-row" style="margin-top:6px">
+      <span class="tag tag-${cur.group}">${GROUP_LABELS[cur.group] || cur.group}</span>
+      <span class="tag">${DOMAIN_LABELS[cur.domain] || cur.domain}</span>
+      ${(cur.modalities || []).map(m => `<span class="tag tag-mod">${m}</span>`).join("")}
+    </div>
+  `;
+  const diffHtml = cur.groupDiff ? `<div class="diff-callout"><strong>Cross-Group Note (Münster &harr; Tampere)</strong><span>${cur.groupDiff}</span></div>` : "";
   stage.innerHTML = `
     <div class="stage-head">
       <div>
         <h2 class="stage-title">${cur.name}</h2>
         <p class="stage-sub">${cur.desc}</p>
+        ${curTags}
       </div>
       <div class="theme-toggle" role="group" aria-label="Figure theme">
         <button type="button" class="theme-btn ${FIG_THEME === "dark" ? "active" : ""}" id="btn-dark">Screen dark</button>
@@ -607,6 +881,7 @@ function renderAll() {
       </div>
     </div>
     <div class="stage-body">
+      ${diffHtml}
       <div class="evidence-grid">
         ${cur.metrics.map(m => `
           <div class="ev-cell">

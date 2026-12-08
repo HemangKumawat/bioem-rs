@@ -122,6 +122,58 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .theme-btn { border: 0; background: transparent; color: var(--muted); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 550; }
 .theme-btn.active { background: var(--active); color: var(--teal); }
 
+/* 3-Axis Taxonomy Bar (Group Track x Scientific Domain x Modality) */
+.filter-bar {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  padding: 13px 16px; display: flex; flex-direction: column; gap: 9px;
+}
+.filter-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.filter-status { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.filter-status strong { color: var(--teal); }
+.filter-row { display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 10px; align-items: center; }
+.filter-label {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 650;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--dim);
+}
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.fpill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 6px; min-height: 29px;
+  background: var(--well); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 550; color: var(--muted);
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+.fpill:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
+.fpill.active { background: var(--active); border-color: rgba(45, 212, 191, 0.55); color: var(--teal); }
+.fpill.active.g-tampere { background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.55); color: #A78BFA; }
+.fpill.active.g-shared { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.55); color: var(--cyan); }
+.fpill .pcnt { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.78; }
+.reset-btn {
+  padding: 4px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 600;
+  background: transparent; border: 1px solid var(--border-hi); color: var(--muted);
+}
+.reset-btn:hover { background: var(--hover); color: var(--ink); }
+.tax-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 6px; align-items: center; }
+.tag {
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 650;
+  padding: 2px 7px; border-radius: 4px;
+  background: rgba(147, 167, 188, 0.08); color: var(--muted); border: 1px solid var(--border);
+}
+.tag-muenster { background: rgba(45, 212, 191, 0.10); color: var(--teal); border-color: rgba(45, 212, 191, 0.35); }
+.tag-tampere { background: rgba(167, 139, 250, 0.12); color: #A78BFA; border-color: rgba(167, 139, 250, 0.38); }
+.tag-shared { background: rgba(56, 189, 248, 0.10); color: var(--cyan); border-color: rgba(56, 189, 248, 0.35); }
+.tag-mod { background: rgba(234, 240, 246, 0.05); color: var(--ink); border-color: var(--border-hi); }
+.tag-diff { background: rgba(245, 158, 11, 0.12); color: var(--amber); border-color: rgba(245, 158, 11, 0.4); }
+.tag-pass { background: rgba(74, 222, 128, 0.10); color: var(--green); border-color: rgba(74, 222, 128, 0.35); }
+.diff-note {
+  background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 6px; padding: 7px 10px; font-size: 12px; color: var(--ink);
+}
+.diff-note strong { font-family: var(--font-mono); font-size: 10.5px; color: var(--amber); margin-right: 6px; }
+
 .run-list { display: flex; flex-direction: column; gap: 16px; }
 .run-card {
   background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
@@ -246,6 +298,7 @@ details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var
   .pipeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .meta-grid { grid-template-columns: 1fr 1fr; }
   .proto-table th { width: 130px; }
+  .filter-row { grid-template-columns: 1fr; gap: 6px; }
 }
 </style>
 </head>
@@ -276,6 +329,10 @@ details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var
     <div class="status-panel" id="status-panel">
       <div class="skel" style="height:112px"></div>
     </div>
+  </section>
+
+  <section class="filter-bar" id="filter-bar" aria-label="Filter thesis studies by research group, scientific domain, and modality">
+    <div class="skel" style="height:98px"></div>
   </section>
 
   <nav class="pipeline-strip" id="pipeline-strip" aria-label="Thesis pipeline stages">
@@ -310,7 +367,91 @@ const RAW_RESULTS_BASE = "https://raw.githubusercontent.com/HemangKumawat/bioem-
 const LOCAL_QUEUE_URL = "../data/thesis_queue.json";
 let QUEUE = null;
 let FIG_THEME = "dark";
+let FILTER_GROUP = "all";
+let FILTER_DOMAIN = "all";
+let FILTER_MOD = "all";
 const OPEN_SPECS = new Set();
+
+const GROUP_LABELS = { muenster: "IBB Münster", tampere: "Tampere", shared: "Shared" };
+const DOMAIN_LABELS = {
+  physics: "BioEM Physics & Solvers",
+  brain: "Brain & Source Analysis",
+  hardware: "Hardware & Verification",
+};
+const ALL_MODALITIES = ["EEG", "OPM-MEG", "SQUID-MEG", "Joint EMEG", "tES / TI"];
+const RUN_TAXONOMY = {
+  T1: { group: "muenster", domain: "physics", modalities: ["EEG", "OPM-MEG"], audit: "PASS", diff: null },
+  T2: { group: "muenster", domain: "brain", modalities: ["EEG"], audit: "GROUP_DIFF", diff: "Münster PEM (matched 0.85 mm scalp snap across truth/models) vs. Tampere CEM (finite patch area & Z_l for neonatal/sEEG/tES)." },
+  T3: { group: "muenster", domain: "physics", modalities: ["OPM-MEG", "SQUID-MEG"], audit: "PASS", diff: null },
+  T4: { group: "shared", domain: "physics", modalities: ["EEG", "OPM-MEG"], audit: "PASS", diff: "Continuous sub-mm VarPro across 4.08M–34.66M heads resolves Tampere Lahtinen (2024) grid quantization floor & validates Münster Local Subtraction." },
+  T5: { group: "shared", domain: "brain", modalities: ["EEG", "SQUID-MEG", "Joint EMEG"], audit: "PASS", diff: "Isotropic 6CI_42 isolates compartment geometry vs. genus-0 BEM (0.0042 & 0.0080 S/m); clinical DTI WM anisotropy (6CA) queued in Roadmap Unit 2." },
+  T6: { group: "muenster", domain: "brain", modalities: ["EEG", "OPM-MEG", "SQUID-MEG"], audit: "PASS", diff: null },
+  T7: { group: "shared", domain: "hardware", modalities: ["EEG", "OPM-MEG", "SQUID-MEG", "Joint EMEG"], audit: "GROUP_DIFF", diff: "Automated 10-step Münster vs. Tampere methodology audit: 15 PASS · 3 GROUP_DIFF · 0 FAIL (PEM vs. CEM, Local Subtraction vs. H(div)/PBO, VarPro vs. SKF/RTS)." },
+};
+
+function runTax(r) {
+  return RUN_TAXONOMY[r.key] || { group: "shared", domain: "physics", modalities: ["EEG"], audit: "PASS", diff: null };
+}
+
+function matchesRunFilters(r, skipAxis = null) {
+  const t = runTax(r);
+  if (skipAxis !== "group" && FILTER_GROUP !== "all" && t.group !== FILTER_GROUP) return false;
+  if (skipAxis !== "domain" && FILTER_DOMAIN !== "all" && t.domain !== FILTER_DOMAIN) return false;
+  if (skipAxis !== "mod" && FILTER_MOD !== "all" && !t.modalities.includes(FILTER_MOD)) return false;
+  return true;
+}
+
+function renderFilterBar(runs, visible) {
+  const bar = document.getElementById("filter-bar");
+  const isFiltered = FILTER_GROUP !== "all" || FILTER_DOMAIN !== "all" || FILTER_MOD !== "all";
+  const countFor = (axis, val) => runs.filter(r => {
+    if (!matchesRunFilters(r, axis)) return false;
+    if (val === "all") return true;
+    const t = runTax(r);
+    if (axis === "group") return t.group === val;
+    if (axis === "domain") return t.domain === val;
+    return t.modalities.includes(val);
+  }).length;
+  const groupPills = [["all", "All"], ["muenster", GROUP_LABELS.muenster], ["tampere", GROUP_LABELS.tampere], ["shared", GROUP_LABELS.shared]];
+  const domainPills = [["all", "All"], ["physics", DOMAIN_LABELS.physics], ["brain", DOMAIN_LABELS.brain], ["hardware", DOMAIN_LABELS.hardware]];
+  const modPills = [["all", "All"], ...ALL_MODALITIES.map(m => [m, m])];
+  bar.innerHTML = `
+    <div class="filter-top">
+      <span class="filter-status">Showing <strong>${visible.length}</strong> of ${runs.length} thesis studies &middot; Multi-Group Audit: <strong style="color:var(--green)">15 PASS</strong> &middot; <strong style="color:var(--amber)">3 GROUP_DIFF</strong> &middot; 0 FAIL</span>
+      ${isFiltered ? `<button type="button" class="reset-btn" id="reset-filters">Reset filters</button>` : ""}
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Group Track</span>
+      <div class="pill-group" role="group" aria-label="Filter by research group">
+        ${groupPills.map(([val, lbl]) => `<button type="button" class="fpill g-${val} ${FILTER_GROUP === val ? "active" : ""}" aria-pressed="${FILTER_GROUP === val}" data-axis="group" data-val="${val}">${lbl} <span class="pcnt">${countFor("group", val)}</span></button>`).join("")}
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Scientific Domain</span>
+      <div class="pill-group" role="group" aria-label="Filter by scientific domain">
+        ${domainPills.map(([val, lbl]) => `<button type="button" class="fpill ${FILTER_DOMAIN === val ? "active" : ""}" aria-pressed="${FILTER_DOMAIN === val}" data-axis="domain" data-val="${val}">${lbl} <span class="pcnt">${countFor("domain", val)}</span></button>`).join("")}
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Modality</span>
+      <div class="pill-group" role="group" aria-label="Filter by modality">
+        ${modPills.map(([val, lbl]) => `<button type="button" class="fpill ${FILTER_MOD === val ? "active" : ""}" aria-pressed="${FILTER_MOD === val}" data-axis="mod" data-val="${val}">${lbl} <span class="pcnt">${countFor("mod", val)}</span></button>`).join("")}
+      </div>
+    </div>
+  `;
+  bar.querySelectorAll(".fpill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.axis === "group") FILTER_GROUP = btn.dataset.val;
+      else if (btn.dataset.axis === "domain") FILTER_DOMAIN = btn.dataset.val;
+      else if (btn.dataset.axis === "mod") FILTER_MOD = btn.dataset.val;
+      render();
+    });
+  });
+  const resetBtn = document.getElementById("reset-filters");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => { FILTER_GROUP = "all"; FILTER_DOMAIN = "all"; FILTER_MOD = "all"; render(); });
+  }
+}
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
@@ -370,9 +511,13 @@ function render() {
     </div>
   `;
 
-  document.getElementById("pipeline-strip").innerHTML = runs.map(r => {
+  const visibleRuns = runs.filter(r => matchesRunFilters(r));
+  renderFilterBar(runs, visibleRuns);
+
+  document.getElementById("pipeline-strip").innerHTML = visibleRuns.map(r => {
     const st = r.status || "queued";
     const pct = Math.min(100, Math.max(0, Number(r.progress_pct || 0)));
+    const tx = runTax(r);
     return `
       <a class="pipe-pill ${esc(st)}" href="#${esc(r.id)}">
         <div class="pipe-top">
@@ -380,12 +525,18 @@ function render() {
           <span style="color:var(--muted)">${st === "completed" ? "100%" : (st === "running" ? `${pct.toFixed(0)}%` : st.toUpperCase())}</span>
         </div>
         <div class="pipe-name" title="${esc(r.title)}">${esc(r.title)}</div>
+        <div class="tax-row" style="margin:2px 0 0"><span class="tag tag-${tx.group}">${GROUP_LABELS[tx.group]}</span>${tx.modalities.slice(0,2).map(m => `<span class="tag tag-mod">${m}</span>`).join("")}</div>
       </a>
     `;
   }).join("");
 
   const list = document.getElementById("run-list");
-  list.innerHTML = runs.map(r => {
+  if (!visibleRuns.length) {
+    list.innerHTML = `<div class="run-card"><p style="margin:0;color:var(--muted)">No thesis study matches this filter combination. Click <strong>Reset filters</strong> above to show all ${runs.length} studies.</p></div>`;
+    return;
+  }
+  list.innerHTML = visibleRuns.map(r => {
+    const tx = runTax(r);
     const st = r.status || "queued";
     const pct = Math.min(100, Math.max(0, Number(r.progress_pct || 0)));
     const liveEntries = Object.entries(r.live_details || {});
@@ -475,6 +626,13 @@ function render() {
           <div>
             ${r.thesis_chapter ? `<span class="chapter-tag">${esc(r.thesis_chapter)}</span>` : ""}
             <h2 class="run-title"><span class="run-id">${esc(r.key)}</span>${esc(r.title)}</h2>
+            <div class="tax-row">
+              <span class="tag tag-${tx.group}">${GROUP_LABELS[tx.group]}</span>
+              <span class="tag">${DOMAIN_LABELS[tx.domain]}</span>
+              ${tx.modalities.map(m => `<span class="tag tag-mod">${esc(m)}</span>`).join("")}
+              <span class="tag ${tx.audit === "GROUP_DIFF" ? "tag-diff" : "tag-pass"}">${tx.audit === "GROUP_DIFF" ? "GROUP_DIFF" : "AUDIT PASS"}</span>
+            </div>
+            ${tx.diff ? `<div class="diff-note"><strong>M&uuml;nster &harr; Tampere:</strong>${esc(tx.diff)}</div>` : ""}
             ${r.thesis_question ? `<p class="thesis-q"><strong>Thesis question:</strong> ${esc(r.thesis_question)}</p>` : `<p style="margin:4px 0 0;color:var(--muted);font-size:12.5px">${esc(r.subtitle)}</p>`}
           </div>
           <span class="badge ${esc(st)}">${esc(st)}</span>
