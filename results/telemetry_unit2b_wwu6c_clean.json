@@ -1,0 +1,109 @@
+{
+  "run_name": "unit2b_wwu6c_clean",
+  "hostname": "ROGBEAST",
+  "n_samples": 1932,
+  "duration_s": 546.354,
+  "gpu_vram_used_mib": {
+    "min": 312.0,
+    "median": 565.0,
+    "max": 1239.0,
+    "n": 1932
+  },
+  "proc_gpu_vram_mib": {
+    "min": 0.0,
+    "median": 248.0,
+    "max": 912.0,
+    "n": 1932
+  },
+  "gpu_vram_delta_mib": 927.0,
+  "gpu_vram_headroom_pct": 92.4,
+  "gpu_temp_c": {
+    "min": 38.22,
+    "median": 47.1,
+    "max": 68.44,
+    "n": 1932
+  },
+  "gpu_power_w": {
+    "min": 15.69,
+    "median": 17.71,
+    "max": 234.08,
+    "n": 1932
+  },
+  "cpu_rapl_power_w": null,
+  "gpu_util_pct": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 98.0,
+    "n": 1932
+  },
+  "gpu_sm_mhz": {
+    "min": 202.0,
+    "median": 210.0,
+    "max": 2850.0,
+    "n": 1932
+  },
+  "gpu_energy_kj": 51.5669,
+  "gpu_energy_wh": 14.3242,
+  "dedicated_compute_power": {
+    "has_explicit_idle_window": false,
+    "idle_gpu_power_w": 18.13,
+    "peak_excess_gpu_w": 215.95,
+    "dedicated_gpu_energy_kj": 42.0837,
+    "dedicated_gpu_energy_wh": 11.6899,
+    "idle_cpu_rapl_w": null,
+    "total_cpu_rapl_energy_kj": null,
+    "dedicated_cpu_rapl_energy_kj": null
+  },
+  "ram_used_mib": {
+    "min": 8847.55,
+    "median": 16516.8,
+    "max": 17547.21,
+    "n": 1932
+  },
+  "proc_rss_mib": {
+    "min": 60.02,
+    "median": 7179.18,
+    "max": 7961.06,
+    "n": 1931
+  },
+  "cpu_util_pct": {
+    "min": 8.37,
+    "median": 11.98,
+    "max": 82.23,
+    "n": 1931
+  },
+  "cpu_pkg_temp_c": {
+    "min": 64.0,
+    "median": 71.0,
+    "max": 94.0,
+    "n": 1932
+  },
+  "ddr5_temp_c": {
+    "min": 49.25,
+    "median": 51.75,
+    "max": 52.25,
+    "n": 1932
+  },
+  "nvme_temp_c": {
+    "min": 58.85,
+    "median": 59.85,
+    "max": 60.85,
+    "n": 1932
+  },
+  "spillover": {
+    "vram_spillover_likely": false,
+    "host_swap_delta_mib": 0.0,
+    "proc_swap_peak_mib": 0.0,
+    "swap_pages_in": 9,
+    "swap_pages_out": 0,
+    "host_spillover_detected": false
+  },
+  "phases": [
+    {
+      "phase": "exec",
+      "t_start_s": 0.151,
+      "t_end_s": 546.505,
+      "dur_s": 546.354
+    }
+  ]
+}

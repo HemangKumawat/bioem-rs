@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 480" width="1160" height="480" style="font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;">
+  <rect width="1160" height="480" fill="#FFFFFF" rx="8"/>
+  <text x="24.0" y="30.0" fill="#0F172A" font-size="16" font-weight="700" text-anchor="start">Unit 2: Anisotropic 3x3 SPD Tensor FEM &amp; Same-Mesh 6-Model Münster vs. Tampere Benchmark</text>
+  <text x="24.0" y="49.0" fill="#475569" font-size="11.2" font-weight="500" text-anchor="start">Zero-setup GPU anisotropic adjoints (AnisotropicTensorFem, 8 Lean 4 thms) + 5.34M-tet WWU-6c source-model accuracy vs. Full Analytical Subtraction</text>
+  <rect x="24" y="66" width="560" height="392" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="38.0" y="90.0" fill="#0F172A" font-size="12.2" font-weight="700" text-anchor="start">A. 5.34M-Tet WWU-6c: 6 Source Models vs. Full Subtraction (90 Cortical Normals)</text>
+  <text x="38.0" y="107.0" fill="#475569" font-size="9.8" font-weight="500" text-anchor="start">Piastra (2021) q = n_ctx (30 gyral, 30 oblique, 30 sulcal) · Rust vs DUNEuro parity: 0.718% med RDM</text>
+  <rect x="212" y="118" width="10" height="8" rx="2" fill="#0D9488"/>
+  <text x="226.0" y="126.0" fill="#475569" font-size="9.4" font-weight="500" text-anchor="start">All-90 med RDM (%)</text>
+  <rect x="357" y="118" width="10" height="8" rx="2" fill="#E11D48" opacity="0.72"/>
+  <text x="371.0" y="126.0" fill="#475569" font-size="9.4" font-weight="500" text-anchor="start">Shallow &lt;=2mm p95 RDM (%)</text>
+  <line x1="212.0" y1="136" x2="212.0" y2="360" stroke="#E2E8F0" stroke-dasharray="2,3"/>
+  <text x="212.0" y="374.0" fill="#475569" font-size="8.5" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">0%</text>
+  <line x1="265.0" y1="136" x2="265.0" y2="360" stroke="#E2E8F0" stroke-dasharray="2,3"/>
+  <text x="265.0" y="374.0" fill="#475569" font-size="8.5" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">5%</text>
+  <line x1="318.0" y1="136" x2="318.0" y2="360" stroke="#E2E8F0" stroke-dasharray="2,3"/>
+  <text x="318.0" y="374.0" fill="#475569" font-size="8.5" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10%</text>
+  <line x1="371.0" y1="136" x2="371.0" y2="360" stroke="#E2E8F0" stroke-dasharray="2,3"/>
+  <text x="371.0" y="374.0" fill="#475569" font-size="8.5" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">15%</text>
+  <line x1="424.0" y1="136" x2="424.0" y2="360" stroke="#E2E8F0" stroke-dasharray="2,3"/>
+  <text x="424.0" y="374.0" fill="#475569" font-size="8.5" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">20%</text>
+  <line x1="477.0" y1="136" x2="477.0" y2="360" stroke="#E2E8F0" stroke-dasharray="2,3"/>
+  <text x="477.0" y="374.0" fill="#475569" font-size="8.5" font-weight="600" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">25%</text>
+  <text x="204.0" y="157.0" fill="#0F172A" font-size="10.0" font-weight="650" text-anchor="end">LSUB N=2 (Münster)</text>
+  <rect x="212" y="144" width="7.6" height="10" rx="2" fill="#0D9488"/>
+  <rect x="212" y="156" width="14.6" height="9" rx="2" fill="#0D9488" opacity="0.42"/>
+  <text x="232.6" y="158.0" fill="#0F172A" font-size="9.0" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">0.71% / 1.4%</text>
+  <text x="204.0" y="194.0" fill="#0F172A" font-size="10.0" font-weight="650" text-anchor="end">Whitney H(div) PBO (Tampere)</text>
+  <rect x="212" y="181" width="41.8" height="10" rx="2" fill="#7C3AED"/>
+  <rect x="212" y="193" width="133.6" height="9" rx="2" fill="#7C3AED" opacity="0.42"/>
+  <text x="351.6" y="195.0" fill="#0F172A" font-size="9.0" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">3.94% / 12.6%</text>
+  <text x="204.0" y="231.0" fill="#0F172A" font-size="10.0" font-weight="500" text-anchor="end">Venant Mixed-Moments</text>
+  <rect x="212" y="218" width="46.6" height="10" rx="2" fill="#0284C7"/>
+  <rect x="212" y="230" width="256.5" height="9" rx="2" fill="#0284C7" opacity="0.42"/>
+  <text x="474.5" y="232.0" fill="#475569" font-size="9.0" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">4.39% / 24.2%</text>
+  <text x="204.0" y="268.0" fill="#0F172A" font-size="10.0" font-weight="500" text-anchor="end">Venant Monopolar</text>
+  <rect x="212" y="255" width="47.7" height="10" rx="2" fill="#D97706"/>
+  <rect x="212" y="267" width="163.7" height="9" rx="2" fill="#D97706" opacity="0.42"/>
+  <text x="381.7" y="269.0" fill="#475569" font-size="9.0" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">4.50% / 15.4%</text>
+  <text x="204.0" y="305.0" fill="#0F172A" font-size="10.0" font-weight="500" text-anchor="end">Multipolar Venant (Vorwerk)</text>
+  <rect x="212" y="292" width="48.5" height="10" rx="2" fill="#D97706"/>
+  <rect x="212" y="304" width="229.7" height="9" rx="2" fill="#D97706" opacity="0.42"/>
+  <text x="447.7" y="306.0" fill="#475569" font-size="9.0" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">4.57% / 21.7%</text>
+  <text x="204.0" y="342.0" fill="#0F172A" font-size="10.0" font-weight="500" text-anchor="end">Partial Integration (PI)</text>
+  <rect x="212" y="329" width="63.8" height="10" rx="2" fill="#E11D48"/>
+  <rect x="212" y="341" width="158.2" height="9" rx="2" fill="#E11D48" opacity="0.42"/>
+  <text x="376.2" y="343.0" fill="#475569" font-size="9.0" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">6.01% / 14.9%</text>
+  <rect x="38.0" y="384" width="261.0" height="62" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="47.0" y="400.0" fill="#475569" font-size="9.2" font-weight="650" text-anchor="start">Münster LSUB N=2 (#1 Overall)</text>
+  <text x="47.0" y="419.0" fill="#0D9488" font-size="10.2" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">0.71% med · 1.38% sh-p95</text>
+  <text x="47.0" y="436.0" fill="#475569" font-size="8.5" font-weight="500" text-anchor="start">1029x faster than Full Subtraction</text>
+  <rect x="309.0" y="384" width="261.0" height="62" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="318.0" y="400.0" fill="#475569" font-size="9.2" font-weight="650" text-anchor="start">Tampere Whitney PBO (#1 Direct)</text>
+  <text x="318.0" y="419.0" fill="#7C3AED" font-size="10.2" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">3.94% med · 12.6% sh-p95</text>
+  <text x="318.0" y="436.0" fill="#475569" font-size="8.5" font-weight="500" text-anchor="start">4-sph sh-p95: 6.2% vs 36.1% MV (5.1% LSUB2)</text>
+  <rect x="600" y="66" width="536" height="392" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="614.0" y="90.0" fill="#0F172A" font-size="12.2" font-weight="700" text-anchor="start">B. 3x3 SPD Anisotropic FEM: 10:1 Analytical Gate &amp; 5.34M 6CA WM Ablation</text>
+  <text x="614.0" y="107.0" fill="#475569" font-size="9.7" font-weight="500" text-anchor="start">De Munck &amp; Peters (1993) 10:1 skull exact parity + synthetic geometry-aligned WM 6CA ablation on WWU-6c</text>
+  <text x="764.0" y="142.0" fill="#0F172A" font-size="9.8" font-weight="600" text-anchor="end">4-Sph Ignoring 10:1 Skull</text>
+  <rect x="772" y="131" width="236.4" height="15" rx="3" fill="#E11D48"/>
+  <text x="1015.4" y="142.5" fill="#0F172A" font-size="9.2" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">19.18% RDM</text>
+  <text x="764.0" y="171.0" fill="#0F172A" font-size="9.8" font-weight="600" text-anchor="end">4-Sph Rust 3x3 SPD (10:1)</text>
+  <rect x="772" y="160" width="11.8" height="15" rx="3" fill="#0D9488"/>
+  <text x="790.8" y="171.5" fill="#0F172A" font-size="9.2" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">0.95% RDM</text>
+  <text x="764.0" y="200.0" fill="#0F172A" font-size="9.8" font-weight="500" text-anchor="end">4-Sph Rust 1:1 Control</text>
+  <rect x="772" y="189" width="2.7" height="15" rx="3" fill="#0284C7"/>
+  <text x="781.7" y="200.5" fill="#475569" font-size="9.2" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">0.22% RDM</text>
+  <text x="764.0" y="229.0" fill="#0F172A" font-size="9.8" font-weight="500" text-anchor="end">WWU 6CA WM 5:1 (Sulcal)</text>
+  <rect x="772" y="218" width="62.7" height="15" rx="3" fill="#D97706"/>
+  <text x="841.7" y="229.5" fill="#475569" font-size="9.2" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">5.08% RDM</text>
+  <text x="764.0" y="258.0" fill="#0F172A" font-size="9.8" font-weight="500" text-anchor="end">WWU 6CA WM 10:1 (All-90)</text>
+  <rect x="772" y="247" width="73.6" height="15" rx="3" fill="#D97706"/>
+  <text x="852.6" y="258.5" fill="#475569" font-size="9.2" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">5.97% RDM</text>
+  <text x="764.0" y="287.0" fill="#0F172A" font-size="9.8" font-weight="500" text-anchor="end">WWU 6CA WM 10:1 (Sulcal)</text>
+  <rect x="772" y="276" width="88.8" height="15" rx="3" fill="#7C3AED"/>
+  <text x="867.8" y="287.5" fill="#475569" font-size="9.2" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">7.21% RDM</text>
+  <rect x="614.0" y="314" width="249.0" height="62" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="623.0" y="330.0" fill="#475569" font-size="9.1" font-weight="650" text-anchor="start">4-Sphere 10:1 Adjoint Gate</text>
+  <text x="623.0" y="349.0" fill="#0D9488" font-size="10.2" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">Euler 1.07e-12</text>
+  <text x="623.0" y="366.0" fill="#475569" font-size="8.3" font-weight="500" text-anchor="start">FD par/perp 2.1e-08 / 2.7e-08 (0.0s re-setup)</text>
+  <rect x="873.0" y="314" width="249.0" height="62" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="882.0" y="330.0" fill="#475569" font-size="9.1" font-weight="650" text-anchor="start">5.34M WWU 6CA Adjoints</text>
+  <text x="882.0" y="349.0" fill="#0D9488" font-size="10.2" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">Euler 4.85e-12</text>
+  <text x="882.0" y="366.0" fill="#475569" font-size="8.3" font-weight="500" text-anchor="start">FD 5:1 8.9e-07 · 10:1 2.5e-06 (20.3s base)</text>
+  <rect x="614.0" y="384" width="249.0" height="62" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="623.0" y="400.0" fill="#475569" font-size="9.1" font-weight="650" text-anchor="start">Real Human SEP P22 (6CI -&gt; 6CA)</text>
+  <text x="623.0" y="419.0" fill="#D97706" font-size="10.2" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">97.18% -&gt; 97.64% GoF</text>
+  <text x="623.0" y="436.0" fill="#475569" font-size="8.3" font-weight="500" text-anchor="start">Shift: 0.77 mm (5:1) · 5.12 mm (10:1)</text>
+  <rect x="873.0" y="384" width="249.0" height="62" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="882.0" y="400.0" fill="#475569" font-size="9.1" font-weight="650" text-anchor="start">Real Human SEP N20 (6CI -&gt; 6CA)</text>
+  <text x="882.0" y="419.0" fill="#D97706" font-size="10.2" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">87.29% -&gt; 87.43% GoF</text>
+  <text x="882.0" y="436.0" fill="#475569" font-size="8.3" font-weight="500" text-anchor="start">Synthetic fiber ablation · delta GoF +0.14%</text>
+</svg>

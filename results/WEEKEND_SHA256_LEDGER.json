@@ -1039,5 +1039,45 @@
         "sha256": "8bd203fe1c5c9d106927248beb79c6b4b0b88e91144ce8f3a31438e3733e1bb2"
       }
     ]
+  },
+  "results/unit2_aniso_and_source_models.json": {
+    "sha256": "212f5e7d1c37b2d12148d32185c821b447deb42daba0bbeab5dfeaf1db676077",
+    "bytes": 23747
+  },
+  "results/unit3_tampere_factored_subcortical_emd.json": {
+    "sha256": "7448c6c685c676ea3369f4f72c031475014688fabe74524094b7a3e59d32479b",
+    "bytes": 6338
+  },
+  "results/telemetry_unit2b_wwu6c_clean.json": {
+    "sha256": "d39fa04511a1ffd1531438c80e4c8b721e8ae145a635a7d6e178c6d54d7feb05",
+    "bytes": 2081
+  },
+  "results/telemetry_unit3_tampere_clean.json": {
+    "sha256": "58b5353b9bd38236cba4dbc338c76e5f5cd3f45fed536837ce43a97e4d1623c1",
+    "bytes": 2060
+  },
+  "results/METHODOLOGY_AUDIT.md": {
+    "sha256": "f5e8c9fd2b64a98e5ec8404fd69028127b4877b06b2db1867d7de98276222da7",
+    "bytes": 11931
+  },
+  "results/methodology_audit.json": {
+    "sha256": "47b3c8a5047b0b20f95d1ce6f05472ab34a3a186bd01d14b57df206f07bc7d7d",
+    "bytes": 38408
+  },
+  "results/figures/fig11_unit2_aniso_and_6model_dark.svg": {
+    "sha256": "7827495a7324e8c6ed9af7f8e146ef152a618c2840de39cf7d3dedcc756a7758",
+    "bytes": 12028
+  },
+  "results/figures/fig11_unit2_aniso_and_6model_pub.svg": {
+    "sha256": "5310a7cd88265af5c776d50cde6473ef20e3e9015abd763160530997b5038075",
+    "bytes": 12028
+  },
+  "results/figures/fig12_unit3_tampere_factored_emd_dark.svg": {
+    "sha256": "687015e21cb936f73ba76f075c813c83d52e89915e806e235090a82e1b9fc3ab",
+    "bytes": 11524
+  },
+  "results/figures/fig12_unit3_tampere_factored_emd_pub.svg": {
+    "sha256": "be61a387f0dc6ae6d53d63746fa69a2c014dff22cef1414b05815cde4e0cb393",
+    "bytes": 11524
   }
 }

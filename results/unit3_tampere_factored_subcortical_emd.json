@@ -1,0 +1,217 @@
+{
+  "study": "unit3_tampere_factored_priors_subcortical_emd_and_hdiv_pairing",
+  "timestamp_utc": "2026-12-08T15:58:02Z",
+  "methodology_standard": "tampere_pursiainen + muenster_wolters (6-check audit)",
+  "exp_3a_nyhead_factored_depth_and_randomization": {
+    "n_sensors": 128,
+    "n_total_nyhead_dofs": 223146,
+    "n_inverse_grid_sources": 12000,
+    "zero_inverse_crime_exclusion_mm": 3.0,
+    "snr_db": 12.0,
+    "by_prior": {
+      "iso": {
+        "mean_m32_log_ev": 22379.23,
+        "by_stratum": {
+          "superficial_lt_15mm": {
+            "med_le_mm": 3.404,
+            "med_emd_top1pct_mm": 15.43,
+            "med_depth_bias_mm": -0.266,
+            "med_lag_ms": 0.0,
+            "med_corr": 0.9979
+          },
+          "mid_25_to_40mm": {
+            "med_le_mm": 3.613,
+            "med_emd_top1pct_mm": 13.914,
+            "med_depth_bias_mm": -3.26,
+            "med_lag_ms": 0.0,
+            "med_corr": 0.9983
+          },
+          "deep_subcortical_gt_52mm": {
+            "med_le_mm": 3.212,
+            "med_emd_top1pct_mm": 11.278,
+            "med_depth_bias_mm": -1.357,
+            "med_lag_ms": 0.0,
+            "med_corr": 0.9987
+          }
+        }
+      },
+      "depth:0.35": {
+        "mean_m32_log_ev": 22375.43,
+        "by_stratum": {
+          "superficial_lt_15mm": {
+            "med_le_mm": 3.404,
+            "med_emd_top1pct_mm": 15.526,
+            "med_depth_bias_mm": -0.266,
+            "med_lag_ms": 0.0,
+            "med_corr": 0.9977
+          },
+          "mid_25_to_40mm": {
+            "med_le_mm": 3.613,
+            "med_emd_top1pct_mm": 13.876,
+            "med_depth_bias_mm": -3.26,
+            "med_lag_ms": 0.0,
+            "med_corr": 0.998
+          },
+          "deep_subcortical_gt_52mm": {
+            "med_le_mm": 3.212,
+            "med_emd_top1pct_mm": 11.332,
+            "med_depth_bias_mm": -1.357,
+            "med_lag_ms": 0.0,
+            "med_corr": 0.9987
+          }
+        }
+      },
+      "depth:0.65": {
+        "mean_m32_log_ev": 22361.89,
+        "by_stratum": {
+          "superficial_lt_15mm": {
+            "med_le_mm": 3.435,
+            "med_emd_top1pct_mm": 15.587,
+            "med_depth_bias_mm": -1.563,
+            "med_lag_ms": 0.0,
+            "med_corr": 0.9978
+          },
+          "mid_25_to_40mm": {
+            "med_le_mm": 3.613,
+            "med_emd_top1pct_mm": 14.038,
+            "med_depth_bias_mm": -3.26,
+            "med_lag_ms": 0.0,
+            "med_corr": 0.9983
+          },
+          "deep_subcortical_gt_52mm": {
+            "med_le_mm": 3.212,
+            "med_emd_top1pct_mm": 11.375,
+            "med_depth_bias_mm": -1.357,
+            "med_lag_ms": 0.0,
+            "med_corr": 0.9987
+          }
+        }
+      }
+    },
+    "lahtinen_2024_source_space_randomization": [
+      {
+        "stratum": "superficial_lt_15mm",
+        "depth_mm": 10.38,
+        "single_rand_6k_med_le_mm": 3.833,
+        "single_rand_6k_med_emd_mm": 14.777,
+        "randomized_5x_avg_le_mm": 3.435,
+        "randomized_5x_avg_emd_mm": 15.881
+      },
+      {
+        "stratum": "mid_25_to_40mm",
+        "depth_mm": 32.64,
+        "single_rand_6k_med_le_mm": 3.953,
+        "single_rand_6k_med_emd_mm": 12.235,
+        "randomized_5x_avg_le_mm": 3.369,
+        "randomized_5x_avg_emd_mm": 12.308
+      },
+      {
+        "stratum": "deep_subcortical_gt_52mm",
+        "depth_mm": 82.1,
+        "single_rand_6k_med_le_mm": 3.735,
+        "single_rand_6k_med_emd_mm": 13.292,
+        "randomized_5x_avg_le_mm": 3.734,
+        "randomized_5x_avg_emd_mm": 13.135
+      }
+    ]
+  },
+  "exp_3b_lsub_vs_whitney_pbo_and_smooth_prior": {
+    "lsub2_muenster": {
+      "iso": {
+        "cortical_med_le_mm": 5.501,
+        "cortical_med_emd_mm": 13.006,
+        "deep_med_le_mm": 4.695,
+        "deep_med_emd_mm": 9.827,
+        "deep_med_depth_bias_mm": -2.576,
+        "dual_source_emd_lower_mm": 24.637,
+        "mean_m32_log_ev": 33708.5
+      },
+      "depth_0p5": {
+        "cortical_med_le_mm": 5.501,
+        "cortical_med_emd_mm": 13.407,
+        "deep_med_le_mm": 5.311,
+        "deep_med_emd_mm": 10.252,
+        "deep_med_depth_bias_mm": -2.576,
+        "dual_source_emd_lower_mm": 19.6,
+        "mean_m32_log_ev": 33726.35
+      },
+      "gauss_smooth_10mm": {
+        "cortical_med_le_mm": 7.076,
+        "cortical_med_emd_mm": 13.251,
+        "deep_med_le_mm": 4.695,
+        "deep_med_emd_mm": 11.407,
+        "deep_med_depth_bias_mm": 2.28,
+        "dual_source_emd_lower_mm": 18.53,
+        "mean_m32_log_ev": 33703.24
+      }
+    },
+    "whitney_pbo_tampere": {
+      "iso": {
+        "cortical_med_le_mm": 5.501,
+        "cortical_med_emd_mm": 12.681,
+        "deep_med_le_mm": 5.311,
+        "deep_med_emd_mm": 10.125,
+        "deep_med_depth_bias_mm": -4.286,
+        "dual_source_emd_lower_mm": 21.828,
+        "mean_m32_log_ev": 33696.11
+      },
+      "depth_0p5": {
+        "cortical_med_le_mm": 5.501,
+        "cortical_med_emd_mm": 13.398,
+        "deep_med_le_mm": 6.754,
+        "deep_med_emd_mm": 10.406,
+        "deep_med_depth_bias_mm": -2.678,
+        "dual_source_emd_lower_mm": 21.956,
+        "mean_m32_log_ev": 33698.76
+      },
+      "gauss_smooth_10mm": {
+        "cortical_med_le_mm": 7.076,
+        "cortical_med_emd_mm": 13.73,
+        "deep_med_le_mm": 4.695,
+        "deep_med_emd_mm": 10.573,
+        "deep_med_depth_bias_mm": 2.28,
+        "dual_source_emd_lower_mm": 23.183,
+        "mean_m32_log_ev": 33743.85
+      }
+    }
+  },
+  "exp_3c_real_human_sep_factored_priors": {
+    "iso": {
+      "m32_log_ev": 50952.41,
+      "ou_log_ev": 50714.31,
+      "rw_log_ev": 50737.02,
+      "gd_rank": 35,
+      "p22_peak_pos_mm": [
+        20.19,
+        40.12,
+        100.22
+      ],
+      "p22_top1pct_emd_dispersion_mm": 16.569
+    },
+    "depth_0p5": {
+      "m32_log_ev": 50980.38,
+      "ou_log_ev": 50745.26,
+      "rw_log_ev": 50768.7,
+      "gd_rank": 34,
+      "p22_peak_pos_mm": [
+        23.37,
+        36.24,
+        103.36
+      ],
+      "p22_top1pct_emd_dispersion_mm": 16.456
+    },
+    "gauss_smooth_10mm": {
+      "m32_log_ev": 50764.02,
+      "ou_log_ev": 50527.05,
+      "rw_log_ev": 50496.11,
+      "gd_rank": 24,
+      "p22_peak_pos_mm": [
+        20.19,
+        40.12,
+        100.22
+      ],
+      "p22_top1pct_emd_dispersion_mm": 14.8
+    }
+  },
+  "wall_s": 220.79
+}
