@@ -1,23 +1,23 @@
 {
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
-  "created_utc": "2026-12-07T21:46:24Z",
-  "updated_utc": "2026-12-07T22:44:22Z",
+  "created_utc": "2026-12-08T00:21:35Z",
+  "updated_utc": "2026-12-08T00:21:36Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 5834,
+    "vram_used_mib": 4545,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 84,
-    "temp_c": 55.0,
-    "power_w": 143.2
+    "gpu_util_pct": 92,
+    "temp_c": 56.4,
+    "power_w": 152.2
   },
   "summary": {
     "total": 7,
-    "completed": 5,
+    "completed": 2,
     "running": 1,
     "failed": 0,
-    "queued": 1,
-    "overall_pct": 83.8
+    "queued": 4,
+    "overall_pct": 29.7
   },
   "runs": [
     {
@@ -33,58 +33,58 @@
         "Dipole ensemble": "14 CSF depths (77 -> 1 mm, ecc 0.01 -> 0.987) x 3 directions x 2 orientations (tangential & radial; 84 EEG / 42 MEG tangential)",
         "Sensor arrays & SNRs": "64 scalp EEG + 72-site 6 mm triaxial OPM (216 ch RAD+TAN, 72 ch RAD) + 72-site 25 mm SQUID; oracle, 20 dB, 10 dB paired noise",
         "Source models": "Local Subtraction (N=2, N=3, N=4), Full Analytical Subtraction, Venant (3 moments), Partial Integration",
-        "Inverse & statistics": "3D VarPro + ray-clamped parabolic sub-mm fit (>=1.5 mm coarse-grid exclusion); LE, orientation, moment ratio, GoF, BCa 95% CI, paired TOST (delta = 0.5, 1.0 mm)"
+        "Inverse & statistics": "3D VarPro + ray-clamped parabolic sub-mm fit (>=1.5 mm exclusion); M\u00fcnster/FieldTrip rank-2 SVD truncation on spherical MEG (Wolters 1999; Erdbr\u00fcgger 2024; Vorwerk 2025; H\u00f6ltershinken 2025); LE, ori, moment, GoF, BCa 95% CI, paired TOST (delta = 0.5, 1.0 mm)"
       },
       "compute_steps": [
         {
           "id": "t1_mesh_ana",
           "label": "1. Mesh & analytical gatekeep",
           "detail": "Verify De Munck EEG vs. Schrader benchmark (max RDM < 1e-4) and evaluate exact analytical EEG/MEG targets",
-          "status": "completed",
-          "started_utc": "2026-12-07T22:19:07Z",
-          "finished_utc": "2026-12-07T22:19:09Z",
-          "duration_s": 2,
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t1_gpu_tm",
           "label": "2. GPU AMGX EEG & MEG transfer matrices",
           "detail": "Assemble 4-sphere FEM stiffness CSR and solve PCG-AMG transfer matrices to true rel. residual < 1e-11",
-          "status": "completed",
-          "started_utc": "2026-12-07T22:19:09Z",
-          "finished_utc": "2026-12-07T22:19:31Z",
-          "duration_s": 22,
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t1_sarvas_gk",
           "label": "3. Sarvas MEG forward gatekeep",
           "detail": "Verify FEM LSUB N=2 tangential MEG leadfields against exact Sarvas formula (med RDM < 3%)",
-          "status": "completed",
-          "started_utc": "2026-12-07T22:19:31Z",
-          "finished_utc": "2026-12-07T22:19:31Z",
-          "duration_s": 0,
-          "note": "Sarvas vs. FEM LSUB2 med RDM = 0.34% (< 3% PASS)"
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         },
         {
           "id": "t1_eeg_inv",
           "label": "4. EEG inverse dipole fits (6 models x 3 SNRs)",
           "detail": "Sub-mm VarPro fits across all 14 CSF depths (77 -> 1 mm), radial & tangential, for LSUB N=2..4, Full Sub, Venant, PI",
-          "status": "completed",
-          "started_utc": "2026-12-07T22:19:31Z",
-          "finished_utc": "2026-12-07T22:35:28Z",
-          "duration_s": 957,
-          "note": "Active EEG model: partial_integration (6/6 EEG models)"
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         },
         {
           "id": "t1_meg_inv",
           "label": "5. OPM/SQUID MEG inverse fits (5 models x 3 arrays x 3 SNRs)",
           "detail": "Compare 6 mm triaxial OPM, 6 mm radial OPM, and 25 mm SQUID across LSUB N=2..3, Full Sub, Venant, PI",
-          "status": "running",
-          "started_utc": "2026-12-07T22:35:28Z",
+          "status": "pending",
+          "started_utc": null,
           "finished_utc": null,
           "duration_s": null,
-          "note": "Active MEG model: subtraction (5/5 MEG models)"
+          "note": null
         },
         {
           "id": "t1_tost_fig",
@@ -97,96 +97,15 @@
           "note": null
         }
       ],
-      "live_details": {
-        "Mode": "full (14 CSF depths x 3 dirs x 2 ori = 84 dipoles)",
-        "De Munck analytical gatekeep": "max RDM = 9.97e-09 (< 1e-4 PASS)",
-        "Dipoles (EEG / MEG tan)": "84 / 42",
-        "Arrays": "70 EEG + 72x3 OPM (6 mm) + 72 SQUID (25 mm)",
-        "GPU AMGX EEG / MEG residual": "1.0e-12 / 1.0e-12",
-        "Sarvas MEG gatekeep": "med RDM = 0.34% (< 3% PASS)",
-        "Coarse inverse grid": "5261 brain voxels (spacing 7.5 mm)",
-        "Active phase": "MEG/OPM inverse \u2014 subtraction",
-        "EEG LSUB2 oracle LE (done)": "0.79 mm"
-      },
-      "stage_history": [
-        {
-          "utc": "2026-12-07T22:19:07Z",
-          "pct": 5.0,
-          "stage": "Loading 4-sphere mesh (306,439 tets) & verifying De Munck / Sarvas analytical ground truth"
-        },
-        {
-          "utc": "2026-12-07T22:19:09Z",
-          "pct": 15.0,
-          "stage": "Assembling 4-sphere FEM stiffness CSR & solving GPU AMGX EEG (70 ch) + MEG (288 ch) transfer matrices"
-        },
-        {
-          "utc": "2026-12-07T22:19:31Z",
-          "pct": 20.0,
-          "stage": "Sarvas MEG gatekeep PASS (med RDM=0.34%); starting 4-sphere EEG inverse fits"
-        },
-        {
-          "utc": "2026-12-07T22:19:31Z",
-          "pct": 23.2,
-          "stage": "EEG 4-sphere inverse (1/11): lsub_n2 across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T22:20:23Z",
-          "pct": 29.5,
-          "stage": "EEG 4-sphere inverse (2/11): lsub_n3 across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T22:20:51Z",
-          "pct": 35.9,
-          "stage": "EEG 4-sphere inverse (3/11): lsub_n4 across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T22:21:51Z",
-          "pct": 42.3,
-          "stage": "EEG 4-sphere inverse (4/11): subtraction across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T22:35:26Z",
-          "pct": 48.6,
-          "stage": "EEG 4-sphere inverse (5/11): venant across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T22:35:27Z",
-          "pct": 55.0,
-          "stage": "EEG 4-sphere inverse (6/11): partial_integration across 14 CSF depths x 3 SNRs"
-        },
-        {
-          "utc": "2026-12-07T22:35:28Z",
-          "pct": 61.4,
-          "stage": "OPM/SQUID 4-sphere inverse (7/11): venant across 6mm Tri / 6mm Rad / 25mm SQUID"
-        },
-        {
-          "utc": "2026-12-07T22:35:36Z",
-          "pct": 67.7,
-          "stage": "OPM/SQUID 4-sphere inverse (8/11): partial_integration across 6mm Tri / 6mm Rad / 25mm SQUID"
-        },
-        {
-          "utc": "2026-12-07T22:35:44Z",
-          "pct": 74.1,
-          "stage": "OPM/SQUID 4-sphere inverse (9/11): lsub_n2 across 6mm Tri / 6mm Rad / 25mm SQUID"
-        },
-        {
-          "utc": "2026-12-07T22:41:17Z",
-          "pct": 80.5,
-          "stage": "OPM/SQUID 4-sphere inverse (10/11): lsub_n3 across 6mm Tri / 6mm Rad / 25mm SQUID"
-        },
-        {
-          "utc": "2026-12-07T22:44:22Z",
-          "pct": 86.8,
-          "stage": "OPM/SQUID 4-sphere inverse (11/11): subtraction across 6mm Tri / 6mm Rad / 25mm SQUID"
-        }
-      ],
-      "status": "running",
-      "stage": "OPM/SQUID 4-sphere inverse (11/11): subtraction across 6mm Tri / 6mm Rad / 25mm SQUID",
-      "progress_pct": 86.8,
-      "started_utc": "2026-12-07T22:19:07Z",
+      "live_details": {},
+      "stage_history": [],
+      "status": "queued",
+      "stage": "Queued on RTX 5070 Ti",
+      "progress_pct": 0.0,
+      "started_utc": null,
       "finished_utc": null,
-      "updated_utc": "2026-12-07T22:44:22Z",
-      "elapsed_s": 1515,
+      "updated_utc": "2026-12-08T00:21:35Z",
+      "elapsed_s": null,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
@@ -544,98 +463,65 @@
       "protocol": {
         "Volume conductors": "3 independent anatomies: WWU-6c (5.34M tets, 6 tissues, h=1.82 mm), Malte-9c Hoeltershinken SISC 2025 (4.08M tets, 9 tissues, h=1.63 mm), SimNIBS Ernie ultra-refined (34.66M tets, 5 tissues, h=0.69 mm)",
         "Solver engine": "Gatekept pure-Rust GPU AMGX (duneuro-amgx leadfield-msh & meg-leadfield-msh with adaptive quadrature; low-VRAM streaming batch=4 for 34.66M Ernie)",
-        "Dipole ensemble": "1,200 GM inverse scan grid + 60 stratified quasi-radial / quasi-tangential cortical test dipoles per head (>=1.5 mm exclusion)",
+        "Dipole ensemble": "10,000 GM global dipole scan (sLORETA-equivalent initializer; H\u00f6ltershinken 2024/2026) + 60 stratified quasi-radial / quasi-tangential test dipoles per head (>=1.5 mm exclusion)",
         "Sensor arrays & SNRs": "64 scalp EEG electrodes + 72-site 6 mm triaxial OPM (216 ch RAD+TAN vs. 72 ch RAD); oracle, 20 dB, 10 dB",
         "Source models": "EEG: LSUB N=3 reference vs. LSUB N=2 vs. PI; OPM-MEG: LSUB N=2 vs. PI (triaxial vs. radial-only)",
-        "Inverse & statistics": "Cross-anatomy forward RDM convergence vs. mesh edge length h and discrete VarPro inverse LE across all 3 heads"
+        "Inverse & statistics": "Cross-anatomy forward RDM convergence vs. mesh edge length h + continuous sub-mm moving-dipole refinement strictly inside GM (eliminating discrete grid quantization; Lahtinen, S\u00f6derholm & Pursiainen 2024/2026)"
       },
       "compute_steps": [
         {
           "id": "t4_wwu6c",
           "label": "1. WWU-6c (5.34M tets, 6 tissues, h=1.82 mm)",
           "detail": "Pure-Rust GPU AMGX EEG (PI, LSUB2, LSUB3) + 216-ch triaxial OPM (PI, LSUB2) forward & inverse",
-          "status": "completed",
-          "started_utc": "2026-12-07T20:31:08Z",
-          "finished_utc": "2026-12-07T20:32:51Z",
-          "duration_s": 103,
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t4_malte9c",
           "label": "2. Malte-9c (4.08M tets, 9 tissues, h=1.63 mm)",
           "detail": "Convert CHARM .npz to Gmsh v2 binary, run pure-Rust GPU EEG + 216-ch OPM generalization test",
-          "status": "completed",
-          "started_utc": "2026-12-07T20:32:51Z",
-          "finished_utc": "2026-12-07T20:34:05Z",
-          "duration_s": 74,
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t4_ernie35m",
           "label": "3. SimNIBS Ernie (34.66M tets, 5 tissues, h=0.69 mm)",
           "detail": "Ultra-refined 35M-tet mesh convergence run on RTX 5070 Ti (streaming batch=4 for <6 GiB RAM)",
-          "status": "completed",
-          "started_utc": "2026-12-07T20:34:05Z",
-          "finished_utc": "2026-12-07T20:46:30Z",
-          "duration_s": 745,
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t4_fig",
           "label": "4. Cross-anatomy convergence figure & JSON report",
           "detail": "Plot EEG forward RDM convergence vs. h and cross-anatomy quasi-radial triaxial OPM advantage",
-          "status": "completed",
-          "started_utc": "2026-12-07T20:46:30Z",
-          "finished_utc": "2026-12-07T20:46:30Z",
-          "duration_s": 0,
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         }
       ],
-      "live_details": {
-        "Heads queued": "wwu_6c, malte_9c, ernie_refined",
-        "Active head": "ernie_refined (3/3)"
-      },
-      "stage_history": [
-        {
-          "utc": "2026-12-07T20:31:08Z",
-          "pct": 5.0,
-          "stage": "Initializing pure-Rust GPU multi-anatomy convergence (WWU-6c -> Malte-9c -> Ernie-35M)"
-        },
-        {
-          "utc": "2026-12-07T20:31:08Z",
-          "pct": 10.0,
-          "stage": "Head 1/3 (wwu_6c): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)"
-        },
-        {
-          "utc": "2026-12-07T20:32:51Z",
-          "pct": 36.7,
-          "stage": "Head 2/3 (malte_9c): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)"
-        },
-        {
-          "utc": "2026-12-07T20:34:05Z",
-          "pct": 63.3,
-          "stage": "Head 3/3 (ernie_refined): parsing mesh & running pure-Rust GPU EEG (64 ch) + triaxial OPM (216 ch)"
-        },
-        {
-          "utc": "2026-12-07T20:46:30Z",
-          "pct": 100.0,
-          "stage": "Verified: cross-anatomy mesh convergence figure published"
-        }
-      ],
-      "status": "completed",
-      "stage": "Verified: cross-anatomy mesh convergence figure published",
-      "progress_pct": 100.0,
-      "started_utc": "2026-12-07T20:31:08Z",
-      "finished_utc": "2026-12-07T20:46:30Z",
-      "updated_utc": "2026-12-07T20:46:30Z",
-      "elapsed_s": 922,
-      "metrics": {
-        "Heads verified": "wwu_6c (1.819mm), malte_9c (1.641mm), ernie_refined (0.715mm)",
-        "EEG LSUB2 vs PI RDM (%)": "0.39% vs 6.04%, 0.40% vs 4.82%, 0.17% vs 1.64%",
-        "Wall time": "922.2 s"
-      },
-      "figure_stem": "fig_t4_multihead_convergence",
-      "report_name": "thesis_t4_multihead_convergence.json",
+      "live_details": {},
+      "stage_history": [],
+      "status": "queued",
+      "stage": "Queued on RTX 5070 Ti",
+      "progress_pct": 0.0,
+      "started_utc": null,
+      "finished_utc": null,
+      "updated_utc": "2026-12-08T00:21:35Z",
+      "elapsed_s": null,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
       "error": null
     },
     {
@@ -648,215 +534,153 @@
       "protocol": {
         "Experimental data": "Real human simultaneous 73-ch EEG SEP + 271-ch CTF 1st-order axial gradiometer SEF (1,198 trials, 1200 Hz; evoked_sep_sef_clean-ave.fif)",
         "Coregistration": "Exact 24-rotation ICP (HEAD -> WWU-6c mesh mm) with verified >2.5 mm scalp clearance for all 271 CTF pickup coils",
-        "Head models compared": "6c-FEM (LSUB N=2, N=3, PI), identical-mesh 3c-FEM (LSUB N=2), and matched-geometry 3-Shell OpenMEEG 2.6.0 symmetric BEM (0.33 / 0.008 / 0.43 S/m)",
-        "Cortical grid": "10,000 RT-core cortical GM locations (bioem-rt sample-gm) evaluated in matched SI V/(A*m) and T/(A*m)",
-        "Endpoints": "Dipole shift (mm), orientation shift (deg), moment (nA*m), single-dipole GoF (%) at N20, N20/P22, P22/N25, P30, N20m, P30m, plus real EEG-N20 vs. MEG-N20m Brodmann 3b colocalization (mm)"
+        "Head models compared": "6c-FEM (LSUB N=2, N=3, PI), identical-mesh 3c-FEM (LSUB N=2, 0.0042 S/m), and strictly genus-0 (Euler \u03c7=2) 3-Shell OpenMEEG 2.6.0 BEM at BOTH matched 0.0042 S/m (3CI_42: Aydin 2014; Antonakakis 2019) and effective 0.0080 S/m",
+        "Cortical grid & refinement": "10,000 RT-core GM scan (sLORETA-equivalent) + 3-stage continuous sub-mm moving-dipole refinement inside GM; primary M\u00fcnster rank-2 SVD CTF SEF (Wolters 1999; Antonakakis 2019; Erdbr\u00fcgger 2024) + rank-3 diagnostic",
+        "Endpoints": "Continuous sub-mm dipole shift (mm), orientation shift (deg), moment (nA*m), single-dipole GoF (%) at N20, N20/P22, P22/N25, P30, N20m, P30m, plus real EEG-N20 vs. MEG-N20m Brodmann 3b colocalization (mm)"
       },
       "compute_steps": [
         {
           "id": "t5_icp_data",
           "label": "1. Load 1,198-trial SEP/SEF, 24-rot ICP & RT-core GM grid",
-          "detail": "Align 73 EEG + 542 CTF gradiometer coils into WWU-6c mesh coordinates and sample 8,000 cortical GM sites",
-          "status": "completed",
-          "started_utc": "2026-12-07T21:46:25Z",
-          "finished_utc": "2026-12-07T21:46:34Z",
-          "duration_s": 9,
+          "detail": "Align 73 EEG + 542 CTF gradiometer coils into WWU-6c mesh coordinates and sample 10,000 cortical GM sites",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t5_eeg_fem_bem",
-          "label": "2. EEG leadfields: 6c-FEM, 3c-FEM & OpenMEEG 3-Shell BEM",
-          "detail": "Compute SI V/(A*m) leadfields via pure-Rust GPU AMGX (6c & 3c) and nested OpenMEEG 2.6.0 symmetric BEM",
-          "status": "completed",
-          "started_utc": "2026-12-07T21:46:34Z",
-          "finished_utc": "2026-12-07T21:53:49Z",
-          "duration_s": 435,
+          "label": "2. EEG leadfields: 6c-FEM, 3c-FEM & genus-0 OpenMEEG BEM (0.0042/0.0080)",
+          "detail": "Compute SI V/(A*m) leadfields via pure-Rust GPU AMGX (6c & 3c) and genus-0 (Euler \u03c7=2) OpenMEEG 2.6.0 symmetric BEM",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t5_meg_fem",
           "label": "3. 271-ch CTF MEG leadfields: 6c-FEM & 3c-FEM",
           "detail": "Compute 542-coil axial gradiometer leadfields on 5.34M WWU-6c via pure-Rust GPU AMGX",
-          "status": "completed",
-          "started_utc": "2026-12-07T21:53:49Z",
-          "finished_utc": "2026-12-07T22:04:27Z",
-          "duration_s": 638,
-          "note": "OpenMEEG 3-shell BEM built (nested=True, med RDM vs 6c=22.84%)"
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         },
         {
           "id": "t5_dipole_shifts",
-          "label": "4. Real SEP/SEF dipole fits & N20-N20m colocalization",
-          "detail": "Measure model-induced dipole/orientation shifts and cross-modal EEG-N20 vs. MEG-N20m colocalization",
-          "status": "completed",
-          "started_utc": "2026-12-07T22:04:27Z",
-          "finished_utc": "2026-12-07T22:04:27Z",
-          "duration_s": 0,
+          "label": "4. Continuous sub-mm SEP/SEF fits (rank-2 SVD SEF) & N20-N20m colocalization",
+          "detail": "Refine all 6 EEG and 3 CTF MEG models continuously inside GM and measure Brodmann 3b cross-modal colocalization",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t5_fig",
           "label": "5. Real human SEP/SEF shift figure & JSON report",
           "detail": "Render dual-theme SVG comparing 6c-FEM, 3c-FEM, and 3-Shell OpenMEEG BEM and seal JSON",
-          "status": "completed",
-          "started_utc": "2026-12-07T22:04:27Z",
-          "finished_utc": "2026-12-07T22:04:27Z",
-          "duration_s": 0,
-          "note": "SEP N20 shift: 3c=7.95 mm, BEM=7.95 mm; P22 GoF=97.1%, N20m GoF=95.8%"
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         }
       ],
-      "live_details": {
-        "Dataset": "Real human median-nerve SEP (73 EEG) + SEF (271 CTF MEG), 1,198 trials @ 1200 Hz",
-        "ICP electrode alignment": "med 1.693 mm (n=73)",
-        "CTF min scalp clearance": "17.37 mm (271 axial grads)",
-        "Cortical GM grid": "10,000 RT-core GM locations",
-        "OpenMEEG 3-shell BEM": "nested=True, verts={'inner_skull': 1402, 'outer_skull': 2253, 'outer_scalp': 2390}, solve=351.1s",
-        "6c vs 3c EEG GPU time": "41.8s / 36.8s",
-        "CTF MEG GPU time (6c / 3c)": "320.7s / 317.3s"
-      },
-      "stage_history": [
-        {
-          "utc": "2026-12-07T21:46:25Z",
-          "pct": 8.0,
-          "stage": "Loading 1,198-trial real human SEP/SEF evoked data, running 24-rot ICP & RT-core cortical sampling"
-        },
-        {
-          "utc": "2026-12-07T21:46:34Z",
-          "pct": 25.0,
-          "stage": "Computing EEG leadfields (10,000 cortical GM locs): 6c-FEM, identical-mesh 3c-FEM & OpenMEEG 2.6.0 3-Shell BEM"
-        },
-        {
-          "utc": "2026-12-07T21:53:49Z",
-          "pct": 58.0,
-          "stage": "Computing 271-ch CTF MEG leadfields (10,000 cortical GM locs): 6c-FEM (LSUB2, PI) & 3c-FEM (LSUB2)"
-        },
-        {
-          "utc": "2026-12-07T22:04:27Z",
-          "pct": 86.0,
-          "stage": "Fitting real human SEP (N20, N20/P22, P22/N25, P30) & 271-ch CTF SEF (N20m, P30m) across 6c-FEM, 3c-FEM & 3-Shell BEM"
-        },
-        {
-          "utc": "2026-12-07T22:04:27Z",
-          "pct": 100.0,
-          "stage": "Verified: real human SEP & 271-ch CTF SEF 6c/3c/BEM shift figure published"
-        }
-      ],
-      "status": "completed",
-      "stage": "Verified: real human SEP & 271-ch CTF SEF 6c/3c/BEM shift figure published",
-      "progress_pct": 100.0,
-      "started_utc": "2026-12-07T21:46:25Z",
-      "finished_utc": "2026-12-07T22:04:27Z",
-      "updated_utc": "2026-12-07T22:04:27Z",
-      "elapsed_s": 1082,
-      "metrics": {
-        "Real SEP N20 onset shift (3c-FEM / 3-Shell BEM vs 6c)": "7.95 mm / 7.95 mm",
-        "Real SEP P22/N25 (BEM shift / 3c ori shift)": "10.56 mm / 22.9 deg",
-        "Real P22/N25 SEP / N20m SEF GoF (6c LSUB2)": "97.1% / 95.8%",
-        "Wall time": "1082.2 s"
-      },
-      "figure_stem": "fig_t5_real_sep_sef_6c_3c_bem",
-      "report_name": "thesis_t5_real_sep_sef_6c_3c_bem.json",
+      "live_details": {},
+      "stage_history": [],
+      "status": "queued",
+      "stage": "Queued on RTX 5070 Ti",
+      "progress_pct": 0.0,
+      "started_utc": null,
+      "finished_utc": null,
+      "updated_utc": "2026-12-08T00:21:35Z",
+      "elapsed_s": null,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
       "error": null
     },
     {
       "key": "T6",
       "id": "T6_cortical_normal_opm_bem",
-      "thesis_chapter": "Ch. 4.6 \u00b7 Exact RT-Core Cortical CSF-Normal OPM-MEG & EEG + 3-Shell BEM",
-      "thesis_question": "When cortical dipole orientations are defined strictly relative to exact local CSF surface normals (extracted via Vulkan RT cores) and stratified by exact CSF distance (<2, 2-4.5, >4.5 mm), how do 6c-FEM LSUB N=2, 3c-FEM, and 3-Shell OpenMEEG BEM compare in EEG, and does 6 mm triaxial OPM retain its advantage over radial OPM and 25 mm SQUID?",
-      "title": "Exact Cortical CSF-Normal Stratified OPM-MEG & EEG + 3-Shell OpenMEEG BEM",
-      "subtitle": "Vulkan RT-core local cortical CSF surface normals (|n\u00b7q|=1 radial vs. 45 deg oblique vs. sulcal tangential) across 3 CSF-depth bands, adding an explicit 3-Shell OpenMEEG 2.6.0 BEM EEG baseline + paired TOST.",
+      "thesis_chapter": "Ch. 4.6 \u00b7 Piastra (2021) Cortical-Normal OPM-MEG & EEG + Genus-0 3-Shell BEM",
+      "thesis_question": "When every cortical dipole follows its exact anatomical surface normal (q = n_ctx) and is stratified by Piastra et al. (2021) inner-skull angle (gyral crown \u03b8\u226430\u00b0 vs. oblique vs. sulcal wall \u03b8>60\u00b0) and CSF depth (<2, 2-4.5, >4.5 mm) with continuous sub-mm moving-dipole fitting, how do 6c-FEM, 3c-FEM, and genus-0 OpenMEEG BEM (0.0042 & 0.0080 S/m) separate in EEG, and how strongly does triaxial OPM outperform radial OPM and SQUID on gyral crowns?",
+      "title": "Piastra (2021) Cortical-Normal OPM-MEG & EEG + Genus-0 OpenMEEG BEM (Continuous)",
+      "subtitle": "True anatomical cortical-normal dipoles (q = n_ctx) stratified by Piastra (2021) gyral-crown vs. sulcal-wall inner-skull angle & H\u00f6ltershinken (2025) CSF depth, with continuous sub-mm moving-dipole refinement and genus-0 OpenMEEG BEM at matched 0.0042 & effective 0.0080 S/m.",
       "protocol": {
-        "Cortical normal geometry": "RTX 5070 Ti 4th-gen Vulkan RT cores (bioem-rt sample-gm) extracting exact local CSF surface normal n_csf and d_csf_mm on 5.34M WWU-6c",
-        "Dipole ensemble": "90 GM test dipoles: 3 CSF-depth bands (<2.0, 2.0-4.5, >4.5 mm) x 3 exact local CSF-normal angles (normal radial |n\u00b7q|=1, oblique 45 deg, sulcal tangential n\u00b7q=0); ~13,910 distinct GM scan points (>=1.5 mm exclusion)",
-        "EEG models & truth": "6c-FEM LSUB N=3 reference vs. 6c-FEM LSUB N=2, 6c-FEM PI, identical-mesh 3c-FEM LSUB N=2, and matched-geometry 3-Shell OpenMEEG 2.6.0 BEM (0.33 / 0.008 / 0.43 S/m)",
-        "OPM/SQUID models": "72-site 6 mm triaxial OPM (216 ch RAD+TAN) vs. 72-ch radial OPM vs. 72-site 25 mm SQUID (6c LSUB2, 6c PI, 3c LSUB2; physical equal-fT noise at oracle, 20 dB, 10 dB)",
-        "Statistics": "Stratified LE, orientation, moment ratio, GoF by d_csf band & exact CSF-normal angle + paired TOST (3c vs. 6c, 3-Shell BEM vs. 6c, Tri vs. Rad, Tri vs. SQUID)"
+        "Cortical normal geometry": "RTX 5070 Ti Vulkan RT cores (bioem-rt) extracting exact cortical normal n_ctx & d_csf_mm, paired with genus-0 inner-skull outward normal n_inner_skull (Piastra et al., HBM 2021; Erdbr\u00fcgger et al., HBM 2024)",
+        "Dipole ensemble": "90 anatomical cortical-normal dipoles (q = n_ctx): 3 CSF-depth bands (<2.0, 2.0-4.5, >4.5 mm) x 3 Piastra inner-skull angles (gyral crown \u03b8\u226430\u00b0, oblique 30-60\u00b0, sulcal wall \u03b8>60\u00b0); 13,910-pt GM scan (>=1.5 mm exclusion) + 3-stage continuous sub-mm refinement",
+        "EEG models & truth": "6c-FEM LSUB N=3 reference vs. 6c-FEM LSUB N=2, 6c-FEM PI, identical-mesh 3c-FEM LSUB N=2 (0.0042 S/m), and genus-0 (Euler \u03c7=2) OpenMEEG 2.6.0 BEM at BOTH matched 0.0042 S/m (Aydin 2014; Antonakakis 2019) and effective 0.0080 S/m",
+        "OPM/SQUID models": "72-site 6 mm triaxial OPM (216 ch RAD+TAN) vs. 72-ch radial OPM vs. 72-site 25 mm SQUID (6c LSUB2, 6c PI, 3c LSUB2; physical equal-fT noise at oracle, 20 dB, 10 dB) + Goldenholz/Piastra/Erdbr\u00fcgger \u03c3_min/\u03c3_max sensitivity",
+        "Statistics": "Continuous sub-mm LE, orientation, moment ratio, GoF by d_csf band & Piastra gyral/sulcal angle + paired TOST (3c vs. 6c, BEM 0.0042/0.0080 vs. 6c, PI vs. LSUB2, Tri vs. Rad, Tri vs. SQUID)"
       },
       "compute_steps": [
         {
           "id": "t6_rt_normals",
-          "label": "1. Vulkan RT-core CSF normals & depth-band stratification",
-          "detail": "Sample 8,000 cortical GM sites via bioem-rt and stratify 90 test dipoles across d_csf bands x exact n_csf angles",
-          "status": "completed",
-          "started_utc": "2026-12-07T22:04:28Z",
-          "finished_utc": "2026-12-07T22:04:38Z",
-          "duration_s": 10,
+          "label": "1. Genus-0 inner-skull normals & RT-core cortical normal sampling",
+          "detail": "Build Euler \u03c7=2 inner-skull surface (Piastra 2021), sample 14,000 cortical GM sites via bioem-rt, stratify 90 q=n_ctx dipoles",
+          "status": "running",
+          "started_utc": "2026-12-08T00:21:36Z",
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t6_eeg_bem",
-          "label": "2. EEG inverse: 6c-FEM, 3c-FEM & 3-Shell OpenMEEG BEM",
-          "detail": "Evaluate LSUB3 truth vs. 6c LSUB2, 6c PI, 3c-FEM, and nested OpenMEEG 2.6.0 BEM with paired TOST",
-          "status": "completed",
-          "started_utc": "2026-12-07T22:04:38Z",
-          "finished_utc": "2026-12-07T22:12:45Z",
-          "duration_s": 487,
+          "label": "2. Continuous sub-mm EEG: 6c-FEM, 3c-FEM & genus-0 BEM (0.0042/0.0080)",
+          "detail": "Global GM scan + 3-stage continuous sub-mm refinement for LSUB2, PI, 3c-FEM, and genus-0 OpenMEEG BEM + paired TOST",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
           "note": null
         },
         {
           "id": "t6_opm_normals",
-          "label": "3. OPM/SQUID inverse by exact cortical CSF surface normal",
-          "detail": "Compare 6 mm triaxial OPM, radial OPM, and 25 mm SQUID across normal-radial, oblique, and sulcal-tangential dipoles",
-          "status": "completed",
-          "started_utc": "2026-12-07T22:12:45Z",
-          "finished_utc": "2026-12-07T22:19:06Z",
-          "duration_s": 381,
-          "note": "EEG oracle LE: 6c=2.57, 3c=4.46, BEM=8.17 mm"
+          "label": "3. Continuous sub-mm OPM/SQUID by Piastra gyral-crown vs. sulcal-wall angle",
+          "detail": "Compare 6 mm triaxial OPM, radial OPM, and 25 mm SQUID + Goldenholz/Piastra leadfield singular-value sensitivity",
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         },
         {
           "id": "t6_fig",
-          "label": "4. CSF-normal & OpenMEEG BEM vector figure + JSON",
+          "label": "4. Piastra cortical-normal & genus-0 BEM vector figure + JSON",
           "detail": "Render dual-theme SVG and seal paired TOST & stratified metrics",
-          "status": "completed",
-          "started_utc": "2026-12-07T22:19:06Z",
-          "finished_utc": "2026-12-07T22:19:06Z",
-          "duration_s": 0,
-          "note": "EEG oracle 6c=2.57, 3c=4.46, BEM=8.17 mm; CSF-normal radial Tri=3.11 vs SQUID=3.32 mm"
+          "status": "pending",
+          "started_utc": null,
+          "finished_utc": null,
+          "duration_s": null,
+          "note": null
         }
       ],
       "live_details": {
-        "Orientation definition": "Exact local CSF boundary normal (n_csf) from Vulkan 1.4 RT cores",
-        "Cortical test dipoles": "90 (3 d_csf bands x 3 exact CSF-normal angles)",
-        "Inverse GM grid": "13,910 cortical GM points (>=1.5 mm exclusion)",
-        "OpenMEEG 3-shell BEM": "nested=True, EEG fwd RDM=23.57%",
-        "EEG oracle (6c / 3c / BEM)": "2.57 / 4.46 / 8.17 mm"
+        "Orientation protocol": "Piastra et al. (2021, HBM): q = n_ctx stratified by angle \u03b8(n_ctx, n_inner_skull)",
+        "Inverse protocol": "14,000-pt GM dipole scan + 3-stage continuous sub-mm moving-dipole refinement"
       },
       "stage_history": [
         {
-          "utc": "2026-12-07T22:04:28Z",
+          "utc": "2026-12-08T00:21:36Z",
           "pct": 8.0,
-          "stage": "Extracting exact cortical CSF surface normals via RTX 5070 Ti Vulkan RT cores (bioem-rt)"
-        },
-        {
-          "utc": "2026-12-07T22:04:38Z",
-          "pct": 28.0,
-          "stage": "EEG CSF-normal inverse (90 dipoles x 3 SNRs): 6c-FEM, 3c-FEM & 3-Shell OpenMEEG BEM"
-        },
-        {
-          "utc": "2026-12-07T22:12:45Z",
-          "pct": 62.0,
-          "stage": "OPM/SQUID exact CSF-normal inverse (72x3 OPM + 72 SQUID): 6c-FEM (LSUB2, PI) & 3c-FEM (LSUB2)"
-        },
-        {
-          "utc": "2026-12-07T22:19:06Z",
-          "pct": 100.0,
-          "stage": "Verified: exact CSF-normal OPM & 3-Shell OpenMEEG BEM figure published"
+          "stage": "Building genus-0 inner-skull normals (Piastra 2021) & RT-core cortical GM normals (bioem-rt)"
         }
       ],
-      "status": "completed",
-      "stage": "Verified: exact CSF-normal OPM & 3-Shell OpenMEEG BEM figure published",
-      "progress_pct": 100.0,
-      "started_utc": "2026-12-07T22:04:28Z",
-      "finished_utc": "2026-12-07T22:19:06Z",
-      "updated_utc": "2026-12-07T22:19:06Z",
-      "elapsed_s": 878,
-      "metrics": {
-        "EEG oracle (6c LSUB2 / 3c-FEM / 3-Shell BEM)": "2.57 / 4.46 / 8.17 mm",
-        "CSF-normal radial 20dB (Tri / Rad / SQUID)": "3.11 / 3.38 / 3.32 mm",
-        "EEG fwd RDM (6c LSUB2 / 3c / BEM)": "0.30% / 23.61% / 23.57%",
-        "Wall time": "877.9 s"
-      },
-      "figure_stem": "fig_t6_cortical_normal_opm_bem",
-      "report_name": "thesis_t6_cortical_normal_opm_bem.json",
+      "status": "running",
+      "stage": "Building genus-0 inner-skull normals (Piastra 2021) & RT-core cortical GM normals (bioem-rt)",
+      "progress_pct": 8.0,
+      "started_utc": "2026-12-08T00:21:36Z",
+      "finished_utc": null,
+      "updated_utc": "2026-12-08T00:21:36Z",
+      "elapsed_s": 0,
+      "metrics": {},
+      "figure_stem": null,
+      "report_name": null,
       "error": null
     },
     {
@@ -910,7 +734,7 @@
       "progress_pct": 0.0,
       "started_utc": null,
       "finished_utc": null,
-      "updated_utc": "2026-12-07T21:46:24Z",
+      "updated_utc": "2026-12-08T00:21:35Z",
       "elapsed_s": null,
       "metrics": {},
       "figure_stem": null,
