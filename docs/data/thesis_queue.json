@@ -2,14 +2,14 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T01:18:35Z",
+  "updated_utc": "2026-12-08T01:29:01Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
-    "vram_used_mib": 4321,
+    "vram_used_mib": 4459,
     "vram_total_mib": 16303,
-    "gpu_util_pct": 0,
-    "temp_c": 50.9,
-    "power_w": 46.2
+    "gpu_util_pct": 80,
+    "temp_c": 64.3,
+    "power_w": 152.5
   },
   "summary": {
     "total": 7,
@@ -17,7 +17,7 @@
     "running": 1,
     "failed": 0,
     "queued": 3,
-    "overall_pct": 50.0
+    "overall_pct": 53.7
   },
   "runs": [
     {
@@ -563,18 +563,18 @@
           "id": "t5_meg_fem",
           "label": "3. 271-ch CTF MEG leadfields: 6c-FEM & 3c-FEM",
           "detail": "Compute 542-coil axial gradiometer leadfields on 5.34M WWU-6c via pure-Rust GPU AMGX",
-          "status": "running",
+          "status": "completed",
           "started_utc": "2026-12-08T01:18:35Z",
-          "finished_utc": null,
-          "duration_s": null,
+          "finished_utc": "2026-12-08T01:29:01Z",
+          "duration_s": 626,
           "note": "Genus-0 BEM (Euler={'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2}, RDM 0.0042/0.0080=21.49%/22.25%)"
         },
         {
           "id": "t5_dipole_shifts",
           "label": "4. Continuous sub-mm SEP/SEF fits (rank-2 SVD SEF) & N20-N20m colocalization",
           "detail": "Refine all 6 EEG and 3 CTF MEG models continuously inside GM and measure Brodmann 3b cross-modal colocalization",
-          "status": "pending",
-          "started_utc": null,
+          "status": "running",
+          "started_utc": "2026-12-08T01:29:01Z",
           "finished_utc": null,
           "duration_s": null,
           "note": null
@@ -596,7 +596,8 @@
         "CTF min scalp clearance": "17.37 mm (271 axial grads)",
         "Cortical GM grid": "10,000 RT-core GM locations + continuous sub-mm refinement",
         "OpenMEEG genus-0 BEM": "Euler={'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2}, nested=True",
-        "6c vs 3c EEG GPU time": "43.7s / 43.4s"
+        "6c vs 3c EEG GPU time": "43.7s / 43.4s",
+        "CTF MEG initial scan (6c / 3c)": "321.6s / 304.4s"
       },
       "stage_history": [
         {
@@ -613,15 +614,20 @@
           "utc": "2026-12-08T01:18:35Z",
           "pct": 50.0,
           "stage": "Computing 271-ch CTF MEG leadfields (10,000 GM locs) + continuous sub-mm refinement"
+        },
+        {
+          "utc": "2026-12-08T01:29:01Z",
+          "pct": 76.0,
+          "stage": "Running continuous sub-mm moving-dipole refinement for real human SEP (6 models) & CTF SEF (rank-2 SVD + rank-3)"
         }
       ],
       "status": "running",
-      "stage": "Computing 271-ch CTF MEG leadfields (10,000 GM locs) + continuous sub-mm refinement",
-      "progress_pct": 50.0,
+      "stage": "Running continuous sub-mm moving-dipole refinement for real human SEP (6 models) & CTF SEF (rank-2 SVD + rank-3)",
+      "progress_pct": 76.0,
       "started_utc": "2026-12-08T01:06:10Z",
       "finished_utc": null,
-      "updated_utc": "2026-12-08T01:18:35Z",
-      "elapsed_s": 745,
+      "updated_utc": "2026-12-08T01:29:01Z",
+      "elapsed_s": 1371,
       "metrics": {},
       "figure_stem": null,
       "report_name": null,
