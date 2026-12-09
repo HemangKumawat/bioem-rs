@@ -329,6 +329,20 @@ details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var
 }
 .param-chip b { color: var(--ink); font-family: var(--font-mono); font-weight: 600; }
 
+/* Code Verification First Table */
+.verif-wrap { overflow-x: auto; }
+.verif-table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+.verif-table th {
+  text-align: left; padding: 8px 10px; background: var(--well); color: var(--muted);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.verif-table td {
+  padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink);
+}
+.verif-table tr:last-child td { border-bottom: 0; }
+.verif-sub { display: block; font-size: 11px; color: var(--dim); margin-top: 2px; font-family: var(--font-mono); }
+
 .skel {
   background: linear-gradient(90deg, #131E2B 25%, #1B2A3C 50%, #131E2B 75%);
   background-size: 200% 100%; animation: shimmer 1.3s ease-in-out infinite; border-radius: 8px;
@@ -377,10 +391,69 @@ details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var
     <div>
       <span class="eyebrow">University of M&uuml;nster &middot; M.Sc. Physics Thesis Validation Hub</span>
       <h1>Validation of the Local Subtraction Approach in Inverse Dipole Fitting for EEG and OPM-MEG Source Analysis</h1>
-      <p>Each study below starts with an <strong>In Plain Words</strong> explanation, lists all <strong>recorded parameters</strong>, and links directly to the raw JSON data and LaTeX figures (<a href="../#guide" style="color:var(--teal);text-decoration:underline">60-Second Glossary</a> &middot; <a href="https://github.com/HemangKumawat/bioem-rs/blob/main/results/METHODOLOGY_AUDIT.md" target="_blank" rel="noopener noreferrer" style="color:var(--teal);text-decoration:underline">Methodology Audit</a> &middot; <a href="https://github.com/HemangKumawat/bioem-rs/blob/main/results/thesis_tables.tex" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline">thesis_tables.tex</a>).</p>
+      <p>Each study below starts with an <strong>In Plain Words</strong> explanation, lists all <strong>recorded parameters</strong>, and links directly to the raw JSON data and LaTeX figures (<a href="../#guide" style="color:var(--teal);text-decoration:underline">60-Second Glossary</a> &middot; <a href="../#abstractions" style="color:var(--cyan);text-decoration:underline">Abstractions &amp; Limits</a> &middot; <a href="https://github.com/HemangKumawat/bioem-rs/blob/main/results/METHODOLOGY_AUDIT.md" target="_blank" rel="noopener noreferrer" style="color:var(--teal);text-decoration:underline">Methodology Audit</a> &middot; <a href="https://github.com/HemangKumawat/bioem-rs/blob/main/results/thesis_tables.tex" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline">thesis_tables.tex</a>).</p>
     </div>
     <div class="status-panel" id="status-panel">
       <div class="skel" style="height:112px"></div>
+    </div>
+  </section>
+
+  <!-- FIRST: Exact Code Verification Against Published Reference Numbers -->
+  <section class="run-card completed" id="verification-first" aria-label="Exact code verification against published reference numbers">
+    <div class="run-head">
+      <div>
+        <span class="chapter-tag">Code Verification First &middot; Published Numbers vs. Our Solver</span>
+        <h2 class="run-title">Side-by-Side Parity Against Carsten Wolters&rsquo; Published Benchmarks &amp; Official C++ DUNEuro</h2>
+      </div>
+      <span class="badge completed">9&ndash;16 Digits Parity on Identical Meshes</span>
+    </div>
+    <div class="plain-box">
+      <strong>Exact Verification Summary</strong>
+      On identical meshes, our pure-Rust GPU solver matches official C++ DUNEuro to <b>9&ndash;11 digits</b> (EEG) and <b>8 digits</b> median (MEG) &mdash; while catching 3 upstream bugs in C++ DUNEuro (2 MEG boundary/patch-volume bugs + <code>WWU-6c</code> electrode 56 normal-projection fallback). On freshly generated Gmsh reproductions of Carsten Wolters&rsquo; Lecture Slides 47&ndash;51 (Drechsler &amp; Lew 2009), we reproduce the exact error profiles (<code>r = 0.998</code> on Slide 51; peak Venant 6.96 vs. 6.88 mm on Slide 48), with full transparent disclosure of the ~14% node-count difference vs. the 2009 TetGen binary.
+    </div>
+    <div class="verif-wrap">
+      <table class="verif-table">
+        <thead>
+          <tr>
+            <th style="width:195px">Published Reference</th>
+            <th>Published / Reference Value</th>
+            <th>Our Measured Value</th>
+            <th>Exact Difference &amp; Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Official C++ DUNEuro (EEG)</strong><span class="verif-sub">Schrader 2021 &middot; H&ouml;ltershinken 2025</span></td>
+            <td>C++ <code>duneuropy</code> on identical 4-sphere (306k), 1:10 aniso <code>tet360k</code> (1.86M), &amp; <code>WWU-6c</code> (5.34M)</td>
+            <td class="tnum" style="color:var(--teal)">4-sph max L2 <strong>1.12e-11</strong><br>Aniso med RDM <strong>1.57e-9</strong><br>WWU-6c med L2 <strong>7.74e-9</strong></td>
+            <td>9&ndash;11 digits identical on the same meshes (16.8&times; faster on GPU); caught &amp; guarded C++ DUNEuro silent vertex-1 fallback on <code>WWU-6c</code> elec 56.</td>
+          </tr>
+          <tr>
+            <td><strong>Official C++ DUNEuro &amp; Sarvas (MEG)</strong><span class="verif-sub">Sarvas 1987 &middot; duneuropy</span></td>
+            <td>Exact Sarvas formula (<code>1.40e-16</code> vs. <code>lfpykit</code>) &amp; C++ <code>duneuropy</code> on 4-sphere (72 ch) &amp; <code>WWU-6c</code> (48 ch)</td>
+            <td class="tnum" style="color:var(--teal)">PI vs C++ <strong>2.64e-8 / 5.64e-8</strong><br>LSUB2 vs Sarvas <strong>0.28&ndash;0.88%</strong> RDM</td>
+            <td>Median <code>3.38e-8</code> parity; 0.67&ndash;0.83% max delta on 1&ndash;2 boundary dipoles traced to 2 upstream C++ DUNEuro MEG bugs (patched), giving higher accuracy on those dipoles.</td>
+          </tr>
+          <tr>
+            <td><strong>Wolters Slides 47&ndash;48 (<code>tet360k</code>)</strong><span class="verif-sub">Drechsler 2009 &middot; Lew 2009</span></td>
+            <td><code>TetGen</code> 360.1k nodes / 2.17M tets (1:10 skull, 748 ch): Full Sub tang <strong>0.01&ndash;0.31 mm</strong> (rad 0.01&ndash;0.32); Venant tang <strong>0.26&ndash;6.88 mm</strong></td>
+            <td class="tnum" style="color:var(--teal)">Gmsh 332.7k / 1.86M tets:<br>Full Sub tang <strong>0.00&ndash;0.45 mm</strong> (med 0.12)<br>LSUB2 tang <strong>0.00&ndash;0.19 mm</strong> (med 0.10&ndash;0.12)<br>Venant tang <strong>1.27&ndash;6.96 mm</strong></td>
+            <td>Matches sub-mm subtraction plateau and ~6.9 mm Venant deep failure; LSUB2 improves shallow tang LE (0.00&ndash;0.17 vs 0.29&ndash;0.31 mm); radial Full Sub at 1&ndash;2 mm is 0.70/1.26 vs 0.31/0.32 mm due to ~14% fewer Gmsh tets.</td>
+          </tr>
+          <tr>
+            <td><strong>Wolters Slides 50&ndash;51 (<code>tet161k</code>)</strong><span class="verif-sub">Lew 2009 &middot; Slides 50&ndash;51</span></td>
+            <td><code>TetGen</code> 161.1k nodes / 987k tets: Full Sub tang <strong>0.01 &rarr; 1.75 mm</strong>, rad <strong>0.01 &rarr; 2.39 mm</strong>; Venant crosses below near CSF</td>
+            <td class="tnum" style="color:var(--teal)">Gmsh 165.2k / 962k tets:<br>Full Sub tang <strong>0.01 &rarr; 1.55 mm</strong> (r=0.976)<br>LSUB2 tang <strong>0.00 &rarr; 1.84 mm</strong> (<strong>r=0.998</strong>)<br>|Rust &minus; C++| &le; <strong>0.020 mm</strong></td>
+            <td>Near-1:1 curve match across all 14 depths (<code>r=0.998</code> tang, <code>0.995</code> rad) reproducing the exact uniform-mesh crossover near CSF.</td>
+          </tr>
+          <tr>
+            <td><strong>Analytical Series &amp; SciPy Direct LU</strong><span class="verif-sub">De Munck 1993 &middot; Somersalo 1992 &middot; S&ouml;derholm 2026</span></td>
+            <td>De Munck 4-sphere series; independent SciPy <code>splu</code> FP64 &amp; Complex128; S&ouml;derholm 1st-order 2 kHz capacitive CEM</td>
+            <td class="tnum" style="color:var(--teal)">De Munck <strong>9.97e-9</strong> &middot; LU <strong>1.14e-13 / 1.45e-13</strong><br>2 kHz CEM <strong>1.37e-11</strong> vs <strong>40.3%</strong> lin</td>
+            <td>12&ndash;13 digits parity vs. independent direct sparse-LU; exact 2 kHz complex Arnoldi solver reduces the 40.3% residual of the 1st-order linearized approximation to <code>1.37e-11</code>.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 

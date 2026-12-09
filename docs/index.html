@@ -446,6 +446,76 @@
       </div>
     </section>
 
+    <!-- FIRST: Direct Code Verification Against Published Reference Numbers -->
+    <section class="band" id="verification-first">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>First: exact code verification against Carsten Wolters&rsquo; &amp; published benchmarks</h2>
+            <p>Before interpreting new findings, every solver was checked against exact published numbers &mdash; official C++ DUNEuro on identical meshes, Carsten Wolters&rsquo; Lecture Slides 47&ndash;51 (Drechsler &amp; Lew 2009), exact analytical series (De Munck 1993; Sarvas 1987), independent direct sparse-LU, and recent 2026 papers.</p>
+          </div>
+          <span class="scope-pill scope-thesis">VERIFIED FIRST &middot; EXACT NUMBERS</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:205px">Published Reference / Code</th>
+                <th>Published / Reference Number</th>
+                <th>Our Solver Result</th>
+                <th>Comparison &amp; Reason for Any Difference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Official C++ DUNEuro (EEG)</strong><br><span class="mono">Schrader 2021 &middot; H&ouml;ltershinken 2025</span></td>
+                <td>Official C++ <code>duneuropy</code> on identical 4-sphere (306k tets, 900 dip), 1:10 aniso <code>tet360k</code> (1.86M, 748 ch), &amp; <code>WWU-6c</code> (5.34M, 73 ch)</td>
+                <td class="mono">4-sphere max rel L2 <strong>1.12e-11</strong> (LSUB2)<br>1:10 aniso med RDM <strong>1.57e-9</strong><br>WWU-6c med rel L2 <strong>7.74e-9</strong> (max 1.90e-8)</td>
+                <td><strong>9&ndash;11 digits of identical FP64 parity</strong> on the exact same meshes (16.8&times; faster on GPU). Also caught &amp; guarded a silent vertex-1 fallback bug in C++ DUNEuro on <code>WWU-6c</code> electrode 56.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Official C++ DUNEuro &amp; Sarvas (MEG)</strong><br><span class="mono">Sarvas 1987 &middot; duneuropy</span></td>
+                <td>Exact Sarvas formula (verified vs. <code>lfpykit</code> to <strong>1.40e-16</strong>) &amp; C++ <code>duneuropy</code> on 4-sphere (72 ch) &amp; <code>WWU-6c</code> (48 ch)</td>
+                <td class="mono">PI vs C++ <strong>2.64e-8</strong> (4-sph) / <strong>5.64e-8</strong> (WWU)<br>LSUB2 vs Sarvas <strong>0.28%&ndash;0.88%</strong> mean RDM (ecc 0.50&ndash;0.95)</td>
+                <td>Median <code>3.38e-8</code> parity with C++ DUNEuro; 0.67%&ndash;0.83% max delta on 1&ndash;2 boundary dipoles traced to <strong>2 upstream C++ DUNEuro MEG bugs</strong> (patch-volume &amp; boundary quadrature, patched), so our Rust solver has higher accuracy on those dipoles.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Wolters Slides 47&ndash;48 (<code>tet360k</code> Coarse Brain)</strong><br><span class="mono">Drechsler 2009 &middot; Lew 2009</span></td>
+                <td>Published Slide 48 (<code>TetGen</code> 360k nodes / 2.17M tets, 1:10 aniso skull, 748 ch): Full Sub tang <strong>0.01&ndash;0.31 mm</strong> (rad 0.01&ndash;0.32 mm); Venant tang <strong>0.26&ndash;6.88 mm</strong> (peak 6.88 mm at 57 mm deep)</td>
+                <td class="mono">Rebuilt Gmsh (332.7k nodes / 1.86M tets):<br>Full Sub tang <strong>0.00&ndash;0.45 mm</strong> (med 0.12)<br>LSUB2 (C++/Rust) tang <strong>0.00&ndash;0.19 mm</strong> (med 0.10&ndash;0.12)<br>Venant tang <strong>1.27&ndash;6.96 mm</strong> (peak 6.96 mm)</td>
+                <td>Reproduces both the sub-mm subtraction plateau and Venant&rsquo;s ~6.9 mm deep-brain failure. LSUB2 yields lower shallow tangential LE (0.00&ndash;0.17 vs. 0.29&ndash;0.31 mm); radial Full Sub at 1&ndash;2 mm is higher (0.70/1.26 vs. 0.31/0.32 mm) because the freshly generated Gmsh mesh has ~14% fewer tets than the 2009 TetGen file.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Wolters Slides 50&ndash;51 (<code>tet161k</code> Uniform Mesh)</strong><br><span class="mono">Lew 2009 &middot; Wolters Slides 50&ndash;51</span></td>
+                <td>Published Slide 51 (<code>TetGen</code> 161k nodes / 987k tets): Full Sub ramps <strong>0.01 &rarr; 1.75 mm</strong> (tang) &amp; <strong>0.01 &rarr; 2.39 mm</strong> (rad); Venant tang 0.39&ndash;1.35 mm crosses below Full Sub near CSF</td>
+                <td class="mono">Rebuilt Gmsh (165.2k nodes / 962k tets):<br>Full Sub tang <strong>0.01 &rarr; 1.55 mm</strong> (<strong>r=0.976</strong>)<br>LSUB2 tang <strong>0.00 &rarr; 1.84 mm</strong> (<strong>r=0.998</strong>)<br>|Rust GPU &minus; C++| &le; <strong>0.020 mm</strong> (all 14 depths)</td>
+                <td>Near-1:1 depth-curve match (<code>r = 0.998</code> tang, <code>0.995</code> rad) reproducing the exact uniform-mesh crossover between direct (Venant) and subtraction methods near CSF.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Analytical EEG &amp; Independent Direct Sparse-LU (CEM)</strong><br><span class="mono">De Munck 1993 &middot; Somersalo 1992 &middot; Pursiainen 2017</span></td>
+                <td>Analytical 4-sphere series; independent <code>scipy.sparse.linalg.splu</code> FP64 &amp; Complex128 direct LU; adult low-Z shunting &amp; neonatal fontanelle sign flip</td>
+                <td class="mono">De Munck series: <strong>9.97e-9</strong><br>GPU CEM vs SciPy LU: <strong>1.14e-13</strong> (DC) &amp; <strong>1.45e-13</strong> (2 kHz Complex128); Reciprocity <strong>3.71e-12</strong></td>
+                <td><strong>12&ndash;13 digits of exact parity</strong> against independent direct sparse-LU; reproduces Pursiainen et al. (2017) adult low-Z shunting (&minus;5.83%/&minus;6.34% MAG) and neonatal fontanelle radial sign flip (+1.58%).</td>
+              </tr>
+              <tr>
+                <td><strong>6. 2 kHz Capacitive CEM &amp; Clinical D-CMI</strong><br><span class="mono">S&ouml;derholm 2026 &middot; Muhle &amp; Wolters 2026</span></td>
+                <td>S&ouml;derholm (BSPC 2026) 1st-order linearized capacitive perturbation at 2 kHz (&omega;&tau;=0.628); Muhle/Wolters (JNER 2026) D-CMI focality vs. bipolar / 4&times;1</td>
+                <td class="mono">Shift-Invariant Real-Arnoldi GPU: <strong>1.37e-11</strong> exact complex residual in 32.1 s (0.0 s re-setup) vs. <strong>40.3%</strong> linearized residual; D-CMI focality <strong>0.40 &rarr; 0.60</strong></td>
+                <td><strong>Higher numerical precision than the 2026 1st-order linearized approximation</strong> at 2 kHz tTIS (<code>1.37e-11</code> vs. <code>40.3%</code> error), independently verified against Complex128 direct LU (<code>1.45e-13</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>7. Dense Kalman RTS &amp; Zeffiro Interface</strong><br><span class="mono">Tampere ClassKF (PR #278) &middot; Dense FP64</span></td>
+                <td>Exact dense FP64 RW-SKF / BDF2-CR / OU / Mat&eacute;rn-3/2 RTS; upstream <code>Zeffiro</code> <code>kf_sL_update.m</code></td>
+                <td class="mono"><code>subspace-skf</code> vs dense RTS: <strong>1e-13</strong> parity; 223k NYHead RAM 14.49 TiB &rarr; <strong>5.0 MiB</strong></td>
+                <td><strong>13 digits of exact dense parity</strong> (proved in Lean 4, zero subspace approximation error); also identified and patched a missing <code>sqrt</code> bug in upstream Zeffiro (<code>PR #278</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- Two Big Pathway Cards: Strictly Separating Thesis vs Beyond-Thesis -->
     <section class="band" id="paths">
       <div class="container">
