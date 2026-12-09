@@ -952,11 +952,14 @@ function buildPillars(d) {
         { k: "4 Hz Telemetry Runs Sealed", v: `${d.telemetry_count || 12} runs`, n: "VRAM, power (W), idle-subtracted Wh, 0.0 MiB swap", cls: "amber" },
         { k: "SHA-256 Sealed Artifacts", v: `${d.ledger_count || 110}+ files`, n: "Full cryptographic provenance ledger" },
       ],
-      tableTitle: "Verified GPU Hardware Stack",
+      tableTitle: "Verified GPU Hardware Stack & 16-Core CPU (32 GB RAM) vs. GPU Speedup",
       rows: [
         ["GPU & Compute Architecture", "RTX 5070 Ti (16,303 MiB GDDR7)", "Blackwell SM 12.0, 4th-gen RT Cores, FP64 AMGX"],
         ["Host OS & Drivers", "Omarchy 4.6.0-1 · Linux 7.3.6", "NVIDIA 620.73.04 · CUDA 13.5 · Vulkan 1.4.357"],
-        ["Pure-Rust Native Engines", "duneuro-amgx · bioem-rt · subspace-skf · bioem-view", "0 clippy warnings (-D warnings), #![forbid(unsafe_code)] core"],
+        ["Pure-Rust Native Engines", "duneuro-amgx · bioem-rt · subspace-skf · bioem-view", "44/44 Rust tests · 0 clippy warnings (-D warnings) · #![forbid(unsafe_code)] core"],
+        ["CPU vs. GPU: Single-Head 5.34M EEG / MEG", "17x–25x faster · ~13x–16x less Wh", "16-core CPU 181.5 s -> 10.8 s (EEG) · 104.5 s -> 4.15 s GPU (MEG)"],
+        ["CPU vs. GPU: N=30 Lifespan 330k Sobol UQ", "~3,700x faster · ~2,800x less Wh", "~1.5 yr (~1,600 kWh est.) on 16-core CPU -> 3.45 h (0.57 kWh NVML, 0 MiB swap)"],
+        ["32 GB RAM OOM Barrier Broken (CEM & RTS)", "OOM -> 32.1 s / 5.0 MiB RAM", "5.34M 2 kHz CEM (<1 GiB VRAM) · 223k RTS (14.49 TiB -> 5.0 MiB) · Full table in Hardware & Thermals tab"],
       ]
     }
   ];

@@ -486,7 +486,7 @@
               <li><strong>Joint Lifespan &amp; Verification:</strong> 30-subject adult lifespan cohort (ages 21.6&ndash;80.2 y, 124.2M tets) for both OPM helmets (330k Sobol heads) and GPU Robin-CEM tDCS / deep-brain capacitive tTIS, physical SQUID + OPM phantoms, and 121 Lean 4 proofs.</li>
             </ul>
             <div class="track-actions">
-              <a class="btn btn-beyond" href="results/">Open Beyond-Thesis Explorer (13 Studies) &rarr;</a>
+              <a class="btn btn-beyond" href="results/">Open Beyond-Thesis Explorer (14 Studies) &rarr;</a>
               <a class="btn" href="#map">View Sorted Master Table</a>
             </div>
           </article>
@@ -531,9 +531,42 @@
             <p>Before trusting new findings, we reproduce Prof. Wolters' exact published lecture benchmark (Drechsler &amp; Lew 2009: two meshes, 1:10 anisotropic skull, 748 electrodes, 14 depths) using both official C++ DUNEuro and our pure-Rust GPU solver, recording every exact parameter.</p>
           </div>
           <div class="guide-card">
-            <span class="guide-num">6 &middot; Trust &amp; Reproducibility</span>
-            <h3>Lean 4 Math Proofs &amp; 4 Hz Telemetry</h3>
-            <p><strong>Lean 4</strong> is a computer proof assistant &mdash; 121 mathematical theorems across 23 modules behind our solvers are checked line-by-line by the kernel with zero shortcuts. Every GPU calculation is also recorded 4 times per second for memory, temperature, and exact energy (Wh).</p>
+            <span class="guide-num">6 &middot; Speed, Energy &amp; Trust</span>
+            <h3>CPU vs. GPU Speedup, Lean 4 &amp; 4 Hz Telemetry</h3>
+            <p><strong>Lean 4</strong> checks 121 mathematical theorems across 23 modules with zero shortcuts. Every GPU run is also logged 4&times;/s for RAM, temperature, and exact energy (Wh) &mdash; turning weeks-to-years of 16-core / 32 GB CPU compute into minutes while using <strong>13&ndash;2,800&times; less electricity</strong>.</p>
+          </div>
+        </div>
+
+        <div class="callout-strip" style="margin-top:18px;padding:18px 20px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+            <div>
+              <span class="guide-num">Before vs. Now &middot; Same 32 GB Workstation</span>
+              <h3 style="margin:3px 0 2px;font-size:1.06rem">16-Core CPU (32 GB RAM) vs. Our GPU &amp; Subspace Engine</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary)">Rough energy (~125 W CPU est. vs. measured 4 Hz RTX 5070 Ti Wh) and wall-clock speedups anchored to measured single-head C++ DUNEuro timings on the same machine.</p>
+            </div>
+            <a class="btn btn-primary" href="explorer/#hardware">Open 4 Hz Thermals &amp; Full CPU vs. GPU Table &rarr;</a>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
+            <div class="kpi-cell" style="padding:12px 14px">
+              <div class="kpi-value">17&times;&ndash;25&times; faster</div>
+              <div class="kpi-label">Single-Head 5.34M EEG / MEG</div>
+              <div class="kpi-note">CPU 181.5 s &rarr; 10.8 s (EEG) &middot; 104.5 s &rarr; 4.15 s GPU (MEG) &middot; ~13&ndash;16&times; less Wh</div>
+            </div>
+            <div class="kpi-cell" style="padding:12px 14px">
+              <div class="kpi-value">~3,700&times; faster</div>
+              <div class="kpi-label">N=30 Lifespan Sobol (330k Heads)</div>
+              <div class="kpi-note">~1.5 years (~1,600 kWh est.) on 16-core CPU &rarr; 3.45 h (0.57 kWh NVML)</div>
+            </div>
+            <div class="kpi-cell" style="padding:12px 14px">
+              <div class="kpi-value">OOM &rarr; 32 s / 5 MiB</div>
+              <div class="kpi-label">32 GB RAM Barrier Broken</div>
+              <div class="kpi-note">5.34M 2 kHz CEM (32.1 s, &lt;1 GiB VRAM) &middot; 223k RTS (14.49 TiB &rarr; 5.0 MiB)</div>
+            </div>
+            <div class="kpi-cell" style="padding:12px 14px">
+              <div class="kpi-value">67.2 Wh (~&euro;0.02)</div>
+              <div class="kpi-label">Full Unit 5+6 Campaign (23m 45s)</div>
+              <div class="kpi-note">3 papers + N=30 CEM tDCS &amp; tTIS (~15+ h + OOM on CPU) &middot; 0.0 MiB swap</div>
+            </div>
           </div>
         </div>
       </div>
@@ -775,7 +808,7 @@
                 <td><strong>2. Executable tests &amp; registry</strong></td>
                 <td><span class="status-pill">PASS</span></td>
                 <td class="mono">./bin/test</td>
-                <td>42 / 42 Rust unit tests across 5 crates, <code>clippy -D warnings</code> clean, 27 / 27 declarative studies validated, <code>bioem.uq</code> delta ellipsoid containment verified, 8 / 8 offscreen CLI contract tests passing.</td>
+                <td>44 / 44 Rust unit tests across 5 crates, <code>clippy -D warnings</code> clean, 27 / 27 declarative studies validated, <code>bioem.uq</code> delta ellipsoid containment verified, 8 / 8 offscreen CLI contract tests passing.</td>
               </tr>
               <tr>
                 <td><strong>3. Citation &amp; DOI grounding</strong></td>
