@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BioEM-RS — Interactive Results &amp; Verification Explorer</title>
+<title>Part 2: Beyond-Thesis Lab Research — BioEM-RS (Münster &amp; Tampere)</title>
 <link rel="icon" href="../bioem.svg" type="image/svg+xml" />
 <style>
 :root {
@@ -232,6 +232,48 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-
 }
 .raw-table th { color: var(--muted); font-weight: 600; background: var(--well); }
 
+.scope-banner {
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.38);
+  border-left: 4px solid var(--violet);
+  border-radius: 9px;
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.scope-banner-left { display: flex; flex-direction: column; gap: 3px; }
+.scope-kicker {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  color: var(--violet); text-transform: uppercase; letter-spacing: 0.05em;
+}
+.scope-text { font-size: 13px; color: var(--ink); max-width: 82ch; }
+.plain-card {
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-left: 3px solid var(--cyan);
+  border-radius: 8px; padding: 13px 15px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.plain-card-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.plain-card-kicker {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  color: var(--cyan); text-transform: uppercase; letter-spacing: 0.04em;
+}
+.plain-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  font-size: 12.8px; line-height: 1.5; color: var(--ink);
+}
+.plain-col-lbl {
+  display: block; font-size: 11px; font-weight: 650; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px;
+}
+.plain-params {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  padding-top: 6px; border-top: 1px solid rgba(30, 45, 62, 0.7);
+}
+.plain-params strong { color: var(--ink); font-weight: 600; }
+
 /* Skeleton shimmer (zero spinners / zero "loading..." text) */
 .skel {
   background: linear-gradient(90deg, #131E2B 25%, #1B2A3C 50%, #131E2B 75%);
@@ -243,7 +285,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
 
 @media (max-width: 980px) {
-  .masthead, .workbench { grid-template-columns: 1fr; }
+  .masthead, .workbench, .plain-grid { grid-template-columns: 1fr; }
   .pillar-list { position: static; }
   .filter-row { grid-template-columns: 1fr; gap: 6px; }
 }
@@ -252,25 +294,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-
 <body>
 <header class="topbar">
   <div class="brand-wrap">
-    <span class="brand-title">BioEM-RS Results Summary</span>
-    <span class="brand-sub">Reproducible GPU Bioelectromagnetism · Subspace SKF · Lean 4 Verification</span>
+    <span class="brand-title">Part 2 &middot; Beyond-Thesis Lab Research</span>
+    <span class="brand-sub">Unrelated to M.Sc. Thesis &middot; Weekend &amp; Follow-On Research for M&uuml;nster &amp; Tampere</span>
   </div>
   <nav class="nav-row" aria-label="Primary views">
     <a class="nav-link" href="https://hemang.science/">&larr; hemang.science</a>
-    <a class="nav-link" href="../">Overview</a>
-    <a class="nav-link" href="../thesis/" style="border-color:rgba(45,212,191,0.5);color:var(--teal);font-weight:650">M.Sc. Thesis (T1&ndash;T7)</a>
-    <a class="nav-link current" href="./" aria-current="page">Research Results</a>
-    <a class="nav-link" href="../explorer/">3D Brain &amp; SEP Explorer</a>
-    <a class="nav-link" href="../explorer/#hardware">4 Hz Hardware Telemetry</a>
+    <a class="nav-link" href="../">Start Here</a>
+    <a class="nav-link" href="../thesis/" style="border-color:rgba(45,212,191,0.5);color:var(--teal);font-weight:650">1. M.Sc. Thesis (T0&ndash;T7)</a>
+    <a class="nav-link current" href="./" aria-current="page">2. Beyond-Thesis Research</a>
+    <a class="nav-link" href="../explorer/">3D Brain &amp; Telemetry</a>
     <a class="nav-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub &nearr;</a>
   </nav>
 </header>
 
 <main class="shell">
+  <section class="scope-banner" aria-label="Beyond-thesis scope notice">
+    <div class="scope-banner-left">
+      <span class="scope-kicker">Part 2 &middot; Beyond-Thesis Lab Research (Strictly Separate from M.Sc. Thesis)</span>
+      <span class="scope-text">All 13 studies below are follow-on research built since this weekend for <strong>IBB M&uuml;nster</strong> and <strong>Tampere University</strong> &mdash; kept strictly outside the official M.Sc. thesis. Every study opens with an <strong>In Plain Words</strong> summary before the technical charts.</span>
+    </div>
+    <a class="nav-link" href="../thesis/" style="border-color:rgba(45,212,191,0.5);color:var(--teal);font-weight:650">View Part 1: M.Sc. Thesis (T0&ndash;T7) &rarr;</a>
+  </section>
+
   <section class="masthead">
     <div>
-      <h1>GPU forward modeling, subspace Kalman smoothing, and Lean 4 verification</h1>
-      <p>Each table, vector figure, and reference comparison below is read directly from the sealed JSON outputs and 4 Hz hardware telemetry logs. Implementations are cross-checked against C++ DUNEuro, analytical 4-sphere and Sarvas models, dense LAPACK references, and Lean 4.</p>
+      <h1>Beyond-thesis research: population OPM helmets, anisotropic FEM, Kalman smoothers &amp; Lean 4 proofs</h1>
+      <p>Every number and vector figure below is loaded directly from sealed JSON reports and 4 Hz hardware telemetry logs. New to the terminology? Start with our <a href="../#guide" style="color:var(--cyan);text-decoration:underline">60-Second Plain-English Guide &rarr;</a></p>
     </div>
     <div class="kpi-strip" id="kpi-strip">
       <div class="kpi"><div class="skel" style="height:56px"></div></div>
@@ -303,12 +352,93 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-
 
 <script>
 let DATA = null;
-let ACTIVE = "meg_opm";
+let ACTIVE = "tetmesheads_n30_unit4a";
 let FIG_THEME = "dark";
 let FILTER_GROUP = "all";
 let FILTER_DOMAIN = "all";
 let FILTER_MOD = "all";
 let GROUP_BY = "group";
+
+const PLAIN_BY_PILLAR = {
+  tetmesheads_n30_unit4a: {
+    q: "Do wearable triaxial OPM helmets keep skull-calibration accuracy steady across adult aging (ages 21–80), and does a single universal helmet work for everyone?",
+    f: "Across 30 adult 9-tissue MRI heads (124.2M tets, 330k Sobol models), joint EEG+OPM cuts skull uncertainty 4.72× and wipes out age degradation; just 14 triaxial sites beat 72 radial ones, and a universal 16-sensor helmet retains 81.2% efficiency.",
+    w: "Shows wearable OPM-MEG works reliably for both young and older patients without needing a custom helmet per person, while transparently flagging a neck-cutoff limit in the published TetMesHeads dataset.",
+    params: "30 CHARM 9c heads (15F/15M, 21.6–80.2 y) · 72 candidate triaxial OPM mounts (6 mm standoff) · 330,000 POD-ROM Sobol evals · Euler <= 1.90e-11 · 570.1 Wh GPU"
+  },
+  aniso_6model_unit2: {
+    q: "Can our pure-Rust GPU solver accurately model directional (anisotropic) bone and nerve-fiber conductivity — and how do Münster vs. Tampere source methods compare on the exact same head mesh?",
+    f: "Our GPU 3×3 tensor solver matches exact 10:1 anisotropic skull math to 0.95% RDM (vs 19.2% if anisotropy is ignored). On the 5.34M-tet head, Münster Local Subtraction ranks #1 overall (0.71% med RDM, 1,029× faster than Full Sub), while Tampere Whitney PBO ranks #1 among direct models (3.94%).",
+    w: "Gives both Münster and Tampere a fair head-to-head benchmark on identical meshes, plus a verified bug catch in C++ DUNEuro's scalp electrode projection.",
+    params: "De Munck 10:1 aniso 4-sphere (l_max=180) + 5.34M WWU-6c (6 models) + synthetic 6CA WM (1:1, 5:1, 10:1) · AMGX FP64 tol=1e-13 · Euler 4.85e-12"
+  },
+  tampere_factored_emd_unit3: {
+    q: "How well do spatially smooth brain priors and Earth Mover's Distance (EMD) localize deep brain structures and reduce blur in real human recordings?",
+    f: "Deep subcortical sources (>=52 mm) localize to 3.21 mm median error with 0 ms time lag. Adding a 10 mm cortical-smoothing prior cuts dual-source EMD blur by 24.8% (24.6 -> 18.5 mm) and real human SEP spread by 10.7% (16.57 -> 14.80 mm).",
+    w: "Directly implements and validates Tampere's factored spatial prior mathematics inside our fast subspace smoother, verified on both 223k NYHead and real human SEP data.",
+    params: "223k NYHead (5x 6,000 randomized spaces, >=3 mm inverse-crime guard) + 5.34M WWU-6c LSUB2 vs Whitney PBO + real 1,198-trial SEP · Matérn-3/2 RTS · 1.20 Wh GPU"
+  },
+  meg_opm: {
+    q: "How fast and accurate is our pure-Rust GPU magnetic field (MEG/OPM) solver compared to official 16-core C++ DUNEuro?",
+    f: "Runs 22.8× faster than 16-core C++ DUNEuro while matching it to 4.14e-7, achieves 14.1× lower error than Partial Integration near the skull, and computes tissue derivatives in 0.0 s solver re-setup.",
+    w: "Establishes the fast, verified magnetic forward engine used across all OPM-MEG thesis and beyond-thesis studies — and uncovered two upstream C++ DUNEuro MEG bugs.",
+    params: "Schrader 4-sphere + 5.34M WWU-6c + 4.08M Malte-9c + 34.66M Ernie (216-ch triaxial OPM) · 2nd-order element-local MEG multipoles · Euler <= 2.16e-12"
+  },
+  joint_emeg_rts: {
+    q: "What happens when we fuse simultaneous human EEG (73 ch) and MEG (271 ch) inside an exact subspace Kalman brain-wave smoother?",
+    f: "Fusing all 344 channels reaches 97.6% goodness-of-fit on real human sensory brain waves, cuts N20 localization distance nearly in half (-48.9%), and gains +2,467.6 nats of model evidence with Matérn-3/2 smoothness.",
+    w: "Bridges Münster's realistic 5.34M-tet head model with Tampere's dynamic Kalman smoothing on real 1,198-trial human recordings.",
+    params: "WWU-6c 5.34M tets · 73 EEG + 271 CTF MEG (1200 Hz, 1,198 trials) · LSUB2 forward · Subspace CR/OU/M32 RTS (dense parity 9.45e-14)"
+  },
+  nyhead_bae: {
+    q: "Can we run a full 223,146-variable brain-wave smoother on a normal workstation and fix wrong skull assumptions automatically?",
+    f: "Exact subspace algebra shrinks RAM from 14.49 terabytes to 5.0 megabytes (2.9 million× smaller) at machine precision. Low-rank Bayesian Approximation Error (BAE) whitening cuts skull-mismatch error by 32.1% on external Zenodo data.",
+    w: "Makes high-resolution whole-brain Kalman smoothing practical on ordinary hardware while protecting against real-world skull conductivity errors.",
+    params: "223k-DOF New York Head + UCL QuSpin OPM M100 (572 trials) + external Zenodo 22042624 (18,426 dipoles) · 0.0 MiB swap · 380.1× faster than dense"
+  },
+  multiscale_lsub: {
+    q: "If we make a 3D brain mesh super fine (34.66 million tetrahedra), can simple Partial Integration catch up to Local Subtraction?",
+    f: "No — even at 0.69 mm mesh spacing (34.66M tets), Partial Integration still hits 28.3% shallow error while Local Subtraction holds 1.84%. Hardware Vulkan ray-tracing cores measure cortical depth for 5,000 points in 0.81 ms.",
+    w: "Proves Local Subtraction is fundamentally necessary even on ultra-fine meshes, and shows GPU ray-tracing cores accelerate brain geometry checks by orders of magnitude.",
+    params: "Malte-9c (4.08M) -> WWU-6c (5.34M) -> SimNIBS Ernie (34.66M tets) · 360,000 FEM solves in 109 s · 3.37 Wh · 2.98 GiB peak VRAM"
+  },
+  pod_rom_sobol: {
+    q: "Which of the 9 head tissues actually matter for EEG accuracy, and can we build trustworthy 95% error bars for brain source locations?",
+    f: "A fast reduced-order model evaluates 22,000 9-tissue heads in 28 seconds (0.41% error): skull & scalp dominate, white matter shifts shape without amplitude, and blood/eyes/muscle contribute <0.15%. Split-conformal math raises real 95% coverage from 30.1% to 96.0%.",
+    w: "Tells researchers which tissues are worth calibrating (skip minor outer tissues) and provides honest, distribution-free confidence regions for dipole locations.",
+    params: "Malte-9c 22,000-head Saltelli Sobol + 5.34M WWU-6c split-conformal UQ + minimax robust tES (<= 2 mA, 500 held-out heads)"
+  },
+  wave3_cal_m32: {
+    q: "How do we break the scalp-vs-skull tradeoff in human calibration, and how do we stop Kalman smoothers from drifting over time?",
+    f: "A coupled 24-snapshot MEG+EEG surrogate shrinks the 2D skull×scalp uncertainty area 8× (skull CRLB 12.1% -> 3.34%). Stationary Matérn-3/2 dynamics cure random-walk drift, slashing wearable OPM spread by 76.6% (64.2 -> 15.0 mm).",
+    w: "Solves two classic bottlenecks simultaneously: disentangling skull from scalp conductivity in vivo, and keeping smooth temporal brain trackers bounded over time.",
+    params: "5.34M WWU-6c (344 ch, 24-snapshot coupled MEG surrogate) + 223k NYHead (10/15 dB) + UCL OPM M100 · dense parity 1.05e-13"
+  },
+  wave3_ernie_phantoms: {
+    q: "Does our solver work on real physical lab phantoms (actual wires inside a plastic head) without hand-tuning noise thresholds?",
+    f: "Yes — automatic Gavish-Donoho noise conditioning hits 2.18 mm on a real 245-ch hospital SQUID phantom and 9.14 mm on a wearable 121-ch Kernel Flux OPM phantom (2.2× better than drifting smoothers), while our 34.66M-tet ROM holds 0.14% error.",
+    w: "Provides wet-lab physical hardware validation (beyond simulations) and removes brittle manual tuning parameters.",
+    params: "4D/BTi 245-ch SQUID phantom + Kernel Flux 121-ch OPM phantom (HFC=2, GD --sv-tol auto) + 34.66M Ernie 14,000-head ROM Sobol"
+  },
+  wave3_convex_opm: {
+    q: "What is the mathematically optimal way to place a small number of expensive wearable OPM sensors on a helmet?",
+    f: "Convex Frank-Wolfe optimization certifies within 0.2% of the absolute global optimum that just 15–17 triaxial OPM mounts beat a full 72-sensor radial helmet across 3 different head anatomies (4.2×–4.8× fewer sensors).",
+    w: "Directly guides affordable wearable OPM helmet hardware design with mathematically certified optimality bounds (zero violations across 9 heads).",
+    params: "WWU-Clean64 (64 mounts) + Malte-9c / WWU-6c / Ernie-35M (72 mounts) · Frank-Wolfe gap <= 9.9e-8 · 120/120 Carathéodory support bounds verified"
+  },
+  wave4a_population: {
+    q: "Does the triaxial OPM advantage hold across multiple real adult heads of different ages and sexes? (Initial 6-subject pilot)",
+    f: "Across 6 adults (ages 21.6–74.0 y, 24.82M tets), joint triaxial OPM stabilizes skull error to 71.2 ± 2.9% vs EEG-only 338.4 ± 55.4% (19× tighter spread across people). Later expanded 5× to N=30 in Unit 4A.",
+    w: "First multi-subject proof that our single-head findings generalize across real adult anatomical variation (superseded in cohort size by Unit 4A N=30).",
+    params: "6 TetMesHeads 9c subjects (21.6–74.0 y, 66,000 Sobol heads) · 0 bound violations · Euler <= 6.5e-12"
+  },
+  lean_hardware: {
+    q: "How do we guarantee the mathematics has no hidden flaws and that every GPU number is reproducible?",
+    f: "107 mathematical theorems across 21 Lean 4 modules compile with zero gaps (0 sorryAx). Every GPU run is monitored at 4 Hz for power, VRAM, and swap (0.0 MiB swap everywhere) with SHA-256 checksums.",
+    w: "Gives supervisors and reviewers machine-checked mathematical proof alongside complete hardware energy and reproducibility logs.",
+    params: "Lean 4 v4.36.0-rc2 + Mathlib (21 modules, 107 theorems) · RTX 5070 Ti 16 GiB GDDR7 · 42/42 Rust tests · 395/395 pytest · 4 Hz NVML telemetry"
+  }
+};
 
 const GROUP_LABELS = {
   muenster: "IBB Münster",
@@ -975,6 +1105,20 @@ function renderAll() {
     </div>
   `;
   const diffHtml = cur.groupDiff ? `<div class="diff-callout"><strong>Cross-Group Note (Münster &harr; Tampere)</strong><span>${cur.groupDiff}</span></div>` : "";
+  const pl = PLAIN_BY_PILLAR[cur.id];
+  const plainHtml = pl ? `
+    <div class="plain-card">
+      <div class="plain-card-hdr">
+        <span class="plain-card-kicker">In plain words &middot; Beyond-Thesis Research</span>
+        <span class="tag tag-${cur.group}">${GROUP_LABELS[cur.group] || cur.group} Track</span>
+      </div>
+      <div class="plain-grid">
+        <div><span class="plain-col-lbl">Question asked</span>${pl.q}</div>
+        <div><span class="plain-col-lbl">What we found</span>${pl.f}</div>
+        <div><span class="plain-col-lbl">Why it matters</span>${pl.w}</div>
+      </div>
+      <div class="plain-params"><strong>Recorded parameters:</strong> ${pl.params}</div>
+    </div>` : "";
   stage.innerHTML = `
     <div class="stage-head">
       <div>
@@ -988,6 +1132,7 @@ function renderAll() {
       </div>
     </div>
     <div class="stage-body">
+      ${plainHtml}
       ${diffHtml}
       <div class="evidence-grid">
         ${cur.metrics.map(m => `

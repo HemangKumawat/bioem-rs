@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>M.Sc. Thesis (T1–T7) — Local Subtraction EEG &amp; OPM-MEG</title>
+<title>Part 1: M.Sc. Thesis (T0–T7) — Local Subtraction EEG &amp; OPM-MEG</title>
 <link rel="icon" href="../bioem.svg" type="image/svg+xml" />
 <style>
 :root {
@@ -287,6 +287,48 @@ details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var
   white-space: pre-wrap; overflow-x: auto;
 }
 
+.scope-banner {
+  background: rgba(45, 212, 191, 0.08);
+  border: 1px solid rgba(45, 212, 191, 0.38);
+  border-left: 4px solid var(--teal);
+  border-radius: 9px;
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.scope-banner-left { display: flex; flex-direction: column; gap: 3px; }
+.scope-kicker {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  color: var(--teal); text-transform: uppercase; letter-spacing: 0.05em;
+}
+.scope-text { font-size: 13px; color: var(--ink); max-width: 82ch; }
+.story-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+.story-step {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+  padding: 11px 13px; display: flex; flex-direction: column; gap: 4px;
+}
+.story-num { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--teal); text-transform: uppercase; }
+.story-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+.story-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.plain-box {
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-left: 3px solid var(--cyan);
+  border-radius: 7px; padding: 10px 13px;
+  font-size: 13px; color: var(--ink); line-height: 1.52;
+}
+.plain-box strong {
+  display: block; font-family: var(--font-mono); font-size: 10.5px;
+  color: var(--cyan); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px;
+}
+.param-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.param-chip {
+  background: var(--well); border: 1px solid var(--border); border-radius: 5px;
+  padding: 4px 8px; font-size: 11.5px; color: var(--muted);
+}
+.param-chip b { color: var(--ink); font-family: var(--font-mono); font-weight: 600; }
+
 .skel {
   background: linear-gradient(90deg, #131E2B 25%, #1B2A3C 50%, #131E2B 75%);
   background-size: 200% 100%; animation: shimmer 1.3s ease-in-out infinite; border-radius: 8px;
@@ -295,39 +337,73 @@ details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var
 
 @media (max-width: 960px) {
   .masthead { grid-template-columns: 1fr; }
+  .story-strip { grid-template-columns: 1fr 1fr; }
   .pipeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .meta-grid { grid-template-columns: 1fr 1fr; }
   .proto-table th { width: 130px; }
   .filter-row { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 600px) {
+  .story-strip { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand-wrap">
-    <span class="brand-title">M.Sc. Thesis (T1&ndash;T7)</span>
-    <span class="brand-sub">Local Subtraction FEM · Inverse Dipole Fitting · EEG &amp; Triaxial OPM-MEG</span>
+    <span class="brand-title">Part 1 &middot; M.Sc. Thesis (T0&ndash;T7)</span>
+    <span class="brand-sub">Official Thesis Scope Only &middot; Local Subtraction FEM for EEG &amp; OPM-MEG</span>
   </div>
   <nav class="nav-row" aria-label="Primary views">
     <a class="nav-link" href="https://hemang.science/">&larr; hemang.science</a>
-    <a class="nav-link" href="../">Overview</a>
-    <a class="nav-link current" href="./" aria-current="page">M.Sc. Thesis (T1&ndash;T7)</a>
-    <a class="nav-link" href="../results/" style="border-color:rgba(56,189,248,0.45);color:var(--cyan)">Research Results</a>
-    <a class="nav-link" href="../explorer/">3D Brain &amp; SEP</a>
-    <a class="nav-link" href="../explorer/#hardware">4 Hz Telemetry</a>
+    <a class="nav-link" href="../">Start Here</a>
+    <a class="nav-link current" href="./" aria-current="page">1. M.Sc. Thesis (T0&ndash;T7)</a>
+    <a class="nav-link" href="../results/" style="border-color:rgba(167,139,250,0.45);color:#C4B5FD">2. Beyond-Thesis Research</a>
+    <a class="nav-link" href="../explorer/">3D Brain &amp; Telemetry</a>
     <a class="nav-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub &nearr;</a>
   </nav>
 </header>
 
 <main class="shell">
+  <section class="scope-banner" aria-label="Thesis scope notice">
+    <div class="scope-banner-left">
+      <span class="scope-kicker">Part 1 &middot; Official M.Sc. Thesis Scope Only</span>
+      <span class="scope-text">Every study on this page (<strong>T0&ndash;T7</strong>) belongs directly to Hemang Kumawat's M.Sc. Physics thesis at IBB M&uuml;nster. Separate follow-on research done since this weekend for M&uuml;nster &amp; Tampere is kept strictly outside the thesis in Part 2.</span>
+    </div>
+    <a class="nav-link" href="../results/" style="border-color:rgba(167,139,250,0.5);color:#C4B5FD;font-weight:650">View Part 2: Beyond-Thesis Research &rarr;</a>
+  </section>
+
   <section class="masthead">
     <div>
       <span class="eyebrow">University of M&uuml;nster &middot; M.Sc. Physics Thesis Validation Hub</span>
       <h1>Validation of the Local Subtraction Approach in Inverse Dipole Fitting for EEG and OPM-MEG Source Analysis</h1>
-      <p>Complete sealed validation suite (T1&ndash;T7) for the M.Sc. thesis, audited across all 10 pipeline steps against IBB M&uuml;nster and Tampere published protocols (<a href="https://github.com/HemangKumawat/bioem-rs/blob/main/results/METHODOLOGY_AUDIT.md" target="_blank" rel="noopener noreferrer" style="color:var(--teal);text-decoration:underline">Methodology Audit</a> &middot; <a href="https://github.com/HemangKumawat/bioem-rs/blob/main/results/thesis_tables.tex" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline">thesis_tables.tex</a> &middot; <a href="../results/" style="color:var(--cyan);text-decoration:underline">All M&uuml;nster &amp; Tampere Research &rarr;</a>).</p>
+      <p>Each study below starts with an <strong>In Plain Words</strong> explanation, lists all <strong>recorded parameters</strong>, and links directly to the raw JSON data and LaTeX figures (<a href="../#guide" style="color:var(--teal);text-decoration:underline">60-Second Glossary</a> &middot; <a href="https://github.com/HemangKumawat/bioem-rs/blob/main/results/METHODOLOGY_AUDIT.md" target="_blank" rel="noopener noreferrer" style="color:var(--teal);text-decoration:underline">Methodology Audit</a> &middot; <a href="https://github.com/HemangKumawat/bioem-rs/blob/main/results/thesis_tables.tex" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline">thesis_tables.tex</a>).</p>
     </div>
     <div class="status-panel" id="status-panel">
       <div class="skel" style="height:112px"></div>
+    </div>
+  </section>
+
+  <section class="story-strip" aria-label="How the thesis fits together in 4 steps">
+    <div class="story-step">
+      <span class="story-num">Step 1 &middot; T0</span>
+      <span class="story-title">Prove our code matches textbook truth</span>
+      <span class="story-desc">Reproduce Prof. Wolters' exact Slides 48 &amp; 51 two-mesh 1:10 anisotropic skull benchmark with every parameter recorded.</span>
+    </div>
+    <div class="story-step">
+      <span class="story-num">Step 2 &middot; T1</span>
+      <span class="story-title">Test EEG &amp; OPM on exact spheres</span>
+      <span class="story-desc">Check localization error across 14 brain depths and 3 noise levels against exact analytical sphere formulas.</span>
+    </div>
+    <div class="story-step">
+      <span class="story-num">Step 3 &middot; T2&ndash;T4</span>
+      <span class="story-title">Realistic 3D MRI head models</span>
+      <span class="story-desc">Compare 6-tissue FEM vs 3-tissue FEM vs 3-shell BEM for EEG and wearable triaxial OPMs up to 34.66M tetrahedra.</span>
+    </div>
+    <div class="story-step">
+      <span class="story-num">Step 4 &middot; T5&ndash;T7</span>
+      <span class="story-title">Real human brain data &amp; audit</span>
+      <span class="story-desc">Validate on real 1,198-trial human SEP/SEF recordings and pass the automated 10-step methodology audit.</span>
     </div>
   </section>
 
@@ -380,13 +456,25 @@ const DOMAIN_LABELS = {
 };
 const ALL_MODALITIES = ["EEG", "OPM-MEG", "SQUID-MEG", "Joint EMEG", "tES / TI"];
 const RUN_TAXONOMY = {
+  T0: { group: "muenster", domain: "physics", modalities: ["EEG"], audit: "PASS", diff: "Exact reproduction of Wolters/Drechsler/Lew (2009) Slides 46–51 two-mesh 1:10 anisotropic skull benchmark proving C++ DUNEuro & pure-Rust GPU parity." },
   T1: { group: "muenster", domain: "physics", modalities: ["EEG", "OPM-MEG"], audit: "PASS", diff: null },
   T2: { group: "muenster", domain: "brain", modalities: ["EEG"], audit: "GROUP_DIFF", diff: "Münster PEM (matched 0.85 mm scalp snap across truth/models) vs. Tampere CEM (finite patch area & Z_l for neonatal/sEEG/tES)." },
   T3: { group: "muenster", domain: "physics", modalities: ["OPM-MEG", "SQUID-MEG"], audit: "PASS", diff: null },
   T4: { group: "shared", domain: "physics", modalities: ["EEG", "OPM-MEG"], audit: "PASS", diff: "Continuous sub-mm VarPro across 4.08M–34.66M heads resolves Tampere Lahtinen (2024) grid quantization floor & validates Münster Local Subtraction." },
-  T5: { group: "shared", domain: "brain", modalities: ["EEG", "SQUID-MEG", "Joint EMEG"], audit: "PASS", diff: "Isotropic 6CI_42 isolates compartment geometry vs. genus-0 BEM (0.0042 & 0.0080 S/m); clinical DTI WM anisotropy (6CA) queued in Roadmap Unit 2." },
+  T5: { group: "shared", domain: "brain", modalities: ["EEG", "SQUID-MEG", "Joint EMEG"], audit: "PASS", diff: "Isotropic 6CI_42 isolates compartment geometry vs. genus-0 BEM (0.0042 & 0.0080 S/m); clinical DTI WM anisotropy (6CA) explored separately in Beyond-Thesis Unit 2." },
   T6: { group: "muenster", domain: "brain", modalities: ["EEG", "OPM-MEG", "SQUID-MEG"], audit: "PASS", diff: null },
   T7: { group: "shared", domain: "hardware", modalities: ["EEG", "OPM-MEG", "SQUID-MEG", "Joint EMEG"], audit: "GROUP_DIFF", diff: "Automated 10-step Münster vs. Tampere methodology audit: 15 PASS · 3 GROUP_DIFF · 0 FAIL (PEM vs. CEM, Local Subtraction vs. H(div)/PBO, VarPro vs. SKF/RTS)." },
+};
+
+const PLAIN_ENGLISH = {
+  T0: "Proves our solver code works before any realistic head experiments: we rebuild both exact textbook spheres from Prof. Wolters' Slides 46–51 (a coarse-brain/fine-skull mesh and a uniform mesh, both with 1:10 directional skull conductivity and 748 electrodes) and verify that our Local Subtraction & pure-Rust GPU solvers match published Full Subtraction and C++ DUNEuro curves across all 14 depths.",
+  T1: "Tests how closely fast Local Subtraction matches exact analytical sphere formulas for both scalp EEG and wearable OPM magnetic sensors across 14 brain depths and 3 noise levels — proving sub-millimeter equivalence to slow Full Subtraction.",
+  T2: "Moves from a sphere to a real 5.34-million-tetrahedron human MRI head for scalp EEG. Shows that Local Subtraction runs ~740× faster than Full Subtraction with nearly identical millimeter accuracy, whereas skipping brain fluid (3-shell BEM) causes a ~9.6 mm localization error.",
+  T3: "Tests wearable room-temperature magnetic sensors (OPM-MEG) on the realistic 6-tissue human head. Compares single-axis radial sensors, 3-axis triaxial sensors, and traditional helium SQUID-MEG, showing triaxial OPMs rescue hard-to-detect radial brain sources.",
+  T4: "Checks that Local Subtraction does not break on different head anatomies or extreme mesh resolutions — scaling cleanly from 4.08M-tet (9 tissues) to 5.34M-tet (6 tissues) up to 34.66M-tet SimNIBS Ernie, where simpler Partial Integration still fails near the cortex.",
+  T5: "Applies the solver to real human brain recordings (1,198-trial median-nerve EEG + MEG). Local Subtraction matches Full Subtraction to 0.00 mm right inside the primary hand sensory area (97.0% goodness-of-fit), while the simplified 3-shell BEM shifts ~11 mm away.",
+  T6: "Repeats the realistic EEG & OPM-MEG head comparison using anatomically aligned dipoles pointing straight out of the folded cortical surface (Piastra 2021 standard), confirming the 6-tissue FEM advantage over simplified BEM models.",
+  T7: "Runs an automated 10-step checklist comparing our entire thesis workflow against published Münster and Tampere standards (0 failures), seals SHA-256 checksums for every file, and exports LaTeX tables directly for the thesis manuscript."
 };
 
 function runTax(r) {
@@ -565,12 +653,18 @@ function render() {
       </div>` : "";
 
     const protoEntries = Object.entries(r.protocol || {});
+    const plainText = r.plain_english || PLAIN_ENGLISH[r.key] || "";
+    const plainHtml = plainText ? `<div class="plain-box"><strong>In plain words</strong>${esc(plainText)}</div>` : "";
+    const paramStripHtml = protoEntries.length ? `
+      <div class="param-strip" aria-label="Recorded key parameters">
+        ${protoEntries.slice(0, 5).map(([k, v]) => `<span class="param-chip">${esc(k)}: <b>${esc(String(v).length > 54 ? String(v).slice(0, 51) + "…" : v)}</b></span>`).join("")}
+      </div>` : "";
     const hist = r.stage_history || [];
     const isSpecOpen = OPEN_SPECS.has(r.id) || (st === "running" && !OPEN_SPECS.has(`closed:${r.id}`));
     const specHtml = (protoEntries.length || hist.length) ? `
       <details class="spec-box" data-run-id="${esc(r.id)}" ${isSpecOpen ? "open" : ""}>
         <summary>
-          <span>Experimental Protocol &amp; Timestamped Compute Log (${protoEntries.length} specs &middot; ${hist.length} stage events)</span>
+          <span>Full Recorded Parameters &amp; Timestamped Compute Log (${protoEntries.length} specs &middot; ${hist.length} stage events)</span>
           <span class="tnum" style="font-size:11px;color:var(--dim)">toggle details</span>
         </summary>
         <div class="spec-body">
@@ -616,7 +710,7 @@ function render() {
 
     const figHtml = (st === "completed" && r.figure_stem) ? `
       <div class="fig-box">
-        <img src="${figSrc(r.figure_stem)}" alt="${esc(r.title)} vector figure" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;setTimeout(()=>{this.src=this.src.split('?')[0]+'?r='+Date.now();},20000);}" />
+        <img src="${figSrc(r.figure_stem)}" alt="${esc(r.title)} vector figure" onerror="if(!this.dataset.r){this.dataset.r=1;setTimeout(()=>{this.src=this.src.split('?')[0]+'?r='+Date.now();},20000);}" />
       </div>` : "";
     const errHtml = r.error ? `<div class="err-box">${esc(r.error)}</div>` : "";
 
@@ -638,6 +732,8 @@ function render() {
           <span class="badge ${esc(st)}">${esc(st)}</span>
         </div>
 
+        ${plainHtml}
+        ${paramStripHtml}
         <div class="stage-line">
           <span class="stage-text">${esc(r.stage || "Queued")}</span>
           <span class="tnum stage-meta">${pct.toFixed(0)}% &middot; ${r.elapsed_s != null ? `elapsed ${fmtElapsed(r.elapsed_s)}` : (r.started_utc ? `started ${esc(fmtUtcTime(r.started_utc))}` : "waiting in queue")}</span>
@@ -672,23 +768,21 @@ function render() {
 
 async function fetchQueue() {
   const bust = `?t=${Date.now()}`;
-  try {
-    const r = await fetch(RAW_QUEUE_URL + bust, { cache: "no-store" });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    QUEUE = await r.json();
-    document.getElementById("poll-note").textContent = `Live feed (GitHub raw) · last polled ${new Date().toLocaleTimeString()} · auto-refresh 30 s`;
-    render();
-    return;
-  } catch (_) {}
-  try {
-    const r2 = await fetch(LOCAL_QUEUE_URL + bust, { cache: "no-store" });
-    if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
-    QUEUE = await r2.json();
-    document.getElementById("poll-note").textContent = `Static bundle feed · last polled ${new Date().toLocaleTimeString()} · auto-refresh 30 s`;
-    render();
-  } catch (err) {
-    document.getElementById("run-list").innerHTML = `<div class="err-box">Could not load thesis queue status: ${esc(err)}</div>`;
+  const isLocal = ["127.0.0.1", "localhost"].includes(window.location.hostname);
+  const sources = isLocal
+    ? [[LOCAL_QUEUE_URL, "Local preview feed"], [RAW_QUEUE_URL, "Live feed (GitHub raw)"]]
+    : [[LOCAL_QUEUE_URL, "Published site bundle"], [RAW_QUEUE_URL, "Live feed (GitHub raw)"]];
+  for (const [url, label] of sources) {
+    try {
+      const r = await fetch(url + bust, { cache: "no-store" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      QUEUE = await r.json();
+      document.getElementById("poll-note").textContent = `${label} · updated ${QUEUE.updated_utc || "—"}`;
+      render();
+      return;
+    } catch (_) {}
   }
+  document.getElementById("run-list").innerHTML = `<div class="err-box">Could not load thesis queue status.</div>`;
 }
 
 document.getElementById("btn-dark").addEventListener("click", () => {

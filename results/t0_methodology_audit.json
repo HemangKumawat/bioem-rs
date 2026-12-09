@@ -1,0 +1,157 @@
+{
+  "run_id": "t0",
+  "result_json": "docs/wolters-lab/t0_slide48_51_drechsler_lew_validation.json",
+  "topics": [
+    "anisotropy",
+    "source_model"
+  ],
+  "freshness": {
+    "as_of_date": "2026-12-09",
+    "topics": [
+      "anisotropy",
+      "source_model"
+    ],
+    "relevant_steps": [
+      "electrode_and_sensor_model",
+      "numerical_gatekeeps",
+      "real_data_protocol",
+      "source_model",
+      "volume_conductor"
+    ],
+    "online_checked": false,
+    "lookback_days": 365,
+    "overall_fresh": true,
+    "needs_preference_review": false,
+    "groups": {
+      "muenster_wolters": {
+        "status": "FRESH_OFFLINE",
+        "last_verified_date": "2026-12-08",
+        "age_days": 1,
+        "max_age_days": 30,
+        "pinned_ids_count": 17,
+        "topic_keywords_used": [
+          "anisotropic",
+          "anisotropy",
+          "white matter",
+          "DTI",
+          "6CA",
+          "conductivity tensor",
+          "local subtraction",
+          "mixed moments",
+          "venant",
+          "multipole",
+          "CutFEM",
+          "dipole",
+          "duneuro"
+        ],
+        "unpinned_recent_works": [],
+        "recent_upstream_commits": [],
+        "network_errors": []
+      },
+      "tampere_pursiainen": {
+        "status": "FRESH_OFFLINE",
+        "last_verified_date": "2026-12-08",
+        "age_days": 1,
+        "max_age_days": 30,
+        "pinned_ids_count": 26,
+        "topic_keywords_used": [
+          "anisotropic",
+          "anisotropy",
+          "white matter",
+          "conductivity",
+          "tensor",
+          "H(div)",
+          "whitney",
+          "PBO",
+          "local subtraction",
+          "zeffiro",
+          "position-based",
+          "dipole"
+        ],
+        "unpinned_recent_works": [],
+        "recent_upstream_commits": [],
+        "network_errors": []
+      }
+    }
+  },
+  "counts": {
+    "PASS": 4,
+    "GROUP_DIFF": 0,
+    "WARN": 0,
+    "FAIL": 0
+  },
+  "overall_ok": true,
+  "checks": [
+    {
+      "study": "T0",
+      "step": "freshness",
+      "check_id": "t0_lab_preferences_up_to_date",
+      "status": "PASS",
+      "observed": "topics=['anisotropy', 'source_model'], statuses={'muenster_wolters': 'FRESH_OFFLINE', 'tampere_pursiainen': 'FRESH_OFFLINE'}, unpinned_recent_works=0, recent_commits=0",
+      "expected": "All group profiles within max_age_days and 0 unreviewed recent topic publications/commits",
+      "group_notes": {
+        "muenster_wolters": "FRESH_OFFLINE (verified 2026-12-08, 0 unpinned)",
+        "tampere_pursiainen": "FRESH_OFFLINE (verified 2026-12-08, 0 unpinned)"
+      },
+      "citations": []
+    },
+    {
+      "study": "T0",
+      "step": "electrode_and_sensor_model",
+      "check_id": "t0_duneuro_normal_fallback_guard",
+      "status": "PASS",
+      "observed": "assert_clean_duneuro_normal_rhs present=True",
+      "expected": "Fail-closed guard preventing C++ DUNEuro silent vertex-1 normal-projection fallback (WWU-6c elec 56 defect)",
+      "group_notes": {
+        "muenster_wolters": "Protects normal P1 scalp projection integrity",
+        "tampere_pursiainen": "Prevents single-channel dipole/transfer corruption"
+      },
+      "citations": [
+        "Schrader et al., PLOS ONE 2021 (doi:10.1371/journal.pone.0252431)",
+        "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
+        "Pursiainen et al., J. Neurophysiol. 2016 (doi:10.1152/jn.00427.2016)",
+        "Galaz Prieto, Medani, Chinara, Leahy & Pursiainen, arXiv:2602.00684 (2026)",
+        "S\u00f6derholm, Samavaki & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110624; arXiv:2506.18436)",
+        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+      ]
+    },
+    {
+      "study": "T0",
+      "step": "numerical_gatekeeps",
+      "check_id": "t0_transfer_residuals_and_rust_duneuro_aniso_parity",
+      "status": "PASS",
+      "observed": "exact_parameters=True, true_rel tet360k=1.00e-12 tet161k=1.00e-12, Rust-vs-DUNEuro aniso LSUB2 med RDM tet360k=1.571e-09 tet161k=1.409e-05",
+      "expected": "Full exact_parameters manifest, GPU true residual < 1e-11, and 1:10 anisotropic Rust-vs-DUNEuro parity < 1%",
+      "group_notes": {
+        "muenster_wolters": "Matches Drechsler/Lew (2009) Slides 46-51 1:10 anisotropic skull benchmark",
+        "tampere_pursiainen": "Independent analytical De Munck (1993) + C++/Rust cross-verification"
+      },
+      "citations": [
+        "Schrader et al., PLOS ONE 2021 (doi:10.1371/journal.pone.0252431)",
+        "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
+        "Galaz Prieto et al., PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
+        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+      ]
+    },
+    {
+      "study": "T0",
+      "step": "source_model",
+      "check_id": "t0_slide48_vs_slide51_mesh_physics_signature",
+      "status": "PASS",
+      "observed": "Slide48 FullSub tang med=0.119 (max=0.449) mm, LSUB2 med=0.115/0.136 mm vs Slide51 FullSub med=1.107 mm (9.3x); Venant deep 4.94 vs 0.85 mm (5.8x); med |Rust-C++| LE=0.0083/0.0074 mm",
+      "expected": "Reproduces exact Slide 48 vs Slide 51 dual-mesh physics (>3x Subtraction gain on coarse-brain/fine-skull, >3x Venant gain on uniform mesh) and sub-0.05 mm median Rust/C++ inverse parity",
+      "group_notes": {
+        "muenster_wolters": "Exact code validation reproducing Wolters Slides 48 & 51 physics signature",
+        "tampere_pursiainen": "Quantifies mesh-vs-source-model coupling across both subtraction-optimal & direct-optimal meshes"
+      },
+      "citations": [
+        "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
+        "Vorwerk et al., NeuroImage 2014 (doi:10.1016/j.neuroimage.2014.06.040)",
+        "H\u00f6ltershinken et al., 2026 (doi:10.15203/99106-194-6-08)",
+        "Pursiainen et al., Inverse Problems 2011 (doi:10.1088/0266-5611/27/4/045003)",
+        "Bauer, Pursiainen et al., IEEE TBME 2015 (doi:10.1109/tbme.2015.2439282)",
+        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)"
+      ]
+    }
+  ]
+}

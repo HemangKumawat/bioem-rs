@@ -2,7 +2,7 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-08T03:56:12Z",
+  "updated_utc": "2026-12-09T01:17:25Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_used_mib": 4321,
@@ -12,14 +12,105 @@
     "power_w": 19.3
   },
   "summary": {
-    "total": 7,
-    "completed": 7,
+    "total": 8,
+    "completed": 8,
     "running": 0,
     "failed": 0,
     "queued": 0,
     "overall_pct": 100.0
   },
   "runs": [
+    {
+      "key": "T0",
+      "id": "T0_slide48_51_code_validation",
+      "thesis_chapter": "Ch. 4.1 \u00b7 Exact Code Validation Against Wolters / Drechsler & Lew (2009) Slides 46\u201351",
+      "thesis_question": "Do our C++ DUNEuro and pure-Rust GPU solvers faithfully reproduce Prof. Wolters' exact two-mesh 1:10 anisotropic skull benchmark (Slides 46\u201351) across all 14 depths with every simulation parameter recorded?",
+      "title": "Exact Code Validation (Drechsler & Lew 2009 Slides 46\u201351, 1:10 Anisotropic Skull)",
+      "subtitle": "Dual-mesh anisotropic 4-sphere validation (tet360k coarse brain + fine skull vs. tet161k uniform) against exact De Munck & Peters (1993) truth across 748 electrodes and 14 CSF depths.",
+      "protocol": {
+        "Published benchmarks": "Drechsler et al. (NeuroImage 2009); Lew et al. (Appl. Numer. Math. 2009); Wolters FEM Part 2 Slides 46\u201351",
+        "Geometry & radii": "4-layer concentric sphere, center (0,0,0), R = [78, 80, 86, 92] mm (brain, CSF, skull, scalp)",
+        "Conductivities (S/m)": "brain=0.33, CSF=1.79, 1:10 anisotropic skull (sigma_r=0.0042, sigma_t=0.042), scalp=0.33",
+        "Meshes built": "Slide 48 tet360k: 332,744 nodes / 1,862,917 tets (brain 20.36, CSF 1.13, skull 0.64 mm^3); Slide 51 tet161k: 165,182 nodes / 962,462 tets (uniform ~3\u20134 mm^3)",
+        "Electrodes & projection": "748 Fibonacci electrodes on R=92 mm; P1 barycentric normal scalp projection (0.0029\u20130.0092 mm med dist)",
+        "Analytical ground truth": "Noise-free De Munck & Peters (1993) anisotropic multilayer sphere series (l_max = 180)",
+        "Source models": "Full Subtraction (intorderadd=2), Local Subtraction N=2 & N=3 (restrict=True, single_element), Pure-Rust GPU LSUB2, St. Venant (2 moments, refLen=20 mm), Partial Integration",
+        "Linear solver & gate": "NVIDIA AMGX FP64 PCG+AMG, tol=1e-13, verified max true rel residual = 1.00e-12 (Rust Euler <= 3.56e-12)",
+        "Inverse optimization": "Exact 3-DOF VarPro + global 4,456-point 3D brain scan + continuous sub-mm refinement (0.02\u20130.03 mm step) at all 14 depths (77..1 mm)"
+      },
+      "compute_steps": [
+        {
+          "id": "t0_meshes",
+          "label": "1. Dual-mesh Cauchy .geo + 1:10 .knw",
+          "detail": "Generate tet360k (coarse brain/fine skull) & tet161k (uniform) with exact radial-tangential skull tensors",
+          "status": "completed",
+          "duration_s": 100,
+          "note": "1.86M & 962k positively oriented tets"
+        },
+        {
+          "id": "t0_transfer",
+          "label": "2. C++ DUNEuro & Rust GPU anisotropic transfers",
+          "detail": "Solve 748-electrode 1:10 anisotropic transfer matrices on RTX 5070 Ti (FP64 AMGX)",
+          "status": "completed",
+          "duration_s": 120,
+          "note": "max true rel = 1.00e-12; Rust Euler = 3.56e-12"
+        },
+        {
+          "id": "t0_fwd",
+          "label": "3. Slides 47 & 50 forward RDM & parity gatekeep",
+          "detail": "35 eccentricities vs. De Munck (1993) + direct C++ vs. Pure-Rust GPU LSUB2 cross-check",
+          "status": "completed",
+          "duration_s": 65,
+          "note": "tet360k Rust vs C++ tang med RDM = 1.57e-9 (rad 7.63e-10)"
+        },
+        {
+          "id": "t0_inv",
+          "label": "4. Slides 48 & 51 14-depth inverse dipole fits",
+          "detail": "Continuous sub-mm VarPro fits across all 14 published depths (tang & rad) for all 6 models",
+          "status": "completed",
+          "duration_s": 3316,
+          "note": "Slide 48 FullSub/LSUB2 <= 0.45/0.20 mm tang; Slide 51 r=0.998 vs pub"
+        }
+      ],
+      "metrics": {
+        "Rust vs C++ Parity (1:10 Skull)": "1.57e-09 tang / 7.63e-10 rad",
+        "Slide 48 Full Sub / LSUB2 (Tang)": "0.12 (max 0.45) / 0.12 (max 0.20) mm",
+        "Slide 48 Venant Deep (Coarse Brain)": "4.94 mm med (max 6.96 vs pub 6.88 mm)",
+        "Slide 51 Match vs Published": "r = 0.9977 (tang) \u00b7 0.9947 (rad)",
+        "Slide 51 Max |Rust - C++| (All 28)": "0.0204 mm (20 \u00b5m)",
+        "Compliance Audit": "4 / 4 PASS \u00b7 0 FAIL"
+      },
+      "status": "completed",
+      "progress_pct": 100.0,
+      "stage": "Verified 4/4 PASS \u00b7 1.57e-9 Rust-vs-C++ 1:10 anisotropic parity \u00b7 Slide 48/51 signature reproduced",
+      "started_utc": "2026-12-09T00:17:23Z",
+      "finished_utc": "2026-12-09T01:17:25Z",
+      "elapsed_s": 3601,
+      "report_name": "t0_slide48_51_drechsler_lew_validation.json",
+      "figure_stem": "fig_t0_slide48_51_code_validation",
+      "stage_history": [
+        {
+          "utc": "2026-12-09T00:17:23Z",
+          "pct": 5,
+          "stage": "Loaded 748 electrodes & tet161k (165,182 nodes / 962,462 tets)"
+        },
+        {
+          "utc": "2026-12-09T00:32:00Z",
+          "pct": 45,
+          "stage": "Completed Slide 51 uniform mesh (max |Rust-C++| = 0.0204 mm, r = 0.9977 vs published)"
+        },
+        {
+          "utc": "2026-12-09T00:40:30Z",
+          "pct": 60,
+          "stage": "tet360k 1:10 anisotropic parity = 1.57e-9 tang / 7.63e-10 rad"
+        },
+        {
+          "utc": "2026-12-09T01:17:25Z",
+          "pct": 100,
+          "stage": "Sealed T0 validation report + 4/4 compliance audit PASS"
+        }
+      ]
+    },
     {
       "key": "T1",
       "id": "T1_sphere4_inverse",

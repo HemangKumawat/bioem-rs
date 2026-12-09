@@ -1,6 +1,6 @@
 {
   "run_name": "unit2b_wwu6c_clean",
-  "hostname": "ROGBEAST",
+  "hostname": "gpu-workstation",
   "n_samples": 1932,
   "duration_s": 546.354,
   "gpu_vram_used_mib": {

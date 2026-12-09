@@ -1,6 +1,6 @@
 {
   "run_name": "unit3_tampere_clean",
-  "hostname": "ROGBEAST",
+  "hostname": "gpu-workstation",
   "n_samples": 809,
   "duration_s": 227.447,
   "gpu_vram_used_mib": {
