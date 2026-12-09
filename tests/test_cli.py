@@ -61,7 +61,7 @@ class TestBioemCli(unittest.TestCase):
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], json.dumps(data, indent=2))
         self.assertEqual(data["score"], "5/5")
-        self.assertEqual(data["checks"]["lean_kernel"]["audited_declarations"], 107)
+        self.assertEqual(data["checks"]["lean_kernel"]["audited_declarations"], 121)
         self.assertEqual(data["checks"]["citation_grounding"]["unresolved_citations"], [])
         self.assertEqual(data["checks"]["sanitization_provenance"]["leaks"], [])
 

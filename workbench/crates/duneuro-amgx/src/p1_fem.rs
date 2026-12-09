@@ -903,6 +903,512 @@ pub fn spmv_p1_pinned_parallel(
     out
 }
 
+/// Compact symmetric `3x3` conductivity tensor stored in upper-triangular order
+/// `[sxx, sxy, sxz, syy, syz, szz]`.
+pub type SymTensor3 = [f64; 6];
+
+/// Orthogonal projection mode for uniaxial anisotropic conductivity tensors
+/// `Sigma_T = lam_par * (d d^T) + lam_perp * (I - d d^T)`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AnisoMode {
+    /// Parallel fiber component `P_par = d d^T` (coefficient `lam_par`).
+    Parallel,
+    /// Transverse isotropic-plane component `P_perp = I - d d^T` (coefficient `lam_perp`).
+    Transverse,
+}
+
+/// Construct an isotropic symmetric `3x3` tensor `sigma * I_3`.
+#[must_use]
+pub const fn sym_tensor_isotropic(sigma: f64) -> SymTensor3 {
+    [sigma, 0.0, 0.0, sigma, 0.0, sigma]
+}
+
+/// Construct a uniaxial symmetric `3x3` conductivity tensor
+/// `Sigma = lam_par * (d d^T) + lam_perp * (I - d d^T)` from a fiber direction `dir`.
+///
+/// If `dir` has near-zero norm (`< 1e-12`), falls back to the trace-equivalent isotropic tensor
+/// `((lam_par + 2 * lam_perp) / 3) * I_3`.
+#[must_use]
+pub fn sym_tensor_uniaxial(dir: [f64; 3], lam_par: f64, lam_perp: f64) -> SymTensor3 {
+    let n2 = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+    if n2 < 1e-24 {
+        let iso = (lam_par + 2.0 * lam_perp) / 3.0;
+        return sym_tensor_isotropic(iso);
+    }
+    let inv_n = 1.0 / n2.sqrt();
+    let ux = dir[0] * inv_n;
+    let uy = dir[1] * inv_n;
+    let uz = dir[2] * inv_n;
+    let diff = lam_par - lam_perp;
+    [
+        lam_perp + diff * ux * ux,
+        diff * ux * uy,
+        diff * ux * uz,
+        lam_perp + diff * uy * uy,
+        diff * uy * uz,
+        lam_perp + diff * uz * uz,
+    ]
+}
+
+/// Verify via Sylvester's criterion that `tensor - min_eig_tol * I_3` is strictly positive definite.
+#[must_use]
+pub fn sym_tensor_is_spd(tensor: SymTensor3, min_eig_tol: f64) -> bool {
+    let sxx = tensor[0] - min_eig_tol;
+    let sxy = tensor[1];
+    let sxz = tensor[2];
+    let syy = tensor[3] - min_eig_tol;
+    let syz = tensor[4];
+    let szz = tensor[5] - min_eig_tol;
+    if !(sxx.is_finite()
+        && sxy.is_finite()
+        && sxz.is_finite()
+        && syy.is_finite()
+        && syz.is_finite()
+        && szz.is_finite())
+    {
+        return false;
+    }
+    let m1 = sxx;
+    let m2 = sxx * syy - sxy * sxy;
+    let m3 = sxx * (syy * szz - syz * syz)
+        - sxy * (sxy * szz - sxz * syz)
+        + sxz * (sxy * syz - sxz * syy);
+    m1 > 0.0 && m2 > 0.0 && m3 > 0.0
+}
+
+/// Multiply symmetric `3x3` tensor `t = [sxx, sxy, sxz, syy, syz, szz]` by vector `g`.
+#[must_use]
+pub fn sym_tensor_matvec(t: SymTensor3, g: [f64; 3]) -> [f64; 3] {
+    [
+        t[0] * g[0] + t[1] * g[1] + t[2] * g[2],
+        t[1] * g[0] + t[3] * g[1] + t[4] * g[2],
+        t[2] * g[0] + t[4] * g[1] + t[5] * g[2],
+    ]
+}
+
+/// Assemble the global P1 tetrahedral FEM stiffness matrix `K(S) = sum_T V_T G_T^T S_T G_T`
+/// for arbitrary per-element symmetric `3x3` SPD conductivity tensors (matching
+/// `EegOpenProblems.AnisotropicTensorFem.anisoStiffness`).
+///
+/// # Errors
+/// Returns an error if `mesh` is empty, `tensors.len() != mesh.tets.len()`, any tensor fails
+/// strict SPD validation, or CSR `nnz` overflows `i32`.
+#[expect(clippy::too_many_lines, reason = "zero-lock two-pass parallel CSR assembly kept inline for cache efficiency")]
+pub fn assemble_p1_anisotropic_stiffness_csr(
+    mesh: &TetMesh,
+    tensors: &[SymTensor3],
+    n_threads: usize,
+) -> Result<AssembledCsr, String> {
+    let n = mesh.nodes.len();
+    if n == 0 || mesh.tets.is_empty() {
+        return Err("empty tetrahedral mesh".to_owned());
+    }
+    if tensors.len() != mesh.tets.len() {
+        return Err(format!(
+            "tensor count {} does not match tet count {}",
+            tensors.len(),
+            mesh.tets.len()
+        ));
+    }
+    for (ti, &t) in tensors.iter().enumerate() {
+        if !sym_tensor_is_spd(t, 0.0) {
+            return Err(format!("non-SPD conductivity tensor at tet {ti}: {t:?}"));
+        }
+    }
+
+    let mut v_counts = vec![0_u32; n];
+    for tet in &mesh.tets {
+        for &v in tet {
+            v_counts[usize::try_from(v).unwrap_or(0)] += 1;
+        }
+    }
+    let mut v_ptr = vec![0_usize; n + 1];
+    for i in 0..n {
+        v_ptr[i + 1] = v_ptr[i] + usize::try_from(v_counts[i]).unwrap_or(0);
+    }
+    let mut v_cursor = v_ptr[..n].to_vec();
+    let mut v_tets = vec![0_u32; v_ptr[n]];
+    for (ti, tet) in mesh.tets.iter().enumerate() {
+        let ti_u32 = u32::try_from(ti).map_err(|_| "tet count overflows u32".to_owned())?;
+        for &v in tet {
+            let vi = usize::try_from(v).unwrap_or(0);
+            let pos = v_cursor[vi];
+            v_tets[pos] = ti_u32;
+            v_cursor[vi] = pos + 1;
+        }
+    }
+    drop(v_counts);
+    drop(v_cursor);
+
+    let threads = n_threads.max(1).min(n);
+    let chunk = n.div_ceil(threads);
+
+    let mut row_lens = vec![0_u32; n];
+    thread::scope(|s| {
+        for (tid, len_slice) in row_lens.chunks_mut(chunk).enumerate() {
+            let r_start = tid * chunk;
+            let v_ptr_ref = &v_ptr;
+            let v_tets_ref = &v_tets;
+            let tets_ref = &mesh.tets;
+            s.spawn(move || {
+                let mut nbrs: Vec<u32> = Vec::with_capacity(64);
+                for (offset, out_len) in len_slice.iter_mut().enumerate() {
+                    let row = r_start + offset;
+                    nbrs.clear();
+                    for &ti in &v_tets_ref[v_ptr_ref[row]..v_ptr_ref[row + 1]] {
+                        let tet = tets_ref[usize::try_from(ti).unwrap_or(0)];
+                        nbrs.extend_from_slice(&tet);
+                    }
+                    nbrs.sort_unstable();
+                    nbrs.dedup();
+                    *out_len = if nbrs.is_empty() {
+                        1
+                    } else {
+                        u32::try_from(nbrs.len()).unwrap_or(u32::MAX)
+                    };
+                }
+            });
+        }
+    });
+
+    let mut row_ptr_usize = vec![0_usize; n + 1];
+    for i in 0..n {
+        row_ptr_usize[i + 1] = row_ptr_usize[i] + usize::try_from(row_lens[i]).unwrap_or(0);
+    }
+    let nnz = row_ptr_usize[n];
+    let _ = i32::try_from(nnz).map_err(|_| format!("CSR nnz={nnz} exceeds i32::MAX for AMGX"))?;
+    let row_ptr: Vec<i32> = row_ptr_usize
+        .iter()
+        .map(|&v| i32::try_from(v).unwrap_or(i32::MAX))
+        .collect();
+    drop(row_lens);
+
+    let mut col_idx = vec![0_i32; nnz];
+    let mut values = vec![0.0_f64; nnz];
+
+    let mut col_slabs: Vec<(usize, usize, &mut [i32], &mut [f64])> = Vec::with_capacity(threads);
+    let mut rem_cols = col_idx.as_mut_slice();
+    let mut rem_vals = values.as_mut_slice();
+    for tid in 0..threads {
+        let r0 = tid * chunk;
+        if r0 >= n {
+            break;
+        }
+        let r1 = (r0 + chunk).min(n);
+        let slab_nnz = row_ptr_usize[r1] - row_ptr_usize[r0];
+        let (c_head, c_tail) = rem_cols.split_at_mut(slab_nnz);
+        let (v_head, v_tail) = rem_vals.split_at_mut(slab_nnz);
+        rem_cols = c_tail;
+        rem_vals = v_tail;
+        col_slabs.push((r0, r1, c_head, v_head));
+    }
+
+    thread::scope(|s| {
+        for (r0, r1, c_slab, v_slab) in col_slabs {
+            let base_off = row_ptr_usize[r0];
+            let rp_ref = &row_ptr_usize;
+            let v_ptr_ref = &v_ptr;
+            let v_tets_ref = &v_tets;
+            let nodes_ref = &mesh.nodes;
+            let tets_ref = &mesh.tets;
+            s.spawn(move || {
+                let mut nbrs: Vec<u32> = Vec::with_capacity(64);
+                for row in r0..r1 {
+                    let row_u32 = u32::try_from(row).unwrap_or(0);
+                    let dst_a = rp_ref[row] - base_off;
+                    let dst_b = rp_ref[row + 1] - base_off;
+                    let row_cols = &mut c_slab[dst_a..dst_b];
+                    let row_vals = &mut v_slab[dst_a..dst_b];
+
+                    let inc = &v_tets_ref[v_ptr_ref[row]..v_ptr_ref[row + 1]];
+                    if inc.is_empty() {
+                        row_cols[0] = i32::try_from(row).unwrap_or(0);
+                        row_vals[0] = 1.0;
+                        continue;
+                    }
+                    nbrs.clear();
+                    for &ti in inc {
+                        let tet = tets_ref[usize::try_from(ti).unwrap_or(0)];
+                        nbrs.extend_from_slice(&tet);
+                    }
+                    nbrs.sort_unstable();
+                    nbrs.dedup();
+                    for (k, &nb) in nbrs.iter().enumerate() {
+                        row_cols[k] = i32::try_from(nb).unwrap_or(0);
+                        row_vals[k] = 0.0;
+                    }
+
+                    for &ti in inc {
+                        let ti_u = usize::try_from(ti).unwrap_or(0);
+                        let tet = tets_ref[ti_u];
+                        let p = [
+                            nodes_ref[usize::try_from(tet[0]).unwrap_or(0)],
+                            nodes_ref[usize::try_from(tet[1]).unwrap_or(0)],
+                            nodes_ref[usize::try_from(tet[2]).unwrap_or(0)],
+                            nodes_ref[usize::try_from(tet[3]).unwrap_or(0)],
+                        ];
+                        let (vol, grads) = tet_p1_gradients_and_vol(p);
+                        if vol <= 0.0 {
+                            continue;
+                        }
+                        let local_i = if tet[0] == row_u32 {
+                            0
+                        } else if tet[1] == row_u32 {
+                            1
+                        } else if tet[2] == row_u32 {
+                            2
+                        } else {
+                            3
+                        };
+                        let s_gi = sym_tensor_matvec(tensors[ti_u], grads[local_i]);
+                        for b in 0..4 {
+                            let gb = grads[b];
+                            let contrib =
+                                vol * (s_gi[0] * gb[0] + s_gi[1] * gb[1] + s_gi[2] * gb[2]);
+                            if let Ok(pos) = nbrs.binary_search(&tet[b]) {
+                                row_vals[pos] += contrib;
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+
+    Ok(AssembledCsr {
+        n,
+        row_ptr,
+        col_idx,
+        values,
+    })
+}
+
+/// Matrix-free parallel `SpMV` for uniaxial anisotropic fiber modes on compartment `target_tag`:
+/// - `AnisoMode::Parallel`: `y = scale * sum_{T in tag} V_T G_T^T (d_T d_T^T) G_T x`
+/// - `AnisoMode::Transverse`: `y = scale * sum_{T in tag} V_T G_T^T (I - d_T d_T^T) G_T x`
+///
+/// Enables zero-setup matrix-free discrete adjoints `dT/d(ln lam_par)` and `dT/d(ln lam_perp)`
+/// with zero extra CSR memory.
+///
+/// # Panics
+/// Panics if `x.len() < mesh.nodes.len()`, `fiber_dirs.len() < mesh.tets.len()`, or a worker panics.
+#[must_use]
+pub fn spmv_p1_anisotropic_mode_parallel(
+    mesh: &TetMesh,
+    target_tag: u16,
+    fiber_dirs: &[[f64; 3]],
+    mode: AnisoMode,
+    x: &[f64],
+    scale: f64,
+    n_threads: usize,
+) -> Vec<f64> {
+    let n_nodes = mesh.nodes.len();
+    let n_tets = mesh.tets.len();
+    if n_nodes == 0 || n_tets == 0 || scale == 0.0 {
+        return vec![0.0_f64; n_nodes];
+    }
+    assert!(x.len() >= n_nodes, "input vector shorter than mesh.nodes");
+    assert!(fiber_dirs.len() >= n_tets, "fiber_dirs shorter than mesh.tets");
+
+    let workers = n_threads.clamp(1, 8).min(n_tets);
+    let chunk = n_tets.div_ceil(workers);
+    let parts: Vec<Vec<f64>> = thread::scope(|s| {
+        let mut handles = Vec::with_capacity(workers);
+        for w in 0..workers {
+            let start = w * chunk;
+            if start >= n_tets {
+                break;
+            }
+            let end = (start + chunk).min(n_tets);
+            handles.push(s.spawn(move || {
+                let mut acc = vec![0.0_f64; n_nodes];
+                for (tid, &d) in fiber_dirs.iter().enumerate().take(end).skip(start) {
+                    if mesh.tags[tid] != target_tag {
+                        continue;
+                    }
+                    let tv = mesh.tets[tid];
+                    let vs = [
+                        usize::try_from(tv[0]).unwrap_or(0),
+                        usize::try_from(tv[1]).unwrap_or(0),
+                        usize::try_from(tv[2]).unwrap_or(0),
+                        usize::try_from(tv[3]).unwrap_or(0),
+                    ];
+                    let (vol, grads) = tet_p1_gradients_and_vol([
+                        mesh.nodes[vs[0]],
+                        mesh.nodes[vs[1]],
+                        mesh.nodes[vs[2]],
+                        mesh.nodes[vs[3]],
+                    ]);
+                    if vol <= 0.0 {
+                        continue;
+                    }
+                    let xv = [x[vs[0]], x[vs[1]], x[vs[2]], x[vs[3]]];
+                    let g = [
+                        xv[0] * grads[0][0] + xv[1] * grads[1][0] + xv[2] * grads[2][0] + xv[3] * grads[3][0],
+                        xv[0] * grads[0][1] + xv[1] * grads[1][1] + xv[2] * grads[2][1] + xv[3] * grads[3][1],
+                        xv[0] * grads[0][2] + xv[1] * grads[1][2] + xv[2] * grads[2][2] + xv[3] * grads[3][2],
+                    ];
+                    let n2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+                    let sg = if n2 < 1e-24 {
+                        match mode {
+                            AnisoMode::Parallel => [g[0] / 3.0, g[1] / 3.0, g[2] / 3.0],
+                            AnisoMode::Transverse => [g[0] * (2.0 / 3.0), g[1] * (2.0 / 3.0), g[2] * (2.0 / 3.0)],
+                        }
+                    } else {
+                        let inv_n = 1.0 / n2.sqrt();
+                        let u = [d[0] * inv_n, d[1] * inv_n, d[2] * inv_n];
+                        let proj = u[0] * g[0] + u[1] * g[1] + u[2] * g[2];
+                        match mode {
+                            AnisoMode::Parallel => [proj * u[0], proj * u[1], proj * u[2]],
+                            AnisoMode::Transverse => [
+                                g[0] - proj * u[0],
+                                g[1] - proj * u[1],
+                                g[2] - proj * u[2],
+                            ],
+                        }
+                    };
+                    let sv = scale * vol;
+                    for (m, &vm) in vs.iter().enumerate() {
+                        acc[vm] += sv * (grads[m][0] * sg[0] + grads[m][1] * sg[1] + grads[m][2] * sg[2]);
+                    }
+                }
+                acc
+            }));
+        }
+        handles
+            .into_iter()
+            .map(|h| h.join().expect("spmv_p1_anisotropic_mode worker panicked"))
+            .collect()
+    });
+
+    let mut iter = parts.into_iter();
+    let Some(mut out) = iter.next() else {
+        return vec![0.0_f64; n_nodes];
+    };
+    for part in iter {
+        for (dst, &val) in out.iter_mut().zip(&part) {
+            *dst += val;
+        }
+    }
+    out
+}
+
+/// Matrix-free single-pass Galerkin projection `(P_0 V)^T K_aniso^{(mode)} (P_0 V)` for uniaxial
+/// anisotropic mode `Parallel` or `Transverse` on `target_tag`, matching
+/// `EegOpenProblems.AnisotropicTensorFem.aniso_affine_pod_projection`.
+///
+/// # Panics
+/// Panics if any basis column is shorter than `mesh.nodes.len()`, `fiber_dirs.len() < mesh.tets.len()`,
+/// or a worker thread panics.
+#[must_use]
+pub fn project_p1_anisotropic_mode_into_basis_parallel(
+    mesh: &TetMesh,
+    target_tag: u16,
+    fiber_dirs: &[[f64; 3]],
+    mode: AnisoMode,
+    basis: &[Vec<f64>],
+    n_threads: usize,
+) -> Vec<f64> {
+    let (r, n_nodes, n_tets) = (basis.len(), mesh.nodes.len(), mesh.tets.len());
+    if r == 0 || n_nodes == 0 || n_tets == 0 {
+        return vec![0.0_f64; r * r];
+    }
+    for (k, col) in basis.iter().enumerate() {
+        assert!(col.len() >= n_nodes, "basis column {k} shorter than mesh.nodes");
+    }
+    assert!(fiber_dirs.len() >= n_tets, "fiber_dirs shorter than mesh.tets");
+
+    let workers = n_threads.clamp(1, 16).min(n_tets);
+    let chunk = n_tets.div_ceil(workers);
+    let parts: Vec<Vec<f64>> = thread::scope(|s| {
+        let mut handles = Vec::with_capacity(workers);
+        for w in 0..workers {
+            let start = w * chunk;
+            if start >= n_tets {
+                break;
+            }
+            let end = (start + chunk).min(n_tets);
+            handles.push(s.spawn(move || {
+                let mut acc = vec![0.0_f64; r * r];
+                let (mut gx, mut gy, mut gz) = (vec![0.0_f64; r], vec![0.0_f64; r], vec![0.0_f64; r]);
+                for (tid, &d) in fiber_dirs.iter().enumerate().take(end).skip(start) {
+                    if mesh.tags[tid] != target_tag {
+                        continue;
+                    }
+                    let tv = mesh.tets[tid];
+                    let vs = [
+                        usize::try_from(tv[0]).unwrap_or(0),
+                        usize::try_from(tv[1]).unwrap_or(0),
+                        usize::try_from(tv[2]).unwrap_or(0),
+                        usize::try_from(tv[3]).unwrap_or(0),
+                    ];
+                    let (vol, grads) = tet_p1_gradients_and_vol([
+                        mesh.nodes[vs[0]],
+                        mesh.nodes[vs[1]],
+                        mesh.nodes[vs[2]],
+                        mesh.nodes[vs[3]],
+                    ]);
+                    if vol <= 0.0 {
+                        continue;
+                    }
+                    let n2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+                    let has_dir = n2 >= 1e-24;
+                    let u = if has_dir {
+                        let inv_n = 1.0 / n2.sqrt();
+                        [d[0] * inv_n, d[1] * inv_n, d[2] * inv_n]
+                    } else {
+                        [0.0; 3]
+                    };
+                    for k in 0..r {
+                        let bk = &basis[k];
+                        let xv = vs.map(|v| if v == 0 { 0.0 } else { bk[v] });
+                        gx[k] = xv[0] * grads[0][0] + xv[1] * grads[1][0] + xv[2] * grads[2][0] + xv[3] * grads[3][0];
+                        gy[k] = xv[0] * grads[0][1] + xv[1] * grads[1][1] + xv[2] * grads[2][1] + xv[3] * grads[3][1];
+                        gz[k] = xv[0] * grads[0][2] + xv[1] * grads[1][2] + xv[2] * grads[2][2] + xv[3] * grads[3][2];
+                    }
+                    for i in 0..r {
+                        let gi = [gx[i], gy[i], gz[i]];
+                        let sgi = if has_dir {
+                            let pi = u[0] * gi[0] + u[1] * gi[1] + u[2] * gi[2];
+                            match mode {
+                                AnisoMode::Parallel => [pi * u[0], pi * u[1], pi * u[2]],
+                                AnisoMode::Transverse => [gi[0] - pi * u[0], gi[1] - pi * u[1], gi[2] - pi * u[2]],
+                            }
+                        } else {
+                            match mode {
+                                AnisoMode::Parallel => [gi[0] / 3.0, gi[1] / 3.0, gi[2] / 3.0],
+                                AnisoMode::Transverse => [gi[0] * (2.0 / 3.0), gi[1] * (2.0 / 3.0), gi[2] * (2.0 / 3.0)],
+                            }
+                        };
+                        let row_off = i * r;
+                        for j in i..r {
+                            acc[row_off + j] += vol * (sgi[0] * gx[j] + sgi[1] * gy[j] + sgi[2] * gz[j]);
+                        }
+                    }
+                }
+                acc
+            }));
+        }
+        handles
+            .into_iter()
+            .map(|h| h.join().expect("project_p1_anisotropic_mode worker panicked"))
+            .collect()
+    });
+
+    let mut out = vec![0.0_f64; r * r];
+    for part in parts {
+        for (dst, &val) in out.iter_mut().zip(&part) {
+            *dst += val;
+        }
+    }
+    for i in 0..r {
+        for j in (i + 1)..r {
+            out[j * r + i] = out[i * r + j];
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1038,6 +1544,105 @@ mod tests {
                 (a - b).abs() < 1e-13,
                 "pinned spmv mismatch: csr={a}, mf={b}"
             );
+        }
+    }
+
+    #[test]
+    fn anisotropic_spd_stiffness_matches_isotropic_coercivity_affine_and_pod() {
+        let mesh = TetMesh {
+            nodes: vec![
+                [0.0, 0.0, 0.0],
+                [1.2, 0.1, 0.0],
+                [0.0, 1.1, 0.2],
+                [0.1, 0.0, 1.3],
+                [1.1, 1.2, 1.0],
+            ],
+            tets: vec![[0, 1, 2, 3], [1, 2, 3, 4]],
+            tags: vec![1, 2],
+        };
+        // 1. Isotropic parity < 1e-15
+        let mut iso_map = BTreeMap::new();
+        iso_map.insert(1_u16, 0.33);
+        iso_map.insert(2_u16, 0.14);
+        let csr_iso = assemble_p1_stiffness_csr(&mesh, &iso_map, 2).expect("iso");
+        let tensors_iso = vec![sym_tensor_isotropic(0.33), sym_tensor_isotropic(0.14)];
+        let csr_aniso_iso =
+            assemble_p1_anisotropic_stiffness_csr(&mesh, &tensors_iso, 2).expect("aniso iso");
+        assert_eq!(csr_iso.row_ptr, csr_aniso_iso.row_ptr);
+        assert_eq!(csr_iso.col_idx, csr_aniso_iso.col_idx);
+        for (a, b) in csr_iso.values.iter().zip(&csr_aniso_iso.values) {
+            assert!((a - b).abs() < 1e-15, "isotropic parity mismatch: {a} vs {b}");
+        }
+
+        // 2. Non-axis-aligned 10:1 uniaxial SPD tensor on tag 2 (WM) + isotropic tag 1 (GM)
+        let lam_par = 0.65;
+        let lam_perp = 0.065;
+        let fiber_dirs = vec![[1.0, 0.0, 0.0], [0.3, -0.7, 0.65]];
+        let tensors = vec![
+            sym_tensor_isotropic(0.33),
+            sym_tensor_uniaxial(fiber_dirs[1], lam_par, lam_perp),
+        ];
+        assert!(sym_tensor_is_spd(tensors[1], 0.06));
+        assert!(!sym_tensor_is_spd([1.0, 2.0, 0.0, 1.0, 0.0, 1.0], 0.0)); // indefinite rejected
+        let csr_aniso = assemble_p1_anisotropic_stiffness_csr(&mesh, &tensors, 2).expect("aniso");
+
+        // Verify symmetry, zero row sums, and Lean-4 spectral equivalence bounds
+        let mut dense = [[0.0_f64; 5]; 5];
+        for (r, row) in dense.iter_mut().enumerate() {
+            let a = usize::try_from(csr_aniso.row_ptr[r]).expect("rp");
+            let b = usize::try_from(csr_aniso.row_ptr[r + 1]).expect("rp");
+            for idx in a..b {
+                let c = usize::try_from(csr_aniso.col_idx[idx]).expect("ci");
+                row[c] = csr_aniso.values[idx];
+            }
+        }
+        for (r, row) in dense.iter().enumerate() {
+            let row_sum: f64 = row.iter().sum();
+            assert!(row_sum.abs() < 1e-14, "row {r} sum={row_sum}");
+            for (c, &val) in row.iter().enumerate() {
+                assert!((val - dense[c][r]).abs() < 1e-14, "asymmetry at ({r},{c})");
+            }
+        }
+
+        // Coercivity & upper bound vs unit isotropic stiffness K_unit
+        let mut unit_map = BTreeMap::new();
+        unit_map.insert(1_u16, 1.0);
+        unit_map.insert(2_u16, 1.0);
+        let csr_unit = assemble_p1_stiffness_csr(&mesh, &unit_map, 2).expect("unit");
+        let x = [0.0, -1.3, 2.1, -0.4, 1.5];
+        let y_aniso =
+            spmv_csr_parallel(&csr_aniso.row_ptr, &csr_aniso.col_idx, &csr_aniso.values, &x, 1.0)
+                .expect("spmv aniso");
+        let y_unit =
+            spmv_csr_parallel(&csr_unit.row_ptr, &csr_unit.col_idx, &csr_unit.values, &x, 1.0)
+                .expect("spmv unit");
+        let e_aniso: f64 = x.iter().zip(&y_aniso).map(|(a, b)| a * b).sum();
+        let e_unit: f64 = x.iter().zip(&y_unit).map(|(a, b)| a * b).sum();
+        assert!(e_aniso >= lam_perp * e_unit - 1e-12);
+        assert!(e_aniso <= lam_par * e_unit + 1e-12);
+
+        // 3. Exact affine matrix-free decomposition: K(aniso) x = 0.33 K_1 x + lam_par K_2^par x + lam_perp K_2^perp x
+        let y_gm = spmv_p1_tissue_parallel(&mesh, 1, &x, 0.33, 2);
+        let y_par = spmv_p1_anisotropic_mode_parallel(&mesh, 2, &fiber_dirs, AnisoMode::Parallel, &x, lam_par, 2);
+        let y_perp = spmv_p1_anisotropic_mode_parallel(&mesh, 2, &fiber_dirs, AnisoMode::Transverse, &x, lam_perp, 2);
+        for i in 0..5 {
+            let sum = y_gm[i] + y_par[i] + y_perp[i];
+            assert!((sum - y_aniso[i]).abs() < 1e-14, "affine spmv mismatch at {i}: {sum} vs {}", y_aniso[i]);
+        }
+
+        // 4. Exact affine POD-Galerkin projection matching CSR projection < 1e-13
+        let basis = vec![
+            vec![0.0, 0.5, -0.5, 0.5, 0.5],
+            vec![0.0, 0.5, 0.5, -0.5, 0.5],
+        ];
+        let pinned_aniso = pin_first_dof_csr(&csr_aniso.row_ptr, &csr_aniso.col_idx, &csr_aniso.values, 0.0).expect("pin");
+        let kr_csr = project_csr_into_basis(&csr_aniso.row_ptr, &csr_aniso.col_idx, &pinned_aniso, &basis).expect("proj");
+        let kr_gm = project_p1_all_tissues_into_basis_parallel(&mesh, &[1_u16], &basis, 2);
+        let kr_par = project_p1_anisotropic_mode_into_basis_parallel(&mesh, 2, &fiber_dirs, AnisoMode::Parallel, &basis, 2);
+        let kr_perp = project_p1_anisotropic_mode_into_basis_parallel(&mesh, 2, &fiber_dirs, AnisoMode::Transverse, &basis, 2);
+        for k in 0..4 {
+            let comb = 0.33 * kr_gm[k] + lam_par * kr_par[k] + lam_perp * kr_perp[k];
+            assert!((comb - kr_csr[k]).abs() < 1e-13, "aniso POD mismatch at {k}: {comb} vs {}", kr_csr[k]);
         }
     }
 }

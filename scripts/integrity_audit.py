@@ -3,7 +3,7 @@
 
 Mechanically audits every claim against its repository artifacts (inspired by the
 ScientistTwo CoE Integrity Audit, extended with Lean 4 kernel verification):
-  1. lean_kernel             — 21 modules, 107 audited declarations, 0 `sorry` tokens
+  1. lean_kernel             — 23 modules, 121 audited declarations, 0 `sorry` tokens
                                (+ live `lake env lean AxiomCheck.lean` when cached/requested)
   2. registry_and_uq         — 27 declarative studies validate with 0 errors, bioem.uq
                                delta ellipsoid dominance holds (+ optional `cargo test --release`)
@@ -25,8 +25,8 @@ import subprocess
 import sys
 from typing import Any
 
-EXPECTED_LEAN_MODULES = 21
-EXPECTED_LEAN_THEOREMS = 107
+EXPECTED_LEAN_MODULES = 23
+EXPECTED_LEAN_THEOREMS = 121
 EXPECTED_SHIPPED_CRATES = (
     "duneuro-amgx",
     "bioem-rt",
