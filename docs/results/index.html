@@ -553,7 +553,7 @@ function buildPillars(d) {
       groupDiff: "Direct bridge between Tampere Complete Electrode Model & capacitive tTIS (Somersalo 1992; Pursiainen/Lew/Wolters 2017; Söderholm/Samavaki/Pursiainen BSPC 2026) and Münster clinical multichannel D-CMI tDCS (Muhle/Khan/Wolters JNER 2026) + Grossman (Cell 2017) scaled across N=30 adult lifespan heads.",
       name: "GPU Robin-CEM, Minimax D-CMI & N=30 Lifespan tTIS",
       badge: u5c.n_subjects ? `N=${u5c.n_subjects} · 2.17x Deep` : "Unit 5+6",
-      desc: "Pure-Rust FP64 GPU Robin-CEM + zero-setup (sigma, Z) adjoints + Shift-Invariant Real-Arnoldi exact complex capacitive CEM, reproducing 3 landmark papers and first-ever N=30 adult lifespan tDCS & deep-brain tTIS aging study.",
+      desc: "Pure-Rust FP64 GPU Robin-CEM + zero-setup (sigma, Z) adjoints + Shift-Invariant Real-Arnoldi exact complex capacitive CEM, reproducing 3 landmark papers alongside an N=30 adult lifespan tDCS & deep-brain tTIS aging study.",
       fig: "fig14_unit5_cem_tdcs_ttis_n30",
       theorems: [
         "CompleteElectrodeModel.cem_shunting_monotone_in_impedance",
@@ -572,7 +572,8 @@ function buildPillars(d) {
       tableTitle: "Unit 5+6 Verification — 3 Landmark Paper Reproductions & N = 30 Lifespan Cohort",
       rows: [
         ["5A. Somersalo (1992) & Pursiainen/Lew/Wolters (2017)", "Z in [1e-5, 50] Ohm·m^2 · 3 skulls", "Adult low-Z shunting -5.83% rad / -6.34% tan MAG; clinical Z=0.5 RDM=0.008%; neonatal fontanelle flips rad sign (+1.58%); FD(ln Z)=1.08e-9"],
-        ["5B. Muhle/Wolters (2026) WWU-6c S1 D-CMI & Minimax", "5.34M tets · 73 r=6 mm patches", "4x1 HD fails tangential S1 (0.004 V/m); D-CMI raises focality 0.40 -> 0.60; Minimax CEM keeps 24.4 V under 10x anode drying + -40% skull"],
+        ["5B. Muhle/Wolters (2026) WWU-6c S1 D-CMI & Minimax", "5.34M tets · 73 r=6 mm patches", "4x1 HD yields 0.0038 V/m on tangential S1; D-CMI raises focality 0.40 -> 0.60; Minimax CEM keeps 24.4 V under 10x anode drying + -40% skull"],
+        ["Observed Limits & Open Gaps (Unit 5+6)", "Universal M1: -13.9% to 110.9% · 17/30 <10 tris", "8/30 heads <50% eff under universal M1 template (needs individual MRI); 17/30 TetMesHeads have >=1 coarse patch (<10 scalp tris); N=30 is isotropic-only (no DTI)"],
         ["5B. Söderholm/Pursiainen (BSPC 2026) 2 kHz Capacitive", "5 Krylov iters · 0.0 s re-setup", "1st-order linearization has 40.3% complex residual on WWU-6c (41–46% across 6 aging decades) vs Exact Real-Arnoldi <= 3.14e-11"],
         ["5C. Grossman (2017) + First N=30 Lifespan Aging Study", "124.2M tets · Ages 21.6–80.2 y", "30/30 monotonic win (tDCS < 4el-tTIS < mTI-D-CMI); Universal template: M1 E_dir drops to 70.7% (min -13.9%) vs Deep mTI sel 94.9%; Audit 5/5 PASS"],
       ]

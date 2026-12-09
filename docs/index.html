@@ -512,8 +512,8 @@
           </div>
           <div class="guide-card">
             <span class="guide-num">2 &middot; The 3D Head Model</span>
-            <h3>Why 6c / 9c FEM beats simple 3-shell BEM</h3>
-            <p>A <strong>Finite Element Method (FEM)</strong> slices an MRI scan into millions of tiny 3D pyramids (<em>tetrahedra</em>) covering 6 or 9 real tissues (skin, hard/spongy skull bone, brain fluid/CSF, gray &amp; white matter). Older 3-shell <strong>BEM</strong> models skip the brain fluid layer and mislocate sources by ~9 mm.</p>
+            <h3>3-Shell BEM vs. 6c / 9c FEM</h3>
+            <p>A <strong>Finite Element Method (FEM)</strong> divides an MRI scan into millions of 3D tetrahedra covering 6 or 9 tissues (skin, compact/spongy skull, CSF, gray &amp; white matter). Simpler 3-shell <strong>BEM</strong> omits CSF and shifts source estimates by ~4&ndash;12 mm even when GoF stays ~97%.</p>
           </div>
           <div class="guide-card">
             <span class="guide-num">3 &middot; The Core Speedup</span>
@@ -559,7 +559,7 @@
             </div>
             <div class="kpi-cell" style="padding:12px 14px">
               <div class="kpi-value">OOM &rarr; 32 s / 5 MiB</div>
-              <div class="kpi-label">32 GB RAM Barrier Broken</div>
+              <div class="kpi-label">Memory Footprint (32 GB Limit)</div>
               <div class="kpi-note">5.34M 2 kHz CEM (32.1 s, &lt;1 GiB VRAM) &middot; 223k RTS (14.49 TiB &rarr; 5.0 MiB)</div>
             </div>
             <div class="kpi-cell" style="padding:12px 14px">
@@ -568,6 +568,134 @@
               <div class="kpi-note">3 papers + N=30 CEM tDCS &amp; tTIS (~15+ h + OOM on CPU) &middot; 0.0 MiB swap</div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modelling Abstractions & Observed Limits (Data Only) -->
+    <section class="band" id="abstractions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How to read the comparisons: modelling abstractions &amp; observed limits</h2>
+            <p>Each study varies a specific modelling abstraction while holding the others fixed. Both verified matches and measured failure modes / open gaps are listed side by side below.</p>
+          </div>
+        </div>
+
+        <div class="map-subhead">
+          <h3>Five modelling abstractions compared across this repository</h3>
+          <span class="scope-pill scope-joint">WHAT EACH AXIS CHANGES</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:185px">Abstraction Layer</th>
+                <th>Models Compared</th>
+                <th>Physical / Mathematical Difference</th>
+                <th style="width:155px">Where Tested</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Head Geometry &amp; Tissues</strong></td>
+                <td>4-sphere &middot; 3-shell BEM &middot; 3c FEM &middot; 6c FEM &middot; 9c CHARM FEM &middot; 3&times;3 anisotropic tensor</td>
+                <td>Omission of CSF / skull diplo&euml; (3c/BEM) vs. realistic 6c/9c compartments vs. directional skull/WM conductivity tensors.</td>
+                <td class="mono">T0, T2, T4, T5, Unit 2, Unit 4A</td>
+              </tr>
+              <tr>
+                <td><strong>2. Dipole Source Representation</strong></td>
+                <td>Full Subtraction &middot; Local Subtraction (N=2/3/4) &middot; St. Venant &middot; Mixed-Moments &middot; Whitney H(div)/PBO &middot; PI</td>
+                <td>Global vs. local analytical singularity removal vs. discrete nodal/edge stencils; trade-off between shallow-CSF accuracy, mesh sensitivity, and runtime.</td>
+                <td class="mono">T0&ndash;T6, Unit 2, Unit 3</td>
+              </tr>
+              <tr>
+                <td><strong>3. Electrode &amp; Sensor Physics</strong></td>
+                <td>Point Electrode (PEM) &middot; Robin CEM &middot; Complex Capacitive CEM &middot; 25 mm SQUID &middot; 6 mm radial/triaxial OPM</td>
+                <td>Ideal vertex potential (PEM) vs. finite-area patch shunting &amp; contact impedance Z<sub>&ell;</sub>(&omega;) (CEM); radial-only vs. 3-axis magnetic sensing.</td>
+                <td class="mono">T1, T3, T6, Unit 4A, Unit 5+6</td>
+              </tr>
+              <tr>
+                <td><strong>4. Inverse &amp; Temporal Prior</strong></td>
+                <td>Single-dipole VarPro &middot; Block-sLORETA &middot; RW-SKF / BDF2-CR &middot; Stationary OU &amp; Mat&eacute;rn-3/2 RTS &middot; Factored P<sub>0</sub>=BB<sup>T</sup></td>
+                <td>Point-source fit (assumes 1 focal dipole) vs. distributed cortical/subcortical state-space smoothers (non-stationary random walk vs. stationary correlation).</td>
+                <td class="mono">T1&ndash;T6, Unit 3, Wave 3B/3C, G1/G2</td>
+              </tr>
+              <tr>
+                <td><strong>5. Evaluation Metrics</strong></td>
+                <td>RDM &middot; MAG &middot; LE (mm) &middot; GoF (%) &middot; EMD (mm) &middot; CRLB (%) &middot; Deep/Cortex Selectivity</td>
+                <td>GoF can stay ~97% despite 4&ndash;12 mm model shift; peak LE misses diffuse spread &amp; depth bias that EMD captures; plug-in CIs can under-cover vs. conformal intervals.</td>
+                <td class="mono">T5, Unit 3, Wave 3C/3D, Unit 5+6</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="map-subhead" style="margin-top:26px">
+          <h3>Observed results vs. limits, degradations &amp; open gaps (measured data)</h3>
+          <span class="scope-pill scope-beyond">MEASURED DATA</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:155px">Study / Scope</th>
+                <th>What Matched / Passed (Measured)</th>
+                <th>What Degraded, Failed, or Remains Limited (Measured)</th>
+                <th>What Can Be Improved</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>T0 Slides 48 &amp; 51</strong><br><span class="mono">Part 1 · Thesis</span></td>
+                <td>Slide 48 coarse brain: Full Sub 0.12 mm, LSUB2 0.12 mm, Rust GPU 0.10 mm med LE (1.57e-9 forward RDM parity vs. C++).</td>
+                <td>On uniform Slide 51 mesh, all subtraction models show the known 1.0&ndash;1.8 mm shallow error; 1 boundary depth had 0.89 mm Rust-vs-C++ inverse fit difference; Venant (2.56&ndash;6.96 mm) and PI (7.74&ndash;15.98 mm) degrade sharply on coarse brain.</td>
+                <td>Compare direct-vs-subtraction crossover with CutFEM / Mixed-Moments on identical graded meshes.</td>
+              </tr>
+              <tr>
+                <td><strong>T1 &amp; T2 Noise Floor</strong><br><span class="mono">Part 1 · Thesis</span></td>
+                <td>LSUB2 passes paired TOST vs. Full Sub at oracle, 20 dB, and 10 dB (WWU-6c oracle 0.31 mm vs. 3c 4.31 mm).</td>
+                <td>At 10 dB SNR, sensor noise dominates forward-model differences (6c LSUB2 median 6.85 mm, p95 22.13 mm); 3c-FEM omits CSF and shifts oracle fits by 4.31 mm.</td>
+                <td>Evaluate multi-epoch averaging / combined EMEG noise floor rather than single-modality 10 dB EEG alone.</td>
+              </tr>
+              <tr>
+                <td><strong>T5 Real Human SEP/SEF</strong><br><span class="mono">Part 1 · Thesis</span></td>
+                <td>P22 EEG (97.1% GoF) and N20m MEG (95.8&ndash;97.7% GoF) match 6c LSUB2/LSUB3 to 0.00 mm while 3c/BEM shift 4.0&ndash;12.0 mm.</td>
+                <td><strong>P30m drops to 64.1% GoF</strong> (single-dipole abstraction breaks under multi-source cortical activity); 3c-FEM and BEM still report ~97% GoF despite 4&ndash;12 mm localization shifts.</td>
+                <td>Pair single-dipole checks with multi-dipole / distributed RTS fits on P30m and other multi-source windows.</td>
+              </tr>
+              <tr>
+                <td><strong>Unit 2 Aniso &amp; 6-Model</strong><br><span class="mono">Part 2 · M&uuml;nster</span></td>
+                <td>3&times;3 SPD tensor FEM verified on 1:10 skull (0.95% RDM vs. De Munck); LSUB2 0.71% med RDM vs. Full Sub at 1,029&times; speedup.</td>
+                <td>Zenodo 3888381 contains no real patient DTI, so WWU-6c 6CA WM tensors are <strong>synthetic geometry-aligned</strong>; C++ DUNEuro silently fell back to vertex-1 on WWU-6c electrode 56 (caught and guarded).</td>
+                <td>Run the same 3&times;3 GPU tensor pipeline on a public head dataset with measured diffusion MRI (DTI).</td>
+              </tr>
+              <tr>
+                <td><strong>Unit 3 Deep Sources</strong><br><span class="mono">Part 2 · Tampere</span></td>
+                <td>Exact 1e-13 subspace parity with 2.9M&times; RAM reduction (14.49 TiB &rarr; 5.0 MiB); factored priors and EMD verified.</td>
+                <td>In distributed Mat&eacute;rn-3/2 RTS on deep subcortical targets, median LE remains <strong>4.7&ndash;6.8 mm</strong> with <strong>9.8&ndash;11.4 mm EMD</strong> and <strong>&minus;2.6 to &minus;4.3 mm</strong> outward depth bias; Gaussian smoothing flips bias to +2.3 mm while worsening cortical LE (5.5 &rarr; 7.1 mm).</td>
+                <td>Test depth-adaptive / cortical+subcortical hybrid priors and multi-modality EMEG for subcortical targets.</td>
+              </tr>
+              <tr>
+                <td><strong>Wave 3C &amp; 3D Hardware &amp; UQ</strong><br><span class="mono">Part 2 · Joint</span></td>
+                <td>4D/BTi SQUID phantom 2.18 mm median LE (90% split-conformal coverage); 34.66M Ernie POD-ROM 0.14% median L2.</td>
+                <td>Kernel Flux 123-ch OPM phantom shows higher errors (<strong>5.22 mm</strong> dipole scan, <strong>9.14 mm</strong> M32-RTS, <strong>20.05 mm</strong> RW-RTS); plug-in 95% CIs severely under-cover (<strong>0.0%</strong> on SQUID hardware, <strong>23.9%</strong> on Ernie UQ; Ernie max LE 16.6 mm).</td>
+                <td>Always pair conductivity / hardware estimates with conformal calibration; test higher-SNR shielded OPM recordings.</td>
+              </tr>
+              <tr>
+                <td><strong>Unit 4A N=30 Lifespan</strong><br><span class="mono">Part 2 · Joint</span></td>
+                <td>30 heads (124.2M tets, 330k Sobol), 100% Schur superadditivity, skull CRLB 324.5% &rarr; 69.9%, k*=11&ndash;18/72 triaxial sites.</td>
+                <td><strong>1 Audit WARN:</strong> 0/30 published TetMesHeads CHARM meshes meet Lanfer (2012)&rsquo;s &ge;4.0 cm neck-cutoff rule (measured <strong>0.48&ndash;2.41 cm</strong>, med 1.11 cm below skull base).</td>
+                <td>Re-run neck-sensitivity ablation on full-neck MRI segmentations (&ge;4 cm below skull base) for inferior/temporal sources.</td>
+              </tr>
+              <tr>
+                <td><strong>Unit 5+6 CEM tDCS &amp; tTIS</strong><br><span class="mono">Part 2 · Joint</span></td>
+                <td>2 kHz complex CEM 1.37e-11 vs. 40.3% linearized error (32.1 s, 0.0 s re-setup); dry-anode Minimax 24.4 V vs. 46.3/93.7 V; N=30 deep tTIS 2.17&times; selectivity over tDCS.</td>
+                <td><strong>Universal M1 D-CMI fails on 8/30 heads</strong> (&lt;50% eff; worst <strong>&minus;13.9%</strong> and <strong>&minus;1.5%</strong> polarity flip); 4&times;1 HD ring yields only 0.0038 V/m on tangential S1; <strong>17/30</strong> TetMesHeads have &ge;1 coarse patch (&lt;10 tris, min=1); N=30 run is isotropic-only (no DTI).</td>
+                <td>Require individual MRI targeting for focal superficial D-CMI, locally refine scalp mesh under CEM patches, and add DTI anisotropy.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
