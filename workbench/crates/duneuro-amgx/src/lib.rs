@@ -1,6 +1,7 @@
 //! Zero-dependency pure-Rust NVIDIA AMGX GPU solver and C-ABI library for `DUNEuro`.
 
 pub mod amgx_ffi;
+pub mod cem;
 pub mod csr;
 pub mod meg;
 pub mod p1_fem;
@@ -18,6 +19,11 @@ fn log_cabi_err(msg: &str) {
 }
 
 pub use amgx_ffi::{AmgxError, AmgxIrSolver, AmgxPreset, AmgxSolver, DEFAULT_AMGX_LIB, SolveReport};
+pub use cem::{
+    CemElectrodeSpec, CemPatch, assemble_cem_coupled_csr, extract_cem_patches,
+    parse_cem_electrodes_file, spmv_cem_all_patches_add, spmv_cem_patch_add,
+    spmv_cem_volume_tissue_add,
+};
 pub use csr::{
     CsrError, affine_combine_csr, pin_first_dof_csr, residual_csr_parallel, spmv_csr_parallel,
     true_relative_residual_parallel,
@@ -27,9 +33,11 @@ pub use meg::{
     post_process_meg_local_subtraction, primary_biot_savart_channels, tet_volume_and_grads,
 };
 pub use p1_fem::{
-    AssembledCsr, TetMesh, assemble_p1_stiffness_csr, load_gmsh2_tets,
-    project_p1_all_tissues_into_basis_parallel, select_scalp_cap_vertices,
-    spmv_p1_pinned_parallel, spmv_p1_tissue_parallel,
+    AnisoMode, AssembledCsr, SymTensor3, TetMesh, assemble_p1_anisotropic_stiffness_csr,
+    assemble_p1_stiffness_csr, load_gmsh2_tets, project_p1_all_tissues_into_basis_parallel,
+    project_p1_anisotropic_mode_into_basis_parallel, select_scalp_cap_vertices,
+    spmv_p1_anisotropic_mode_parallel, spmv_p1_pinned_parallel, spmv_p1_tissue_parallel,
+    sym_tensor_is_spd, sym_tensor_isotropic, sym_tensor_matvec, sym_tensor_uniaxial,
 };
 pub use pod_rom::{
     orthonormalize_mgs2, project_csr_into_basis, reconstruct_from_basis, solve_dense_linear,

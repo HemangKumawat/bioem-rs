@@ -557,6 +557,12 @@ impl AmgxSolver {
         &self.col_idx
     }
 
+    /// Cached CSR nonzero values (length `nnz`).
+    #[must_use]
+    pub fn values(&self) -> &[f64] {
+        &self.values
+    }
+
     /// Replace CSR nonzero values on the same sparsity graph and re-run AMG setup.
     ///
     /// # Errors

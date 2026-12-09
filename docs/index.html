@@ -428,14 +428,14 @@
             <div class="kpi-note">Textbook code check, 4-sphere &amp; 5.34M human head EEG/OPM, methodology audit.</div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-value" style="color:var(--beyond)">13 Studies</div>
+            <div class="kpi-value" style="color:var(--beyond)">14 Studies</div>
             <div class="kpi-label">Part 2: Beyond-Thesis</div>
-            <div class="kpi-note">N=30 lifespan helmets, 3&times;3 anisotropic FEM, Tampere priors, hardware phantoms.</div>
+            <div class="kpi-note">GPU Robin-CEM &amp; N=30 deep tTIS, N=30 OPM helmets, 3&times;3 aniso FEM, phantoms.</div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-value">107 / 107</div>
+            <div class="kpi-value">121 / 121</div>
             <div class="kpi-label">Machine-checked math proofs</div>
-            <div class="kpi-note">21 Lean 4 modules with zero gaps (0 sorryAx) + 42/42 Rust unit tests.</div>
+            <div class="kpi-note">23 Lean 4 modules with zero gaps (0 sorryAx) + pure-Rust GPU unit tests.</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-value">0.0 MiB</div>
@@ -483,7 +483,7 @@
             <ul class="track-bullets">
               <li><strong>IBB M&uuml;nster Track:</strong> 3&times;3 anisotropic tensor FEM (10:1 skull &amp; 6CA white matter), 6-model source comparison, coupled EMEG calibration, convex OPM helmet design.</li>
               <li><strong>Tampere Collaboration Track:</strong> Factored spatial priors (P<sub>0</sub> = BB<sup>T</sup>), Earth Mover's Distance (EMD) for deep brain sources, 223k-DOF Kalman RTS compression (14.49 TiB &rarr; 5.0 MiB).</li>
-              <li><strong>Joint Lifespan &amp; Verification:</strong> 30-subject adult lifespan cohort (ages 21.6&ndash;80.2 y, 124.2M tets, 330k Sobol heads), physical SQUID + OPM phantoms, and 107 Lean 4 proofs.</li>
+              <li><strong>Joint Lifespan &amp; Verification:</strong> 30-subject adult lifespan cohort (ages 21.6&ndash;80.2 y, 124.2M tets) for both OPM helmets (330k Sobol heads) and GPU Robin-CEM tDCS / deep-brain capacitive tTIS, physical SQUID + OPM phantoms, and 121 Lean 4 proofs.</li>
             </ul>
             <div class="track-actions">
               <a class="btn btn-beyond" href="results/">Open Beyond-Thesis Explorer (13 Studies) &rarr;</a>
@@ -533,7 +533,7 @@
           <div class="guide-card">
             <span class="guide-num">6 &middot; Trust &amp; Reproducibility</span>
             <h3>Lean 4 Math Proofs &amp; 4 Hz Telemetry</h3>
-            <p><strong>Lean 4</strong> is a computer proof assistant &mdash; 107 mathematical theorems behind our solvers are checked line-by-line by the kernel with zero shortcuts. Every GPU calculation is also recorded 4 times per second for memory, temperature, and exact energy (Wh).</p>
+            <p><strong>Lean 4</strong> is a computer proof assistant &mdash; 121 mathematical theorems across 23 modules behind our solvers are checked line-by-line by the kernel with zero shortcuts. Every GPU calculation is also recorded 4 times per second for memory, temperature, and exact energy (Wh).</p>
           </div>
         </div>
       </div>
@@ -632,6 +632,12 @@
             </thead>
             <tbody>
               <tr>
+                <td><span class="scope-pill scope-joint">Joint M+T</span></td>
+                <td><strong>Unit 5+6: GPU Complete Electrode Model, D-CMI &amp; N=30 Deep-Brain tTIS</strong></td>
+                <td>Reproduces Somersalo (1992), Pursiainen (2017), Muhle/Wolters (2026), Grossman (2017) &amp; S&ouml;derholm (2026); exact 2 kHz complex capacitive CEM in 5 Krylov steps (0.0 s re-setup), Minimax CEM D-CMI cuts dry-anode voltage 93.7 &rarr; 24.4 V, and multichannel mTI-D-CMI lifts deep-brain selectivity 2.17&times; across all 30 adult heads.</td>
+                <td><a href="results/#cem_tdcs_ttis_unit5">View &rarr;</a></td>
+              </tr>
+              <tr>
                 <td><span class="scope-pill scope-joint">Joint Lifespan</span></td>
                 <td><strong>Unit 4A: 30-Subject Lifespan Cohort (Ages 21&ndash;80)</strong></td>
                 <td>Across 30 adult MRI heads (124.2M tets, 330k Sobol models), wearable triaxial OPMs cut skull-uncertainty error 4.7&times; and remove age degradation; 14 triaxial sites beat 72 radial ones.</td>
@@ -675,7 +681,7 @@
               </tr>
               <tr>
                 <td><span class="scope-pill scope-joint">Verification</span></td>
-                <td><strong>107/107 Lean 4 Theorems, 4 Hz Telemetry &amp; Upstream Patches</strong></td>
+                <td><strong>121/121 Lean 4 Theorems, 4 Hz Telemetry &amp; Upstream Patches</strong></td>
                 <td>Every equation verified in Lean 4 (0 sorryAx), plus clean bugfix patches for C++ DUNEuro (MEG quadrature &amp; patch-volume bugs) and MATLAB Zeffiro Interface (missing <code>sqrt</code>).</td>
                 <td><a href="results/#lean_hardware">View &rarr;</a></td>
               </tr>
@@ -763,7 +769,7 @@
                 <td><strong>1. Lean 4 kernel proofs</strong></td>
                 <td><span class="status-pill">PASS</span></td>
                 <td class="mono">bioem verify --lean</td>
-                <td>107 / 107 declarations across 21 modules in <code>lean/AxiomCheck.lean</code>; 0 <code>sorryAx</code>; strictly <code>[propext, Classical.choice, Quot.sound]</code> under <code>warningAsError = true</code>.</td>
+                <td>121 / 121 declarations across 23 modules in <code>lean/AxiomCheck.lean</code>; 0 <code>sorryAx</code>; strictly <code>[propext, Classical.choice, Quot.sound]</code> under <code>warningAsError = true</code>.</td>
               </tr>
               <tr>
                 <td><strong>2. Executable tests &amp; registry</strong></td>
@@ -800,14 +806,14 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Lean 4 formal verification suite (21 modules, 107 theorems)</h2>
+            <h2>Lean 4 formal verification suite (23 modules, 121 theorems)</h2>
             <p>Compiled with <code>leanprover/lean4:v4.36.0-rc2</code> + Mathlib, zero custom axioms, <code>formalization.yaml v0.4</code> compliant.</p>
           </div>
           <div class="tab-row" role="tablist" aria-label="Filter Lean modules" id="leanTabs">
-            <button class="tab-btn" role="tab" aria-selected="true" data-lean-domain="all" type="button">All (21)</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="forward" type="button">Forward &amp; FEM (8)</button>
+            <button class="tab-btn" role="tab" aria-selected="true" data-lean-domain="all" type="button">All (23)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="forward" type="button">Forward &amp; FEM (9)</button>
             <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="inverse" type="button">Inverse &amp; SKF (6)</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="uq" type="button">OPM, UQ &amp; tES (7)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="uq" type="button">OPM, UQ &amp; tES (8)</button>
           </div>
         </div>
 
@@ -843,7 +849,7 @@
             <ul class="item-list">
               <li>
                 <code>duneuro-amgx</code>
-                <p class="item-desc">Zero external Rust deps. Linear P1 tetrahedral stiffness assembly (isotropic &amp; 3&times;3 SPD anisotropic), FP64 NVIDIA AMGX 2.5 transfer solves, analytical Local Subtraction (PI, lsub0&ndash;3), zero-setup discrete adjoints, and streaming POD&ndash;Galerkin ROMs.</p>
+                <p class="item-desc">Zero external Rust deps. Linear P1 tetrahedral stiffness assembly (isotropic, 3&times;3 SPD anisotropic, and Robin-boundary Complete Electrode Model), FP64 NVIDIA AMGX 2.5 transfer solves, analytical Local Subtraction (PI, lsub0&ndash;3), zero-setup discrete (&sigma;, Z) adjoints, Shift-Invariant Real-Arnoldi complex capacitive CEM, and streaming POD&ndash;Galerkin ROMs.</p>
               </li>
               <li>
                 <code>bioem-rt</code>
@@ -963,6 +969,25 @@
           ["Recorded specs", "Full parameter manifest in T0_exact_parameters_manifest.csv (4/4 audit PASS)"]
         ],
         limit: "Single outermost radial dipole (1 mm below CSF) on tet360k reaches 1.26 mm (Full Sub) / 0.88 mm (LSUB2); median |Rust - C++| LE across all 28 dipoles is 0.008 mm (tet360k) and 0.007 mm (tet161k)."
+      },
+      {
+        slug: "cem-tdcs-ttis-n30",
+        scope: "beyond",
+        scopeLabel: "Beyond-Thesis · Joint M+T (Unit 5+6)",
+        domain: "uq",
+        short: "Fig 14: CEM, D-CMI & N=30 tTIS",
+        title: "GPU Complete Electrode Model, Minimax D-CMI & N=30 Lifespan Deep-Brain tTIS",
+        base: "fig14_unit5_cem_tdcs_ttis_n30",
+        plain: "Real scalp electrodes are metal discs with conductive gel — not mathematical points. We built a pure-Rust GPU Complete Electrode Model verified to 13 digits against SciPy direct LU, reproduced three landmark stimulation papers, showed our Minimax montage keeps dry-gel voltages safely below 30 V, and proved across 30 adult heads (ages 21–80) that multichannel temporal interference (mTI-D-CMI) steers electricity 2.17x deeper than conventional tDCS.",
+        summary: "End-to-end pure-Rust FP64 GPU Robin-CEM + zero-setup (sigma_k, Z_l) adjoints + Shift-Invariant Real-Arnoldi complex capacitive CEM across Somersalo (1992) / Pursiainen (2017), Muhle/Wolters (2026) WWU-6c S1 D-CMI, Söderholm (2026) 2 kHz capacitive CEM, and Grossman (2017) across N = 30 adult TetMesHeads (124.2M tets).",
+        facts: [
+          ["SciPy LU Parity", "1.14e-13 real DC · 1.45e-13 complex128 · Recip 3.71e-12 · Gen-CEM Euler 5.80e-14"],
+          ["2 kHz Capacitive", "WWU-6c 5.34M tets: Söderholm 1st-order err 40.3% vs Exact Arnoldi 1.37e-11 (5 iters, 0.0 s re-setup)"],
+          ["10x Dry Anode Vpp", "Bipolar 93.7 V · D-CMI 46.3 V · Minimax CEM D-CMI 24.4 V (only one < 30 V limit)"],
+          ["N=30 Deep tTIS", "Median selectivity: tDCS 0.45 -> 4-elec tTIS 0.61 -> mTI-D-CMI 1.04 (2.17x, 17/30 > 1.0)"],
+          ["Lean proofs", "CompleteElectrodeModel (8) + TemporalInterference (6) = 121/121 total (0 sorryAx)"]
+        ],
+        limit: "TetMesHeads meshes truncate 0.48–2.41 cm below skull base (< 4 cm Lanfer guideline), and capacitive CEM uses a uniform RC interface time constant (tau = 50 us) matching Söderholm et al. (2026)."
       },
       {
         slug: "lifespan-n30",
@@ -1137,7 +1162,7 @@
         summary: "Every benchmark wave runs under 4 Hz idle-subtracted GPU power, VRAM, RSS, and swap logging paired with SHA-256 provenance hashing and strict Lean 4 axiom verification.",
         facts: [
           ["Memory safety", "0.0 MiB process swap across every wave"],
-          ["Lean suite", "107 / 107 verified theorems across 21 modules, 0 sorryAx"],
+          ["Lean suite", "121 / 121 verified theorems across 23 modules, 0 sorryAx"],
           ["Hardware", "Single RTX 5070 Ti (16 GiB GDDR7)"]
         ],
         limit: "Wall times and energy reflect a single RTX 5070 Ti host and will vary on other GPUs."
@@ -1202,6 +1227,7 @@
       { mod: "AdjointSensitivity", count: 4, domain: "forward", desc: "Helmholtz reciprocity, discrete resolvent identity, setup-reusing EEG adjoint, degree-(-1) Euler homogeneity." },
       { mod: "MegBiotSavart", count: 5, domain: "forward", desc: "MEG transfer reciprocity, degree-0 scale invariance, discrete MEG adjoint, Euler zero-homogeneity, Sarvas radial silence." },
       { mod: "AnisotropicTensorFem", count: 8, domain: "forward", desc: "3x3 SPD tensor FEM symmetry, PSD, uniform ellipticity coercivity lift, AMG spectral equivalence, reciprocity, affine POD–Galerkin Céa optimality, tensor Euler scaling." },
+      { mod: "CompleteElectrodeModel", count: 8, domain: "forward", desc: "Robin-boundary CEM symmetry, energy non-negativity, Somersalo/Pursiainen shunting monotonicity in Z, Helmholtz reciprocity, zero-setup contact-impedance adjoint, and Generalized CEM Euler conservation law." },
       { mod: "AmgGershgorin", count: 3, domain: "forward", desc: "Symmetric Schur-test spectral upper bound (lambda_max <= 1) for l1-Jacobi AMG smoothing." },
       { mod: "TwoGridAmg", count: 4, domain: "forward", desc: "Galerkin coarse projection idempotency, K-orthogonality, coarse energy non-increase, geometric k-cycle contraction." },
       { mod: "PodGalerkinRom", count: 6, domain: "forward", desc: "Offline-online affine projection, Galerkin orthogonality, energy Pythagoras, Céa optimality, computable a-posteriori residual bound, exact span reproduction." },
@@ -1217,6 +1243,7 @@
       { mod: "GaussianCrlb", count: 4, domain: "uq", desc: "Linear-Gaussian Slepian–Bangs Fisher PSD, multimodal block additivity, Gauss–Markov / CRLB Loewner bound, joint EMEG tightening." },
       { mod: "ConformalLocalization", count: 3, domain: "uq", desc: "Finite-sample distribution-free split-conformal coverage lower bound >= 1 - alpha and injective rank equality." },
       { mod: "RobustStimulation", count: 2, domain: "uq", desc: "Convexity of tES electrode current constraints and convexity of worst-case robust misfit." },
+      { mod: "TemporalInterference", count: 6, domain: "uq", desc: "Grossman directional TI envelope non-negativity, scale homogeneity, sum bound, equal-amplitude tightness iff, concavity on non-negative currents, and capacitive admittance dominance." },
       { mod: "EmpiricalCriteria", count: 1, domain: "uq", desc: "Transfer-matrix Lipschitz residual bound and empirical gatekeep predicates." }
     ];
 

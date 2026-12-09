@@ -1,5 +1,5 @@
 import EegOpenProblems
-/-! Run `lake env lean AxiomCheck.lean`. All 107 theorems use only standard Lean axioms
+/-! Run `lake env lean AxiomCheck.lean`. All 121 theorems use only standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) — zero `sorryAx` and zero custom axioms. -/
 open EegOpenProblems
 #print axioms Nuisance.efficientInfo_le
@@ -109,3 +109,17 @@ open EegOpenProblems
 #print axioms DeltaEllipsoid.delta_sherman_morrison_inv
 #print axioms DeltaEllipsoid.delta_mahalanobis_le_plugin
 #print axioms DeltaEllipsoid.plugin_ellipsoid_subset_delta
+#print axioms CompleteElectrodeModel.cem_surface_block_symm
+#print axioms CompleteElectrodeModel.cem_stiffness_symm
+#print axioms CompleteElectrodeModel.cem_surface_energy_eq
+#print axioms CompleteElectrodeModel.cem_energy_nonneg
+#print axioms CompleteElectrodeModel.cem_shunting_monotone_in_impedance
+#print axioms CompleteElectrodeModel.cem_helmholtz_reciprocity
+#print axioms CompleteElectrodeModel.cem_discrete_adjoint_impedance
+#print axioms CompleteElectrodeModel.cem_generalized_euler_homogeneity
+#print axioms TemporalInterference.ti_directional_envelope_nonneg
+#print axioms TemporalInterference.ti_directional_envelope_scale_homog
+#print axioms TemporalInterference.ti_directional_envelope_le_sum
+#print axioms TemporalInterference.ti_equal_amplitude_iff_tight
+#print axioms TemporalInterference.ti_directional_envelope_concave_on_nonneg
+#print axioms TemporalInterference.ti_capacitive_admittance_ge_dc

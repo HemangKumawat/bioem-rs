@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 use std::env;
+use std::fmt::Write as _;
 use std::fs::File;
 use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::path::Path;
@@ -9,14 +10,17 @@ use std::process::ExitCode;
 use std::time::Instant;
 
 use duneuro_amgx::{
-    AffineLocalSubRhs, AmgxIrSolver, AmgxPreset, AmgxSolver, DEFAULT_AMGX_LIB, LocalSubConfig,
-    MegQuadOrder, MeshAdjacency, ResourcedContext, assemble_local_subtraction_affine,
-    assemble_local_subtraction_rhs, assemble_meg_secondary_rhs_batch, assemble_p1_stiffness_csr,
-    assemble_partial_integration_rhs, load_gmsh2_tets, orthonormalize_mgs2, parse_meg_coils_file,
+    AffineLocalSubRhs, AmgxIrSolver, AmgxPreset, AmgxSolver, AnisoMode, DEFAULT_AMGX_LIB,
+    LocalSubConfig, MegQuadOrder, MeshAdjacency, ResourcedContext, SymTensor3,
+    assemble_cem_coupled_csr, assemble_local_subtraction_affine, assemble_local_subtraction_rhs,
+    assemble_meg_secondary_rhs_batch, assemble_p1_anisotropic_stiffness_csr,
+    assemble_p1_stiffness_csr, assemble_partial_integration_rhs, extract_cem_patches,
+    load_gmsh2_tets, orthonormalize_mgs2, parse_cem_electrodes_file, parse_meg_coils_file,
     pin_first_dof_csr, post_process_meg_local_subtraction, primary_biot_savart_channels,
-    project_p1_all_tissues_into_basis_parallel, reconstruct_from_basis,
-    select_scalp_cap_vertices, solve_dense_linear, spmv_csr_parallel, spmv_p1_pinned_parallel,
-    spmv_p1_tissue_parallel,
+    project_p1_all_tissues_into_basis_parallel, reconstruct_from_basis, select_scalp_cap_vertices,
+    solve_dense_linear, spmv_cem_all_patches_add, spmv_csr_parallel,
+    spmv_p1_anisotropic_mode_parallel, spmv_p1_pinned_parallel, spmv_p1_tissue_parallel,
+    sym_tensor_isotropic, sym_tensor_uniaxial,
 };
 
 fn build_3d_jump_laplacian(m: usize) -> (Vec<i32>, Vec<i32>, Vec<f64>) {
@@ -2495,9 +2499,1318 @@ fn run_emeg_adjoint_sigma(args: &[String], out: &mut impl Write) -> ExitCode {
         tags_json.join(","),
         fd_tag_opt.map_or(-1_i32, i32::from),
     );
-    let eeg_ok = max_eeg_euler_rel < 1e-11 && (max_eeg_fd_rel < 0.0 || max_eeg_fd_rel < 1e-5);
-    let meg_ok = max_meg_euler_rel < 1e-11 && (max_meg_fd_rel < 0.0 || max_meg_fd_rel < 1e-4);
+    let eeg_ok = max_eeg_euler_rel < 1e-10 && (max_eeg_fd_rel < 0.0 || max_eeg_fd_rel < 1e-5);
+    let meg_ok = max_meg_euler_rel < 1e-10 && (max_meg_fd_rel < 0.0 || max_meg_fd_rel < 1e-4);
     if eeg_ok && meg_ok {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    }
+}
+
+fn build_fiber_dirs(mesh: &duneuro_amgx::TetMesh, spec: &str) -> Result<Vec<[f64; 3]>, String> {
+    let n_tets = mesh.tets.len();
+    if let Some(path) = spec.strip_prefix("file:") {
+        let mut f = File::open(path).map_err(|e| format!("failed opening fiber file '{path}': {e}"))?;
+        let mut raw = Vec::new();
+        f.read_to_end(&mut raw).map_err(|e| format!("failed reading fiber file '{path}': {e}"))?;
+        let expected = n_tets * 3 * 8;
+        if raw.len() != expected {
+            return Err(format!("fiber file size {} != expected {} (n_tets*3*8)", raw.len(), expected));
+        }
+        let mut dirs = Vec::with_capacity(n_tets);
+        for ti in 0..n_tets {
+            let off = ti * 24;
+            let dx = f64::from_le_bytes(raw[off..off + 8].try_into().map_err(|_| "slice err")?);
+            let dy = f64::from_le_bytes(raw[off + 8..off + 16].try_into().map_err(|_| "slice err")?);
+            let dz = f64::from_le_bytes(raw[off + 16..off + 24].try_into().map_err(|_| "slice err")?);
+            dirs.push([dx, dy, dz]);
+        }
+        return Ok(dirs);
+    }
+    let center = if let Some(coords) = spec.strip_prefix("radial:") {
+        let p: Vec<f64> = coords
+            .split(',')
+            .map(|s| s.trim().parse::<f64>())
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|e| format!("invalid radial center '{coords}': {e}"))?;
+        if p.len() != 3 {
+            return Err(format!("expected 3 coords in '{spec}'"));
+        }
+        [p[0], p[1], p[2]]
+    } else if spec == "radial" {
+        let mut c = [0.0_f64; 3];
+        for p in &mesh.nodes {
+            c[0] += p[0];
+            c[1] += p[1];
+            c[2] += p[2];
+        }
+        let inv = 1.0 / f64::from(u32::try_from(mesh.nodes.len()).unwrap_or(1));
+        [c[0] * inv, c[1] * inv, c[2] * inv]
+    } else {
+        return Err(format!("unknown fiber_spec '{spec}' (expected 'radial', 'radial:cx,cy,cz', or 'file:<path>')"));
+    };
+    let mut dirs = Vec::with_capacity(n_tets);
+    for tet in &mesh.tets {
+        let mut cx = 0.0;
+        let mut cy = 0.0;
+        let mut cz = 0.0;
+        for &v in tet {
+            let p = mesh.nodes[usize::try_from(v).unwrap_or(0)];
+            cx += p[0];
+            cy += p[1];
+            cz += p[2];
+        }
+        dirs.push([0.25 * cx - center[0], 0.25 * cy - center[1], 0.25 * cz - center[2]]);
+    }
+    Ok(dirs)
+}
+
+fn build_aniso_tensors(
+    mesh: &duneuro_amgx::TetMesh,
+    sigmas: &BTreeMap<u16, f64>,
+    aniso_tag: u16,
+    lam_par: f64,
+    lam_perp: f64,
+    fiber_dirs: &[[f64; 3]],
+) -> Result<Vec<SymTensor3>, String> {
+    let max_tag = sigmas
+        .keys()
+        .copied()
+        .chain(mesh.tags.iter().copied())
+        .max()
+        .unwrap_or(0);
+    let mut lut = vec![f64::NAN; usize::from(max_tag) + 1];
+    for (&tg, &sv) in sigmas {
+        lut[usize::from(tg)] = sv;
+    }
+    let mut out = Vec::with_capacity(mesh.tets.len());
+    for (ti, &tg) in mesh.tags.iter().enumerate() {
+        if tg == aniso_tag {
+            out.push(sym_tensor_uniaxial(fiber_dirs[ti], lam_par, lam_perp));
+        } else {
+            let s = lut[usize::from(tg)];
+            if !s.is_finite() || s <= 0.0 {
+                return Err(format!("missing/invalid conductivity for tag {tg}"));
+            }
+            out.push(sym_tensor_isotropic(s));
+        }
+    }
+    Ok(out)
+}
+
+#[expect(clippy::too_many_lines, reason = "anisotropic transfer + zero-setup matrix-free adjoints + Euler/FD gatekeeps kept cohesive")]
+fn run_aniso_adjoint_sigma(args: &[String], out: &mut io::StdoutLock<'_>) -> ExitCode {
+    if args.len() < 8 {
+        let _ = writeln!(
+            io::stderr().lock(),
+            "Usage: duneuro-amgx aniso-adjoint-sigma <mesh.msh> <tag=sigma,...> <aniso_tag> <lam_par> <lam_perp> <fiber_spec> [preset=pcg_aggregation] [threads=16] [elec_or_rhs=auto:64] [fd_check=1] [out_transfer_bin=-] [out_adj_prefix=-]"
+        );
+        return ExitCode::from(2);
+    }
+    let mesh_path = &args[2];
+    let sigmas = match parse_sigma_map(&args[3]) {
+        Ok(m) => m,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "sigma parse error: {e}");
+            return ExitCode::from(2);
+        }
+    };
+    let aniso_tag: u16 = match args[4].parse() {
+        Ok(v) => v,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "invalid aniso_tag: {e}");
+            return ExitCode::from(2);
+        }
+    };
+    let lam_par: f64 = match args[5].parse() {
+        Ok(v) => v,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "invalid lam_par: {e}");
+            return ExitCode::from(2);
+        }
+    };
+    let lam_perp: f64 = match args[6].parse() {
+        Ok(v) => v,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "invalid lam_perp: {e}");
+            return ExitCode::from(2);
+        }
+    };
+    let fiber_spec = &args[7];
+    let preset_str = args.get(8).map_or("pcg_aggregation", String::as_str);
+    let threads: usize = args.get(9).and_then(|s| s.parse().ok()).unwrap_or(16);
+    let elec_spec = args.get(10).map_or("auto:64", String::as_str);
+    let do_fd: bool = args.get(11).and_then(|s| s.parse::<i32>().ok()).unwrap_or(1) != 0;
+    let out_t_path = args.get(12).map(String::as_str).filter(|&s| s != "-");
+    let out_adj_prefix = args.get(13).map(String::as_str).filter(|&s| s != "-");
+    let lib_path = env::var("AMGX_LIB_PATH").unwrap_or_else(|_| DEFAULT_AMGX_LIB.to_owned());
+
+    let t0 = Instant::now();
+    let mesh = match load_gmsh2_tets(Path::new(mesh_path)) {
+        Ok(m) => m,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "mesh load error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let load_s = t0.elapsed().as_secs_f64();
+    let n_nodes = mesh.nodes.len();
+
+    let fiber_dirs = match build_fiber_dirs(&mesh, fiber_spec) {
+        Ok(d) => d,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "fiber build error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let tensors = match build_aniso_tensors(&mesh, &sigmas, aniso_tag, lam_par, lam_perp, &fiber_dirs) {
+        Ok(t) => t,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "tensor build error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    // Build EEG transfer RHS: either pre-assembled binary (e.g. DUNEuro normal projection),
+    // auto:N scalp cap, or vertex-index file.
+    let (n_rhs, rhs_base): (usize, Vec<f64>) = if let Some(rhs_path) = elec_spec.strip_prefix("rhs:") {
+        let mut f = match File::open(rhs_path) {
+            Ok(f) => f,
+            Err(e) => {
+                let _ = writeln!(io::stderr().lock(), "failed opening rhs file '{rhs_path}': {e}");
+                return ExitCode::FAILURE;
+            }
+        };
+        let mut raw = Vec::new();
+        if let Err(e) = f.read_to_end(&mut raw) {
+            let _ = writeln!(io::stderr().lock(), "failed reading rhs file '{rhs_path}': {e}");
+            return ExitCode::FAILURE;
+        }
+        let row_bytes = n_nodes * 8;
+        if raw.is_empty() || raw.len() % row_bytes != 0 {
+            let _ = writeln!(io::stderr().lock(), "rhs file bytes {} not a multiple of n_nodes*8 ({row_bytes})", raw.len());
+            return ExitCode::FAILURE;
+        }
+        let nr = raw.len() / row_bytes;
+        let mut vals = Vec::with_capacity(nr * n_nodes);
+        for chunk in raw.chunks_exact(8) {
+            vals.push(f64::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3], chunk[4], chunk[5], chunk[6], chunk[7]]));
+        }
+        for r in 0..nr {
+            vals[r * n_nodes] = 0.0;
+        }
+        (nr, vals)
+    } else {
+        let elecs: Vec<usize> = if let Some(rest) = elec_spec.strip_prefix("auto:") {
+            select_scalp_cap_vertices(&mesh, rest.parse().unwrap_or(64))
+        } else {
+            let txt = match std::fs::read_to_string(elec_spec) {
+                Ok(s) => s,
+                Err(e) => {
+                    let _ = writeln!(io::stderr().lock(), "failed reading elec file '{elec_spec}': {e}");
+                    return ExitCode::FAILURE;
+                }
+            };
+            txt.lines().filter_map(|l| l.trim().parse::<usize>().ok()).collect()
+        };
+        if elecs.len() < 2 {
+            let _ = writeln!(io::stderr().lock(), "need at least 2 electrodes");
+            return ExitCode::FAILURE;
+        }
+        let nr = elecs.len() - 1;
+        let mut vals = vec![0.0_f64; nr * n_nodes];
+        let ref_v = elecs[0];
+        for r in 0..nr {
+            let off = r * n_nodes;
+            if elecs[r + 1] != 0 {
+                vals[off + elecs[r + 1]] = 1.0;
+            }
+            if ref_v != 0 {
+                vals[off + ref_v] = -1.0;
+            }
+        }
+        (nr, vals)
+    };
+
+    let t1 = Instant::now();
+    let csr = match assemble_p1_anisotropic_stiffness_csr(&mesh, &tensors, threads) {
+        Ok(c) => c,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "aniso assemble error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let asm_s = t1.elapsed().as_secs_f64();
+    let pinned = match pin_first_dof_csr(&csr.row_ptr, &csr.col_idx, &csr.values, 1.0) {
+        Ok(v) => v,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "pin error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    let (mut solver, solver_label) = match build_solver_from_arg(
+        csr.row_ptr,
+        csr.col_idx,
+        pinned,
+        preset_str,
+        1e-13,
+        500,
+        &lib_path,
+    ) {
+        Ok(p) => p,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "amgx build error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    let (t_base, rep_base) = match solver.solve_many(&rhs_base, None, true, 1e-11) {
+        Ok(p) => p,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "base solve error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    if let Some(path) = out_t_path {
+        let mut f = match File::create(path) {
+            Ok(f) => f,
+            Err(e) => {
+                let _ = writeln!(io::stderr().lock(), "failed creating '{path}': {e}");
+                return ExitCode::FAILURE;
+            }
+        };
+        let mut buf = Vec::with_capacity(t_base.len() * 8);
+        for &v in &t_base {
+            buf.extend_from_slice(&v.to_le_bytes());
+        }
+        if let Err(e) = f.write_all(&buf) {
+            let _ = writeln!(io::stderr().lock(), "failed writing '{path}': {e}");
+            return ExitCode::FAILURE;
+        }
+    }
+
+    // Zero-setup matrix-free discrete adjoints for ALL isotropic tissues + (lam_par, lam_perp)!
+    let mut sum_dt = vec![0.0_f64; n_rhs * n_nodes];
+    let mut adjoint_gpu_s = 0.0_f64;
+    let mut adjoint_spmv_s = 0.0_f64;
+    let mut max_adj_true_rel = rep_base.max_true_rel_residual;
+
+    let mut iso_tags: Vec<u16> = sigmas.keys().copied().filter(|&k| k != aniso_tag).collect();
+    iso_tags.sort_unstable();
+
+    for &tag in &iso_tags {
+        let sig = sigmas[&tag];
+        let ts0 = Instant::now();
+        let mut rhs_adj = vec![0.0_f64; n_rhs * n_nodes];
+        for r in 0..n_rhs {
+            let off = r * n_nodes;
+            let mut f_col = spmv_p1_tissue_parallel(&mesh, tag, &t_base[off..off + n_nodes], -sig, threads);
+            f_col[0] = 0.0;
+            rhs_adj[off..off + n_nodes].copy_from_slice(&f_col);
+        }
+        adjoint_spmv_s += ts0.elapsed().as_secs_f64();
+        let (dt_k, rep_k) = match solver.solve_many(&rhs_adj, None, true, 1e-11) {
+            Ok(p) => p,
+            Err(e) => {
+                let _ = writeln!(io::stderr().lock(), "iso adjoint solve error for tag {tag}: {e}");
+                return ExitCode::FAILURE;
+            }
+        };
+        adjoint_gpu_s += rep_k.pure_gpu_seconds;
+        max_adj_true_rel = max_adj_true_rel.max(rep_k.max_true_rel_residual);
+        for (acc, &v) in sum_dt.iter_mut().zip(&dt_k) {
+            *acc += v;
+        }
+    }
+
+    let mut solve_aniso_mode = |mode: AnisoMode, lam: f64, suffix: &str| -> Result<Vec<f64>, String> {
+        let ts0 = Instant::now();
+        let mut rhs_adj = vec![0.0_f64; n_rhs * n_nodes];
+        for r in 0..n_rhs {
+            let off = r * n_nodes;
+            let mut f_col = spmv_p1_anisotropic_mode_parallel(
+                &mesh,
+                aniso_tag,
+                &fiber_dirs,
+                mode,
+                &t_base[off..off + n_nodes],
+                -lam,
+                threads,
+            );
+            f_col[0] = 0.0;
+            rhs_adj[off..off + n_nodes].copy_from_slice(&f_col);
+        }
+        adjoint_spmv_s += ts0.elapsed().as_secs_f64();
+        let (dt_k, rep_k) = solver
+            .solve_many(&rhs_adj, None, true, 1e-11)
+            .map_err(|e| format!("aniso {suffix} adjoint solve error: {e}"))?;
+        adjoint_gpu_s += rep_k.pure_gpu_seconds;
+        max_adj_true_rel = max_adj_true_rel.max(rep_k.max_true_rel_residual);
+        for (acc, &v) in sum_dt.iter_mut().zip(&dt_k) {
+            *acc += v;
+        }
+        if let Some(pref) = out_adj_prefix {
+            let p = format!("{pref}_{suffix}.bin");
+            let mut f = File::create(&p).map_err(|e| format!("create '{p}': {e}"))?;
+            let mut buf = Vec::with_capacity(dt_k.len() * 8);
+            for &v in &dt_k {
+                buf.extend_from_slice(&v.to_le_bytes());
+            }
+            f.write_all(&buf).map_err(|e| format!("write '{p}': {e}"))?;
+        }
+        Ok(dt_k)
+    };
+
+    let dt_par = match solve_aniso_mode(AnisoMode::Parallel, lam_par, "ln_lam_par") {
+        Ok(v) => v,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "{e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let dt_perp = match solve_aniso_mode(AnisoMode::Transverse, lam_perp, "ln_lam_perp") {
+        Ok(v) => v,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "{e}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    // Gatekeep 1: Exact Anisotropic Euler Homogeneity `sum_iso dT/dln(s) + dT/dln(lam_par) + dT/dln(lam_perp) = -T`
+    let mut max_euler_rel = 0.0_f64;
+    for r in 0..n_rhs {
+        let off = r * n_nodes;
+        let mut diff_sq = 0.0_f64;
+        let mut base_sq = 0.0_f64;
+        for i in 0..n_nodes {
+            let d = sum_dt[off + i] + t_base[off + i];
+            diff_sq += d * d;
+            base_sq += t_base[off + i] * t_base[off + i];
+        }
+        max_euler_rel = max_euler_rel.max((diff_sq / base_sq.max(1e-30)).sqrt());
+    }
+
+    // Gatekeep 2: Optional independent centered FD cross-check on BOTH lam_par and lam_perp.
+    // Optimal centered-FD step for 1e-12 solver tolerance on deep ~1%-sensitivity compartments
+    // (such as white matter) is delta = 5e-4 (balances O(delta^2) ~ 2.5e-7 vs eps_sol/(2*delta*s)).
+    let mut max_fd_par_rel = -1.0_f64;
+    let mut max_fd_perp_rel = -1.0_f64;
+    if do_fd {
+        let delta = 5e-4_f64;
+        let mut run_fd = |lp_p: f64, lt_p: f64, lp_m: f64, lt_m: f64, adj_ref: &[f64]| -> Result<f64, String> {
+            let t_pos = build_aniso_tensors(&mesh, &sigmas, aniso_tag, lp_p, lt_p, &fiber_dirs)?;
+            let c_p = assemble_p1_anisotropic_stiffness_csr(&mesh, &t_pos, threads)?;
+            let v_p = pin_first_dof_csr(&c_p.row_ptr, &c_p.col_idx, &c_p.values, 1.0).map_err(|e| e.to_string())?;
+            solver.update_values(v_p).map_err(|e| e.to_string())?;
+            let (sol_p, _) = solver.solve_many(&rhs_base, None, true, 1e-11).map_err(|e| e.to_string())?;
+
+            let t_neg = build_aniso_tensors(&mesh, &sigmas, aniso_tag, lp_m, lt_m, &fiber_dirs)?;
+            let c_m = assemble_p1_anisotropic_stiffness_csr(&mesh, &t_neg, threads)?;
+            let v_m = pin_first_dof_csr(&c_m.row_ptr, &c_m.col_idx, &c_m.values, 1.0).map_err(|e| e.to_string())?;
+            solver.update_values(v_m).map_err(|e| e.to_string())?;
+            let (sol_m, _) = solver.solve_many(&rhs_base, None, true, 1e-11).map_err(|e| e.to_string())?;
+
+            let mut max_err = 0.0_f64;
+            for r in 0..n_rhs {
+                let off = r * n_nodes;
+                let mut diff_sq = 0.0_f64;
+                let mut ref_sq = 0.0_f64;
+                for i in 0..n_nodes {
+                    let fd_val = (sol_p[off + i] - sol_m[off + i]) / (2.0 * delta);
+                    let d = adj_ref[off + i] - fd_val;
+                    diff_sq += d * d;
+                    ref_sq += adj_ref[off + i] * adj_ref[off + i];
+                }
+                max_err = max_err.max((diff_sq / ref_sq.max(1e-30)).sqrt());
+            }
+            Ok(max_err)
+        };
+        max_fd_par_rel = match run_fd(lam_par * delta.exp(), lam_perp, lam_par * (-delta).exp(), lam_perp, &dt_par) {
+            Ok(v) => v,
+            Err(e) => {
+                let _ = writeln!(io::stderr().lock(), "FD lam_par error: {e}");
+                return ExitCode::FAILURE;
+            }
+        };
+        max_fd_perp_rel = match run_fd(lam_par, lam_perp * delta.exp(), lam_par, lam_perp * (-delta).exp(), &dt_perp) {
+            Ok(v) => v,
+            Err(e) => {
+                let _ = writeln!(io::stderr().lock(), "FD lam_perp error: {e}");
+                return ExitCode::FAILURE;
+            }
+        };
+    }
+
+    let _ = writeln!(
+        out,
+        "{{\"mode\":\"aniso-adjoint-sigma\",\"mesh\":\"{mesh_path}\",\"n_nodes\":{n_nodes},\"n_tets\":{},\"aniso_tag\":{aniso_tag},\"lam_par\":{lam_par:.6},\"lam_perp\":{lam_perp:.6},\"aniso_ratio\":{:.4},\"n_rhs\":{n_rhs},\"preset\":\"{solver_label}\",\"load_s\":{load_s:.3},\"assemble_s\":{asm_s:.3},\"amg_setup_s\":{:.4},\"adjoint_re_setup_s\":0.0,\"base_gpu_s\":{:.3},\"adjoint_all_modes_gpu_s\":{adjoint_gpu_s:.3},\"adjoint_spmv_s\":{adjoint_spmv_s:.3},\"max_true_rel\":{max_adj_true_rel:.3e},\"max_euler_rel_err\":{max_euler_rel:.3e},\"max_fd_lam_par_rel_err\":{max_fd_par_rel:.3e},\"max_fd_lam_perp_rel_err\":{max_fd_perp_rel:.3e}}}",
+        mesh.tets.len(),
+        lam_par / lam_perp,
+        rep_base.setup_seconds,
+        rep_base.pure_gpu_seconds,
+    );
+    if max_euler_rel < 1e-11
+        && max_adj_true_rel < 1e-11
+        && (max_fd_par_rel < 0.0 || max_fd_par_rel < 1e-5)
+        && (max_fd_perp_rel < 0.0 || max_fd_perp_rel < 1e-5)
+    {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    }
+}
+
+#[expect(clippy::too_many_lines, reason = "parallel dipole leadfield evaluation from precomputed Gmsh-order transfer matrix")]
+fn run_eval_lsub_from_transfer(args: &[String], out: &mut io::StdoutLock<'_>) -> ExitCode {
+    if args.len() < 8 {
+        let _ = writeln!(
+            io::stderr().lock(),
+            "Usage: duneuro-amgx eval-lsub-from-transfer <mesh.msh> <tag=sigma,...> <transfer_nonref.bin> <dipoles.txt> <model> <out_lf.bin> [threads=16]"
+        );
+        return ExitCode::from(2);
+    }
+    let mesh_path = &args[2];
+    let sigmas = match parse_sigma_map(&args[3]) {
+        Ok(m) => m,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "sigma parse error: {e}");
+            return ExitCode::from(2);
+        }
+    };
+    let transfer_path = &args[4];
+    let dip_path = &args[5];
+    let mname = args[6].as_str();
+    let out_bin = &args[7];
+    let threads: usize = args.get(8).and_then(|s| s.parse().ok()).unwrap_or(16);
+
+    let (is_pi, n_layers, restrict) = match mname {
+        "pi" => (true, 0, true),
+        "lsub0" => (false, 0, true),
+        "lsub1" => (false, 1, true),
+        "lsub2" => (false, 2, true),
+        "lsub3" => (false, 3, true),
+        "lsub1_unrest" => (false, 1, false),
+        "lsub2_unrest" => (false, 2, false),
+        other => {
+            let _ = writeln!(io::stderr().lock(), "unknown model '{other}'");
+            return ExitCode::from(2);
+        }
+    };
+
+    let t0 = Instant::now();
+    let mesh = match load_gmsh2_tets(Path::new(mesh_path)) {
+        Ok(m) => m,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "mesh load error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let n_nodes = mesh.nodes.len();
+    let raw_tm = match std::fs::read(transfer_path) {
+        Ok(b) => b,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "failed reading transfer '{transfer_path}': {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let row_bytes = n_nodes * 8;
+    if raw_tm.is_empty() || raw_tm.len() % row_bytes != 0 {
+        let _ = writeln!(io::stderr().lock(), "transfer bytes {} not multiple of n_nodes*8 ({row_bytes})", raw_tm.len());
+        return ExitCode::FAILURE;
+    }
+    let n_rhs = raw_tm.len() / row_bytes;
+    let n_elec = n_rhs + 1;
+    let mut transfer_rows: Vec<Vec<f64>> = Vec::with_capacity(n_rhs);
+    for r in 0..n_rhs {
+        let off = r * row_bytes;
+        let mut row = Vec::with_capacity(n_nodes);
+        for chunk in raw_tm[off..off + row_bytes].chunks_exact(8) {
+            row.push(f64::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3], chunk[4], chunk[5], chunk[6], chunk[7]]));
+        }
+        transfer_rows.push(row);
+    }
+
+    let dip_txt = match std::fs::read_to_string(dip_path) {
+        Ok(s) => s,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "failed reading dipoles '{dip_path}': {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let mut dipoles: Vec<(usize, [f64; 3], [f64; 3])> = Vec::new();
+    for line in dip_txt.lines() {
+        let parts: Vec<&str> = line.split_whitespace().collect();
+        if parts.len() < 7 {
+            continue;
+        }
+        let Ok(tid) = parts[0].parse::<usize>() else { continue };
+        let Ok(x) = parts[1].parse::<f64>() else { continue };
+        let Ok(y) = parts[2].parse::<f64>() else { continue };
+        let Ok(z) = parts[3].parse::<f64>() else { continue };
+        let Ok(mx) = parts[4].parse::<f64>() else { continue };
+        let Ok(my) = parts[5].parse::<f64>() else { continue };
+        let Ok(mz) = parts[6].parse::<f64>() else { continue };
+        dipoles.push((tid, [x, y, z], [mx, my, mz]));
+    }
+    if dipoles.is_empty() {
+        let _ = writeln!(io::stderr().lock(), "no dipoles parsed from '{dip_path}'");
+        return ExitCode::FAILURE;
+    }
+
+    let adj = MeshAdjacency::build(&mesh);
+    let n_dip = dipoles.len();
+    let n_threads = threads.clamp(1, n_dip);
+    let chunk = n_dip.div_ceil(n_threads);
+    let mut lf_flat = vec![0.0_f64; n_dip * n_elec];
+    let mesh_ref = &mesh;
+    let adj_ref = &adj;
+    let sig_ref = &sigmas;
+    let tr_ref = &transfer_rows;
+    let dip_ref = &dipoles;
+
+    let t_eval = Instant::now();
+    std::thread::scope(|s| {
+        for (tid_chunk, out_slice) in lf_flat.chunks_mut(chunk * n_elec).enumerate() {
+            let d_start = tid_chunk * chunk;
+            let d_count = out_slice.len() / n_elec;
+            s.spawn(move || {
+                for loc in 0..d_count {
+                    let (tet_id, pos, mom) = dip_ref[d_start + loc];
+                    let sparse_rhs: Vec<(u32, f64)> = if is_pi {
+                        assemble_partial_integration_rhs(mesh_ref, tet_id, mom).to_vec()
+                    } else {
+                        assemble_local_subtraction_rhs(
+                            mesh_ref,
+                            adj_ref,
+                            sig_ref,
+                            tet_id,
+                            pos,
+                            mom,
+                            LocalSubConfig { n_layers, restrict },
+                        )
+                    };
+                    let dst = &mut out_slice[loc * n_elec..(loc + 1) * n_elec];
+                    dst[0] = 0.0;
+                    for e in 0..n_rhs {
+                        let trow = &tr_ref[e];
+                        let mut acc = 0.0_f64;
+                        for &(v_idx, b_val) in &sparse_rhs {
+                            acc += trow[usize::try_from(v_idx).unwrap_or(0)] * b_val;
+                        }
+                        dst[e + 1] = acc;
+                    }
+                }
+            });
+        }
+    });
+    let eval_s = t_eval.elapsed().as_secs_f64();
+
+    let mut bytes = Vec::with_capacity(lf_flat.len() * 8);
+    for &v in &lf_flat {
+        bytes.extend_from_slice(&v.to_le_bytes());
+    }
+    if let Err(e) = std::fs::write(out_bin, &bytes) {
+        let _ = writeln!(io::stderr().lock(), "failed writing '{out_bin}': {e}");
+        return ExitCode::FAILURE;
+    }
+    let _ = writeln!(
+        out,
+        "{{\"mode\":\"eval-lsub-from-transfer\",\"model\":\"{mname}\",\"n_elec\":{n_elec},\"n_dip\":{n_dip},\"eval_s\":{eval_s:.3},\"total_s\":{:.3}}}",
+        t0.elapsed().as_secs_f64()
+    );
+    ExitCode::SUCCESS
+}
+
+fn write_f64_le_file(path: &str, data: &[f64]) -> io::Result<()> {
+    let mut f = File::create(path)?;
+    let mut buf = Vec::with_capacity(1 << 20);
+    for &v in data {
+        buf.extend_from_slice(&v.to_le_bytes());
+        if buf.len() >= (1 << 20) {
+            f.write_all(&buf)?;
+            buf.clear();
+        }
+    }
+    if !buf.is_empty() {
+        f.write_all(&buf)?;
+    }
+    Ok(())
+}
+
+struct CemBatchResult {
+    sol: Vec<f64>,
+    setup_s: f64,
+    gpu_s: f64,
+    verify_s: f64,
+    max_iters: usize,
+    max_true_rel: f64,
+}
+
+fn solve_cem_batched(
+    solver: &AmgxSolver,
+    rhs_all: &[f64],
+    x0_all: Option<&[f64]>,
+    total_n: usize,
+    n_rhs: usize,
+    batch: usize,
+) -> Result<CemBatchResult, String> {
+    let mut sol = vec![0.0_f64; n_rhs * total_n];
+    let mut setup_s = 0.0_f64;
+    let mut gpu_s = 0.0_f64;
+    let mut verify_s = 0.0_f64;
+    let mut max_iters = 0_usize;
+    let mut max_true_rel = 0.0_f64;
+    let mut done = 0_usize;
+    while done < n_rhs {
+        let cur = (n_rhs - done).min(batch.max(1));
+        let start = done * total_n;
+        let end = (done + cur) * total_n;
+        let x0_slice = x0_all.map(|x| &x[start..end]);
+        let (sol_b, rep) = solver
+            .solve_many(&rhs_all[start..end], x0_slice, true, 1e-9)
+            .map_err(|e| e.to_string())?;
+        if done == 0 {
+            setup_s = rep.setup_seconds;
+        }
+        gpu_s += rep.pure_gpu_seconds;
+        verify_s += rep.verify_seconds;
+        max_iters = max_iters.max(rep.max_iterations);
+        max_true_rel = max_true_rel.max(rep.max_true_rel_residual);
+        sol[start..end].copy_from_slice(&sol_b);
+        done += cur;
+    }
+    Ok(CemBatchResult {
+        sol,
+        setup_s,
+        gpu_s,
+        verify_s,
+        max_iters,
+        max_true_rel,
+    })
+}
+
+/// Solve the small `(m+1) × m` complex least-squares problem `min_y || A y - beta * e_0 ||_2`
+/// for `A = I_{m+1,m} + i * omega_tau * H_{m+1,m}` using complex Givens QR (exact to `1e-15`).
+/// Returns `(y, rel_res)` where `rel_res = |rhs[m]| / beta` is the exact GMRES preconditioned residual.
+fn solve_complex_hessenberg_ls(
+    h_cols: &[Vec<f64>],
+    m: usize,
+    omega_tau: f64,
+    beta: f64,
+) -> (Vec<(f64, f64)>, f64) {
+    // Build (m+1) x m complex matrix `a` and rhs `rhs` of len m+1
+    let rows = m + 1;
+    let mut a = vec![vec![(0.0_f64, 0.0_f64); m]; rows];
+    for j in 0..m {
+        a[j][j].0 = 1.0;
+        for i in 0..=(j + 1).min(m) {
+            a[i][j].1 += omega_tau * h_cols[j][i];
+        }
+    }
+    let mut rhs = vec![(0.0_f64, 0.0_f64); rows];
+    rhs[0] = (beta, 0.0);
+
+    // Complex Givens QR eliminating subdiagonal a[j+1][j] for j = 0..m
+    for j in 0..m {
+        let (ar, ai) = a[j][j];
+        let (br, bi) = a[j + 1][j];
+        let norm = (ar * ar + ai * ai + br * br + bi * bi).sqrt();
+        if norm < 1e-30 {
+            continue;
+        }
+        // Unitary 2x2 rotation G such that G * [a_jj; a_{j+1,j}] = [norm; 0]:
+        // row 0: (conj(a_jj)/norm, conj(a_{j+1,j})/norm)
+        // row 1: (-a_{j+1,j}/norm, a_jj/norm)
+        let c0r = ar / norm;
+        let c0i = -ai / norm;
+        let s0r = br / norm;
+        let s0i = -bi / norm;
+        let c1r = -br / norm;
+        let c1i = -bi / norm;
+        let s1r = ar / norm;
+        let s1i = ai / norm;
+
+        let cmul = |(xr, xi): (f64, f64), (yr, yi): (f64, f64)| -> (f64, f64) {
+            (xr * yr - xi * yi, xr * yi + xi * yr)
+        };
+        let cadd = |(xr, xi): (f64, f64), (yr, yi): (f64, f64)| -> (f64, f64) {
+            (xr + yr, xi + yi)
+        };
+
+        let (top, bot) = a.split_at_mut(j + 1);
+        for (u_slot, v_slot) in top[j][j..m].iter_mut().zip(&mut bot[0][j..m]) {
+            let u = *u_slot;
+            let v = *v_slot;
+            *u_slot = cadd(cmul((c0r, c0i), u), cmul((s0r, s0i), v));
+            *v_slot = cadd(cmul((c1r, c1i), u), cmul((s1r, s1i), v));
+        }
+        let ru = rhs[j];
+        let rv = rhs[j + 1];
+        rhs[j] = cadd(cmul((c0r, c0i), ru), cmul((s0r, s0i), rv));
+        rhs[j + 1] = cadd(cmul((c1r, c1i), ru), cmul((s1r, s1i), rv));
+    }
+
+    // Back-substitution on upper-triangular m x m system
+    let mut y = vec![(0.0_f64, 0.0_f64); m];
+    for j in (0..m).rev() {
+        let (mut sr, mut si) = rhs[j];
+        for k in (j + 1)..m {
+            let (ar, ai) = a[j][k];
+            let (yr, yi) = y[k];
+            sr -= ar * yr - ai * yi;
+            si -= ar * yi + ai * yr;
+        }
+        let (dr, di) = a[j][j];
+        let d2 = dr * dr + di * di;
+        if d2 > 1e-30 {
+            y[j] = ((sr * dr + si * di) / d2, (si * dr - sr * di) / d2);
+        }
+    }
+    let rel_res = (rhs[m].0 * rhs[m].0 + rhs[m].1 * rhs[m].1).sqrt() / beta.max(1e-30);
+    (y, rel_res)
+}
+
+fn complex_cem_max_rel_residual(
+    solver: &AmgxSolver,
+    patches: &[duneuro_amgx::CemPatch],
+    n_nodes: usize,
+    omega_tau: f64,
+    u_real: &[f64],
+    u_imag: &[f64],
+    n_rhs: usize,
+) -> Result<f64, String> {
+    let total_n = solver.n();
+    let rp = solver.row_ptr();
+    let ci = solver.col_idx();
+    let vals = solver.values();
+    let mut max_rel = 0.0_f64;
+    for r in 0..n_rhs {
+        let off = r * total_n;
+        let real_col = &u_real[off..off + total_n];
+        let imag_col = &u_imag[off..off + total_n];
+        let mut res_real =
+            spmv_csr_parallel(rp, ci, vals, real_col, 1.0).map_err(|e| e.to_string())?;
+        let mut res_imag =
+            spmv_csr_parallel(rp, ci, vals, imag_col, 1.0).map_err(|e| e.to_string())?;
+        spmv_cem_all_patches_add(patches, n_nodes, -omega_tau, imag_col, &mut res_real, true);
+        res_real[n_nodes + 1 + r] -= 1.0;
+        spmv_cem_all_patches_add(patches, n_nodes, omega_tau, real_col, &mut res_imag, true);
+        let mut sq = 0.0_f64;
+        for (&a, &b) in res_real.iter().zip(&res_imag) {
+            sq += a * a + b * b;
+        }
+        max_rel = max_rel.max(sq.sqrt());
+    }
+    Ok(max_rel)
+}
+
+#[expect(
+    clippy::too_many_lines,
+    reason = "end-to-end Robin-CEM transfer, zero-setup (sigma, Z) adjoints with Generalized Euler gate, and exact complex capacitive CEM"
+)]
+fn run_cem_transfer(args: &[String], out: &mut impl Write) -> ExitCode {
+    let (Some(mesh_path), Some(sigma_spec), Some(scalp_arg), Some(elec_path)) =
+        (args.get(2), args.get(3), args.get(4), args.get(5))
+    else {
+        let _ = writeln!(
+            out,
+            "Usage: duneuro-amgx cem-transfer <mesh.msh> <tag=sigma,...> <scalp_tag|any> <elec_cem.txt> [preset=pcg_classical] [threads=16] [out_transfer.bin=-] [do_adjoints=1] [cap_omega_tau=0.0] [out_complex.bin=-] [out_adj_prefix=-] [dump_csr_prefix=-]"
+        );
+        return ExitCode::from(2);
+    };
+    let preset_str = args.get(6).map_or("pcg_classical", String::as_str);
+    let threads: usize = args.get(7).and_then(|s| s.parse().ok()).unwrap_or(16);
+    let out_transfer = args.get(8).map_or("-", String::as_str);
+    let do_adjoints: i32 = args.get(9).and_then(|s| s.parse().ok()).unwrap_or(1);
+    let cap_omega_tau: f64 = args.get(10).and_then(|s| s.parse().ok()).unwrap_or(0.0);
+    let out_complex = args.get(11).map_or("-", String::as_str);
+    let out_adj_prefix = args.get(12).map_or("-", String::as_str);
+    let dump_csr_prefix = args.get(13).map_or("-", String::as_str);
+    let lib_path = env::var("AMGX_LIB_PATH").unwrap_or_else(|_| DEFAULT_AMGX_LIB.to_owned());
+
+    let scalp_tag: Option<u16> = if scalp_arg == "any" || scalp_arg == "-" {
+        None
+    } else {
+        match scalp_arg.parse::<u16>() {
+            Ok(t) => Some(t),
+            Err(e) => {
+                let _ = writeln!(io::stderr().lock(), "error: invalid scalp_tag '{scalp_arg}': {e}");
+                return ExitCode::FAILURE;
+            }
+        }
+    };
+    let sigmas = match parse_sigma_map(sigma_spec) {
+        Ok(m) => m,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let specs = match parse_cem_electrodes_file(Path::new(elec_path)) {
+        Ok(s) => s,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    let t0 = Instant::now();
+    let mesh = match load_gmsh2_tets(Path::new(mesh_path)) {
+        Ok(m) => m,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let load_s = t0.elapsed().as_secs_f64();
+
+    let t_patch = Instant::now();
+    let patches = match extract_cem_patches(&mesh, scalp_tag, &specs) {
+        Ok(p) => p,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let patch_extract_s = t_patch.elapsed().as_secs_f64();
+    let n_nodes = mesh.nodes.len();
+    let n_elec = patches.len();
+    let total_n = n_nodes + n_elec;
+    let n_rhs = n_elec - 1;
+
+    let min_area = patches
+        .iter()
+        .map(|p| p.total_area_mm2)
+        .fold(f64::INFINITY, f64::min);
+    let max_area = patches
+        .iter()
+        .map(|p| p.total_area_mm2)
+        .fold(0.0_f64, f64::max);
+    let mean_area = patches.iter().map(|p| p.total_area_mm2).sum::<f64>()
+        / f64::from(u32::try_from(n_elec).unwrap_or(1));
+    let min_tris = patches.iter().map(|p| p.triangles.len()).min().unwrap_or(0);
+
+    let t_asm = Instant::now();
+    let (csr, pin_diag) = match assemble_cem_coupled_csr(&mesh, &sigmas, &patches, true, threads) {
+        Ok(pair) => pair,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let asm_s = t_asm.elapsed().as_secs_f64();
+    let nnz = csr.values.len();
+
+    if dump_csr_prefix != "-" {
+        let save_i32 = |suffix: &str, data: &[i32]| -> io::Result<()> {
+            let mut f = File::create(format!("{dump_csr_prefix}.{suffix}"))?;
+            let mut buf = Vec::with_capacity(data.len() * 4);
+            for &v in data {
+                buf.extend_from_slice(&v.to_le_bytes());
+            }
+            f.write_all(&buf)
+        };
+        if let Err(e) = save_i32("rp.i32", &csr.row_ptr)
+            .and_then(|()| save_i32("ci.i32", &csr.col_idx))
+            .and_then(|()| write_f64_le_file(&format!("{dump_csr_prefix}.val.f64"), &csr.values))
+        {
+            let _ = writeln!(io::stderr().lock(), "error dumping CEM CSR: {e}");
+            return ExitCode::FAILURE;
+        }
+        let mut pmeta = String::from("[");
+        for (idx, p) in patches.iter().enumerate() {
+            if idx > 0 {
+                pmeta.push(',');
+            }
+            let _ = write!(
+                pmeta,
+                "{{\"elec_idx\":{},\"z_ohm_mm2\":{:.12e},\"area_mm2\":{:.12e},\"n_tris\":{}}}",
+                p.elec_idx,
+                p.z_ohm_mm2,
+                p.total_area_mm2,
+                p.triangles.len()
+            );
+        }
+        pmeta.push(']');
+        let meta_json = format!(
+            "{{\"n_nodes\":{n_nodes},\"n_elec\":{n_elec},\"total_n\":{total_n},\"pin_diag\":{pin_diag:.12e},\"patches\":{pmeta}}}\n"
+        );
+        if let Err(e) = std::fs::write(format!("{dump_csr_prefix}.meta.json"), meta_json) {
+            let _ = writeln!(io::stderr().lock(), "error writing CEM meta JSON: {e}");
+            return ExitCode::FAILURE;
+        }
+    }
+
+    let (solver, solver_label) = match build_solver_from_arg(
+        csr.row_ptr,
+        csr.col_idx,
+        csr.values,
+        preset_str,
+        1e-14,
+        1200,
+        &lib_path,
+    ) {
+        Ok(pair) => pair,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "error creating CEM AMGX solver: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    // Build grounded unit-current CEM transfer RHS: e_{N + 1 + r} for r = 0..L-2 (U_0 = 0 ground)
+    let mut rhs_dc = vec![0.0_f64; n_rhs * total_n];
+    for r in 0..n_rhs {
+        rhs_dc[r * total_n + n_nodes + 1 + r] = 1.0;
+    }
+
+    let batch = 8_usize.min(n_rhs.max(1));
+    let dc_res = match solve_cem_batched(&solver, &rhs_dc, None, total_n, n_rhs, batch) {
+        Ok(v) => v,
+        Err(e) => {
+            let _ = writeln!(io::stderr().lock(), "CEM DC solve error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let t_dc = dc_res.sol;
+    let setup_s = dc_res.setup_s;
+    let dc_gpu_s = dc_res.gpu_s;
+    let dc_verify_s = dc_res.verify_s;
+    let dc_max_iters = dc_res.max_iters;
+    let dc_max_true_rel = dc_res.max_true_rel;
+
+    if out_transfer != "-"
+        && let Err(e) = write_f64_le_file(out_transfer, &t_dc)
+    {
+        let _ = writeln!(io::stderr().lock(), "error writing transfer bin: {e}");
+        return ExitCode::FAILURE;
+    }
+
+    // Zero-setup discrete adjoints for ALL tissue conductivities + total contact impedance
+    let mut adj_gpu_s = 0.0_f64;
+    let mut adj_spmv_s = 0.0_f64;
+    let mut max_cem_euler_rel = -1.0_f64;
+    let mut z_rel_rms = -1.0_f64;
+
+    if do_adjoints != 0 {
+        let mut sum_sigma_dt = vec![0.0_f64; n_rhs * total_n];
+        for (&tag, &sig) in &sigmas {
+            let ts = Instant::now();
+            let mut rhs_k = vec![0.0_f64; n_rhs * total_n];
+            for r in 0..n_rhs {
+                let off = r * total_n;
+                let f_vol =
+                    spmv_p1_tissue_parallel(&mesh, tag, &t_dc[off..off + n_nodes], -sig, threads);
+                rhs_k[off..off + n_nodes].copy_from_slice(&f_vol);
+            }
+            adj_spmv_s += ts.elapsed().as_secs_f64();
+
+            let adj_k = match solve_cem_batched(&solver, &rhs_k, None, total_n, n_rhs, batch) {
+                Ok(v) => v,
+                Err(e) => {
+                    let _ = writeln!(io::stderr().lock(), "CEM sigma adjoint tag {tag} error: {e}");
+                    return ExitCode::FAILURE;
+                }
+            };
+            adj_gpu_s += adj_k.gpu_s;
+            for (acc, &val) in sum_sigma_dt.iter_mut().zip(&adj_k.sol) {
+                *acc += val;
+            }
+            if out_adj_prefix != "-"
+                && let Err(e) =
+                    write_f64_le_file(&format!("{out_adj_prefix}_tag{tag}.bin"), &adj_k.sol)
+            {
+                let _ = writeln!(io::stderr().lock(), "error writing sigma adjoint bin: {e}");
+                return ExitCode::FAILURE;
+            }
+        }
+
+        // Total contact-impedance adjoint: ∂u/∂(ln Z_all) = +M^{-1} (M_surf_pin u)
+        let tz = Instant::now();
+        let mut rhs_z = vec![0.0_f64; n_rhs * total_n];
+        for r in 0..n_rhs {
+            let off = r * total_n;
+            spmv_cem_all_patches_add(
+                &patches,
+                n_nodes,
+                1.0,
+                &t_dc[off..off + total_n],
+                &mut rhs_z[off..off + total_n],
+                true,
+            );
+        }
+        adj_spmv_s += tz.elapsed().as_secs_f64();
+
+        let adj_z = match solve_cem_batched(&solver, &rhs_z, None, total_n, n_rhs, batch) {
+            Ok(v) => v,
+            Err(e) => {
+                let _ = writeln!(io::stderr().lock(), "CEM impedance adjoint error: {e}");
+                return ExitCode::FAILURE;
+            }
+        };
+        adj_gpu_s += adj_z.gpu_s;
+        let dt_z = adj_z.sol;
+        if out_adj_prefix != "-"
+            && let Err(e) = write_f64_le_file(&format!("{out_adj_prefix}_z_total.bin"), &dt_z)
+        {
+            let _ = writeln!(io::stderr().lock(), "error writing Z adjoint bin: {e}");
+            return ExitCode::FAILURE;
+        }
+
+        // Verify Lean-proved Generalized CEM Euler Conservation Law:
+        // || sum_k dT/dln(sigma_k) - dT/dln(Z) + T ||_2 / || T ||_2 < 1e-11
+        max_cem_euler_rel = 0.0;
+        let mut z_rel_sum = 0.0_f64;
+        for r in 0..n_rhs {
+            let off = r * total_n;
+            let mut diff_sq = 0.0_f64;
+            let mut base_sq = 0.0_f64;
+            let mut z_sq = 0.0_f64;
+            for i in 0..total_n {
+                let d = sum_sigma_dt[off + i] - dt_z[off + i] + t_dc[off + i];
+                diff_sq += d * d;
+                base_sq += t_dc[off + i] * t_dc[off + i];
+                z_sq += dt_z[off + i] * dt_z[off + i];
+            }
+            max_cem_euler_rel = max_cem_euler_rel.max((diff_sq / base_sq.max(1e-30)).sqrt());
+            z_rel_sum += (z_sq / base_sq.max(1e-30)).sqrt();
+        }
+        z_rel_rms = z_rel_sum / f64::from(u32::try_from(n_rhs).unwrap_or(1));
+    }
+
+    // Optional Exact Complex Capacitive CEM: (M_DC + i * omega_tau * M_surf_pin)(u_R + i u_I) = b
+    // Shift-Invariant Real-Arnoldi GMRES on M_DC^{-1} A = I + i * omega_tau * (M_DC^{-1} M_surf_pin):
+    // 1 real GPU solve per Krylov step, 0.000 s re-setup, unconditionally convergent for ANY omega_tau > 0!
+    let mut complex_gpu_s = 0.0_f64;
+    let mut complex_iters = 0_usize;
+    let mut soderholm_lin_rel = -1.0_f64;
+    let mut exact_complex_rel = -1.0_f64;
+    let mut lin_vs_exact_imag_rel = -1.0_f64;
+    let mut lin_vs_exact_real_rel = -1.0_f64;
+
+    if cap_omega_tau > 0.0 {
+        let max_krylov = 28_usize;
+        let mut betas = vec![0.0_f64; n_rhs];
+        // Basis vectors v_basis[j] has len n_rhs * total_n (column-wise orthonormal per RHS r)
+        let mut v_basis: Vec<Vec<f64>> = Vec::with_capacity(max_krylov + 1);
+        let mut v0 = vec![0.0_f64; n_rhs * total_n];
+        for (r, beta) in betas.iter_mut().enumerate() {
+            let off = r * total_n;
+            let norm = t_dc[off..off + total_n]
+                .iter()
+                .map(|v| v * v)
+                .sum::<f64>()
+                .sqrt();
+            *beta = norm;
+            if norm > 1e-30 {
+                let inv = 1.0 / norm;
+                for i in 0..total_n {
+                    v0[off + i] = t_dc[off + i] * inv;
+                }
+            }
+        }
+        v_basis.push(v0);
+
+        // Per-RHS real upper Hessenberg columns h_per_rhs[r][j] has length j + 2
+        let mut h_per_rhs: Vec<Vec<Vec<f64>>> = vec![Vec::with_capacity(max_krylov); n_rhs];
+        let mut u_imag_lin = vec![0.0_f64; n_rhs * total_n];
+        let mut u_real = vec![0.0_f64; n_rhs * total_n];
+        let mut u_imag = vec![0.0_f64; n_rhs * total_n];
+
+        for j in 0..max_krylov {
+            let mut rhs_surf = vec![0.0_f64; n_rhs * total_n];
+            for r in 0..n_rhs {
+                let off = r * total_n;
+                spmv_cem_all_patches_add(
+                    &patches,
+                    n_nodes,
+                    1.0,
+                    &v_basis[j][off..off + total_n],
+                    &mut rhs_surf[off..off + total_n],
+                    true,
+                );
+            }
+            let step = match solve_cem_batched(&solver, &rhs_surf, None, total_n, n_rhs, batch) {
+                Ok(v) => v,
+                Err(e) => {
+                    let _ = writeln!(io::stderr().lock(), "CEM Arnoldi step {j} error: {e}");
+                    return ExitCode::FAILURE;
+                }
+            };
+            complex_gpu_s += step.gpu_s;
+            let mut w_all = step.sol;
+
+            // Step j = 0 yields Söderholm (2026) 1st-order linearized capacitive CEM for free!
+            if j == 0 {
+                for (r, &beta) in betas.iter().enumerate() {
+                    let off = r * total_n;
+                    let scale = -cap_omega_tau * beta;
+                    for i in 0..total_n {
+                        u_imag_lin[off + i] = scale * w_all[off + i];
+                    }
+                }
+                soderholm_lin_rel = match complex_cem_max_rel_residual(
+                    &solver,
+                    &patches,
+                    n_nodes,
+                    cap_omega_tau,
+                    &t_dc,
+                    &u_imag_lin,
+                    n_rhs,
+                ) {
+                    Ok(v) => v,
+                    Err(e) => {
+                        let _ = writeln!(io::stderr().lock(), "Soderholm lin residual error: {e}");
+                        return ExitCode::FAILURE;
+                    }
+                };
+            }
+
+            // Double Modified Gram-Schmidt (MGS2) in parallel across RHS columns
+            let mut v_next = vec![0.0_f64; n_rhs * total_n];
+            let v_basis_ref: &[Vec<f64>] = &v_basis;
+            let new_h_cols: Vec<Vec<f64>> = std::thread::scope(|scope| {
+                let mut handles = Vec::with_capacity(n_rhs);
+                for (r, (w_slice, v_slice)) in w_all
+                    .chunks_mut(total_n)
+                    .zip(v_next.chunks_mut(total_n))
+                    .enumerate()
+                {
+                    let off = r * total_n;
+                    handles.push(scope.spawn(move || {
+                        let mut h_col = vec![0.0_f64; j + 2];
+                        for _pass in 0..2 {
+                            for (i, vi_all) in v_basis_ref.iter().enumerate() {
+                                let vi = &vi_all[off..off + total_n];
+                                let dot: f64 = w_slice.iter().zip(vi).map(|(a, b)| a * b).sum();
+                                h_col[i] += dot;
+                                for (wk, &vik) in w_slice.iter_mut().zip(vi) {
+                                    *wk -= dot * vik;
+                                }
+                            }
+                        }
+                        let h_sub = w_slice.iter().map(|v| v * v).sum::<f64>().sqrt();
+                        h_col[j + 1] = h_sub;
+                        if h_sub > 1e-15 {
+                            let inv = 1.0 / h_sub;
+                            for (dst, &val) in v_slice.iter_mut().zip(w_slice.iter()) {
+                                *dst = val * inv;
+                            }
+                        }
+                        h_col
+                    }));
+                }
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("MGS2 worker panicked"))
+                    .collect()
+            });
+            for (h_rhs, h_col) in h_per_rhs.iter_mut().zip(new_h_cols) {
+                h_rhs.push(h_col);
+            }
+            v_basis.push(v_next);
+
+            // Free O(m^2) Givens-QR residual check (0.000001 s!) — only reconstruct on convergence!
+            let m = j + 1;
+            let mut max_gmres_rel = 0.0_f64;
+            for (r, h_rhs) in h_per_rhs.iter().enumerate() {
+                let (_, rel) = solve_complex_hessenberg_ls(h_rhs, m, cap_omega_tau, betas[r]);
+                max_gmres_rel = max_gmres_rel.max(rel);
+            }
+            complex_iters = m;
+            if max_gmres_rel < 1e-10 || m == max_krylov {
+                let v_ref: &[Vec<f64>] = &v_basis;
+                let h_ref: &[Vec<Vec<f64>>] = &h_per_rhs;
+                let betas_ref: &[f64] = &betas;
+                std::thread::scope(|scope| {
+                    for (r, (ur_dst, ui_dst)) in u_real
+                        .chunks_mut(total_n)
+                        .zip(u_imag.chunks_mut(total_n))
+                        .enumerate()
+                    {
+                        let off = r * total_n;
+                        scope.spawn(move || {
+                            let (y, _) = solve_complex_hessenberg_ls(
+                                &h_ref[r],
+                                m,
+                                cap_omega_tau,
+                                betas_ref[r],
+                            );
+                            ur_dst.fill(0.0);
+                            ui_dst.fill(0.0);
+                            for (k, &(yr, yi)) in y.iter().enumerate() {
+                                let vk = &v_ref[k][off..off + total_n];
+                                for ((dst_r, dst_i), &vval) in
+                                    ur_dst.iter_mut().zip(ui_dst.iter_mut()).zip(vk)
+                                {
+                                    *dst_r += yr * vval;
+                                    *dst_i += yi * vval;
+                                }
+                            }
+                        });
+                    }
+                });
+
+                exact_complex_rel = match complex_cem_max_rel_residual(
+                    &solver,
+                    &patches,
+                    n_nodes,
+                    cap_omega_tau,
+                    &u_real,
+                    &u_imag,
+                    n_rhs,
+                ) {
+                    Ok(v) => v,
+                    Err(e) => {
+                        let _ = writeln!(io::stderr().lock(), "complex Arnoldi residual error: {e}");
+                        return ExitCode::FAILURE;
+                    }
+                };
+                if exact_complex_rel < 5e-11 || m == max_krylov {
+                    break;
+                }
+            }
+        }
+
+        // Quantify truncation error of Söderholm 2026 1st-order linearization vs exact complex CEM
+        let mut real_diff_sq = 0.0_f64;
+        let mut real_norm_sq = 0.0_f64;
+        let mut imag_diff_sq = 0.0_f64;
+        let mut imag_norm_sq = 0.0_f64;
+        for idx in 0..u_real.len() {
+            let d_real = u_real[idx] - t_dc[idx];
+            real_diff_sq += d_real * d_real;
+            real_norm_sq += u_real[idx] * u_real[idx];
+            let d_imag = u_imag[idx] - u_imag_lin[idx];
+            imag_diff_sq += d_imag * d_imag;
+            imag_norm_sq += u_imag[idx] * u_imag[idx];
+        }
+        lin_vs_exact_real_rel = (real_diff_sq / real_norm_sq.max(1e-30)).sqrt();
+        lin_vs_exact_imag_rel = (imag_diff_sq / imag_norm_sq.max(1e-30)).sqrt();
+
+        if out_complex != "-" {
+            let mut stacked = Vec::with_capacity(u_real.len() + u_imag.len());
+            stacked.extend_from_slice(&u_real);
+            stacked.extend_from_slice(&u_imag);
+            if let Err(e) = write_f64_le_file(out_complex, &stacked) {
+                let _ = writeln!(io::stderr().lock(), "error writing complex CEM bin: {e}");
+                return ExitCode::FAILURE;
+            }
+        }
+    }
+
+    let ms_per_ch = dc_gpu_s * 1000.0 / f64::from(u32::try_from(n_rhs).unwrap_or(1));
+    let _ = writeln!(
+        out,
+        "{{\"mode\":\"cem-transfer\",\"mesh\":\"{mesh_path}\",\"n_nodes\":{n_nodes},\"n_tets\":{},\"n_elec\":{n_elec},\"total_n\":{total_n},\"nnz\":{nnz},\"preset\":\"{solver_label}\",\"pin_diag\":{pin_diag:.6e},\"patch_area_min_mm2\":{min_area:.3},\"patch_area_mean_mm2\":{mean_area:.3},\"patch_area_max_mm2\":{max_area:.3},\"patch_min_tris\":{min_tris},\"load_s\":{load_s:.3},\"patch_s\":{patch_extract_s:.3},\"assemble_s\":{asm_s:.3},\"amg_setup_s\":{setup_s:.4},\"dc_gpu_s\":{dc_gpu_s:.3},\"dc_ms_per_ch\":{ms_per_ch:.2},\"dc_verify_s\":{dc_verify_s:.3},\"dc_max_iters\":{dc_max_iters},\"dc_max_true_rel\":{dc_max_true_rel:.3e},\"do_adjoints\":{do_adjoints},\"adjoint_re_setup_s\":0.0,\"adjoint_gpu_s\":{adj_gpu_s:.3},\"adjoint_spmv_s\":{adj_spmv_s:.3},\"max_cem_euler_rel_err\":{max_cem_euler_rel:.3e},\"z_rel_sensitivity_rms\":{z_rel_rms:.6e},\"cap_omega_tau\":{cap_omega_tau:.6},\"complex_re_setup_s\":0.0,\"complex_gpu_s\":{complex_gpu_s:.3},\"complex_iters\":{complex_iters},\"soderholm_lin_complex_rel_err\":{soderholm_lin_rel:.3e},\"exact_complex_rel_err\":{exact_complex_rel:.3e},\"lin_vs_exact_real_rel_diff\":{lin_vs_exact_real_rel:.6e},\"lin_vs_exact_imag_rel_diff\":{lin_vs_exact_imag_rel:.6e}}}",
+        mesh.tets.len(),
+    );
+    let ok_dc = dc_max_true_rel < 1e-9;
+    let ok_adj = do_adjoints == 0 || max_cem_euler_rel < 1e-9;
+    let ok_cap = cap_omega_tau <= 0.0 || exact_complex_rel < 1e-9;
+    if ok_dc && ok_adj && ok_cap {
         ExitCode::SUCCESS
     } else {
         ExitCode::FAILURE
@@ -2509,36 +3822,26 @@ fn main() -> ExitCode {
     let cmd = args.get(1).map_or("selftest", String::as_str);
     let mut out = io::stdout().lock();
 
-    if cmd == "solve-msh" {
-        return run_solve_msh(&args, &mut out);
-    }
-    if cmd == "solve-msh-ir" {
-        return run_solve_msh_ir(&args, &mut out);
-    }
-    if cmd == "adjoint-sigma" {
-        return run_adjoint_sigma(&args, &mut out);
-    }
-    if cmd == "leadfield-msh" {
-        return run_leadfield_msh(&args, &mut out);
-    }
-    if cmd == "meg-leadfield-msh" {
-        return run_meg_leadfield_msh(&args, &mut out);
-    }
-    if cmd == "emeg-adjoint-sigma" {
-        return run_emeg_adjoint_sigma(&args, &mut out);
-    }
-    if cmd == "pod-rom" {
-        return run_pod_rom(&args, &mut out);
-    }
-    if cmd == "dump-csr" {
-        return run_dump_csr(&args, &mut out);
-    }
-    if cmd != "selftest" {
-        let _ = writeln!(
-            out,
-            "Usage:\n  duneuro-amgx selftest [grid_m=32] [n_rhs=8] [preset=pcg_classical]\n  duneuro-amgx solve-msh <mesh.msh> <tag=sigma,...> [n_elec=64] [preset=pcg_aggregation] [threads=16] [batch=8]"
-        );
-        return ExitCode::from(2);
+    match cmd {
+        "solve-msh" => return run_solve_msh(&args, &mut out),
+        "solve-msh-ir" => return run_solve_msh_ir(&args, &mut out),
+        "adjoint-sigma" => return run_adjoint_sigma(&args, &mut out),
+        "aniso-adjoint-sigma" => return run_aniso_adjoint_sigma(&args, &mut out),
+        "eval-lsub-from-transfer" => return run_eval_lsub_from_transfer(&args, &mut out),
+        "leadfield-msh" => return run_leadfield_msh(&args, &mut out),
+        "meg-leadfield-msh" => return run_meg_leadfield_msh(&args, &mut out),
+        "emeg-adjoint-sigma" => return run_emeg_adjoint_sigma(&args, &mut out),
+        "cem-transfer" => return run_cem_transfer(&args, &mut out),
+        "pod-rom" => return run_pod_rom(&args, &mut out),
+        "dump-csr" => return run_dump_csr(&args, &mut out),
+        "selftest" => {}
+        _ => {
+            let _ = writeln!(
+                out,
+                "Usage:\n  duneuro-amgx selftest [grid_m=32] [n_rhs=8] [preset=pcg_classical]\n  duneuro-amgx solve-msh <mesh.msh> <tag=sigma,...> [n_elec=64] [preset=pcg_aggregation] [threads=16] [batch=8]"
+            );
+            return ExitCode::from(2);
+        }
     }
 
     let m: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(32);

@@ -3,6 +3,7 @@
 import EegOpenProblems.AdjointSensitivity
 import EegOpenProblems.AmgGershgorin
 import EegOpenProblems.AnisotropicTensorFem
+import EegOpenProblems.CompleteElectrodeModel
 import EegOpenProblems.ConformalLocalization
 import EegOpenProblems.DipoleScan
 import EegOpenProblems.EmpiricalCriteria
@@ -19,5 +20,6 @@ import EegOpenProblems.PodGalerkinRom
 import EegOpenProblems.Regularisation
 import EegOpenProblems.RobustStimulation
 import EegOpenProblems.SubspaceKalman
+import EegOpenProblems.TemporalInterference
 import EegOpenProblems.TwoGridAmg
 import EegOpenProblems.WeakFormWellPosed
