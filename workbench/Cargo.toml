@@ -16,7 +16,7 @@ license = "MIT OR Apache-2.0"
 publish = false
 
 [workspace.dependencies]
-nalgebra = "0.33"
+nalgebra = "0.35"
 bioem-cal = { path = "crates/bioem-cal" }
 
 [profile.dev]
