@@ -1,130 +1,95 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BioEM-RS — 3D Head, SEP &amp; Hardware Telemetry Explorer</title>
+<title>3D Brain &amp; Hardware Explorer — BioEM-RS</title>
 <link rel="icon" href="../bioem.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../shared.css" />
+<script src="../theme.js"></script>
 <style>
 :root {
-  --bg: #0A1017;
-  --panel: #101822;
-  --well: #0C131C;
-  --hover: #172332;
-  --active: #142A3E;
-  --border: #1E2D3E;
-  --border-hi: #2E4660;
-  --ink: #EAF0F6;
-  --muted: #93A7BC;
-  --dim: #5F758C;
-  --teal: #2DD4BF;
-  --cyan: #38BDF8;
-  --teal-deep: #14B8A6;
-  --amber: #F59E0B;
-  --violet: #A78BFA;
-  --coral: #FB7185;
-  --white: #F8FAFC;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
-}
-* { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0;
-  background: var(--bg); color: var(--ink);
-  font-family: var(--font-sans); font-size: 13.5px; line-height: 1.45;
-  -webkit-font-smoothing: antialiased;
+  --bg: var(--canvas);
+  --panel: var(--surface);
+  --well: var(--surface-subtle);
+  --hover: var(--surface-hover);
+  --active: var(--brand-tint);
+  --border-hi: var(--border-strong);
+  --muted: var(--ink-secondary);
+  --dim: var(--ink-muted);
+  --teal: var(--thesis);
+  --cyan: var(--brand);
+  --teal-deep: var(--thesis);
+  --amber: var(--warn);
+  --violet: var(--beyond);
+  --white: #ffffff;
 }
 button, input, select { font: inherit; color: inherit; }
-button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-a { color: inherit; text-decoration: none; }
-.tnum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-
-/* Top instrument bar */
-.topbar {
-  position: sticky; top: 0; z-index: 30;
-  background: rgba(16, 24, 34, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-  padding: 10px 20px;
+.explorer-subbar {
   display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 12px 16px;
 }
-.brand-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.brand-title { font-size: 15px; font-weight: 650; letter-spacing: -0.015em; color: var(--ink); }
-.brand-sub { font-size: 12px; color: var(--muted); }
+.brand-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brand-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
+.brand-sub { font-size: 0.82rem; color: var(--muted); }
 .pill {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 10px; border-radius: 6px;
+  padding: 4px 10px; border-radius: 999px;
   background: var(--well); border: 1px solid var(--border);
-  font-size: 12px; color: var(--muted);
+  font-size: 0.76rem; font-weight: 650; color: var(--muted);
 }
-.pill-teal { background: rgba(45, 212, 191, 0.11); border-color: rgba(45, 212, 191, 0.4); color: var(--teal); }
-.pill-coral { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.45); color: var(--coral); }
-.nav-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 11px; border-radius: 6px;
-  background: var(--well); border: 1px solid var(--border);
-  font-size: 12.5px; font-weight: 500; color: var(--muted);
-  transition: background 140ms, border-color 140ms, color 140ms;
-}
-.nav-link:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
+.pill-teal { background: var(--thesis-tint); border-color: var(--thesis-border); color: var(--thesis); }
+.pill-coral { background: var(--coral-tint); border-color: color-mix(in srgb, var(--coral) 40%, transparent); color: var(--coral); }
 
 /* Page shell */
-.page { max-width: 1620px; margin: 0 auto; padding: 16px 20px 36px; display: flex; flex-direction: column; gap: 16px; }
+.page { max-width: var(--max-w); margin: 0 auto; padding: 20px 24px 52px; display: flex; flex-direction: column; gap: 18px; }
 
 /* Summary metric ribbon */
-.ribbon {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
-}
+.ribbon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .metric-tile {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 9px;
-  padding: 12px 14px; display: flex; flex-direction: column; gap: 3px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 3px;
 }
-.metric-label { font-size: 12px; color: var(--muted); }
-.metric-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-.metric-note { font-size: 11.5px; color: var(--dim); }
+.metric-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.metric-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.32rem; font-weight: 700; letter-spacing: -0.02em; }
+.metric-note { font-size: 0.76rem; color: var(--dim); line-height: 1.4; }
 
 /* Hero 3D Stage + Right Inspector */
-.hero-grid {
-  display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(360px, 1fr); gap: 14px;
-  align-items: stretch;
-}
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(350px, 1fr); gap: 16px; align-items: stretch; }
 .panel {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md);
   display: flex; flex-direction: column; overflow: hidden;
 }
 .panel-head {
-  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--well);
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
 }
-.panel-title { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0; }
-.panel-sub { font-size: 12px; color: var(--muted); }
+.panel-title { font-size: 0.96rem; font-weight: 700; color: var(--ink); margin: 0; }
+.panel-sub { font-size: 0.8rem; color: var(--muted); display: block; margin-top: 2px; }
 
-/* Segmented controls & buttons */
+/* Segmented controls */
 .seg {
   display: inline-flex; background: var(--well); border: 1px solid var(--border);
-  border-radius: 7px; padding: 2px; gap: 2px;
+  border-radius: var(--radius-sm); padding: 2px; gap: 2px;
 }
 .seg-btn {
   border: 0; background: transparent; color: var(--muted);
-  padding: 5px 11px; border-radius: 5px; font-size: 12.5px; font-weight: 550; cursor: pointer;
+  padding: 6px 12px; border-radius: 5px; font-size: 0.82rem; font-weight: 650; cursor: pointer;
   transition: background 140ms, color 140ms;
 }
-.seg-btn:hover { color: var(--ink); background: rgba(255,255,255,0.04); }
-.seg-btn.active { background: var(--active); color: var(--teal); box-shadow: inset 0 0 0 1px rgba(45,212,191,0.45); }
+.seg-btn:hover { color: var(--ink); background: var(--hover); }
+.seg-btn.active { background: var(--brand); color: #ffffff; }
+:root[data-theme="dark"] .seg-btn.active { color: #09131f; }
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 5px 10px; border-radius: 6px;
-  background: var(--well); border: 1px solid var(--border);
-  color: var(--muted); font-size: 12px; font-weight: 550; cursor: pointer;
-  transition: background 130ms, border-color 130ms, color 130ms;
-}
-.btn:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
-.btn.active { background: var(--active); border-color: rgba(45,212,191,0.6); color: var(--teal); }
-.btn.primary { background: rgba(45,212,191,0.16); border-color: rgba(45,212,191,0.6); color: var(--teal); }
-.btn.primary:hover { background: rgba(45,212,191,0.24); color: var(--white); }
+.btn.active { background: var(--thesis-tint); border-color: var(--thesis-border); color: var(--thesis); }
+.btn.primary { background: var(--thesis); border-color: var(--thesis); color: #ffffff; }
+:root[data-theme="dark"] .btn.primary { color: #05221d; }
 
-/* 3D Viewport */
+/* 3D Viewport & interactive dark canvases stay obsidian so bright 3D meshes & curves stay high-contrast */
 .stage-wrap {
   position: relative; flex: 1 1 auto; min-height: 465px;
   background: radial-gradient(circle at 48% 45%, #121F2E 0%, #0A1119 72%);
@@ -133,211 +98,185 @@ a { color: inherit; text-decoration: none; }
 #head-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 #head-canvas.dragging { cursor: grabbing; }
 
-.overlay-tl {
-  position: absolute; top: 12px; left: 12px; z-index: 5;
-  display: flex; flex-wrap: wrap; gap: 5px; max-width: 72%;
-}
-.overlay-tr {
-  position: absolute; top: 12px; right: 12px; z-index: 5;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
-}
+.overlay-tl { position: absolute; top: 12px; left: 12px; z-index: 5; display: flex; flex-wrap: wrap; gap: 5px; max-width: 72%; }
+.overlay-tr { position: absolute; top: 12px; right: 12px; z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .overlay-bl {
   position: absolute; bottom: 12px; left: 12px; z-index: 5;
-  background: rgba(11, 17, 24, 0.84); backdrop-filter: blur(6px);
-  border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px;
-  display: flex; flex-direction: column; gap: 4px; pointer-events: none;
+  background: rgba(11, 17, 24, 0.88); backdrop-filter: blur(6px);
+  border: 1px solid #253447; border-radius: 7px; padding: 7px 10px;
+  display: flex; flex-direction: column; gap: 4px; pointer-events: none; color: #eaf0f6;
 }
 .overlay-br {
   position: absolute; bottom: 12px; right: 12px; z-index: 5;
-  background: rgba(11, 17, 24, 0.82); backdrop-filter: blur(6px);
-  border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px;
-  font-size: 11.5px; color: var(--muted); pointer-events: none;
+  background: rgba(11, 17, 24, 0.86); backdrop-filter: blur(6px);
+  border: 1px solid #253447; border-radius: 6px; padding: 5px 9px;
+  font-size: 11.5px; color: #a4b4c9; pointer-events: none;
 }
-.colorbar {
-  width: 152px; height: 8px; border-radius: 4px;
-  border: 1px solid rgba(255,255,255,0.14);
-}
-.cb-ticks { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+.colorbar { width: 152px; height: 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.18); }
+.cb-ticks { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: #cbd5e1; }
 .chip-overlay {
-  padding: 4px 8px; border-radius: 5px;
-  background: rgba(12, 19, 28, 0.82); backdrop-filter: blur(6px);
-  border: 1px solid var(--border); color: var(--muted);
-  font-size: 11.5px; font-weight: 500; cursor: pointer;
-  transition: border-color 120ms, color 120ms, background 120ms;
+  padding: 4px 9px; border-radius: 5px;
+  background: rgba(12, 19, 28, 0.88); backdrop-filter: blur(6px);
+  border: 1px solid #2e4660; color: #cbd5e1;
+  font-size: 11.5px; font-weight: 600; cursor: pointer;
 }
-.chip-overlay:hover { border-color: var(--border-hi); color: var(--ink); }
-.chip-overlay.active { border-color: rgba(45,212,191,0.65); color: var(--teal); background: rgba(20, 42, 62, 0.88); }
+.chip-overlay:hover { border-color: #58b4ff; color: #ffffff; }
+.chip-overlay.active { border-color: #2dd4bf; color: #2dd4bf; background: rgba(14, 44, 42, 0.92); }
 
-/* Playback bar under 3D viewport */
+/* Playback bar */
 .playback-bar {
   padding: 10px 14px; border-top: 1px solid var(--border); background: var(--well);
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
 }
-.scrubber { flex: 1 1 200px; accent-color: var(--teal); cursor: pointer; height: 6px; }
-.time-readout {
-  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-  font-size: 13px; font-weight: 650; color: var(--teal); min-width: 78px; text-align: right;
-}
+.scrubber { flex: 1 1 200px; accent-color: var(--thesis); cursor: pointer; height: 6px; }
+.time-readout { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.86rem; font-weight: 700; color: var(--thesis); min-width: 78px; text-align: right; }
 
 /* Right Inspector */
-.inspector-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 9px; flex: 1 1 auto; overflow-y: auto; }
+.inspector-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; overflow-y: auto; }
 .wave-box {
-  position: relative; background: var(--well); border: 1px solid var(--border);
+  position: relative; background: #0c131c; border: 1px solid var(--border);
   border-radius: 8px; overflow: hidden; height: 148px; cursor: ew-resize;
 }
 #wave-canvas { display: block; width: 100%; height: 100%; }
 
-.model-list { display: flex; flex-direction: column; gap: 4px; }
+.model-list { display: flex; flex-direction: column; gap: 5px; }
 .model-row {
   display: grid; grid-template-columns: 10px minmax(0, 1.3fr) auto auto; align-items: center; gap: 8px;
-  padding: 5px 9px; border-radius: 6px;
+  padding: 7px 10px; border-radius: 6px;
   background: var(--well); border: 1px solid var(--border);
   cursor: pointer; transition: background 120ms, border-color 120ms;
 }
 .model-row:hover { background: var(--hover); border-color: var(--border-hi); }
-.model-row.active { background: var(--active); border-color: var(--teal); }
+.model-row.active { background: var(--thesis-tint); border-color: var(--thesis); }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.model-name { font-size: 12.5px; font-weight: 600; color: var(--ink); }
-.model-pos { font-family: var(--font-mono); font-size: 11px; color: var(--dim); }
-.model-delta { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 700; text-align: right; }
-.model-gof { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--muted); text-align: right; min-width: 52px; }
+.model-name { font-size: 0.83rem; font-weight: 700; color: var(--ink); }
+.model-pos { font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim); }
+.model-delta { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.82rem; font-weight: 700; text-align: right; }
+.model-gof { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.76rem; color: var(--muted); text-align: right; min-width: 52px; }
 
 .callout-box {
-  background: rgba(45, 212, 191, 0.06); border: 1px solid rgba(45, 212, 191, 0.25);
-  border-radius: 8px; padding: 9px 11px; font-size: 12px; color: var(--muted); line-height: 1.48;
+  background: var(--brand-tint); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
+  border-left: 3.5px solid var(--brand);
+  border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.83rem; color: var(--ink); line-height: 1.5;
 }
-.callout-box strong { color: var(--ink); }
+.callout-box strong { color: var(--brand); }
 
 /* Lower analytics 2-column deck */
-.deck-grid {
-  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px;
-}
-.chart-wrap {
-  position: relative; padding: 12px 14px 14px; flex: 1 1 auto;
-  display: flex; flex-direction: column; gap: 10px;
-}
+.deck-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; }
+.chart-wrap { position: relative; padding: 14px 16px 16px; flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; }
 .chart-canvas-box {
-  position: relative; background: var(--well); border: 1px solid var(--border);
+  position: relative; background: #0c131c; border: 1px solid var(--border);
   border-radius: 8px; overflow: hidden; height: 320px;
 }
 .chart-canvas-box.tall { height: 245px; }
 .chart-canvas-box canvas { display: block; width: 100%; height: 100%; }
 
 /* CPU vs GPU speed strip */
-.speed-bars { display: flex; flex-direction: column; gap: 7px; padding-top: 2px; }
-.speed-row { display: grid; grid-template-columns: 165px minmax(0, 1fr) 122px; align-items: center; gap: 10px; font-size: 12px; }
-.speed-track { height: 12px; background: var(--well); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-.speed-fill { height: 100%; border-radius: 5px; transition: width 450ms ease; }
-.speed-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; font-weight: 650; }
+.speed-bars { display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
+.speed-row { display: grid; grid-template-columns: 165px minmax(0, 1fr) 122px; align-items: center; gap: 10px; font-size: 0.82rem; }
+.speed-track { height: 11px; background: var(--well); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.speed-fill { height: 100%; border-radius: 999px; transition: width 450ms ease; }
+.speed-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; }
 
 /* Hover tooltip */
 .tip {
   position: fixed; pointer-events: none; z-index: 100;
-  background: rgba(10, 16, 23, 0.96); border: 1px solid var(--teal);
+  background: rgba(15, 23, 42, 0.96); border: 1px solid #2dd4bf;
   border-radius: 7px; padding: 7px 10px;
-  font-family: var(--font-mono); font-size: 11.5px; color: var(--ink);
-  box-shadow: 0 8px 28px rgba(0,0,0,0.55); display: none; max-width: 300px; line-height: 1.45;
+  font-family: var(--font-mono); font-size: 11.5px; color: #f8fafc;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35); display: none; max-width: 300px; line-height: 1.45;
 }
 
-/* Skeleton shimmer */
 .skeleton {
-  background: linear-gradient(90deg, var(--panel) 25%, #182536 50%, var(--panel) 75%);
-  background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 10px;
+  background: linear-gradient(90deg, var(--well) 25%, var(--hover) 50%, var(--well) 75%);
+  background-size: 200% 100%; animation: bioem-shimmer 1.2s infinite; border-radius: 10px;
 }
-@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-/* Legend strip */
-.legend { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.legend { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
 .legend-item { display: inline-flex; align-items: center; gap: 5px; }
-
 .control-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-.sub-label { font-size: 11.5px; color: var(--dim); margin-bottom: 4px; }
+.sub-label { font-size: 0.78rem; color: var(--dim); margin-bottom: 4px; font-weight: 600; }
 
 /* Hardware & Thermals tab */
-.hw-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(350px, 1fr); gap: 14px; align-items: start; }
+.hw-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(350px, 1fr); gap: 16px; align-items: start; }
 .hw-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 16px;
 }
 .tel-canvas-box {
-  position: relative; background: var(--well); border: 1px solid var(--border);
+  position: relative; background: #0c131c; border: 1px solid var(--border);
   border-radius: 8px; overflow: hidden; height: 610px; cursor: crosshair;
 }
 .tel-canvas-box canvas { display: block; width: 100%; height: 100%; }
-.svg-preview-box {
-  background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px;
-  padding: 10px; overflow: auto; display: none;
-}
+.svg-preview-box { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 10px; overflow: auto; display: none; }
 .svg-preview-box img { display: block; width: 100%; height: auto; }
 .spec-list { display: flex; flex-direction: column; }
 .spec-row {
   display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 10px;
-  padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 12px; align-items: baseline;
+  padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: 0.82rem; align-items: baseline;
 }
 .spec-row:last-child { border-bottom: 0; }
-.spec-k { color: var(--dim); font-weight: 550; }
-.spec-v { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink); word-break: break-word; }
+.spec-k { color: var(--dim); font-weight: 600; }
+.spec-v { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); word-break: break-word; }
 .run-select {
-  background: var(--well); border: 1px solid var(--border); border-radius: 6px;
-  padding: 5px 10px; font-family: var(--font-mono); font-size: 12px; color: var(--ink); cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 10px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink); cursor: pointer;
 }
 
-/* CPU vs GPU speed, memory & energy comparison */
 .cmp-wrap { overflow-x: auto; }
-.cmp-table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
-.cmp-table th {
-  text-align: left; padding: 9px 12px; background: var(--well); color: var(--muted);
-  font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
-  border-bottom: 1px solid var(--border); white-space: nowrap;
-}
-.cmp-table td {
-  padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink);
-}
-.cmp-table tr:last-child td { border-bottom: 0; }
-.cmp-table tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
-.cmp-sub { display: block; font-size: 11px; color: var(--dim); margin-top: 2px; font-family: var(--font-sans); }
 .cmp-tag {
-  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 5px;
-  font-family: var(--font-mono); font-size: 11px; font-weight: 650; white-space: nowrap;
+  display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; white-space: nowrap;
 }
-.cmp-tag-teal { background: rgba(45, 212, 191, 0.13); border: 1px solid rgba(45, 212, 191, 0.4); color: var(--teal); }
-.cmp-tag-amber { background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--amber); }
-.cmp-tag-coral { background: rgba(251, 113, 133, 0.13); border: 1px solid rgba(251, 113, 133, 0.45); color: var(--coral); }
-.cmp-tag-violet { background: rgba(167, 139, 250, 0.14); border: 1px solid rgba(167, 139, 250, 0.45); color: var(--violet); }
+.cmp-tag-teal { background: var(--thesis-tint); border: 1px solid var(--thesis-border); color: var(--thesis); }
+.cmp-tag-amber { background: var(--warn-tint); border: 1px solid var(--warn-border); color: var(--warn); }
+.cmp-tag-coral { background: var(--coral-tint); border: 1px solid color-mix(in srgb, var(--coral) 40%, transparent); color: var(--coral); }
+.cmp-tag-violet { background: var(--beyond-tint); border: 1px solid var(--beyond-border); color: var(--beyond); }
 
-/* Responsive */
 @media (max-width: 1120px) {
   .hero-grid, .deck-grid, .hw-grid { grid-template-columns: 1fr; }
   .ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stage-wrap { min-height: 460px; }
+  .stage-wrap { min-height: 440px; }
 }
 @media (max-width: 640px) {
   .ribbon { grid-template-columns: 1fr; }
-  .page { padding: 12px; }
+  .page { padding: 14px; }
 }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand-wrap">
-    <span class="brand-title">WWU-6c Full Head 3D Explorer</span>
-    <span class="pill pill-teal tnum" id="head-status">5.34M tets · 73 ch · 3,780 fits</span>
-    <span class="brand-sub" id="gpu-badge">RTX 5070 Ti Rust AMGX GPU · 1,198-trial Real SEP</span>
-  </div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-    <div class="seg" role="tablist" aria-label="Explorer section">
-      <button type="button" class="seg-btn active" id="view-brain-btn">3D Brain &amp; SEP</button>
-      <button type="button" class="seg-btn" id="view-hw-btn">Hardware &amp; Thermals</button>
+  <div class="container topbar-inner">
+    <a class="brand-link" href="../">
+      <img src="../bioem.svg" alt="" width="24" height="24" />
+      <span>BioEM-RS</span>
+      <span class="brand-version">v0.1.0</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary pages">
+      <a href="https://hemang.science/">&larr; hemang.science</a>
+      <a href="../">Start Here</a>
+      <a class="nav-thesis" href="../thesis/">1. M.Sc. Thesis (T0&ndash;T7)</a>
+      <a class="nav-beyond" href="../results/">2. Beyond-Thesis Research</a>
+      <a class="active" href="./" aria-current="page">3D Brain &amp; Hardware</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+      <a class="btn btn-primary" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
     </div>
-    <a class="nav-link" href="https://hemang.science/">&larr; hemang.science</a>
-    <a class="nav-link" href="../">Start Here</a>
-    <a class="nav-link" href="../thesis/" style="border-color:rgba(45,212,191,0.5);color:var(--teal);font-weight:650">1. M.Sc. Thesis (T0&ndash;T7)</a>
-    <a class="nav-link" href="../results/" style="border-color:rgba(167,139,250,0.45);color:#C4B5FD">2. Beyond-Thesis Research</a>
-    <a class="nav-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub &nearr;</a>
   </div>
 </header>
 
 <main class="page" id="app-root">
+  <div class="explorer-subbar">
+    <div class="brand-wrap">
+      <span class="brand-title">Interactive 3D Brain &amp; Hardware Telemetry</span>
+      <span class="pill pill-teal tnum" id="head-status">5.34M tets &middot; 73 ch &middot; 3,780 fits</span>
+      <span class="brand-sub" id="gpu-badge">RTX 5070 Ti Rust GPU &middot; 1,198-trial Real Human SEP</span>
+    </div>
+    <div class="seg" role="tablist" aria-label="Explorer section">
+      <button type="button" class="seg-btn active" id="view-brain-btn">3D Brain &amp; Real Signals</button>
+      <button type="button" class="seg-btn" id="view-hw-btn">Speed, Energy &amp; Thermals (CPU vs GPU)</button>
+    </div>
+  </div>
   <!-- Loading skeleton (replaced on fetch) -->
   <div id="loading-skeleton" style="display:flex;flex-direction:column;gap:14px">
     <div class="ribbon">
@@ -363,14 +302,14 @@ a { color: inherit; text-decoration: none; }
         <span class="metric-note">1.52 ms vs 1,110 ms per dipole on 5.34M-tet 6c head</span>
       </div>
       <div class="metric-tile">
-        <span class="metric-label">Real Human SEP Agreement (P22/N25)</span>
-        <span class="metric-val" style="color:var(--teal)">0.00 mm delta</span>
-        <span class="metric-note">LSUB N=2/3/4 match Full Subtraction at 97.01% GOF</span>
+        <span class="metric-label">Real Human Hand-Nerve Match (P22/N25)</span>
+        <span class="metric-val" style="color:var(--teal)">0.00 mm shift</span>
+        <span class="metric-note">6c LSUB2 &amp; LSUB3 agree to 0.00 mm (97.1% fit score)</span>
       </div>
       <div class="metric-tile">
-        <span class="metric-label">6c FEM vs 3-Shell OpenMEEG BEM</span>
-        <span class="metric-val" style="color:var(--coral)">9.6 mm BEM cliff</span>
-        <span class="metric-note">vs 0.15&ndash;0.36 mm LSUB N=2 (Oracle) &amp; 2.5&ndash;3.1 mm (20 dB)</span>
+        <span class="metric-label">6-Tissue FEM vs. 3-Shell BEM Shift</span>
+        <span class="metric-val" style="color:var(--coral)">4.0&ndash;12.0 mm shift</span>
+        <span class="metric-note">Real SEP shifts 9&ndash;12 mm (N20) / 4&ndash;5.8 mm (P22) at same fit</span>
       </div>
       <div class="metric-tile">
         <span class="metric-label">Total GPU Run Time (Uncropped 6c)</span>
@@ -385,7 +324,7 @@ a { color: inherit; text-decoration: none; }
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h1 class="panel-title" id="stage-title">Interactive 3D WWU-6c Head &amp; Live Human SEP</h1>
+            <h1 class="panel-title" id="stage-title">Interactive 3D Human Brain &amp; Real Hand-Nerve Signals</h1>
           </div>
           <div class="seg" role="tablist" aria-label="3D visualization mode">
             <button type="button" class="seg-btn active" id="mode-sep-btn">Real Human SEP (1,198 trials)</button>
@@ -526,7 +465,7 @@ a { color: inherit; text-decoration: none; }
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">Zero-Inverse-Crime 9-Cell Accuracy (3,780 Sub-mm Fits)</h2>
+            <h2 class="panel-title">Head-to-Head Accuracy Across 9 Conditions (3,780 Fits)</h2>
             <span class="panel-sub">Click SNR tiers to animate how noise washes out FEM nuances while 3-shell BEM stays stuck at ~9&ndash;12 mm</span>
           </div>
           <div class="seg" id="cell-snr-seg">
@@ -548,7 +487,7 @@ a { color: inherit; text-decoration: none; }
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">Speed vs Accuracy Pareto &amp; CPU &rarr; GPU Wall-Clock</h2>
+            <h2 class="panel-title">Speed vs. Accuracy Side by Side (CPU &rarr; GPU)</h2>
             <span class="panel-sub">Why a multi-day CPU grind now finishes in minutes on RTX 5070 Ti</span>
           </div>
           <div class="seg" id="pareto-y-seg">
@@ -631,7 +570,7 @@ a { color: inherit; text-decoration: none; }
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title" id="hw-chart-title">Raw 4 Hz Resource, Spillover &amp; Thermal Traces</h2>
+            <h2 class="panel-title" id="hw-chart-title">Live 4 Hz GPU Memory, Power &amp; Temperature Traces</h2>
             <span class="panel-sub" id="hw-chart-sub">Hover anywhere to scrub exact unsmoothed sensor readings across all 4 tracks</span>
           </div>
           <div class="seg">

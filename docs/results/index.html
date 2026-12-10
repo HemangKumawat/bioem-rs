@@ -1,319 +1,232 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Part 2: Beyond-Thesis Lab Research — BioEM-RS (Münster &amp; Tampere)</title>
 <link rel="icon" href="../bioem.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../shared.css" />
+<script src="../theme.js"></script>
 <style>
 :root {
-  --bg: #0A1017;
-  --panel: #101822;
-  --well: #0C131C;
-  --hover: #162231;
-  --active: #142A3E;
-  --border: #1E2D3E;
-  --border-hi: #2E4660;
-  --ink: #EAF0F6;
-  --muted: #93A7BC;
-  --dim: #647B93;
-  --teal: #2DD4BF;
-  --cyan: #38BDF8;
-  --amber: #F59E0B;
-  --coral: #FB7185;
-  --violet: #A78BFA;
-  --green: #4ADE80;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+  --bg: var(--canvas);
+  --panel: var(--surface);
+  --well: var(--surface-subtle);
+  --hover: var(--surface-hover);
+  --active: var(--brand-tint);
+  --border-hi: var(--border-strong);
+  --muted: var(--ink-secondary);
+  --dim: var(--ink-muted);
+  --teal: var(--thesis);
+  --cyan: var(--brand);
+  --amber: var(--warn);
+  --violet: var(--beyond);
+  --green: var(--ok);
 }
-* { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0;
-  background: var(--bg); color: var(--ink);
-  font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.tnum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-
-.topbar {
-  position: sticky; top: 0; z-index: 30;
-  background: rgba(16, 24, 34, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-  padding: 11px 22px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-}
-.brand-wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
-.brand-sub { font-size: 12.5px; color: var(--muted); }
-.nav-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.nav-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: 6px;
-  background: var(--well); border: 1px solid var(--border);
-  font-size: 12.5px; font-weight: 550; color: var(--muted);
-  transition: background 140ms, border-color 140ms, color 140ms;
-}
-.nav-link:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
-.nav-link.current { background: var(--active); border-color: rgba(45, 212, 191, 0.45); color: var(--teal); }
-
-.shell { max-width: 1580px; margin: 0 auto; padding: 20px 22px 44px; display: flex; flex-direction: column; gap: 20px; }
+.shell { max-width: var(--max-w); margin: 0 auto; padding: 24px 24px 56px; display: flex; flex-direction: column; gap: 20px; }
 
 /* Masthead strip */
 .masthead {
-  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px;
-  padding-bottom: 18px; border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px;
+  padding-bottom: 20px; border-bottom: 1px solid var(--border); align-items: start;
 }
-.masthead h1 { margin: 0 0 8px; font-size: 26px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; max-width: 28ch; }
-.masthead p { margin: 0; color: var(--muted); max-width: 66ch; font-size: 14px; }
-.kpi-strip {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-}
+.masthead h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 2.4vw, 2.0rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; max-width: 30ch; }
+.masthead p { margin: 0; color: var(--muted); max-width: 66ch; font-size: 0.94rem; line-height: 1.58; }
+.kpi-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .kpi {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
-  padding: 12px 14px; display: flex; flex-direction: column; gap: 2px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 13px 15px; display: flex; flex-direction: column; gap: 2px;
 }
-.kpi-label { font-size: 12px; color: var(--muted); }
-.kpi-val { font-size: 21px; font-weight: 700; color: var(--teal); letter-spacing: -0.02em; }
-.kpi-note { font-size: 11.5px; color: var(--dim); }
+.kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.kpi-val { font-size: 1.3rem; font-weight: 700; color: var(--beyond); letter-spacing: -0.02em; }
+.kpi-note { font-size: 0.76rem; color: var(--dim); line-height: 1.38; }
 
-/* 3-Axis Taxonomy & Filter Bar (Group Track x Scientific Domain x Modality) */
+/* Filter Bar */
 .filter-bar {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-  padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 14px 18px; display: flex; flex-direction: column; gap: 10px;
 }
 .filter-top {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
 }
-.filter-status { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.filter-status strong { color: var(--teal); }
+.filter-status { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.filter-status strong { color: var(--beyond); }
 .filter-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.filter-row {
-  display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 10px; align-items: center;
-}
-.filter-label {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 650;
-  text-transform: uppercase; letter-spacing: 0.04em; color: var(--dim);
-}
+.filter-row { display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 10px; align-items: center; }
+.filter-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--dim); }
 .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
 .fpill {
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 10px; border-radius: 6px; min-height: 30px;
+  padding: 5px 11px; border-radius: var(--radius-sm); min-height: 31px;
   background: var(--well); border: 1px solid var(--border);
-  font-size: 12px; font-weight: 550; color: var(--muted);
+  font-size: 0.82rem; font-weight: 600; color: var(--muted);
   transition: background 140ms, border-color 140ms, color 140ms;
 }
 .fpill:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
-.fpill.active { background: var(--active); border-color: rgba(45, 212, 191, 0.55); color: var(--teal); }
-.fpill.active.g-tampere { background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.55); color: var(--violet); }
-.fpill.active.g-shared { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.55); color: var(--cyan); }
-.fpill .pcnt { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.78; }
+.fpill.active { background: var(--thesis-tint); border-color: var(--thesis-border); color: var(--thesis); }
+.fpill.active.g-tampere { background: var(--beyond-tint); border-color: var(--beyond-border); color: var(--beyond); }
+.fpill.active.g-shared { background: var(--brand-tint); border-color: color-mix(in srgb, var(--brand) 38%, transparent); color: var(--brand); }
+.fpill .pcnt { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.8; }
 .reset-btn {
-  padding: 4px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 600;
-  background: transparent; border: 1px solid var(--border-hi); color: var(--muted);
+  padding: 5px 11px; border-radius: var(--radius-sm); font-size: 0.78rem; font-weight: 650;
+  background: var(--surface); border: 1px solid var(--border-hi); color: var(--ink-secondary);
 }
 .reset-btn:hover { background: var(--hover); color: var(--ink); }
 
-.tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 .tag {
-  font-family: var(--font-mono); font-size: 10px; font-weight: 650;
-  padding: 2px 6px; border-radius: 4px; line-height: 1.3;
-  background: rgba(147, 167, 188, 0.08); color: var(--muted); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 650;
+  padding: 2px 7px; border-radius: 4px; line-height: 1.35;
+  background: var(--well); color: var(--muted); border: 1px solid var(--border);
 }
-.tag-muenster { background: rgba(45, 212, 191, 0.10); color: var(--teal); border-color: rgba(45, 212, 191, 0.35); }
-.tag-tampere { background: rgba(167, 139, 250, 0.12); color: var(--violet); border-color: rgba(167, 139, 250, 0.38); }
-.tag-shared { background: rgba(56, 189, 248, 0.10); color: var(--cyan); border-color: rgba(56, 189, 248, 0.35); }
-.tag-mod { background: rgba(234, 240, 246, 0.05); color: var(--ink); border-color: var(--border-hi); }
-.tag-diff { background: rgba(245, 158, 11, 0.12); color: var(--amber); border-color: rgba(245, 158, 11, 0.4); }
+.tag-muenster { background: var(--thesis-tint); color: var(--thesis); border-color: var(--thesis-border); }
+.tag-tampere { background: var(--beyond-tint); color: var(--beyond); border-color: var(--beyond-border); }
+.tag-shared { background: var(--brand-tint); color: var(--brand); border-color: color-mix(in srgb, var(--brand) 32%, transparent); }
+.tag-mod { background: var(--surface); color: var(--ink-secondary); border-color: var(--border); }
+.tag-diff { background: var(--warn-tint); color: var(--warn); border-color: var(--warn-border); }
 
 .group-hdr {
-  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim);
-  padding: 8px 4px 2px; border-bottom: 1px solid var(--border); margin-top: 4px;
+  padding: 10px 4px 4px; border-bottom: 1px solid var(--border); margin-top: 4px;
   display: flex; justify-content: space-between;
 }
 .group-hdr:first-child { margin-top: 0; padding-top: 2px; }
 
 .diff-callout {
-  background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.32);
-  border-radius: 7px; padding: 10px 13px; font-size: 12.5px; color: var(--ink);
-  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  background: var(--warn-tint); border: 1px solid var(--warn-border);
+  border-left: 3.5px solid var(--warn);
+  border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.85rem; color: var(--ink);
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; line-height: 1.5;
 }
-.diff-callout strong { font-family: var(--font-mono); font-size: 11px; color: var(--amber); text-transform: uppercase; }
+.diff-callout strong { font-family: var(--font-mono); font-size: 0.72rem; color: var(--warn); text-transform: uppercase; }
 
 /* Main split workbench */
-.workbench {
-  display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 18px; align-items: start;
-}
-.pillar-list {
-  display: flex; flex-direction: column; gap: 6px;
-  position: sticky; top: 68px;
-}
+.workbench { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 18px; align-items: start; }
+.pillar-list { display: flex; flex-direction: column; gap: 7px; position: sticky; top: 74px; max-height: calc(100vh - 96px); overflow-y: auto; padding-right: 4px; }
 .pillar-btn {
   text-align: left; width: 100%;
-  padding: 11px 13px; border-radius: 8px;
+  padding: 11px 13px; border-radius: var(--radius-sm);
   background: var(--panel); border: 1px solid var(--border);
   display: flex; flex-direction: column; gap: 4px;
   transition: background 120ms, border-color 120ms;
 }
-.pillar-btn:hover { background: var(--hover); border-color: var(--border-hi); }
-.pillar-btn.active { background: var(--active); border-color: rgba(45, 212, 191, 0.55); }
+.pillar-btn:hover { background: var(--well); border-color: var(--border-hi); }
+.pillar-btn.active { background: var(--beyond-tint); border-color: var(--beyond); box-shadow: inset 3px 0 0 var(--beyond); }
 .pillar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pillar-name { font-size: 13px; font-weight: 650; color: var(--ink); }
-.pillar-desc { font-size: 11.5px; color: var(--muted); line-height: 1.38; }
+.pillar-name { font-size: 0.86rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.pillar-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
 .badge {
-  font-family: var(--font-mono); font-size: 10.5px; font-weight: 650;
-  padding: 2px 7px; border-radius: 4px;
-  background: rgba(45, 212, 191, 0.12); color: var(--teal);
-  border: 1px solid rgba(45, 212, 191, 0.35);
+  font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  background: var(--thesis-tint); color: var(--thesis); border: 1px solid var(--thesis-border);
 }
-.badge-amber { background: rgba(245, 158, 11, 0.12); color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
 
 /* Right inspection stage */
 .stage {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md);
   overflow: hidden; display: flex; flex-direction: column;
 }
 .stage-head {
-  padding: 14px 18px; border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--well);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
-.stage-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.015em; }
-.stage-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); max-width: 72ch; }
+.stage-title { margin: 0; font-size: 1.18rem; font-weight: 700; letter-spacing: -0.015em; }
+.stage-sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); max-width: 72ch; line-height: 1.5; }
 .theme-toggle {
-  display: inline-flex; background: var(--well); border: 1px solid var(--border); border-radius: 6px; padding: 2px; gap: 2px;
+  display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; gap: 2px;
 }
 .theme-btn {
-  border: 0; background: transparent; color: var(--muted); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 550;
+  border: 0; background: transparent; color: var(--muted); padding: 4px 10px; border-radius: 4px; font-size: 0.78rem; font-weight: 600;
 }
-.theme-btn.active { background: var(--active); color: var(--teal); }
+.theme-btn.active { background: var(--brand-tint); color: var(--brand); }
 
-.stage-body { padding: 18px; display: flex; flex-direction: column; gap: 18px; }
+.stage-body { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
 .fig-frame {
-  background: var(--well); border: 1px solid var(--border); border-radius: 8px;
+  background: var(--well); border: 1px solid var(--border); border-radius: var(--radius-md);
   padding: 12px; overflow-x: auto;
 }
-.fig-frame img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.fig-frame img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--surface); }
 
-.evidence-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
-}
+.evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .ev-cell {
-  background: var(--well); border: 1px solid var(--border); border-radius: 7px;
-  padding: 11px 13px; display: flex; flex-direction: column; gap: 3px;
+  background: var(--well); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 3px;
 }
-.ev-key { font-size: 11.5px; color: var(--muted); }
-.ev-val { font-size: 16px; font-weight: 700; color: var(--ink); }
-.ev-val.teal { color: var(--teal); }
-.ev-val.amber { color: var(--amber); }
-.ev-note { font-size: 11px; color: var(--dim); }
+.ev-key { font-size: 0.76rem; font-weight: 650; color: var(--muted); }
+.ev-val { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.ev-val.teal { color: var(--thesis); }
+.ev-val.amber { color: var(--warn); }
+.ev-note { font-size: 0.76rem; color: var(--dim); line-height: 1.4; }
 
 .theorem-bar {
-  background: var(--well); border: 1px solid var(--border); border-radius: 7px;
-  padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+  background: var(--well); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
 }
-.theorem-bar-title { font-size: 12px; font-weight: 650; color: var(--muted); }
+.theorem-bar-title { font-size: 0.8rem; font-weight: 700; color: var(--ink-secondary); }
 .theorem-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
-  font-family: var(--font-mono); font-size: 11px; color: var(--cyan);
-  background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28);
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--brand);
+  background: var(--brand-tint); border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
   padding: 3px 8px; border-radius: 5px;
 }
 
-.raw-table {
-  width: 100%; border-collapse: collapse; font-size: 12.5px;
-}
-.raw-table th, .raw-table td {
-  text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
-}
-.raw-table th { color: var(--muted); font-weight: 600; background: var(--well); }
-
-.scope-banner {
-  background: rgba(167, 139, 250, 0.08);
-  border: 1px solid rgba(167, 139, 250, 0.38);
-  border-left: 4px solid var(--violet);
-  border-radius: 9px;
-  padding: 12px 16px;
-  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-}
-.scope-banner-left { display: flex; flex-direction: column; gap: 3px; }
-.scope-kicker {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-  color: var(--violet); text-transform: uppercase; letter-spacing: 0.05em;
-}
-.scope-text { font-size: 13px; color: var(--ink); max-width: 82ch; }
 .plain-card {
-  background: rgba(56, 189, 248, 0.06);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  border-left: 3px solid var(--cyan);
-  border-radius: 8px; padding: 13px 15px;
-  display: flex; flex-direction: column; gap: 8px;
+  background: var(--brand-tint); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
+  border-left: 3.5px solid var(--brand); border-radius: var(--radius-sm);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
 }
-.plain-card-hdr {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-}
-.plain-card-kicker {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-  color: var(--cyan); text-transform: uppercase; letter-spacing: 0.04em;
-}
-.plain-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
-  font-size: 12.8px; line-height: 1.5; color: var(--ink);
-}
-.plain-col-lbl {
-  display: block; font-size: 11px; font-weight: 650; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px;
-}
-.plain-params {
-  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
-  padding-top: 6px; border-top: 1px solid rgba(30, 45, 62, 0.7);
-}
-.plain-params strong { color: var(--ink); font-weight: 600; }
-
-/* Skeleton shimmer (zero spinners / zero "loading..." text) */
-.skel {
-  background: linear-gradient(90deg, #131E2B 25%, #1B2A3C 50%, #131E2B 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.3s ease-in-out infinite;
-  border-radius: 6px;
-}
-@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+.plain-card-hdr { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.plain-card-kicker { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.04em; }
+.plain-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; font-size: 0.88rem; line-height: 1.54; color: var(--ink); }
+.plain-col-lbl { display: block; font-family: var(--font-mono); font-size: 0.71rem; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+.plain-params { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--brand) 20%, transparent); }
+.plain-params strong { color: var(--ink); font-weight: 700; }
 
 @media (max-width: 980px) {
   .masthead, .workbench, .plain-grid { grid-template-columns: 1fr; }
-  .pillar-list { position: static; }
+  .pillar-list { position: static; max-height: none; }
   .filter-row { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 600px) {
+  .shell { padding: 16px 16px 44px; }
+  .kpi-strip { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand-wrap">
-    <span class="brand-title">Part 2 &middot; Beyond-Thesis Lab Research</span>
-    <span class="brand-sub">Unrelated to M.Sc. Thesis &middot; Weekend &amp; Follow-On Research for M&uuml;nster &amp; Tampere</span>
+  <div class="container topbar-inner">
+    <a class="brand-link" href="../">
+      <img src="../bioem.svg" alt="" width="24" height="24" />
+      <span>BioEM-RS</span>
+      <span class="brand-version">v0.1.0</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary pages">
+      <a href="https://hemang.science/">&larr; hemang.science</a>
+      <a href="../">Start Here</a>
+      <a class="nav-thesis" href="../thesis/">1. M.Sc. Thesis (T0&ndash;T7)</a>
+      <a class="nav-beyond active" href="./" aria-current="page">2. Beyond-Thesis Research</a>
+      <a href="../explorer/">3D Brain &amp; Hardware</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+      <a class="btn btn-primary" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
+    </div>
   </div>
-  <nav class="nav-row" aria-label="Primary views">
-    <a class="nav-link" href="https://hemang.science/">&larr; hemang.science</a>
-    <a class="nav-link" href="../">Start Here</a>
-    <a class="nav-link" href="../thesis/" style="border-color:rgba(45,212,191,0.5);color:var(--teal);font-weight:650">1. M.Sc. Thesis (T0&ndash;T7)</a>
-    <a class="nav-link current" href="./" aria-current="page">2. Beyond-Thesis Research</a>
-    <a class="nav-link" href="../explorer/">3D Brain &amp; Telemetry</a>
-    <a class="nav-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub &nearr;</a>
-  </nav>
 </header>
 
 <main class="shell">
-  <section class="scope-banner" aria-label="Beyond-thesis scope notice">
-    <div class="scope-banner-left">
+  <section class="scope-banner beyond" aria-label="Beyond-thesis scope notice">
+    <div>
       <span class="scope-kicker">Part 2 &middot; Beyond-Thesis Lab Research (Strictly Separate from M.Sc. Thesis)</span>
-      <span class="scope-text">All 14 studies below are follow-on research built since this weekend for <strong>IBB M&uuml;nster</strong> and <strong>Tampere University</strong> &mdash; kept strictly outside the official M.Sc. thesis. Every study opens with an <strong>In Plain Words</strong> summary before the technical charts.</span>
+      <span class="scope-text">All 14 studies below are extra follow-on research built for <strong>IBB M&uuml;nster</strong> and <strong>Tampere University</strong> &mdash; kept strictly outside the official M.Sc. thesis. Every study starts with a <strong>Plain-English</strong> breakdown and a <strong>side-by-side comparison table</strong> before the technical figures.</span>
     </div>
-    <a class="nav-link" href="../thesis/" style="border-color:rgba(45,212,191,0.5);color:var(--teal);font-weight:650">View Part 1: M.Sc. Thesis (T0&ndash;T7) &rarr;</a>
+    <a class="btn btn-thesis" href="../thesis/">View Part 1: M.Sc. Thesis (T0&ndash;T7) &rarr;</a>
   </section>
 
   <section class="masthead">
@@ -353,7 +266,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-
 <script>
 let DATA = null;
 let ACTIVE = "cem_tdcs_ttis_unit5";
-let FIG_THEME = "dark";
+let FIG_THEME = window.BioemTheme && window.BioemTheme.get() === "dark" ? "dark" : "pub";
 let FILTER_GROUP = "all";
 let FILTER_DOMAIN = "all";
 let FILTER_MOD = "all";
@@ -1177,9 +1090,9 @@ function renderAll() {
         <p class="stage-sub">${cur.desc}</p>
         ${curTags}
       </div>
-      <div class="theme-toggle" role="group" aria-label="Figure theme">
-        <button type="button" class="theme-btn ${FIG_THEME === "dark" ? "active" : ""}" id="btn-dark">Screen dark</button>
-        <button type="button" class="theme-btn ${FIG_THEME === "pub" ? "active" : ""}" id="btn-pub">Print light (LaTeX)</button>
+      <div class="theme-toggle" role="group" aria-label="Figure background">
+        <button type="button" class="theme-btn ${FIG_THEME === "pub" ? "active" : ""}" id="btn-pub">Light figures</button>
+        <button type="button" class="theme-btn ${FIG_THEME === "dark" ? "active" : ""}" id="btn-dark">Dark figures</button>
       </div>
     </div>
     <div class="stage-body">
@@ -1194,30 +1107,35 @@ function renderAll() {
           </div>
         `).join("")}
       </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr><th>${cur.tableTitle}</th><th>Measured Side-by-Side Value</th><th>Plain-English Takeaway / Limit</th></tr>
+          </thead>
+          <tbody>
+            ${cur.rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td class="cmp-ours">${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
       <div class="fig-frame">
         <img src="${figUrl}" alt="${cur.name} publication vector figure" />
       </div>
       <div class="theorem-bar">
-        <span class="theorem-bar-title">Machine-checked Lean 4 theorems backing this pillar (0 sorryAx)</span>
+        <span class="theorem-bar-title">Machine-checked Lean 4 theorems backing this study (0 sorryAx)</span>
         <div class="theorem-chips">
           ${cur.theorems.map(t => `<span class="chip">${t}</span>`).join("")}
         </div>
-      </div>
-      <div>
-        <table class="raw-table">
-          <thead>
-            <tr><th>${cur.tableTitle}</th><th>Measured value</th><th>Status / context</th></tr>
-          </thead>
-          <tbody>
-            ${cur.rows.map(r => `<tr><td>${r[0]}</td><td class="tnum">${r[1]}</td><td style="color:var(--muted)">${r[2]}</td></tr>`).join("")}
-          </tbody>
-        </table>
       </div>
     </div>
   `;
   document.getElementById("btn-dark").addEventListener("click", () => { FIG_THEME = "dark"; renderAll(); });
   document.getElementById("btn-pub").addEventListener("click", () => { FIG_THEME = "pub"; renderAll(); });
 }
+
+window.addEventListener("bioem-theme-change", (ev) => {
+  FIG_THEME = ev.detail.theme === "dark" ? "dark" : "pub";
+  if (DATA) renderAll();
+});
 
 fetch("../data/breakthroughs.json")
   .then(r => r.json())

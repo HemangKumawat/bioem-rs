@@ -9,147 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <script src="theme.js"></script>
   <style>
-    :root {
-      --space-xs: 4px;
-      --space-sm: 8px;
-      --space-md: 16px;
-      --space-lg: 24px;
-      --space-xl: 32px;
-      --space-2xl: 48px;
-
-      --canvas: #f8fafc;
-      --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --border: #d8e0ea;
-      --border-strong: #b8c6d8;
-      --ink: #0f172a;
-      --ink-secondary: #475569;
-      --ink-muted: #64748b;
-
-      --brand: #0f4c81;
-      --brand-hover: #0a365c;
-      --brand-tint: #e8f1f9;
-      --thesis: #0d7a5f;
-      --thesis-tint: #e6f6f0;
-      --thesis-border: #8fd5be;
-      --beyond: #4338ca;
-      --beyond-tint: #eef2ff;
-      --beyond-border: #b8c2fa;
-      --ok: #0d7a5f;
-      --ok-tint: #e6f6f0;
-      --warn: #9a4a06;
-      --warn-tint: #fef3e2;
-
-      --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-      --dur-micro: 150ms;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --max-w: 1240px;
-    }
-
-    :root[data-theme="dark"] {
-      --canvas: #0c1118;
-      --surface: #131b26;
-      --surface-subtle: #192433;
-      --border: #253447;
-      --border-strong: #374b66;
-      --ink: #eef4fb;
-      --ink-secondary: #a4b4c9;
-      --ink-muted: #7b8fa8;
-
-      --brand: #58b4ff;
-      --brand-hover: #82c8ff;
-      --brand-tint: #152a3f;
-      --thesis: #2dd4bf;
-      --thesis-tint: #0e2c2a;
-      --thesis-border: #1e5b54;
-      --beyond: #a5b4fc;
-      --beyond-tint: #1c1f3a;
-      --beyond-border: #3a4075;
-      --ok: #34d399;
-      --ok-tint: #0f2d24;
-      --warn: #fbbf24;
-      --warn-tint: #2f230e;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      :root { --dur-micro: 0ms; }
-      * { scroll-behavior: auto !important; }
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      background: var(--canvas);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.58;
-    }
-    body { margin: 0; background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; }
-    a { color: var(--brand); text-decoration: none; }
-    a:hover { color: var(--brand-hover); text-decoration: underline; }
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-
-    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 var(--space-lg); }
-
-    /* Topbar */
-    .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: color-mix(in srgb, var(--canvas) 93%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: var(--space-md); min-height: 60px;
-    }
-    .brand-link {
-      display: inline-flex; align-items: center; gap: 10px;
-      color: var(--ink); font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em;
-    }
-    .brand-link:hover { text-decoration: none; color: var(--ink); }
-    .brand-version {
-      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500;
-      color: var(--ink-secondary); background: var(--surface-subtle);
-      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 7px;
-    }
-    .nav-links {
-      display: flex; align-items: center; gap: 18px;
-      font-size: 0.88rem; font-weight: 550;
-    }
-    .nav-links a { color: var(--ink-secondary); }
-    .nav-links a:hover { color: var(--ink); text-decoration: none; }
-    .nav-links a.nav-thesis { color: var(--thesis); font-weight: 700; }
-    .nav-links a.nav-beyond { color: var(--beyond); font-weight: 700; }
-
-    .topbar-actions { display: flex; align-items: center; gap: var(--space-sm); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 38px; padding: 0 14px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
-      font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
-      transition: background var(--dur-micro), border-color var(--dur-micro), color var(--dur-micro);
-    }
-    .btn:hover { border-color: var(--border-strong); background: var(--surface-subtle); text-decoration: none; color: var(--ink); }
-    .btn-primary { background: var(--brand); border-color: var(--brand); color: #ffffff; }
-    :root[data-theme="dark"] .btn-primary { color: #09131f; }
-    .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: #ffffff; }
-    :root[data-theme="dark"] .btn-primary:hover { color: #09131f; }
-    .btn-thesis { background: var(--thesis); border-color: var(--thesis); color: #ffffff; }
-    :root[data-theme="dark"] .btn-thesis { color: #05221d; }
-    .btn-thesis:hover { filter: brightness(0.92); text-decoration: none; color: #ffffff; }
-    :root[data-theme="dark"] .btn-thesis:hover { color: #05221d; }
-    .btn-beyond { background: var(--beyond); border-color: var(--beyond); color: #ffffff; }
-    :root[data-theme="dark"] .btn-beyond { color: #0f1128; }
-    .btn-beyond:hover { filter: brightness(0.92); text-decoration: none; color: #ffffff; }
-    :root[data-theme="dark"] .btn-beyond:hover { color: #0f1128; }
-
+    /* Page-specific styles (shared theme, topbar, buttons, plain-box & cmp-table come from shared.css) */
     /* Hero */
     .hero { padding: var(--space-2xl) 0 var(--space-xl); border-bottom: 1px solid var(--border); }
     .hero-grid {
@@ -314,12 +177,6 @@
       padding: 20px; display: flex; flex-direction: column; gap: 14px;
     }
     .evidence-panel h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; }
-    .plain-box {
-      padding: 11px 13px; border-radius: var(--radius-sm);
-      background: var(--brand-tint); border-left: 3px solid var(--brand);
-      font-size: 0.88rem; line-height: 1.52; color: var(--ink);
-    }
-    .plain-box strong { color: var(--brand); display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; font-family: var(--font-mono); }
     .evidence-summary { margin: 0; font-size: 0.89rem; color: var(--ink-secondary); line-height: 1.55; }
     .fact-list {
       display: grid; gap: 9px; margin: 0; padding: 12px 0;
@@ -367,7 +224,6 @@
 
     @media (max-width: 980px) {
       .hero-grid, .track-grid, .guide-grid, .explorer-shell, .split-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
     }
     @media (max-width: 600px) {
       .container { padding: 0 var(--space-md); }
@@ -384,14 +240,12 @@
         <span>BioEM-RS</span>
         <span class="brand-version">v0.1.0</span>
       </a>
-      <nav class="nav-links" aria-label="Primary sections">
+      <nav class="nav-links" aria-label="Primary pages">
         <a href="https://hemang.science/">&larr; hemang.science</a>
-        <a href="#guide">Plain-English Guide</a>
+        <a class="active" href="./" aria-current="page">Start Here</a>
         <a class="nav-thesis" href="thesis/">1. M.Sc. Thesis (T0&ndash;T7)</a>
         <a class="nav-beyond" href="results/">2. Beyond-Thesis Research</a>
-        <a href="explorer/">3D Brain &amp; Telemetry</a>
-        <a href="#map">Full Map</a>
-        <a href="#integrity">Audit</a>
+        <a href="explorer/">3D Brain &amp; Hardware</a>
       </nav>
       <div class="topbar-actions">
         <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
@@ -451,18 +305,19 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>First: exact identical-input code verification (their solver vs. ours side by side)</h2>
-            <p>Every row below compares an external reference solver against our pure-Rust solver on the <strong>exact same verbatim file, coordinates, or matrix</strong> (zero rebuilt meshes). Rebuilt-mesh protocol checks are intentionally excluded here so every comparison is strictly 1:1.</p>
+            <h2>First: does our code match official solvers? (Side by side on the exact same input)</h2>
+            <p>Every row below runs the official reference solver and our pure-Rust GPU solver on the <strong>exact same mesh file, electrode coordinates, or matrix</strong> (rebuilt-mesh tests are excluded here so every comparison is strictly 1:1).</p>
           </div>
           <span class="scope-pill scope-thesis">IDENTICAL INPUT ONLY &middot; SIDE BY SIDE</span>
         </div>
 
-        <div class="callout-strip" style="margin-bottom:14px;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);font-size:0.89rem;color:var(--ink-secondary);line-height:1.55">
-          <strong style="color:var(--ink)">How to read the tiny differences below:</strong> Both C++ DUNEuro and our GPU solver solve the exact same linear equation (<code>A x = b</code>) iteratively until the residual falls below solver tolerance (<code>1e-12</code> on GPU vs. <code>1e-10</code>&ndash;<code>1e-8</code> default in C++ DUNEuro). A difference of <code>1e-11</code> to <code>1e-8</code> (<code>0.000000001%</code>&ndash;<code>0.000001%</code>) means <strong>8 to 11 identical significant digits</strong> &mdash; <code>0.000000 mm</code> effect on brain localization. The only larger gap (<code>0.67%&ndash;0.83%</code> on 1&ndash;2 MEG boundary dipoles) was traced to 2 upstream bugs in C++ DUNEuro&rsquo;s MEG Local Subtraction code (patched).
+        <div class="plain-box" style="margin-bottom:16px">
+          <strong>How to read these numbers in plain English</strong>
+          Both official C++ DUNEuro and our Rust GPU solver solve the exact same physics equation (<code>A x = b</code>) until the numerical error drops below a strict cutoff (<code>1e-12</code> on GPU vs. <code>1e-10</code>&ndash;<code>1e-8</code> in C++ DUNEuro). A difference of <code>1e-11</code> to <code>1e-8</code> means <strong>8 to 11 identical digits</strong> &mdash; <code>0.000000 mm</code> effect on brain location. Here <strong>RDM</strong> = voltage map shape error (lower is better) and <strong>MAG</strong> = signal strength ratio (<code>1.000</code> = exact). The only larger gap (<code>0.67%&ndash;0.83%</code> on 1&ndash;2 MEG edge points) came from 2 real upstream bugs we found and patched in C++ DUNEuro.
         </div>
 
         <div class="table-wrap">
-          <table>
+          <table class="cmp-table">
             <thead>
               <tr>
                 <th style="width:195px">Exact Same Input File / Matrix</th>
@@ -564,6 +419,70 @@
               <a class="btn" href="#map">View Sorted Master Table</a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Plain-English Summary of Key Findings -->
+    <section class="band" id="headline-comparisons">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Key findings side by side (in plain English)</h2>
+            <p>Every headline result below holds the mesh and input data fixed and changes just <strong>one thing at a time</strong>, so you can see immediately how much each choice moves the answer.</p>
+          </div>
+          <span class="scope-pill scope-brand">SIDE-BY-SIDE SUMMARY</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th style="width:220px">Question Tested</th>
+                <th>Standard / Baseline</th>
+                <th>Our Method / Upgraded Model</th>
+                <th>What It Means (Plain English)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>6-tissue vs. 3-tissue head</strong><span class="cmp-sub">Thesis T2 &middot; same 5.34M mesh, 0 noise</span></td>
+                <td class="cmp-bad">3-tissue FEM: 4.31 mm error<span class="cmp-sub">19.19% forward shape error</span></td>
+                <td class="cmp-ours">6-tissue LSUB2: 0.31 mm error<span class="cmp-sub">0.42% forward shape error</span></td>
+                <td><b>14&times; more accurate.</b> Skipping brain fluid (CSF) and spongy skull creates a permanent ~4.3 mm location error even with noise-free data.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">3-tissue</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>4.31 mm</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">6-tissue</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:7%"></div></div><span>0.31 mm</span></div></div></td>
+              </tr>
+              <tr>
+                <td><strong>Wearable OPM vs. SQUID</strong><span class="cmp-sub">Thesis T6 &middot; top of brain folds, 20 dB</span></td>
+                <td class="cmp-bad">25 mm SQUID: 2.13 mm error<span class="cmp-sub">14.7&deg; median angle error (all 90)</span></td>
+                <td class="cmp-ours">6 mm 3-axis OPM: 0.62 mm error<span class="cmp-sub">3.8&deg; median angle error (all 90)</span></td>
+                <td><b>3.4&times; sharper location</b> and <b>3.9&times; cleaner direction</b> on brain-fold crowns by moving magnetic sensors closer and measuring all 3 axes.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">SQUID</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>2.13 mm</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">3-axis OPM</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:29%"></div></div><span>0.62 mm</span></div></div></td>
+              </tr>
+              <tr>
+                <td><strong>Real human hand-nerve data</strong><span class="cmp-sub">Thesis T5 &middot; 1,198 real EEG trials</span></td>
+                <td class="cmp-bad">3c FEM / BEM: 4.0&ndash;12.0 mm shift<span class="cmp-sub">Fit score still looks high (86&ndash;97%)</span></td>
+                <td class="cmp-ours">6c LSUB2 vs LSUB3: 0.00 mm shift<span class="cmp-sub">Identical spot on N20 &amp; P22 peaks</span></td>
+                <td><b>High fit score can fool you:</b> simplified models still score 87&ndash;97% fit while shifting the fitted brain spot up to 12 mm away.</td>
+              </tr>
+              <tr>
+                <td><strong>Fixing 2 C++ DUNEuro bugs</strong><span class="cmp-sub">Thesis T3 &middot; 6 mm 3-axis OPM</span></td>
+                <td class="cmp-bad">Unpatched Bug #1: 3.20 mm error<span class="cmp-sub">Unpatched Bug #2 (ord=8): 0.42 mm</span></td>
+                <td class="cmp-ours">Patched LSUB2: 0.27 mm error<span class="cmp-sub">0.139% gatekeep vs Full Sub</span></td>
+                <td><b>11.7&times; lower error</b> after discovering and fixing two upstream MEG Local Subtraction bugs in C++ DUNEuro.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">Unpatched</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>3.20 mm</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Patched</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:8%"></div></div><span>0.27 mm</span></div></div></td>
+              </tr>
+              <tr>
+                <td><strong>Speed &amp; electricity (CPU vs GPU)</strong><span class="cmp-sub">5.34M head &amp; 90-dipole leadfield</span></td>
+                <td class="cmp-ref">16-core CPU: 181.5 s (EEG)<br>Full Sub apply: 264.1 s</td>
+                <td class="cmp-ours">Our Rust GPU: 10.8 s (16.8&times;)<br>LSUB2 apply: 0.257 s (1,029&times;)</td>
+                <td><b>Same physics to 8&ndash;11 digits,</b> 16.8&times;&ndash;1,029&times; faster and ~13&times;&ndash;900&times; less electricity (full N=30 lifespan UQ drops from ~1.5 yr CPU to 3.45 h GPU).<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">CPU 16c</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>181.5 s</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Our GPU</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:6%"></div></div><span>10.8 s</span></div></div></td>
+              </tr>
+              <tr>
+                <td><strong>Deep brain stimulation (N=30)</strong><span class="cmp-sub">Beyond-Thesis Unit 5 &middot; ages 21&ndash;80</span></td>
+                <td class="cmp-ref">Deep tDCS: 0.45&times; selectivity<br>4-elec 2 kHz tTIS: 0.61&times;</td>
+                <td class="cmp-ours">Multi-ch mTI-D-CMI: 1.04&times;<span class="cmp-sub">13-digit match vs direct LU</span></td>
+                <td><b>2.17&times; better deep-vs-surface focus</b> than tDCS across 30 adult MRI heads (beats 1.0&times; in 17/30 heads); honest limit: universal M1 templates fail on 8/30 heads.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -1569,10 +1488,11 @@
 
     function applyTheme(theme) {
       state.theme = theme;
-      document.documentElement.setAttribute("data-theme", theme);
-      $("#themeToggle").textContent = theme === "dark" ? "Light mode" : "Dark mode";
       renderExplorer();
     }
+
+    window.addEventListener("bioem-theme-change", (ev) => applyTheme(ev.detail.theme));
+    state.theme = window.BioemTheme ? window.BioemTheme.get() : "light";
 
     function applyHash() {
       const h = decodeURIComponent(window.location.hash || "");
@@ -1588,7 +1508,7 @@
       }
     }
 
-    $("#themeToggle").addEventListener("click", () => applyTheme(state.theme === "light" ? "dark" : "light"));
+    // themeToggle click is handled globally by ../theme.js / theme.js
     $$("#domainTabs .tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.domain = btn.dataset.domain;

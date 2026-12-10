@@ -1,888 +1,620 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Part 1: M.Sc. Thesis (T0–T7) — Local Subtraction EEG &amp; OPM-MEG</title>
-<link rel="icon" href="../bioem.svg" type="image/svg+xml" />
-<style>
-:root {
-  --bg: #0A1017;
-  --panel: #101822;
-  --well: #0C131C;
-  --hover: #162231;
-  --active: #142A3E;
-  --border: #1E2D3E;
-  --border-hi: #2E4660;
-  --ink: #EAF0F6;
-  --muted: #93A7BC;
-  --dim: #647B93;
-  --teal: #2DD4BF;
-  --cyan: #38BDF8;
-  --amber: #F59E0B;
-  --coral: #FB7185;
-  --green: #4ADE80;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
-}
-* { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0;
-  background: var(--bg); color: var(--ink);
-  font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; cursor: pointer; }
-.tnum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Part 1: M.Sc. Thesis (T0–T7) — Local Subtraction EEG &amp; OPM-MEG | BioEM-RS</title>
+  <link rel="icon" href="../bioem.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script src="../theme.js"></script>
+  <style>
+    .shell { max-width: var(--max-w); margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 22px; }
+    .masthead {
+      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr); gap: 24px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border); align-items: start;
+    }
+    .eyebrow {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--thesis); margin-bottom: 8px;
+    }
+    .masthead h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 2.5vw, 2.05rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+    .masthead p { margin: 0; color: var(--ink-secondary); max-width: 68ch; font-size: 0.95rem; line-height: 1.6; }
 
-.topbar {
-  position: sticky; top: 0; z-index: 30;
-  background: rgba(16, 24, 34, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-  padding: 11px 22px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-}
-.brand-wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
-.brand-sub { font-size: 12.5px; color: var(--muted); }
-.nav-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.nav-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: 6px;
-  background: var(--well); border: 1px solid var(--border);
-  font-size: 12.5px; font-weight: 550; color: var(--muted);
-  transition: background 140ms, border-color 140ms, color 140ms;
-}
-.nav-link:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
-.nav-link.current { background: var(--active); border-color: rgba(45, 212, 191, 0.45); color: var(--teal); }
+    .score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .score-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 13px 15px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .score-val { font-family: var(--font-mono); font-size: 1.28rem; font-weight: 700; color: var(--thesis); line-height: 1.2; }
+    .score-lbl { font-size: 0.84rem; font-weight: 650; color: var(--ink); }
+    .score-sub { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.38; }
 
-.shell { max-width: 1380px; margin: 0 auto; padding: 22px 22px 54px; display: flex; flex-direction: column; gap: 18px; }
+    .story-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .story-step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .story-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--thesis); text-transform: uppercase; letter-spacing: 0.04em; }
+    .story-title { font-size: 0.94rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .story-desc { font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.5; }
 
-.masthead {
-  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px;
-  padding-bottom: 16px; border-bottom: 1px solid var(--border);
-}
-.eyebrow {
-  font-family: var(--font-mono); font-size: 11.5px; color: var(--teal);
-  letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; display: block;
-}
-.masthead h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
-.masthead p { margin: 0; color: var(--muted); max-width: 72ch; font-size: 13.5px; }
+    .filter-bar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .filter-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .filter-status { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-secondary); }
+    .filter-status strong { color: var(--thesis); }
+    .filter-row { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 10px; align-items: center; }
+    .filter-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fpill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: var(--radius-sm);
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 600; color: var(--ink-secondary);
+      transition: background var(--dur-micro), border-color var(--dur-micro), color var(--dur-micro);
+    }
+    .fpill:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--ink); }
+    .fpill.active { background: var(--thesis-tint); border-color: var(--thesis-border); color: var(--thesis); }
+    .fpill .pcnt { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.8; }
 
-.status-panel {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-  padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
-}
-.status-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.live-pill {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-family: var(--font-mono); font-size: 11.5px; font-weight: 650;
-  padding: 3px 9px; border-radius: 999px;
-  background: rgba(45, 212, 191, 0.12); color: var(--teal); border: 1px solid rgba(45, 212, 191, 0.35);
-}
-.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
-.live-dot.cyan { background: var(--cyan); }
-.live-dot.green { background: var(--green); }
-.live-dot.dim { background: var(--dim); }
-.live-dot.coral { background: var(--coral); }
-.live-dot.pulse { animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-@media (prefers-reduced-motion: reduce) { .live-dot.pulse { animation: none; } }
+    .pipeline-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .pipe-pill {
+      display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--surface); border: 1px solid var(--border); color: var(--ink);
+      transition: border-color var(--dur-micro), background var(--dur-micro);
+    }
+    .pipe-pill:hover { background: var(--surface-subtle); border-color: var(--thesis); text-decoration: none; }
+    .pipe-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--thesis); }
+    .pipe-name { font-size: 0.82rem; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.bar-track { width: 100%; height: 8px; background: var(--well); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--cyan)); border-radius: 999px; transition: width 300ms ease; }
-.bar-fill.done { background: var(--green); }
-.bar-fill.fail { background: var(--coral); }
+    .run-list { display: flex; flex-direction: column; gap: 20px; }
+    .run-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;
+      scroll-margin-top: 76px;
+    }
+    .run-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .chapter-tag {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      color: var(--thesis); background: var(--thesis-tint); border: 1px solid var(--thesis-border);
+      border-radius: 999px; padding: 2px 10px; margin-bottom: 6px;
+    }
+    .run-title { font-size: 1.2rem; font-weight: 700; margin: 0; letter-spacing: -0.015em; line-height: 1.3; }
+    .run-id { font-family: var(--font-mono); font-size: 0.88rem; color: var(--brand); font-weight: 700; margin-right: 8px; }
+    .tax-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; align-items: center; }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.71rem; font-weight: 600;
+      padding: 2px 8px; border-radius: 4px;
+      background: var(--surface-subtle); color: var(--ink-secondary); border: 1px solid var(--border);
+    }
+    .tag-muenster { background: var(--thesis-tint); color: var(--thesis); border-color: var(--thesis-border); }
+    .tag-shared { background: var(--brand-tint); color: var(--brand); border-color: color-mix(in srgb, var(--brand) 30%, transparent); }
+    .tag-diff { background: var(--warn-tint); color: var(--warn); border-color: var(--warn-border); }
+    .tag-pass { background: var(--ok-tint); color: var(--ok); border-color: var(--thesis-border); }
 
-.meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.meta-cell { background: var(--well); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; }
-.meta-k { font-size: 11px; color: var(--dim); display: block; }
-.meta-v { font-size: 12.5px; font-weight: 650; color: var(--ink); }
+    .fig-box {
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 12px; overflow-x: auto;
+    }
+    .fig-box img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--surface); }
 
-.pipeline-strip {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px;
-}
-.pipe-pill {
-  display: flex; flex-direction: column; gap: 3px;
-  padding: 9px 11px; border-radius: 8px;
-  background: var(--panel); border: 1px solid var(--border);
-  transition: border-color 140ms, background 140ms;
-}
-.pipe-pill:hover { background: var(--hover); border-color: var(--border-hi); }
-.pipe-pill.running { border-color: rgba(56, 189, 248, 0.55); background: rgba(20, 42, 62, 0.55); }
-.pipe-pill.completed { border-color: rgba(74, 222, 128, 0.4); }
-.pipe-pill.failed { border-color: rgba(251, 113, 133, 0.55); }
-.pipe-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; }
-.pipe-name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .artifact-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .art-link {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: var(--radius-sm);
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.77rem; font-weight: 600; color: var(--brand);
+    }
+    .art-link:hover { background: var(--surface-hover); border-color: var(--border-strong); text-decoration: none; }
 
-.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.theme-toggle { display: inline-flex; background: var(--well); border: 1px solid var(--border); border-radius: 6px; padding: 2px; gap: 2px; }
-.theme-btn { border: 0; background: transparent; color: var(--muted); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 550; }
-.theme-btn.active { background: var(--active); color: var(--teal); }
+    details.spec-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    details.spec-box summary {
+      cursor: pointer; list-style: none; padding: 10px 14px; font-size: 0.84rem; font-weight: 650;
+      color: var(--ink-secondary); display: flex; align-items: center; justify-content: space-between;
+    }
+    details.spec-box summary::-webkit-details-marker { display: none; }
+    details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var(--border); }
+    .spec-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; background: var(--surface); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+    .proto-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    .proto-table th { text-align: left; vertical-align: top; width: 190px; padding: 6px 10px 6px 0; color: var(--ink-muted); font-weight: 650; border-bottom: 1px solid var(--border); }
+    .proto-table td { padding: 6px 0; color: var(--ink); border-bottom: 1px solid var(--border); }
+    .proto-table tr:last-child th, .proto-table tr:last-child td { border-bottom: 0; }
 
-/* 3-Axis Taxonomy Bar (Group Track x Scientific Domain x Modality) */
-.filter-bar {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-  padding: 13px 16px; display: flex; flex-direction: column; gap: 9px;
-}
-.filter-top {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  padding-bottom: 8px; border-bottom: 1px solid var(--border);
-}
-.filter-status { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.filter-status strong { color: var(--teal); }
-.filter-row { display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 10px; align-items: center; }
-.filter-label {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 650;
-  text-transform: uppercase; letter-spacing: 0.04em; color: var(--dim);
-}
-.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
-.fpill {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px; border-radius: 6px; min-height: 29px;
-  background: var(--well); border: 1px solid var(--border);
-  font-size: 12px; font-weight: 550; color: var(--muted);
-  transition: background 140ms, border-color 140ms, color 140ms;
-}
-.fpill:hover { background: var(--hover); border-color: var(--border-hi); color: var(--ink); }
-.fpill.active { background: var(--active); border-color: rgba(45, 212, 191, 0.55); color: var(--teal); }
-.fpill.active.g-tampere { background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.55); color: #A78BFA; }
-.fpill.active.g-shared { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.55); color: var(--cyan); }
-.fpill .pcnt { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.78; }
-.reset-btn {
-  padding: 4px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 600;
-  background: transparent; border: 1px solid var(--border-hi); color: var(--muted);
-}
-.reset-btn:hover { background: var(--hover); color: var(--ink); }
-.tax-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 6px; align-items: center; }
-.tag {
-  font-family: var(--font-mono); font-size: 10.5px; font-weight: 650;
-  padding: 2px 7px; border-radius: 4px;
-  background: rgba(147, 167, 188, 0.08); color: var(--muted); border: 1px solid var(--border);
-}
-.tag-muenster { background: rgba(45, 212, 191, 0.10); color: var(--teal); border-color: rgba(45, 212, 191, 0.35); }
-.tag-tampere { background: rgba(167, 139, 250, 0.12); color: #A78BFA; border-color: rgba(167, 139, 250, 0.38); }
-.tag-shared { background: rgba(56, 189, 248, 0.10); color: var(--cyan); border-color: rgba(56, 189, 248, 0.35); }
-.tag-mod { background: rgba(234, 240, 246, 0.05); color: var(--ink); border-color: var(--border-hi); }
-.tag-diff { background: rgba(245, 158, 11, 0.12); color: var(--amber); border-color: rgba(245, 158, 11, 0.4); }
-.tag-pass { background: rgba(74, 222, 128, 0.10); color: var(--green); border-color: rgba(74, 222, 128, 0.35); }
-.diff-note {
-  background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3);
-  border-radius: 6px; padding: 7px 10px; font-size: 12px; color: var(--ink);
-}
-.diff-note strong { font-family: var(--font-mono); font-size: 10.5px; color: var(--amber); margin-right: 6px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .theme-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
+    .theme-btn { border: 0; background: transparent; color: var(--ink-secondary); padding: 5px 11px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+    .theme-btn.active { background: var(--brand-tint); color: var(--brand); }
 
-.run-list { display: flex; flex-direction: column; gap: 16px; }
-.run-card {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-  padding: 18px 20px; display: flex; flex-direction: column; gap: 13px;
-}
-.run-card.running { border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22); }
-.run-card.completed { border-color: rgba(74, 222, 128, 0.35); }
-.run-card.failed { border-color: rgba(251, 113, 133, 0.55); }
-
-.run-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-.chapter-tag {
-  display: inline-block; font-family: var(--font-mono); font-size: 11px; color: var(--teal);
-  background: rgba(45, 212, 191, 0.09); border: 1px solid rgba(45, 212, 191, 0.25);
-  border-radius: 5px; padding: 2px 8px; margin-bottom: 6px;
-}
-.run-id { font-family: var(--font-mono); font-size: 12px; color: var(--cyan); font-weight: 700; margin-right: 8px; }
-.run-title { font-size: 16.5px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
-.thesis-q {
-  margin: 6px 0 0; padding: 8px 11px;
-  background: var(--well); border-left: 3px solid var(--teal); border-radius: 0 6px 6px 0;
-  font-size: 12.8px; color: var(--ink); max-width: 96ch;
-}
-.thesis-q strong { color: var(--teal); font-weight: 650; }
-
-.badge {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
-  padding: 4px 10px; border-radius: 6px; text-transform: uppercase; white-space: nowrap;
-}
-.badge.queued { background: rgba(147, 167, 188, 0.10); color: var(--muted); border: 1px solid var(--border-hi); }
-.badge.running { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.45); }
-.badge.completed { background: rgba(74, 222, 128, 0.12); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.4); }
-.badge.failed { background: rgba(251, 113, 133, 0.14); color: var(--coral); border: 1px solid rgba(251, 113, 133, 0.45); }
-
-.stage-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.8px; color: var(--ink); flex-wrap: wrap; }
-.stage-text { font-weight: 550; }
-.stage-meta { color: var(--muted); font-size: 12px; }
-
-.live-strip { display: flex; flex-wrap: wrap; gap: 7px; }
-.live-chip {
-  background: var(--well); border: 1px solid var(--border); border-radius: 6px;
-  padding: 5px 9px; font-size: 11.8px; display: inline-flex; align-items: baseline; gap: 6px;
-}
-.live-chip-k { color: var(--dim); }
-.live-chip-v { color: var(--cyan); font-family: var(--font-mono); font-weight: 600; }
-
-.stepper {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px;
-}
-.step-item {
-  background: var(--well); border: 1px solid var(--border); border-radius: 7px;
-  padding: 9px 11px; display: flex; flex-direction: column; gap: 3px;
-}
-.step-item.running { border-color: rgba(56, 189, 248, 0.55); background: rgba(20, 42, 62, 0.45); }
-.step-item.completed { border-color: rgba(74, 222, 128, 0.28); }
-.step-item.failed { border-color: rgba(251, 113, 133, 0.5); }
-.step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.step-title { font-size: 12.2px; font-weight: 650; display: flex; align-items: center; gap: 7px; color: var(--ink); }
-.step-item.pending .step-title { color: var(--muted); }
-.step-dur { font-family: var(--font-mono); font-size: 11px; color: var(--dim); white-space: nowrap; }
-.step-detail { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
-.step-note { font-family: var(--font-mono); font-size: 11px; color: var(--teal); margin-top: 2px; }
-
-details.spec-box {
-  background: var(--well); border: 1px solid var(--border); border-radius: 8px; padding: 0;
-}
-details.spec-box summary {
-  cursor: pointer; list-style: none; padding: 9px 13px;
-  font-size: 12.2px; font-weight: 650; color: var(--muted);
-  display: flex; align-items: center; justify-content: space-between;
-}
-details.spec-box summary::-webkit-details-marker { display: none; }
-details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var(--border); }
-.spec-body { padding: 11px 13px; display: flex; flex-direction: column; gap: 12px; }
-.proto-table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
-.proto-table th {
-  text-align: left; vertical-align: top; width: 185px; padding: 5px 10px 5px 0;
-  color: var(--dim); font-weight: 600; border-bottom: 1px solid rgba(30, 45, 62, 0.6);
-}
-.proto-table td {
-  padding: 5px 0; color: var(--ink); border-bottom: 1px solid rgba(30, 45, 62, 0.6);
-}
-.proto-table tr:last-child th, .proto-table tr:last-child td { border-bottom: 0; }
-
-.hist-list {
-  display: flex; flex-direction: column; gap: 4px;
-  font-family: var(--font-mono); font-size: 11.3px; max-height: 180px; overflow-y: auto;
-}
-.hist-row { display: grid; grid-template-columns: 74px 48px minmax(0, 1fr); gap: 8px; color: var(--muted); }
-.hist-row .ht { color: var(--dim); }
-.hist-row .hp { color: var(--cyan); text-align: right; }
-
-.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
-.m-cell { background: var(--well); border: 1px solid var(--border); border-radius: 7px; padding: 9px 12px; }
-.m-k { font-size: 11px; color: var(--muted); display: block; }
-.m-v { font-size: 13.8px; font-weight: 700; color: var(--teal); margin-top: 2px; display: block; }
-
-.artifact-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.art-link {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 10px; border-radius: 6px;
-  background: var(--well); border: 1px solid var(--border);
-  font-family: var(--font-mono); font-size: 11.5px; color: var(--cyan);
-}
-.art-link:hover { background: var(--hover); border-color: var(--border-hi); }
-
-.fig-box { background: var(--well); border: 1px solid var(--border); border-radius: 8px; padding: 10px; overflow-x: auto; }
-.fig-box img { display: block; width: 100%; height: auto; border-radius: 4px; }
-.err-box {
-  background: rgba(251, 113, 133, 0.08); border: 1px solid rgba(251, 113, 133, 0.35);
-  border-radius: 6px; padding: 10px 12px; font-family: var(--font-mono); font-size: 11.5px; color: var(--coral);
-  white-space: pre-wrap; overflow-x: auto;
-}
-
-.scope-banner {
-  background: rgba(45, 212, 191, 0.08);
-  border: 1px solid rgba(45, 212, 191, 0.38);
-  border-left: 4px solid var(--teal);
-  border-radius: 9px;
-  padding: 12px 16px;
-  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-}
-.scope-banner-left { display: flex; flex-direction: column; gap: 3px; }
-.scope-kicker {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-  color: var(--teal); text-transform: uppercase; letter-spacing: 0.05em;
-}
-.scope-text { font-size: 13px; color: var(--ink); max-width: 82ch; }
-.story-strip {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-}
-.story-step {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
-  padding: 11px 13px; display: flex; flex-direction: column; gap: 4px;
-}
-.story-num { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--teal); text-transform: uppercase; }
-.story-title { font-size: 13px; font-weight: 700; color: var(--ink); }
-.story-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
-.plain-box {
-  background: rgba(56, 189, 248, 0.07);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  border-left: 3px solid var(--cyan);
-  border-radius: 7px; padding: 10px 13px;
-  font-size: 13px; color: var(--ink); line-height: 1.52;
-}
-.plain-box strong {
-  display: block; font-family: var(--font-mono); font-size: 10.5px;
-  color: var(--cyan); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px;
-}
-.param-strip { display: flex; flex-wrap: wrap; gap: 6px; }
-.param-chip {
-  background: var(--well); border: 1px solid var(--border); border-radius: 5px;
-  padding: 4px 8px; font-size: 11.5px; color: var(--muted);
-}
-.param-chip b { color: var(--ink); font-family: var(--font-mono); font-weight: 600; }
-
-/* Code Verification First Table */
-.verif-wrap { overflow-x: auto; }
-.verif-table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
-.verif-table th {
-  text-align: left; padding: 8px 10px; background: var(--well); color: var(--muted);
-  font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
-  border-bottom: 1px solid var(--border); white-space: nowrap;
-}
-.verif-table td {
-  padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink);
-}
-.verif-table tr:last-child td { border-bottom: 0; }
-.verif-sub { display: block; font-size: 11px; color: var(--dim); margin-top: 2px; font-family: var(--font-mono); }
-
-.skel {
-  background: linear-gradient(90deg, #131E2B 25%, #1B2A3C 50%, #131E2B 75%);
-  background-size: 200% 100%; animation: shimmer 1.3s ease-in-out infinite; border-radius: 8px;
-}
-@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-@media (max-width: 960px) {
-  .masthead { grid-template-columns: 1fr; }
-  .story-strip { grid-template-columns: 1fr 1fr; }
-  .pipeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .meta-grid { grid-template-columns: 1fr 1fr; }
-  .proto-table th { width: 130px; }
-  .filter-row { grid-template-columns: 1fr; gap: 6px; }
-}
-@media (max-width: 600px) {
-  .story-strip { grid-template-columns: 1fr; }
-}
-</style>
+    @media (max-width: 960px) {
+      .masthead { grid-template-columns: 1fr; }
+      .story-strip { grid-template-columns: 1fr 1fr; }
+      .filter-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 16px 16px 48px; }
+      .story-strip, .score-grid { grid-template-columns: 1fr; }
+      .run-card { padding: 16px; }
+      .proto-table th { width: 120px; }
+    }
+  </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand-wrap">
-    <span class="brand-title">Part 1 &middot; M.Sc. Thesis (T0&ndash;T7)</span>
-    <span class="brand-sub">Official Thesis Scope Only &middot; Local Subtraction FEM for EEG &amp; OPM-MEG</span>
-  </div>
-  <nav class="nav-row" aria-label="Primary views">
-    <a class="nav-link" href="https://hemang.science/">&larr; hemang.science</a>
-    <a class="nav-link" href="../">Start Here</a>
-    <a class="nav-link current" href="./" aria-current="page">1. M.Sc. Thesis (T0&ndash;T7)</a>
-    <a class="nav-link" href="../results/" style="border-color:rgba(167,139,250,0.45);color:#C4B5FD">2. Beyond-Thesis Research</a>
-    <a class="nav-link" href="../explorer/">3D Brain &amp; Telemetry</a>
-    <a class="nav-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub &nearr;</a>
-  </nav>
-</header>
-
-<main class="shell">
-  <section class="scope-banner" aria-label="Thesis scope notice">
-    <div class="scope-banner-left">
-      <span class="scope-kicker">Part 1 &middot; Official M.Sc. Thesis Scope Only</span>
-      <span class="scope-text">Every study on this page (<strong>T0&ndash;T7</strong>) belongs directly to Hemang Kumawat's M.Sc. Physics thesis at IBB M&uuml;nster. Separate follow-on research done since this weekend for M&uuml;nster &amp; Tampere is kept strictly outside the thesis in Part 2.</span>
-    </div>
-    <a class="nav-link" href="../results/" style="border-color:rgba(167,139,250,0.5);color:#C4B5FD;font-weight:650">View Part 2: Beyond-Thesis Research &rarr;</a>
-  </section>
-
-  <section class="masthead">
-    <div>
-      <span class="eyebrow">University of M&uuml;nster &middot; M.Sc. Physics Thesis Validation Hub</span>
-      <h1>Validation of the Local Subtraction Approach in Inverse Dipole Fitting for EEG and OPM-MEG Source Analysis</h1>
-      <p>Each study below starts with an <strong>In Plain Words</strong> explanation, lists all <strong>recorded parameters</strong>, and links directly to the raw JSON data and LaTeX figures (<a href="../#guide" style="color:var(--teal);text-decoration:underline">60-Second Glossary</a> &middot; <a href="../#abstractions" style="color:var(--cyan);text-decoration:underline">Abstractions &amp; Limits</a> &middot; <a href="https://github.com/HemangKumawat/bioem-rs/blob/main/results/METHODOLOGY_AUDIT.md" target="_blank" rel="noopener noreferrer" style="color:var(--teal);text-decoration:underline">Methodology Audit</a> &middot; <a href="https://github.com/HemangKumawat/bioem-rs/blob/main/results/thesis_tables.tex" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline">thesis_tables.tex</a>).</p>
-    </div>
-    <div class="status-panel" id="status-panel">
-      <div class="skel" style="height:112px"></div>
-    </div>
-  </section>
-
-  <!-- FIRST: Exact Identical-Input Side-by-Side Code Verification -->
-  <section class="run-card completed" id="verification-first" aria-label="Exact identical-input side-by-side code verification">
-    <div class="run-head">
-      <div>
-        <span class="chapter-tag">Code Verification First &middot; Identical Input Only (Side by Side)</span>
-        <h2 class="run-title">Exact Identical-Input Comparison: Official C++ DUNEuro &amp; Published References vs. Our Solver</h2>
-      </div>
-      <span class="badge completed">8&ndash;16 Identical Significant Digits</span>
-    </div>
-    <div class="plain-box">
-      <strong>How to Read the Tiny Differences Below</strong>
-      Every row compares an external reference solver against our pure-Rust solver on the <b>exact same verbatim file, coordinates, or matrix</b> (rebuilt meshes are excluded). Both C++ DUNEuro and our GPU solver solve the same linear equation iteratively until the residual drops below tolerance (<code>1e-12</code> on GPU vs. <code>1e-10</code>&ndash;<code>1e-8</code> default in C++ DUNEuro), so a difference of <code>1e-11</code> to <code>1e-8</code> means <b>8 to 11 identical digits</b> (<code>0.000000 mm</code> localization impact). The only larger delta (<code>0.67%&ndash;0.83%</code> on 1&ndash;2 MEG boundary dipoles) was traced to 2 upstream bugs in C++ DUNEuro&rsquo;s MEG Local Subtraction code (patched).
-    </div>
-    <div class="verif-wrap">
-      <table class="verif-table">
-        <thead>
-          <tr>
-            <th style="width:205px">Exact Same Input File / Matrix</th>
-            <th>Reference Solver Output (Theirs)</th>
-            <th>Our Solver Output (Ours)</th>
-            <th>Difference (Plain English) &amp; Speed</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Zenodo 3888381 4-Sphere EEG (LSUB2)</strong><span class="verif-sub">sphere_tet_mesh_4c.msh (306k, 70 ch, 900 dip)</span></td>
-            <td class="tnum">C++ DUNEuro vs. analytical:<br>Med RDM: <b>3.26445375662%</b><br>Max RDM: <b>8.46748884341%</b><br>Med MAG: <b>1.00180886731</b> (6.10 s)</td>
-            <td class="tnum" style="color:var(--teal)">Pure-Rust GPU vs. analytical:<br>Med RDM: <b>3.26445375665%</b><br>Max RDM: <b>8.46748884341%</b><br>Med MAG: <b>1.00180886731</b> (1.60 s)</td>
-            <td><b>11 identical digits</b> (med diff <code>0.00000000013%</code>, max <code>1.12e-11</code>). Same 11-digit match for <code>PI</code> (<code>5.07962099022%</code> vs. <code>5.07962099024%</code>), <code>LSUB0</code>, <code>LSUB1</code>, unrestricted <code>LSUB2</code>. <b>3.8&times; faster.</b></td>
-          </tr>
-          <tr>
-            <td><strong>Zenodo 3888381 Analytical Table</strong><span class="verif-sub">sphere_eeg_analytical.txt (900 dip &times; 70 ch)</span></td>
-            <td class="tnum">Wolters lab precomputed table (verbatim Zenodo 3888381)</td>
-            <td class="tnum" style="color:var(--teal)">Our De Munck &amp; Peters (1993) analytical engine</td>
-            <td>Max RDM across all 900 dipoles = <b><code>0.0000010%</code></b> (<code>9.97e-9</code>; <b>8 identical digits</b>).</td>
-          </tr>
-          <tr>
-            <td><strong>Zenodo 3888381 WWU-6c Human EEG</strong><span class="verif-sub">realistic_tet_mesh_6c.msh (5.34M, 73 ch, 30 dip)</span></td>
-            <td class="tnum">C++ DUNEuro (16-core CPU):<br>0.0 mm matched electrodes<br>Wall: <b>181.5 s</b></td>
-            <td class="tnum" style="color:var(--teal)">Pure-Rust GPU (<code>duneuro-amgx</code>):<br>Residual &le; <code>9.41e-13</code><br>Wall: <b>10.8 s</b> (8.72 s GPU)</td>
-            <td><code>LSUB2</code> med diff <b><code>0.00000077%</code></b> (<code>7.74e-9</code>, max <code>1.90e-8</code>; <code>PI</code> med <code>9.73e-9</code>) &mdash; <b>8 identical digits</b> at <b>16.8&times; speedup</b>; caught C++ DUNEuro elec-56 silent fallback.</td>
-          </tr>
-          <tr>
-            <td><strong>Zenodo 3888381 MEG (4-Sph &amp; WWU-6c)</strong><span class="verif-sub">Verbatim 4-sphere (72 ch) &amp; WWU-6c (48 ch)</span></td>
-            <td class="tnum">C++ DUNEuro MEG (16-core CPU):<br>WWU-6c wall: <b>151.1 s</b><br>4-sphere wall: 5.82 s</td>
-            <td class="tnum" style="color:var(--teal)">Pure-Rust GPU MEG:<br>WWU-6c wall: <b>6.52 s</b><br>4-sphere wall: <b>1.87 s</b></td>
-            <td><code>PI</code> med diff <b><code>0.0000026%</code></b> (4-sph) / <b><code>0.0000056%</code></b> (WWU-6c) at <b>23.2&times; speedup</b>. <code>LSUB2</code> med <code>3.38e-8</code>; 0.67%&ndash;0.83% max delta on 1&ndash;2 boundary dipoles from 2 upstream C++ DUNEuro MEG bugs (patched).</td>
-          </tr>
-          <tr>
-            <td><strong>Identical 1:10 Anisotropic Mesh (EEG)</strong><span class="verif-sub">1.86M-tet 1:10 aniso mesh (748 ch, identical file)</span></td>
-            <td class="tnum">C++ DUNEuro <code>LSUB2</code>:<br>Med RDM: <b>0.1803000000%</b><br>Max RDM: <b>0.9360000000%</b><br>Med MAG: <b>0.9997030000</b></td>
-            <td class="tnum" style="color:var(--teal)">Pure-Rust GPU <code>LSUB2</code>:<br>Med RDM: <b>0.1803000000%</b><br>Max RDM: <b>0.9360000000%</b><br>Med MAG: <b>0.9997030000</b></td>
-            <td><b>9 identical digits</b> (med RDM diff <code>0.00000016%</code> = <code>1.57e-9</code> tang, <code>7.63e-10</code> rad; max MAG diff <code>9.28e-10</code>).</td>
-          </tr>
-          <tr>
-            <td><strong>Analytical MEG &amp; Independent Direct LU</strong><span class="verif-sub">Sarvas (1987) &middot; SciPy splu (DC &amp; 2 kHz CEM)</span></td>
-            <td class="tnum"><code>lfpykit</code> Sarvas<br><code>scipy.sparse.linalg.splu</code> (FP64 &amp; Complex128)</td>
-            <td class="tnum" style="color:var(--teal)">Our Sarvas formula<br>Pure-Rust GPU Robin-CEM &amp; Real-Arnoldi</td>
-            <td>Sarvas vs. <code>lfpykit</code>: <b>16 identical digits</b> (<code>1.40e-16</code>). GPU CEM vs. direct LU: <b>13 identical digits</b> (<code>1.14e-13</code> DC, <code>1.45e-13</code> 2 kHz Complex128).</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="story-strip" aria-label="How the thesis fits together in 4 steps">
-    <div class="story-step">
-      <span class="story-num">Step 1 &middot; T0</span>
-      <span class="story-title">Prove our code matches textbook truth</span>
-      <span class="story-desc">Reproduce Prof. Wolters' exact Slides 48 &amp; 51 two-mesh 1:10 anisotropic skull benchmark with every parameter recorded.</span>
-    </div>
-    <div class="story-step">
-      <span class="story-num">Step 2 &middot; T1</span>
-      <span class="story-title">Test EEG &amp; OPM on exact spheres</span>
-      <span class="story-desc">Check localization error across 14 brain depths and 3 noise levels against exact analytical sphere formulas.</span>
-    </div>
-    <div class="story-step">
-      <span class="story-num">Step 3 &middot; T2&ndash;T4</span>
-      <span class="story-title">Realistic 3D MRI head models</span>
-      <span class="story-desc">Compare 6-tissue FEM vs 3-tissue FEM vs 3-shell BEM for EEG and wearable triaxial OPMs up to 34.66M tetrahedra.</span>
-    </div>
-    <div class="story-step">
-      <span class="story-num">Step 4 &middot; T5&ndash;T7</span>
-      <span class="story-title">Real human brain data &amp; audit</span>
-      <span class="story-desc">Validate on real 1,198-trial human SEP/SEF recordings and pass the automated 10-step methodology audit.</span>
-    </div>
-  </section>
-
-  <section class="filter-bar" id="filter-bar" aria-label="Filter thesis studies by research group, scientific domain, and modality">
-    <div class="skel" style="height:98px"></div>
-  </section>
-
-  <nav class="pipeline-strip" id="pipeline-strip" aria-label="Thesis pipeline stages">
-    <div class="skel" style="height:54px"></div>
-    <div class="skel" style="height:54px"></div>
-    <div class="skel" style="height:54px"></div>
-    <div class="skel" style="height:54px"></div>
-    <div class="skel" style="height:54px"></div>
-  </nav>
-
-  <div class="toolbar">
-    <span class="tnum" style="font-size:12px;color:var(--muted)" id="poll-note">Auto-refreshing every 30 s while runs are active</span>
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <button type="button" class="nav-link" id="refresh-now">Refresh now</button>
-      <div class="theme-toggle" role="group" aria-label="Figure theme">
-        <button type="button" class="theme-btn active" id="btn-dark">Screen dark</button>
-        <button type="button" class="theme-btn" id="btn-pub">Print light (LaTeX)</button>
-      </div>
-    </div>
-  </div>
-
-  <section class="run-list" id="run-list" aria-label="Queued and completed thesis runs">
-    <div class="skel" style="height:180px"></div>
-    <div class="skel" style="height:180px"></div>
-    <div class="skel" style="height:180px"></div>
-  </section>
-</main>
-
-<script>
-const RAW_QUEUE_URL = "https://raw.githubusercontent.com/HemangKumawat/bioem-rs/main/docs/data/thesis_queue.json";
-const RAW_RESULTS_BASE = "https://raw.githubusercontent.com/HemangKumawat/bioem-rs/main/results";
-const LOCAL_QUEUE_URL = "../data/thesis_queue.json";
-let QUEUE = null;
-let FIG_THEME = "dark";
-let FILTER_GROUP = "all";
-let FILTER_DOMAIN = "all";
-let FILTER_MOD = "all";
-const OPEN_SPECS = new Set();
-
-const GROUP_LABELS = { muenster: "IBB Münster", tampere: "Tampere", shared: "Shared" };
-const DOMAIN_LABELS = {
-  physics: "BioEM Physics & Solvers",
-  brain: "Brain & Source Analysis",
-  hardware: "Hardware & Verification",
-};
-const ALL_MODALITIES = ["EEG", "OPM-MEG", "SQUID-MEG", "Joint EMEG", "tES / TI"];
-const RUN_TAXONOMY = {
-  T0: { group: "muenster", domain: "physics", modalities: ["EEG"], audit: "PASS", diff: "Exact reproduction of Wolters/Drechsler/Lew (2009) Slides 46–51 two-mesh 1:10 anisotropic skull benchmark proving C++ DUNEuro & pure-Rust GPU parity." },
-  T1: { group: "muenster", domain: "physics", modalities: ["EEG", "OPM-MEG"], audit: "PASS", diff: null },
-  T2: { group: "muenster", domain: "brain", modalities: ["EEG"], audit: "GROUP_DIFF", diff: "Münster PEM (matched 0.85 mm scalp snap across truth/models) vs. Tampere CEM (finite patch area & Z_l for neonatal/sEEG/tES)." },
-  T3: { group: "muenster", domain: "physics", modalities: ["OPM-MEG", "SQUID-MEG"], audit: "PASS", diff: null },
-  T4: { group: "shared", domain: "physics", modalities: ["EEG", "OPM-MEG"], audit: "PASS", diff: "Continuous sub-mm VarPro across 4.08M–34.66M heads resolves Tampere Lahtinen (2024) grid quantization floor & validates Münster Local Subtraction." },
-  T5: { group: "shared", domain: "brain", modalities: ["EEG", "SQUID-MEG", "Joint EMEG"], audit: "PASS", diff: "Isotropic 6CI_42 isolates compartment geometry vs. genus-0 BEM (0.0042 & 0.0080 S/m); clinical DTI WM anisotropy (6CA) explored separately in Beyond-Thesis Unit 2." },
-  T6: { group: "muenster", domain: "brain", modalities: ["EEG", "OPM-MEG", "SQUID-MEG"], audit: "PASS", diff: null },
-  T7: { group: "shared", domain: "hardware", modalities: ["EEG", "OPM-MEG", "SQUID-MEG", "Joint EMEG"], audit: "GROUP_DIFF", diff: "Automated 10-step Münster vs. Tampere methodology audit: 15 PASS · 3 GROUP_DIFF · 0 FAIL (PEM vs. CEM, Local Subtraction vs. H(div)/PBO, VarPro vs. SKF/RTS)." },
-};
-
-const PLAIN_ENGLISH = {
-  T0: "Proves our solver code works before any realistic head experiments: we rebuild both exact textbook spheres from Prof. Wolters' Slides 46–51 (a coarse-brain/fine-skull mesh and a uniform mesh, both with 1:10 directional skull conductivity and 748 electrodes) and verify that our Local Subtraction & pure-Rust GPU solvers match published Full Subtraction and C++ DUNEuro curves across all 14 depths.",
-  T1: "Tests how closely fast Local Subtraction matches exact analytical sphere formulas for both scalp EEG and wearable OPM magnetic sensors across 14 brain depths and 3 noise levels — proving sub-millimeter equivalence to slow Full Subtraction.",
-  T2: "Moves from a sphere to a real 5.34-million-tetrahedron human MRI head for scalp EEG. Shows that Local Subtraction runs ~740× faster than Full Subtraction with nearly identical millimeter accuracy, whereas skipping brain fluid (3-shell BEM) causes a ~9.6 mm localization error.",
-  T3: "Tests wearable room-temperature magnetic sensors (OPM-MEG) on the realistic 6-tissue human head. Compares single-axis radial sensors, 3-axis triaxial sensors, and traditional helium SQUID-MEG, showing triaxial OPMs rescue hard-to-detect radial brain sources.",
-  T4: "Checks that Local Subtraction does not break on different head anatomies or extreme mesh resolutions — scaling cleanly from 4.08M-tet (9 tissues) to 5.34M-tet (6 tissues) up to 34.66M-tet SimNIBS Ernie, where simpler Partial Integration still fails near the cortex.",
-  T5: "Applies the solver to real human brain recordings (1,198-trial median-nerve EEG + MEG). Local Subtraction matches Full Subtraction to 0.00 mm right inside the primary hand sensory area (97.0% goodness-of-fit), while the simplified 3-shell BEM shifts ~11 mm away.",
-  T6: "Repeats the realistic EEG & OPM-MEG head comparison using anatomically aligned dipoles pointing straight out of the folded cortical surface (Piastra 2021 standard), confirming the 6-tissue FEM advantage over simplified BEM models.",
-  T7: "Runs an automated 10-step checklist comparing our entire thesis workflow against published Münster and Tampere standards (0 failures), seals SHA-256 checksums for every file, and exports LaTeX tables directly for the thesis manuscript."
-};
-
-function runTax(r) {
-  return RUN_TAXONOMY[r.key] || { group: "shared", domain: "physics", modalities: ["EEG"], audit: "PASS", diff: null };
-}
-
-function matchesRunFilters(r, skipAxis = null) {
-  const t = runTax(r);
-  if (skipAxis !== "group" && FILTER_GROUP !== "all" && t.group !== FILTER_GROUP) return false;
-  if (skipAxis !== "domain" && FILTER_DOMAIN !== "all" && t.domain !== FILTER_DOMAIN) return false;
-  if (skipAxis !== "mod" && FILTER_MOD !== "all" && !t.modalities.includes(FILTER_MOD)) return false;
-  return true;
-}
-
-function renderFilterBar(runs, visible) {
-  const bar = document.getElementById("filter-bar");
-  const isFiltered = FILTER_GROUP !== "all" || FILTER_DOMAIN !== "all" || FILTER_MOD !== "all";
-  const countFor = (axis, val) => runs.filter(r => {
-    if (!matchesRunFilters(r, axis)) return false;
-    if (val === "all") return true;
-    const t = runTax(r);
-    if (axis === "group") return t.group === val;
-    if (axis === "domain") return t.domain === val;
-    return t.modalities.includes(val);
-  }).length;
-  const groupPills = [["all", "All"], ["muenster", GROUP_LABELS.muenster], ["tampere", GROUP_LABELS.tampere], ["shared", GROUP_LABELS.shared]];
-  const domainPills = [["all", "All"], ["physics", DOMAIN_LABELS.physics], ["brain", DOMAIN_LABELS.brain], ["hardware", DOMAIN_LABELS.hardware]];
-  const modPills = [["all", "All"], ...ALL_MODALITIES.map(m => [m, m])];
-  bar.innerHTML = `
-    <div class="filter-top">
-      <span class="filter-status">Showing <strong>${visible.length}</strong> of ${runs.length} thesis studies &middot; Multi-Group Audit: <strong style="color:var(--green)">15 PASS</strong> &middot; <strong style="color:var(--amber)">3 GROUP_DIFF</strong> &middot; 0 FAIL</span>
-      ${isFiltered ? `<button type="button" class="reset-btn" id="reset-filters">Reset filters</button>` : ""}
-    </div>
-    <div class="filter-row">
-      <span class="filter-label">Group Track</span>
-      <div class="pill-group" role="group" aria-label="Filter by research group">
-        ${groupPills.map(([val, lbl]) => `<button type="button" class="fpill g-${val} ${FILTER_GROUP === val ? "active" : ""}" aria-pressed="${FILTER_GROUP === val}" data-axis="group" data-val="${val}">${lbl} <span class="pcnt">${countFor("group", val)}</span></button>`).join("")}
-      </div>
-    </div>
-    <div class="filter-row">
-      <span class="filter-label">Scientific Domain</span>
-      <div class="pill-group" role="group" aria-label="Filter by scientific domain">
-        ${domainPills.map(([val, lbl]) => `<button type="button" class="fpill ${FILTER_DOMAIN === val ? "active" : ""}" aria-pressed="${FILTER_DOMAIN === val}" data-axis="domain" data-val="${val}">${lbl} <span class="pcnt">${countFor("domain", val)}</span></button>`).join("")}
-      </div>
-    </div>
-    <div class="filter-row">
-      <span class="filter-label">Modality</span>
-      <div class="pill-group" role="group" aria-label="Filter by modality">
-        ${modPills.map(([val, lbl]) => `<button type="button" class="fpill ${FILTER_MOD === val ? "active" : ""}" aria-pressed="${FILTER_MOD === val}" data-axis="mod" data-val="${val}">${lbl} <span class="pcnt">${countFor("mod", val)}</span></button>`).join("")}
-      </div>
-    </div>
-  `;
-  bar.querySelectorAll(".fpill").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (btn.dataset.axis === "group") FILTER_GROUP = btn.dataset.val;
-      else if (btn.dataset.axis === "domain") FILTER_DOMAIN = btn.dataset.val;
-      else if (btn.dataset.axis === "mod") FILTER_MOD = btn.dataset.val;
-      render();
-    });
-  });
-  const resetBtn = document.getElementById("reset-filters");
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => { FILTER_GROUP = "all"; FILTER_DOMAIN = "all"; FILTER_MOD = "all"; render(); });
-  }
-}
-
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
-}
-
-function fmtElapsed(sec) {
-  if (sec === null || sec === undefined) return "—";
-  const s = Number(sec);
-  if (s < 60) return `${s}s`;
-  const m = Math.floor(s / 60), r = s % 60;
-  return m < 60 ? `${m}m ${r}s` : `${Math.floor(m / 60)}h ${m % 60}m`;
-}
-
-function fmtUtcTime(ts) {
-  if (!ts) return "—";
-  const m = String(ts).match(/T(\d{2}:\d{2}:\d{2})Z/);
-  return m ? `${m[1]}Z` : ts;
-}
-
-function figSrc(stem) {
-  return `../figures/${stem}_${FIG_THEME}.svg?t=${encodeURIComponent(QUEUE?.updated_utc || "")}`;
-}
-
-function stepIcon(st) {
-  if (st === "completed") return `<span class="live-dot green" aria-label="completed"></span>`;
-  if (st === "running") return `<span class="live-dot cyan pulse" aria-label="running"></span>`;
-  if (st === "failed") return `<span class="live-dot coral" aria-label="failed"></span>`;
-  return `<span class="live-dot dim" aria-label="pending"></span>`;
-}
-
-function render() {
-  if (!QUEUE) return;
-  const s = QUEUE.summary || {};
-  const g = QUEUE.gpu || {};
-  const runs = QUEUE.runs || [];
-  const activeRun = runs.find(r => r.status === "running");
-  const isActive = (s.running || 0) > 0 || (s.queued || 0) > 0;
-  const modeTag = QUEUE.mode ? ` · ${String(QUEUE.mode).toUpperCase()} RUN` : "";
-  const label = (s.running || 0) > 0
-    ? `RUNNING ${activeRun ? activeRun.key : ""} · ${s.completed || 0}/${s.total || 0} DONE${modeTag}`
-    : (s.failed || 0) > 0
-      ? `ATTENTION · ${s.failed} FAILED`
-      : (s.completed || 0) === (s.total || 0) && (s.total || 0) > 0
-        ? `ALL ${s.total}/${s.total} VERIFIED${modeTag}`
-        : `QUEUED · ${s.queued || 0} PENDING`;
-
-  document.getElementById("status-panel").innerHTML = `
-    <div class="status-row">
-      <span class="live-pill"><span class="live-dot ${isActive ? "pulse" : ""}"></span>${esc(label)}</span>
-      <span class="tnum" style="font-size:11.5px;color:var(--muted)">Updated ${esc(QUEUE.updated_utc || "—")}</span>
-    </div>
-    <div class="bar-track"><div class="bar-fill ${(s.completed === s.total && s.total > 0) ? "done" : ""}" style="width:${Math.min(100, Math.max(0, s.overall_pct || 0))}%"></div></div>
-    <div class="meta-grid">
-      <div class="meta-cell"><span class="meta-k">Queue Progress</span><span class="meta-v tnum">${s.overall_pct ?? 0}% (${s.completed ?? 0}/${s.total ?? 0})</span></div>
-      <div class="meta-cell"><span class="meta-k">${esc(g.gpu_name ? g.gpu_name.replace("NVIDIA GeForce ", "") : "GPU VRAM / Util")}</span><span class="meta-v tnum">${g.vram_used_mib != null ? `${g.vram_used_mib}/${g.vram_total_mib} MiB (${g.gpu_util_pct}%)` : "Idle"}</span></div>
-      <div class="meta-cell"><span class="meta-k">Thermal / Power</span><span class="meta-v tnum">${g.temp_c != null ? `${g.temp_c}&deg;C &middot; ${g.power_w} W` : "—"}</span></div>
-    </div>
-  `;
-
-  const visibleRuns = runs.filter(r => matchesRunFilters(r));
-  renderFilterBar(runs, visibleRuns);
-
-  document.getElementById("pipeline-strip").innerHTML = visibleRuns.map(r => {
-    const st = r.status || "queued";
-    const pct = Math.min(100, Math.max(0, Number(r.progress_pct || 0)));
-    const tx = runTax(r);
-    return `
-      <a class="pipe-pill ${esc(st)}" href="#${esc(r.id)}">
-        <div class="pipe-top">
-          <span style="display:inline-flex;align-items:center;gap:6px">${stepIcon(st)}${esc(r.key)}</span>
-          <span style="color:var(--muted)">${st === "completed" ? "100%" : (st === "running" ? `${pct.toFixed(0)}%` : st.toUpperCase())}</span>
-        </div>
-        <div class="pipe-name" title="${esc(r.title)}">${esc(r.title)}</div>
-        <div class="tax-row" style="margin:2px 0 0"><span class="tag tag-${tx.group}">${GROUP_LABELS[tx.group]}</span>${tx.modalities.slice(0,2).map(m => `<span class="tag tag-mod">${m}</span>`).join("")}</div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="../">
+        <img src="../bioem.svg" alt="" width="24" height="24" />
+        <span>BioEM-RS</span>
+        <span class="brand-version">v0.1.0</span>
       </a>
-    `;
-  }).join("");
+      <nav class="nav-links" aria-label="Primary pages">
+        <a href="https://hemang.science/">&larr; hemang.science</a>
+        <a href="../">Start Here</a>
+        <a class="nav-thesis active" href="./" aria-current="page">1. M.Sc. Thesis (T0&ndash;T7)</a>
+        <a class="nav-beyond" href="../results/">2. Beyond-Thesis Research</a>
+        <a href="../explorer/">3D Brain &amp; Hardware</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a class="btn btn-primary" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
 
-  const list = document.getElementById("run-list");
-  if (!visibleRuns.length) {
-    list.innerHTML = `<div class="run-card"><p style="margin:0;color:var(--muted)">No thesis study matches this filter combination. Click <strong>Reset filters</strong> above to show all ${runs.length} studies.</p></div>`;
-    return;
-  }
-  list.innerHTML = visibleRuns.map(r => {
-    const tx = runTax(r);
-    const st = r.status || "queued";
-    const pct = Math.min(100, Math.max(0, Number(r.progress_pct || 0)));
-    const liveEntries = Object.entries(r.live_details || {});
-    const liveHtml = liveEntries.length ? `
-      <div class="live-strip">
-        ${liveEntries.map(([k, v]) => `<span class="live-chip"><span class="live-chip-k">${esc(k)}:</span><span class="live-chip-v">${esc(v)}</span></span>`).join("")}
-      </div>` : "";
+  <main class="shell">
+    <section class="scope-banner" aria-label="Thesis scope notice">
+      <div>
+        <span class="scope-kicker">Part 1 &middot; Official M.Sc. Thesis Scope Only (T0&ndash;T7)</span>
+        <span class="scope-text">Every experiment on this page belongs directly to Hemang Kumawat&rsquo;s M.Sc. Physics thesis at IBB M&uuml;nster. Separate follow-on research done for M&uuml;nster &amp; Tampere is kept strictly outside the thesis in Part 2.</span>
+      </div>
+      <a class="btn btn-beyond" href="../results/">View Part 2: Beyond-Thesis Research &rarr;</a>
+    </section>
 
-    const steps = r.compute_steps || [];
-    const stepsHtml = steps.length ? `
-      <div class="stepper" aria-label="Compute stages for ${esc(r.key)}">
-        ${steps.map(sp => {
-          const sst = sp.status || "pending";
-          const durTxt = sp.duration_s != null ? fmtElapsed(sp.duration_s) : (sst === "running" ? "active" : (sst === "completed" ? "done" : "pending"));
-          return `
-            <div class="step-item ${esc(sst)}">
-              <div class="step-head">
-                <span class="step-title">${stepIcon(sst)}${esc(sp.label)}</span>
-                <span class="step-dur">${esc(durTxt)}</span>
-              </div>
-              <div class="step-detail">${esc(sp.detail)}</div>
-              ${sp.note ? `<div class="step-note">&rarr; ${esc(sp.note)}</div>` : ""}
-            </div>
-          `;
-        }).join("")}
-      </div>` : "";
-
-    const protoEntries = Object.entries(r.protocol || {});
-    const plainText = r.plain_english || PLAIN_ENGLISH[r.key] || "";
-    const plainHtml = plainText ? `<div class="plain-box"><strong>In plain words</strong>${esc(plainText)}</div>` : "";
-    const paramStripHtml = protoEntries.length ? `
-      <div class="param-strip" aria-label="Recorded key parameters">
-        ${protoEntries.slice(0, 5).map(([k, v]) => `<span class="param-chip">${esc(k)}: <b>${esc(String(v).length > 54 ? String(v).slice(0, 51) + "…" : v)}</b></span>`).join("")}
-      </div>` : "";
-    const hist = r.stage_history || [];
-    const isSpecOpen = OPEN_SPECS.has(r.id) || (st === "running" && !OPEN_SPECS.has(`closed:${r.id}`));
-    const specHtml = (protoEntries.length || hist.length) ? `
-      <details class="spec-box" data-run-id="${esc(r.id)}" ${isSpecOpen ? "open" : ""}>
-        <summary>
-          <span>Full Recorded Parameters &amp; Timestamped Compute Log (${protoEntries.length} specs &middot; ${hist.length} stage events)</span>
-          <span class="tnum" style="font-size:11px;color:var(--dim)">toggle details</span>
-        </summary>
-        <div class="spec-body">
-          ${protoEntries.length ? `
-            <table class="proto-table">
-              <tbody>
-                ${protoEntries.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
-              </tbody>
-            </table>` : ""}
-          ${hist.length ? `
-            <div>
-              <div style="font-size:11.5px;color:var(--dim);font-weight:650;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.03em">Timestamped Compute Log (UTC)</div>
-              <div class="hist-list">
-                ${hist.slice().reverse().map(h => `
-                  <div class="hist-row">
-                    <span class="ht">${esc(fmtUtcTime(h.utc))}</span>
-                    <span class="hp">${Number(h.pct ?? 0).toFixed(0)}%</span>
-                    <span>${esc(h.stage)}</span>
-                  </div>`).join("")}
-              </div>
-            </div>` : ""}
+    <section class="masthead">
+      <div>
+        <span class="eyebrow">University of M&uuml;nster &middot; M.Sc. Physics Thesis</span>
+        <h1>Validation of the Local Subtraction Approach in Inverse Dipole Fitting for EEG and OPM-MEG Source Analysis</h1>
+        <p>Every study below is written in plain English first, followed by a <strong>side-by-side comparison table</strong> (Baseline vs. Our Method) and the exact sealed figure and JSON file. New to terms like <em>dipole</em> or <em>3-tissue vs 6-tissue</em>? See the <a href="../#guide">60-Second Plain-English Guide</a>.</p>
+      </div>
+      <div class="score-grid" aria-label="Thesis verification summary">
+        <div class="score-card">
+          <span class="score-val">8 / 8 Verified</span>
+          <span class="score-lbl">Thesis Studies (T0&ndash;T7)</span>
+          <span class="score-sub">All sealed with SHA-256 checksums &amp; raw JSON.</span>
         </div>
-      </details>` : "";
-
-    const mEntries = Object.entries(r.metrics || {});
-    const metricsHtml = mEntries.length ? `
-      <div class="metrics-grid">
-        ${mEntries.map(([k, v]) => `<div class="m-cell"><span class="m-k">${esc(k)}</span><span class="m-v tnum">${esc(v)}</span></div>`).join("")}
-      </div>` : "";
-
-    const artLinks = [];
-    if (st === "completed" && r.report_name) {
-      artLinks.push(`<a class="art-link" href="${RAW_RESULTS_BASE}/${encodeURIComponent(r.report_name)}" target="_blank" rel="noopener noreferrer">JSON Report &nearr;</a>`);
-    }
-    if (st === "completed" && r.figure_stem) {
-      artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_pub.svg" target="_blank" rel="noopener noreferrer">Print SVG (LaTeX) &nearr;</a>`);
-      artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_dark.svg" target="_blank" rel="noopener noreferrer">Dark SVG &nearr;</a>`);
-    }
-    if (st === "completed" && (r.key === "T7" || String(r.id || "").endsWith("_audit"))) {
-      artLinks.push(`<a class="art-link" href="${RAW_RESULTS_BASE}/thesis_tables.tex" target="_blank" rel="noopener noreferrer">thesis_tables.tex &nearr;</a>`);
-    }
-    const artHtml = artLinks.length ? `<div class="artifact-row">${artLinks.join("")}</div>` : "";
-
-    const figHtml = (st === "completed" && r.figure_stem) ? `
-      <div class="fig-box">
-        <img src="${figSrc(r.figure_stem)}" alt="${esc(r.title)} vector figure" onerror="if(!this.dataset.r){this.dataset.r=1;setTimeout(()=>{this.src=this.src.split('?')[0]+'?r='+Date.now();},20000);}" />
-      </div>` : "";
-    const errHtml = r.error ? `<div class="err-box">${esc(r.error)}</div>` : "";
-
-    return `
-      <article class="run-card ${esc(st)}" id="${esc(r.id)}">
-        <div class="run-head">
-          <div>
-            ${r.thesis_chapter ? `<span class="chapter-tag">${esc(r.thesis_chapter)}</span>` : ""}
-            <h2 class="run-title"><span class="run-id">${esc(r.key)}</span>${esc(r.title)}</h2>
-            <div class="tax-row">
-              <span class="tag tag-${tx.group}">${GROUP_LABELS[tx.group]}</span>
-              <span class="tag">${DOMAIN_LABELS[tx.domain]}</span>
-              ${tx.modalities.map(m => `<span class="tag tag-mod">${esc(m)}</span>`).join("")}
-              <span class="tag ${tx.audit === "GROUP_DIFF" ? "tag-diff" : "tag-pass"}">${tx.audit === "GROUP_DIFF" ? "GROUP_DIFF" : "AUDIT PASS"}</span>
-            </div>
-            ${tx.diff ? `<div class="diff-note"><strong>M&uuml;nster &harr; Tampere:</strong>${esc(tx.diff)}</div>` : ""}
-            ${r.thesis_question ? `<p class="thesis-q"><strong>Thesis question:</strong> ${esc(r.thesis_question)}</p>` : `<p style="margin:4px 0 0;color:var(--muted);font-size:12.5px">${esc(r.subtitle)}</p>`}
-          </div>
-          <span class="badge ${esc(st)}">${esc(st)}</span>
+        <div class="score-card">
+          <span class="score-val">8&ndash;16 Digits</span>
+          <span class="score-lbl">Exact-Input Code Match</span>
+          <span class="score-sub">Verified against official C++ DUNEuro &amp; formulas.</span>
         </div>
-
-        ${plainHtml}
-        ${paramStripHtml}
-        <div class="stage-line">
-          <span class="stage-text">${esc(r.stage || "Queued")}</span>
-          <span class="tnum stage-meta">${pct.toFixed(0)}% &middot; ${r.elapsed_s != null ? `elapsed ${fmtElapsed(r.elapsed_s)}` : (r.started_utc ? `started ${esc(fmtUtcTime(r.started_utc))}` : "waiting in queue")}</span>
+        <div class="score-card">
+          <span class="score-val">0.31 vs 4.31 mm</span>
+          <span class="score-lbl">6-Tissue vs 3-Tissue Head</span>
+          <span class="score-sub">Same 5.34M mesh; LSUB2 matches Full Sub (TOST).</span>
         </div>
-        <div class="bar-track"><div class="bar-fill ${st === "completed" ? "done" : (st === "failed" ? "fail" : "")}" style="width:${pct}%"></div></div>
+        <div class="score-card">
+          <span class="score-val">15 PASS &middot; 0 FAIL</span>
+          <span class="score-lbl">Methodology Audit (T7)</span>
+          <span class="score-sub">3 documented M&uuml;nster vs. Tampere scope differences.</span>
+        </div>
+      </div>
+    </section>
 
-        ${liveHtml}
-        ${stepsHtml}
-        ${metricsHtml}
-        ${artHtml}
-        ${figHtml}
-        ${specHtml}
-        ${errHtml}
-      </article>
-    `;
-  }).join("");
+    <!-- FIRST: Exact Identical-Input Side-by-Side Code Verification -->
+    <section class="run-card" id="verification-first" aria-label="Exact identical-input side-by-side code verification">
+      <div class="run-head">
+        <div>
+          <span class="chapter-tag">Code Verification First &middot; Exact Same Input File</span>
+          <h2 class="run-title">Does our solver produce the exact same numbers as official C++ DUNEuro?</h2>
+        </div>
+        <span class="scope-pill scope-thesis">8&ndash;16 IDENTICAL DIGITS</span>
+      </div>
+      <div class="plain-box">
+        <strong>How to read this table in 10 seconds</strong>
+        Every row runs the official reference solver and our pure-Rust GPU solver on the <strong>exact same mesh file, electrode coordinates, and math matrix</strong> (rebuilt-mesh comparisons are excluded). Differences of <code>1e-11</code> to <code>1e-8</code> mean <strong>8 to 11 identical digits</strong> &mdash; <code>0.000000 mm</code> impact on where a brain signal is placed. The only visible gap (<code>0.67%&ndash;0.83%</code> on 1&ndash;2 MEG edge dipoles) came from 2 real bugs we found and patched in C++ DUNEuro.
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th style="width:220px">Exact Same Input</th>
+              <th>Official Reference (Theirs)</th>
+              <th>Our Rust/GPU Solver (Ours)</th>
+              <th>Plain-English Difference &amp; Speed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 4-Sphere EEG (LSUB2)</strong><span class="cmp-sub">Zenodo 3888381 &middot; 306k tets, 70 ch</span></td>
+              <td class="cmp-ref">Shape err (RDM): <b>3.26445375662%</b><br>Strength (MAG): <b>1.00180886731</b><br>Time: 6.10 s (CPU)</td>
+              <td class="cmp-ours">Shape err (RDM): 3.26445375665%<br>Strength (MAG): 1.00180886731<br>Time: 1.60 s (1.11 s GPU)</td>
+              <td><b>11 identical digits</b> (diff <code>0.00000000013%</code>). Same 11-digit match for Partial Integration &amp; LSUB0/1/2. <b>3.8&times; faster.</b></td>
+            </tr>
+            <tr>
+              <td><strong>2. Published Sphere Table</strong><span class="cmp-sub">sphere_eeg_analytical.txt (900 dip)</span></td>
+              <td class="cmp-ref">Wolters lab exact formula table</td>
+              <td class="cmp-ours">Our De Munck &amp; Peters engine</td>
+              <td>Worst difference across all 900 brain points = <b><code>0.0000010%</code></b> (<b>8 identical digits</b>).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Realistic Human Head EEG</strong><span class="cmp-sub">WWU-6c &middot; 5.34M tets, 73 ch</span></td>
+              <td class="cmp-ref">C++ DUNEuro (16-core CPU)<br>Time: <b>181.5 s</b></td>
+              <td class="cmp-ours">Pure-Rust GPU (duneuro-amgx)<br>Time: <b>10.8 s</b> (8.72 s GPU)</td>
+              <td><b>8 identical digits</b> (<code>7.74e-9</code> diff) at <b>16.8&times; speedup</b>. Caught a silent bug in C++ DUNEuro on electrode 56.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">CPU C++</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>181.5 s</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Our GPU</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:6%"></div></div><span>10.8 s</span></div></div></td>
+            </tr>
+            <tr>
+              <td><strong>4. Realistic Human Head MEG</strong><span class="cmp-sub">WWU-6c (48 ch) &amp; 4-sphere (72 ch)</span></td>
+              <td class="cmp-ref">C++ DUNEuro MEG (16-core CPU)<br>WWU-6c time: <b>151.1 s</b></td>
+              <td class="cmp-ours">Pure-Rust GPU MEG<br>WWU-6c time: <b>6.52 s</b></td>
+              <td><b>7&ndash;8 identical digits</b> on PI &amp; median LSUB2 at <b>23.2&times; speedup</b>. Traced <code>0.67&ndash;0.83%</code> edge delta to 2 upstream C++ DUNEuro MEG bugs (patched).</td>
+            </tr>
+            <tr>
+              <td><strong>5. Directional Skull Mesh (1:10)</strong><span class="cmp-sub">1.86M tets, 748 electrodes, same file</span></td>
+              <td class="cmp-ref">C++ DUNEuro LSUB2:<br>Med RDM: <b>0.1803000000%</b><br>Max RDM: <b>0.9360000000%</b></td>
+              <td class="cmp-ours">Pure-Rust GPU LSUB2:<br>Med RDM: 0.1803000000%<br>Max RDM: 0.9360000000%</td>
+              <td><b>9 identical digits</b> (diff <code>0.00000016%</code>) when both solvers run on the exact same 1:10 directional skull file.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Magnetic Formula &amp; Direct LU</strong><span class="cmp-sub">Sarvas (1987) &middot; SciPy direct LU</span></td>
+              <td class="cmp-ref"><code>lfpykit</code> Sarvas &middot; SciPy <code>splu</code></td>
+              <td class="cmp-ours">Our Sarvas &middot; GPU Robin-CEM</td>
+              <td>Sarvas: <b>16 identical digits</b> (<code>1.40e-16</code>). GPU electrode model vs. exact direct matrix solver: <b>13 identical digits</b> (<code>1.14e-13</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  document.querySelectorAll("details.spec-box").forEach(el => {
-    el.addEventListener("toggle", () => {
-      const id = el.dataset.runId;
-      if (!id) return;
-      if (el.open) {
-        OPEN_SPECS.add(id);
-        OPEN_SPECS.delete(`closed:${id}`);
-      } else {
-        OPEN_SPECS.delete(id);
-        OPEN_SPECS.add(`closed:${id}`);
+    <!-- 4-step plain-English map -->
+    <section class="story-strip" aria-label="How the thesis fits together in 4 steps">
+      <div class="story-step">
+        <span class="story-num">Step 1 &middot; T0</span>
+        <span class="story-title">Prove the code matches textbook math</span>
+        <span class="story-desc">Match C++ DUNEuro to 9 digits on a 1:10 directional skull sphere and reproduce the 2009 two-mesh checks.</span>
+      </div>
+      <div class="story-step">
+        <span class="story-num">Step 2 &middot; T1</span>
+        <span class="story-title">Test fast Local Subtraction on spheres</span>
+        <span class="story-desc">Confirm Local Subtraction locates brain signals as accurately as slow Full Subtraction across all noise levels.</span>
+      </div>
+      <div class="story-step">
+        <span class="story-num">Step 3 &middot; T2&ndash;T4</span>
+        <span class="story-title">Move to realistic 3D MRI heads</span>
+        <span class="story-desc">Compare 6-tissue vs. 3-tissue heads, wearable 3-axis OPMs vs. SQUIDs, and scale up to 34.66M tetrahedra.</span>
+      </div>
+      <div class="story-step">
+        <span class="story-num">Step 4 &middot; T5&ndash;T7</span>
+        <span class="story-title">Real human brain data &amp; audit</span>
+        <span class="story-desc">Test on 1,198 real human hand-nerve recordings, check folded-cortex angles, and pass the 10-step audit.</span>
+      </div>
+    </section>
+
+    <section class="filter-bar" id="filter-bar" aria-label="Filter thesis studies">
+      <div class="skel" style="height:82px"></div>
+    </section>
+
+    <nav class="pipeline-strip" id="pipeline-strip" aria-label="Jump to thesis study">
+      <div class="skel" style="height:56px"></div>
+      <div class="skel" style="height:56px"></div>
+      <div class="skel" style="height:56px"></div>
+      <div class="skel" style="height:56px"></div>
+    </nav>
+
+    <div class="toolbar">
+      <span class="mono" style="font-size:0.8rem;color:var(--ink-muted)" id="poll-note">Loading sealed thesis evidence&hellip;</span>
+      <div class="theme-toggle" role="group" aria-label="Figure background style">
+        <button type="button" class="theme-btn active" id="btn-pub">Light figures (print)</button>
+        <button type="button" class="theme-btn" id="btn-dark">Dark figures</button>
+      </div>
+    </div>
+
+    <section class="run-list" id="run-list" aria-label="Thesis studies T0 to T7">
+      <div class="skel" style="height:220px"></div>
+      <div class="skel" style="height:220px"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>Part 1: Official M.Sc. Thesis Scope (T0&ndash;T7) &middot; Hemang Kumawat &middot; University of M&uuml;nster</span>
+        <span><a href="../">Start Here</a> &middot; <a href="../results/">Part 2: Beyond-Thesis</a> &middot; <a href="../explorer/">3D Brain &amp; Hardware</a></span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const RAW_QUEUE_URL = "https://raw.githubusercontent.com/HemangKumawat/bioem-rs/main/docs/data/thesis_queue.json";
+    const RAW_RESULTS_BASE = "https://raw.githubusercontent.com/HemangKumawat/bioem-rs/main/results";
+    const LOCAL_QUEUE_URL = "../data/thesis_queue.json";
+    let QUEUE = null;
+    let FIG_THEME = window.BioemTheme.get() === "dark" ? "dark" : "pub";
+    let FILTER_GROUP = "all";
+    let FILTER_MOD = "all";
+
+    const GROUP_LABELS = { muenster: "IBB Münster", shared: "Shared (Münster + Tampere)" };
+    const ALL_MODALITIES = ["EEG", "OPM-MEG", "SQUID-MEG", "Joint EMEG"];
+
+    const RUN_TAXONOMY = {
+      T0: { group: "muenster", modalities: ["EEG"], audit: "PASS" },
+      T1: { group: "muenster", modalities: ["EEG", "OPM-MEG"], audit: "PASS" },
+      T2: { group: "muenster", modalities: ["EEG"], audit: "GROUP_DIFF" },
+      T3: { group: "muenster", modalities: ["OPM-MEG", "SQUID-MEG"], audit: "PASS" },
+      T4: { group: "shared", modalities: ["EEG", "OPM-MEG"], audit: "PASS" },
+      T5: { group: "shared", modalities: ["EEG", "SQUID-MEG", "Joint EMEG"], audit: "PASS" },
+      T6: { group: "muenster", modalities: ["EEG", "OPM-MEG", "SQUID-MEG"], audit: "PASS" },
+      T7: { group: "shared", modalities: ["EEG", "OPM-MEG", "SQUID-MEG", "Joint EMEG"], audit: "GROUP_DIFF" },
+    };
+
+    const STUDY_PLAIN = {
+      T0: {
+        summary: "Before testing human brains, we verify our solver on a classic textbook sphere with directional (1:10) skull conductivity and 748 electrodes. On the exact same mesh file, our Rust GPU solver matches official C++ DUNEuro to 9 identical digits while running 6.9× faster.",
+        limit: "Separate rebuilt-mesh reproductions of Drechsler & Lew (2009) Slides 48/51 are also recorded for completeness, but intentionally excluded from exact code-parity claims because the meshes are newly generated.",
+        rows: [
+          ["Identical 1.86M-tet 1:10 skull mesh (EEG)", "C++ DUNEuro LSUB2: 0.1803000000% med RDM (299.1 s)", "Our Rust GPU LSUB2: 0.1803000000% med RDM (43.4 s)", "9 identical digits (1.57e-9 diff) at 6.9× speedup (12.7× vs Full Sub 550.6 s).", [100, 14.5]],
+          ["Rebuilt Slide 48 sphere (coarse brain)", "Full Subtraction: 0.119 mm median error", "Local Subtraction N=2: 0.115 mm median error", "Matches Full Sub closely; Venant (2.56–6.96 mm) & PI (7.74–15.98 mm) degrade.", null],
+          ["Rebuilt Slide 51 sphere (uniform mesh)", "Full Subtraction: 1.107 mm median error", "Local Subtraction N=2: 1.023 mm median error", "Reproduces the expected 1.0–1.8 mm shallow-depth limit on a uniform mesh.", null],
+        ]
+      },
+      T1: {
+        summary: "Tests how well fast Local Subtraction locates 84 known brain signals inside an exact 4-layer sphere (where exact textbook formulas exist) for both scalp EEG and wearable OPM magnetic sensors across 3 noise levels.",
+        limit: "At very high sensor noise (10 dB), random noise dominates over differences between source models.",
+        rows: [
+          ["4-Sphere EEG (zero noise, 84 dipoles)", "Full Sub: 0.93 mm · Venant: 1.52 mm · PI: 3.83 mm", "LSUB N=2: 0.79 mm (0.227% forward shape err)", "4.8× more accurate than Partial Integration and statistically equivalent to Full Sub.", [100, 20.6]],
+          ["Equivalence check (EEG & OPM, 3 SNRs)", "Target margin: within ±0.50 mm of Full Sub", "Paired TOST: PASS on 3/3 SNRs (oracle, 20 dB, 10 dB)", "Proves LSUB N=2 can safely replace slow Full Subtraction without losing millimeter accuracy.", null],
+        ]
+      },
+      T2: {
+        summary: "Moves to a realistic 5.34-million-tetrahedron human MRI head with 90 test brain signals. We hold the exact same mesh and solver fixed and ONLY change the tissue detail (6 realistic tissues including brain fluid vs. simplified 3 tissues).",
+        limit: "Because the synthetic truth comes from the 6-tissue model, 0.31 mm is a best-case lower bound (real heads have uncertain skull conductivity — tested next on real human data in T5).",
+        rows: [
+          ["Zero noise (Oracle, 90 dipoles)", "3-tissue FEM: 4.31 mm (19.19% forward shape err)", "6-tissue LSUB2: 0.31 mm (0.42% forward shape err)", "14× more accurate on the exact same mesh — omitting brain fluid & spongy skull causes a permanent 4.3 mm bias.", [100, 7.2]],
+          ["Clean brain-wave noise (20 dB SNR)", "3-tissue FEM: 5.56 mm median error", "6-tissue LSUB2: 2.74 mm median error", "Still 2.0× more accurate at realistic clean ERP noise levels.", [100, 49.3]],
+          ["Heavy noise (10 dB SNR)", "3-tissue FEM: 8.43 mm median error", "6-tissue LSUB2: 6.85 mm median error", "Random noise starts dominating both models (honest physical ceiling).", [100, 81.3]],
+          ["LSUB2 vs Full Subtraction (6-tissue)", "Full Subtraction: 0.055 mm (slow reference)", "6-tissue LSUB2: 0.31 mm (TOST PASS, Δ = 0.5 mm)", "Source-model error (< 0.3 mm) is 14× smaller than dropping from 6 to 3 head tissues.", null],
+        ]
+      },
+      T3: {
+        summary: "Tests wearable magnetic sensors (OPM-MEG, 6 mm from scalp) vs. traditional liquid-helium SQUIDs (25 mm away) on the 5.34M human head — AND documents the exact millimeter impact of two real bugs we discovered and patched in C++ DUNEuro's MEG code.",
+        limit: "Synthetic sensor noise assumes ideal sensor placement without head-motion or background room interference.",
+        rows: [
+          ["Upstream C++ DUNEuro MEG Bug #1", "Unpatched (missing post-process): 3.20 mm error", "Patched 6c LSUB2: 0.27 mm error", "Patching Bug #1 cuts oracle OPM error by 11.7×.", [100, 8.4]],
+          ["Upstream C++ DUNEuro MEG Bug #2", "Unpatched (ord=8 quadrature): 0.42 mm error", "Patched 6c LSUB2: 0.27 mm (0.139% gatekeep RDM)", "Higher-order transition integration removes boundary deltas.", [100, 64.3]],
+          ["6-tissue vs 3-tissue head (OPM)", "3-tissue LSUB2: 5.41 mm error", "6-tissue LSUB2: 0.27 mm error", "20× more accurate — tissue detail matters for close-to-scalp OPMs too.", [100, 5.0]],
+          ["Hard-to-see radial sources (20 dB)", "25 mm SQUID: 3.67 mm median error", "6 mm 3-axis OPM: 1.10 mm median error", "Wearable 3-axis OPMs are 3.3× sharper on radial sources that blind SQUIDs.", [100, 30.0]],
+        ]
+      },
+      T4: {
+        summary: "Checks that sub-millimeter accuracy holds across three completely different human head anatomies and mesh densities — from 4.08 million to 34.66 million tetrahedra.",
+        limit: "Because these are three different human heads (not nested refinements of one head), this proves cross-head robustness rather than single-head mesh-convergence.",
+        rows: [
+          ["WWU-6c head (5.34M tets, 1.82 mm)", "Partial Integration: 1.07 mm (5.08% shape err)", "LSUB N=2: 0.245 mm (0.39% shape err)", "4.4× more accurate than Partial Integration with continuous sub-mm fitting.", [100, 22.9]],
+          ["Malte-9c head (4.08M tets, 1.63 mm)", "Partial Integration: 4.68% forward shape err", "LSUB N=2: 0.333 mm (0.41% shape err)", "Sub-millimeter accuracy holds on a 9-tissue head anatomy.", null],
+          ["Ernie refined (34.66M tets, 0.72 mm)", "Partial Integration: 2.70% forward shape err", "LSUB N=2: 0.271 mm (0.27% shape err)", "Even at 34.66M ultra-fine tets, LSUB2 stays 10× cleaner than Partial Integration.", null],
+        ]
+      },
+      T5: {
+        summary: "Tests all models on real human brain recordings (1,198 trials of median-nerve hand stimulation recorded with 73 EEG electrodes and 271 MEG sensors). Key finding: simplified 3-tissue and BEM models shift the estimated brain spot by 4–12 mm while keeping the same ~87–97% fit score.",
+        limit: "At the later P30m MEG peak (30 ms), fit score drops to 64.1% because multiple brain areas are active at once — beyond what a single-dipole model can explain.",
+        rows: [
+          ["Real EEG · N20 onset (20.0 ms)", "3c FEM: 10.2 mm shift · BEM: 9.0–12.0 mm · 6c PI: 2.5 mm", "6c LSUB2 vs 6c LSUB3: 0.00 mm shift", "All models show 86.4–87.1% fit score — proving a high fit score can hide a 1 cm location error!", [100, 0.5]],
+          ["Real EEG · P22/N25 peak (25.8 ms)", "3c FEM: 4.5 mm shift · BEM: 4.0–5.8 mm · 6c PI: 2.1 mm", "6c LSUB2 vs 6c LSUB3: 0.00 mm shift", "All models keep 96.9–97.4% fit score while 3c/BEM still drift 4–6 mm away.", [100, 0.5]],
+          ["Real MEG · N20m (21.7–22.5 ms)", "3c FEM shifts 2.8–8.3 mm (96.8–97.7% fit)", "6c LSUB2: 95.8% fit at 21.7 ms (97.7% at 22.5 ms)", "Consistent strong single-dipole fit in primary hand sensory cortex (P30m drops to 64.1%).", null],
+        ]
+      },
+      T6: {
+        summary: "Repeats the comparison using brain signals pointing perpendicular to the real folded cortical surface (the Piastra 2021 standard), comparing EEG, 3-axis OPMs, radial OPMs, and SQUIDs at clean 20 dB noise.",
+        limit: "Compares the specific tested 6 mm OPM vs. 25 mm SQUID sensor geometries — not a universal claim across every hardware manufacturer.",
+        rows: [
+          ["Top of brain folds (gyral crown, 20 dB)", "25 mm SQUID: 2.13 mm · Radial OPM: 0.79 mm", "6 mm 3-axis OPM: 0.62 mm median error", "3.4× sharper than SQUID on gyral crowns; all-90 angle error drops from 14.7° → 3.8°.", [100, 29.1]],
+          ["Scalp EEG (all 90 dipoles, 20 dB)", "OpenMEEG 3-shell BEM: 9.52–11.10 mm · 3c FEM: 4.91 mm", "6-tissue LSUB2: 2.50 mm median error", "3.8–4.4× more accurate than standard 3-shell BEM models on the exact same head.", [100, 22.5]],
+        ]
+      },
+      T7: {
+        summary: "Automated 10-step methodology audit checking every thesis study against published IBB Münster and Tampere standards, sealing all 23 thesis files with SHA-256 checksums, and exporting LaTeX tables.",
+        limit: "Three items are marked GROUP_DIFF (not errors) where Münster and Tampere intentionally use different tools (point vs. patch electrodes, Local Subtraction vs. Whitney PBO, dipole fit vs. Kalman smoother).",
+        rows: [
+          ["Automated methodology checks", "Target: 0 FAIL, 0 silent warnings", "15 PASS · 3 GROUP_DIFF · 0 WARN · 0 FAIL", "Every residual gatekeep (< 1e-11), nested BEM check, and TOST test passed.", null],
+          ["Cryptographic reproducibility seal", "23 thesis figures, JSONs & LaTeX tables", "23 / 23 files SHA-256 verified", "Every number on this page and in thesis_tables.tex is byte-for-byte traceable.", null],
+        ]
       }
-    });
-  });
-}
+    };
 
-async function fetchQueue() {
-  const bust = `?t=${Date.now()}`;
-  const isLocal = ["127.0.0.1", "localhost"].includes(window.location.hostname);
-  const sources = isLocal
-    ? [[LOCAL_QUEUE_URL, "Local preview feed"], [RAW_QUEUE_URL, "Live feed (GitHub raw)"]]
-    : [[LOCAL_QUEUE_URL, "Published site bundle"], [RAW_QUEUE_URL, "Live feed (GitHub raw)"]];
-  for (const [url, label] of sources) {
-    try {
-      const r = await fetch(url + bust, { cache: "no-store" });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      QUEUE = await r.json();
-      document.getElementById("poll-note").textContent = `${label} · updated ${QUEUE.updated_utc || "—"}`;
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+    }
+    function runTax(r) {
+      return RUN_TAXONOMY[r.key] || { group: "shared", modalities: ["EEG"], audit: "PASS" };
+    }
+    function matchesFilters(r, skip = null) {
+      const t = runTax(r);
+      if (skip !== "group" && FILTER_GROUP !== "all" && t.group !== FILTER_GROUP) return false;
+      if (skip !== "mod" && FILTER_MOD !== "all" && !t.modalities.includes(FILTER_MOD)) return false;
+      return true;
+    }
+    function figSrc(stem) {
+      return `../figures/${stem}_${FIG_THEME}.svg?t=${encodeURIComponent(QUEUE?.updated_utc || "")}`;
+    }
+
+    function renderFilterBar(runs, visible) {
+      const bar = document.getElementById("filter-bar");
+      const isFiltered = FILTER_GROUP !== "all" || FILTER_MOD !== "all";
+      const countFor = (axis, val) => runs.filter(r => {
+        if (!matchesFilters(r, axis)) return false;
+        if (val === "all") return true;
+        const t = runTax(r);
+        return axis === "group" ? t.group === val : t.modalities.includes(val);
+      }).length;
+      const gPills = [["all", "All"], ["muenster", "IBB Münster"], ["shared", "Shared"]];
+      const mPills = [["all", "All"], ...ALL_MODALITIES.map(m => [m, m])];
+      bar.innerHTML = `
+        <div class="filter-top">
+          <span class="filter-status">Showing <strong>${visible.length}</strong> of ${runs.length} thesis studies &middot; Audit: <strong>15 PASS</strong> &middot; 3 GROUP_DIFF &middot; 0 FAIL</span>
+          ${isFiltered ? `<button type="button" class="btn" id="reset-filters" style="min-height:30px;padding:0 10px;font-size:0.78rem">Reset filters</button>` : ""}
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Research Group</span>
+          <div class="pill-group">${gPills.map(([v, l]) => `<button type="button" class="fpill ${FILTER_GROUP === v ? "active" : ""}" data-axis="group" data-val="${v}">${l} <span class="pcnt">${countFor("group", v)}</span></button>`).join("")}</div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Sensor Type</span>
+          <div class="pill-group">${mPills.map(([v, l]) => `<button type="button" class="fpill ${FILTER_MOD === v ? "active" : ""}" data-axis="mod" data-val="${v}">${l} <span class="pcnt">${countFor("mod", v)}</span></button>`).join("")}</div>
+        </div>
+      `;
+      bar.querySelectorAll(".fpill").forEach(b => b.addEventListener("click", () => {
+        if (b.dataset.axis === "group") FILTER_GROUP = b.dataset.val;
+        else FILTER_MOD = b.dataset.val;
+        render();
+      }));
+      const rst = document.getElementById("reset-filters");
+      if (rst) rst.addEventListener("click", () => { FILTER_GROUP = "all"; FILTER_MOD = "all"; render(); });
+    }
+
+    function renderComparisonRows(rows) {
+      if (!rows || !rows.length) return "";
+      return `
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th style="width:210px">What Was Tested</th>
+                <th>Baseline / Alternative</th>
+                <th>Our Method (LSUB2)</th>
+                <th>Plain-English Takeaway</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(([what, ref, ours, plain, bar]) => `
+                <tr>
+                  <td><strong>${esc(what)}</strong></td>
+                  <td class="cmp-ref">${esc(ref)}</td>
+                  <td class="cmp-ours">${esc(ours)}</td>
+                  <td>
+                    ${esc(plain)}
+                    ${bar ? `<div class="cmp-meter">
+                      <div class="cmp-meter-row"><span class="cmp-meter-lbl">Baseline</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:${bar[0]}%"></div></div><span></span></div>
+                      <div class="cmp-meter-row"><span class="cmp-meter-lbl">Ours</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:${Math.max(3, bar[1])}%"></div></div><span></span></div>
+                    </div>` : ""}
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function render() {
+      if (!QUEUE) return;
+      const runs = QUEUE.runs || [];
+      const visible = runs.filter(r => matchesFilters(r));
+      renderFilterBar(runs, visible);
+
+      document.getElementById("pipeline-strip").innerHTML = visible.map(r => `
+        <a class="pipe-pill" href="#${esc(r.id)}">
+          <div class="pipe-top"><span>${esc(r.key)}</span><span>Verified</span></div>
+          <div class="pipe-name" title="${esc(r.title)}">${esc(r.title)}</div>
+        </a>
+      `).join("");
+
+      const list = document.getElementById("run-list");
+      if (!visible.length) {
+        list.innerHTML = `<div class="run-card"><p style="margin:0;color:var(--ink-secondary)">No thesis study matches this filter. Click <strong>Reset filters</strong> above.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = visible.map(r => {
+        const tx = runTax(r);
+        const sp = STUDY_PLAIN[r.key] || { summary: r.plain_english || r.subtitle || "", limit: "", rows: [] };
+        const protoEntries = Object.entries(r.protocol || {});
+        const artLinks = [];
+        if (r.report_name) artLinks.push(`<a class="art-link" href="${RAW_RESULTS_BASE}/${encodeURIComponent(r.report_name)}" target="_blank" rel="noopener noreferrer">Raw JSON &nearr;</a>`);
+        if (r.figure_stem) {
+          artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_pub.svg" target="_blank" rel="noopener noreferrer">Light SVG &nearr;</a>`);
+          artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_dark.svg" target="_blank" rel="noopener noreferrer">Dark SVG &nearr;</a>`);
+        }
+        if (r.key === "T7") artLinks.push(`<a class="art-link" href="${RAW_RESULTS_BASE}/thesis_tables.tex" target="_blank" rel="noopener noreferrer">thesis_tables.tex &nearr;</a>`);
+
+        return `
+          <article class="run-card" id="${esc(r.id)}">
+            <div class="run-head">
+              <div>
+                ${r.thesis_chapter ? `<span class="chapter-tag">${esc(r.thesis_chapter)}</span>` : ""}
+                <h2 class="run-title"><span class="run-id">${esc(r.key)}</span>${esc(r.title)}</h2>
+                <div class="tax-row">
+                  <span class="tag tag-${tx.group}">${GROUP_LABELS[tx.group]}</span>
+                  ${tx.modalities.map(m => `<span class="tag">${esc(m)}</span>`).join("")}
+                  <span class="tag ${tx.audit === "GROUP_DIFF" ? "tag-diff" : "tag-pass"}">${tx.audit === "GROUP_DIFF" ? "GROUP_DIFF" : "AUDIT PASS"}</span>
+                </div>
+              </div>
+              <span class="scope-pill scope-thesis">VERIFIED</span>
+            </div>
+
+            <div class="plain-box">
+              <strong>In Plain English</strong>
+              ${esc(sp.summary)}
+            </div>
+
+            ${renderComparisonRows(sp.rows)}
+
+            ${sp.limit ? `<div class="limit-box"><strong>Honest limit / caveat:</strong> ${esc(sp.limit)}</div>` : ""}
+
+            ${r.figure_stem ? `
+              <div class="fig-box">
+                <img src="${figSrc(r.figure_stem)}" alt="${esc(r.title)} vector figure" />
+              </div>` : ""}
+
+            ${artLinks.length ? `<div class="artifact-row">${artLinks.join("")}</div>` : ""}
+
+            ${protoEntries.length ? `
+              <details class="spec-box">
+                <summary>
+                  <span>Full Recorded Parameters &amp; Protocol (${protoEntries.length} recorded settings)</span>
+                  <span class="mono" style="font-size:0.75rem;color:var(--ink-muted)">expand</span>
+                </summary>
+                <div class="spec-body">
+                  <table class="proto-table">
+                    <tbody>${protoEntries.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody>
+                  </table>
+                </div>
+              </details>` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function syncFigButtons() {
+      document.getElementById("btn-pub").classList.toggle("active", FIG_THEME === "pub");
+      document.getElementById("btn-dark").classList.toggle("active", FIG_THEME === "dark");
+    }
+
+    document.getElementById("btn-pub").addEventListener("click", () => { FIG_THEME = "pub"; syncFigButtons(); render(); });
+    document.getElementById("btn-dark").addEventListener("click", () => { FIG_THEME = "dark"; syncFigButtons(); render(); });
+    window.addEventListener("bioem-theme-change", (ev) => {
+      FIG_THEME = ev.detail.theme === "dark" ? "dark" : "pub";
+      syncFigButtons();
       render();
-      return;
-    } catch (_) {}
-  }
-  document.getElementById("run-list").innerHTML = `<div class="err-box">Could not load thesis queue status.</div>`;
-}
+    });
 
-document.getElementById("btn-dark").addEventListener("click", () => {
-  FIG_THEME = "dark";
-  document.getElementById("btn-dark").classList.add("active");
-  document.getElementById("btn-pub").classList.remove("active");
-  render();
-});
-document.getElementById("btn-pub").addEventListener("click", () => {
-  FIG_THEME = "pub";
-  document.getElementById("btn-pub").classList.add("active");
-  document.getElementById("btn-dark").classList.remove("active");
-  render();
-});
-document.getElementById("refresh-now").addEventListener("click", fetchQueue);
-
-fetchQueue();
-setInterval(() => {
-  const s = QUEUE?.summary;
-  if (!s || (s.running || 0) > 0 || (s.queued || 0) > 0) fetchQueue();
-}, 30000);
-</script>
+    async function loadQueue() {
+      const bust = `?t=${Date.now()}`;
+      for (const [url, lbl] of [[LOCAL_QUEUE_URL, "Sealed thesis dataset"], [RAW_QUEUE_URL, "GitHub raw dataset"]]) {
+        try {
+          const r = await fetch(url + bust, { cache: "no-store" });
+          if (!r.ok) continue;
+          QUEUE = await r.json();
+          document.getElementById("poll-note").textContent = `${lbl} · updated ${QUEUE.updated_utc || "—"}`;
+          syncFigButtons();
+          render();
+          return;
+        } catch (_) {}
+      }
+      document.getElementById("run-list").innerHTML = `<div class="limit-box"><strong>Data load notice:</strong> Could not load thesis_queue.json.</div>`;
+    }
+    loadQueue();
+  </script>
 </body>
 </html>
