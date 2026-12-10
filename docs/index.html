@@ -8,165 +8,114 @@
   <link rel="icon" href="bioem.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared.css">
   <script src="theme.js"></script>
   <style>
-    /* Page-specific styles (shared theme, topbar, buttons, plain-box & cmp-table come from shared.css) */
-    /* Hero */
-    .hero { padding: var(--space-2xl) 0 var(--space-xl); border-bottom: 1px solid var(--border); }
+    /* Page-specific styles (all ramp, chrome, buttons, ledger & cmp-table live in shared.css) */
+    .hero { padding: 48px 0 40px; border-bottom: 1px solid var(--border); }
     .hero-grid {
-      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-      gap: var(--space-xl); align-items: end;
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 36px; align-items: center;
     }
     .eyebrow {
-      display: inline-block; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand);
-      margin-bottom: 10px;
+      display: block; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 400;
+      color: var(--ink-muted); margin-bottom: 12px;
     }
     .hero h1 {
-      margin: 0 0 var(--space-md);
-      font-size: clamp(1.95rem, 3.5vw, 2.7rem);
-      line-height: 1.14; letter-spacing: -0.025em; font-weight: 700; max-width: 24ch;
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 3.2vw, 2.55rem);
+      line-height: 1.12; letter-spacing: -0.02em; font-weight: 500; max-width: 22ch;
     }
     .hero-lead {
-      margin: 0 0 var(--space-md); max-width: 66ch;
-      color: var(--ink-secondary); font-size: 1.03rem; line-height: 1.62;
+      margin: 0 0 20px; max-width: 58ch;
+      color: var(--ink-secondary); font-size: 1rem; line-height: 1.62;
     }
     .hero-meta {
-      display: flex; flex-wrap: wrap; gap: 10px var(--space-lg);
-      margin-bottom: var(--space-md); font-size: 0.88rem; color: var(--ink-secondary);
+      display: flex; flex-wrap: wrap; gap: 8px 20px;
+      margin-bottom: 20px; font-size: 0.85rem; color: var(--ink-muted);
+      font-family: var(--font-mono);
     }
-    .hero-meta strong { color: var(--ink); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .kpi-cell {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 15px 16px;
-    }
-    .kpi-value {
-      font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-      font-size: 1.4rem; font-weight: 700; line-height: 1.18; color: var(--ink); margin-bottom: 4px;
-    }
-    .kpi-label { font-size: 0.87rem; font-weight: 650; color: var(--ink); margin-bottom: 2px; }
-    .kpi-note { font-size: 0.79rem; color: var(--ink-muted); line-height: 1.42; }
-
-    /* Two-Track Pathway Cards (Core separation: Thesis vs Beyond-Thesis) */
-    section.band { padding: var(--space-2xl) 0; border-bottom: 1px solid var(--border); scroll-margin-top: 74px; }
+    /* Sections */
+    section.band { padding: 48px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 68px; }
     section.band:last-of-type { border-bottom: none; }
 
     .section-head {
       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-      gap: var(--space-md); margin-bottom: var(--space-lg);
+      gap: 12px; margin-bottom: 20px;
     }
-    .section-head h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.015em; font-weight: 700; }
-    .section-head p { margin: 6px 0 0; color: var(--ink-secondary); max-width: 72ch; font-size: 0.95rem; }
+    .section-head h2 { margin: 0; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.015em; font-weight: 500; }
+    .section-head p { margin: 6px 0 0; color: var(--ink-secondary); max-width: 72ch; font-size: 0.92rem; }
+    .section-meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); }
 
-    .track-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg);
-    }
+    .track-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .track-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 24px; display: flex; flex-direction: column; gap: 14px;
+      padding: 24px; display: flex; flex-direction: column; gap: 12px;
     }
-    .track-card.thesis { border-top: 4px solid var(--thesis); background: color-mix(in srgb, var(--surface) 94%, var(--thesis-tint)); }
-    .track-card.beyond { border-top: 4px solid var(--beyond); background: color-mix(in srgb, var(--surface) 94%, var(--beyond-tint)); }
     .track-kicker {
-      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
-      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
-      letter-spacing: 0.04em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--ink-muted);
     }
-    .track-card.thesis .track-kicker { background: var(--thesis-tint); color: var(--thesis); border: 1px solid var(--thesis-border); }
-    .track-card.beyond .track-kicker { background: var(--beyond-tint); color: var(--beyond); border: 1px solid var(--beyond-border); }
-    .track-card h3 { margin: 0; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.015em; }
-    .track-card p { margin: 0; color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.58; }
+    .track-card.thesis .track-kicker { color: var(--thesis); }
+    .track-card.beyond .track-kicker { color: var(--brand); }
+    .track-card h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; font-weight: 500; }
+    .track-card p { margin: 0; color: var(--ink-secondary); font-size: 0.92rem; line-height: 1.58; }
     .track-bullets {
       margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px;
-      font-size: 0.88rem; color: var(--ink);
+      font-size: 0.88rem; color: var(--ink-secondary);
     }
-    .track-bullets li strong { font-weight: 650; }
-    .track-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .track-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
 
-    /* 60-Second Plain-English Guide */
-    .guide-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
-    }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .guide-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 18px 20px; display: flex; flex-direction: column; gap: 8px;
+      padding: 20px; display: flex; flex-direction: column; gap: 6px;
     }
-    .guide-num {
-      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
-      color: var(--brand); text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .guide-card h3 { margin: 0; font-size: 1.02rem; line-height: 1.3; }
-    .guide-card p { margin: 0; font-size: 0.89rem; color: var(--ink-secondary); line-height: 1.55; }
+    .guide-num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
+    .guide-card h3 { margin: 0; font-size: 1rem; line-height: 1.35; font-weight: 500; }
+    .guide-card p { margin: 0; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.55; }
 
-    /* Tables & Scope badges */
-    .table-wrap {
-      overflow-x: auto; background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
     .map-subhead {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      gap: 10px; margin: 22px 0 10px;
+      display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+      gap: 10px; margin: 24px 0 10px;
     }
     .map-subhead:first-of-type { margin-top: 0; }
-    .map-subhead h3 { margin: 0; font-size: 1.08rem; }
-    .scope-pill {
-      display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
-      font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; white-space: nowrap;
-    }
-    .scope-thesis { background: var(--thesis-tint); color: var(--thesis); border: 1px solid var(--thesis-border); }
-    .scope-beyond { background: var(--beyond-tint); color: var(--beyond); border: 1px solid var(--beyond-border); }
-    .scope-muenster { background: var(--thesis-tint); color: var(--thesis); }
-    .scope-tampere { background: var(--beyond-tint); color: var(--beyond); }
-    .scope-joint { background: var(--brand-tint); color: var(--brand); }
+    .map-subhead h3 { margin: 0; font-size: 1.02rem; font-weight: 500; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
     tbody tr:last-child td { border-bottom: none; }
-    thead th { background: var(--surface-subtle); color: var(--ink-secondary); font-weight: 650; font-size: 0.82rem; }
+    thead th { background: var(--surface-subtle); color: var(--ink-muted); font-weight: 500; font-size: 0.8rem; }
     td.mono, th.mono { font-family: var(--font-mono); font-size: 0.81rem; font-variant-numeric: tabular-nums; }
-    .status-pill {
-      display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
-      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
-      background: var(--ok-tint); color: var(--ok);
-    }
+    .status-pill { font-family: var(--font-mono); font-size: 0.78rem; color: var(--thesis); }
 
     /* Interactive Figure Gallery */
-    .filter-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: var(--space-md); margin-bottom: var(--space-md);
-    }
-    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .tab-btn {
-      min-height: 36px; padding: 0 14px; border-radius: var(--radius-sm);
+      height: 32px; padding: 0 12px; border-radius: 6px;
       border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary);
-      font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      font-size: 0.85rem; font-weight: 400; cursor: pointer;
     }
     .tab-btn:hover { border-color: var(--border-strong); color: var(--ink); }
-    .tab-btn[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #ffffff; }
-    :root[data-theme="dark"] .tab-btn[aria-selected="true"] { color: #09131f; }
+    .tab-btn[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--canvas); font-weight: 500; }
 
-    .figure-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space-md); }
+    .figure-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
     .fig-pill {
-      flex: 0 0 auto; min-height: 34px; padding: 5px 11px; border-radius: var(--radius-sm);
+      flex: 0 0 auto; height: 32px; padding: 0 10px; border-radius: 6px;
       border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary);
-      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+      font-size: 0.82rem; font-weight: 400; cursor: pointer; white-space: nowrap;
     }
     .fig-pill:hover { border-color: var(--border-strong); color: var(--ink); }
-    .fig-pill[aria-pressed="true"] { background: var(--brand-tint); border-color: var(--brand); color: var(--brand); font-weight: 650; }
+    .fig-pill[aria-pressed="true"] { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--ink); font-weight: 500; }
 
-    .explorer-shell {
-      display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
-      gap: var(--space-lg); align-items: start;
-    }
+    .explorer-shell { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr); gap: 20px; align-items: start; }
     .figure-stage { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
     .figure-stage-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
-      padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-subtle); font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface-subtle); font-size: 0.84rem;
     }
     .figure-stage-links { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 0.78rem; }
     .figure-canvas { padding: 16px; background: var(--surface); }
@@ -176,33 +125,29 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
       padding: 20px; display: flex; flex-direction: column; gap: 14px;
     }
-    .evidence-panel h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; }
-    .evidence-summary { margin: 0; font-size: 0.89rem; color: var(--ink-secondary); line-height: 1.55; }
-    .fact-list {
-      display: grid; gap: 9px; margin: 0; padding: 12px 0;
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    }
-    .fact-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; font-size: 0.84rem; align-items: baseline; }
-    .fact-row dt { color: var(--ink-muted); font-weight: 550; }
+    .evidence-panel h3 { margin: 0; font-size: 1.04rem; line-height: 1.35; font-weight: 500; }
+    .evidence-summary { margin: 0; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.55; }
+    .fact-list { display: grid; gap: 8px; margin: 0; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .fact-row { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 8px; font-size: 0.84rem; align-items: baseline; }
+    .fact-row dt { color: var(--ink-muted); font-weight: 400; }
     .fact-row dd { margin: 0; color: var(--ink); font-family: var(--font-mono); font-size: 0.8rem; word-break: break-word; }
     .limit-box {
-      padding: 11px 13px; border-radius: var(--radius-sm);
-      background: var(--warn-tint); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
-      font-size: 0.83rem; line-height: 1.5; color: var(--ink);
+      padding: 12px 14px; border-radius: 8px;
+      background: var(--warn-tint); border: 1px solid var(--warn-border);
+      font-size: 0.84rem; line-height: 1.5; color: var(--ink-secondary);
     }
-    .limit-box strong { color: var(--warn); font-weight: 650; }
-    .nav-controls { display: flex; align-items: center; gap: var(--space-sm); }
-    .counter-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.82rem; color: var(--ink-muted); }
+    .limit-box strong { color: var(--warn); font-weight: 500; }
+    .nav-controls { display: flex; align-items: center; gap: 8px; }
+    .counter-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--ink-muted); }
 
-    /* Architecture & Code boxes */
-    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; }
-    .panel h3 { margin: 0 0 12px; font-size: 1.05rem; }
+    .panel h3 { margin: 0 0 12px; font-size: 1rem; font-weight: 500; }
     .item-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .item-list li { padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.89rem; }
+    .item-list li { padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.88rem; }
     .item-list li:first-child { padding-top: 0; border-top: none; }
-    .item-list code { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; color: var(--ink); }
-    .item-desc { margin: 4px 0 0; color: var(--ink-secondary); font-size: 0.86rem; }
+    .item-list code { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 500; color: var(--ink); }
+    .item-desc { margin: 4px 0 0; color: var(--ink-secondary); font-size: 0.85rem; }
 
     .code-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
     .code-box-bar {
@@ -213,21 +158,20 @@
     pre { margin: 0; padding: 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.55; color: var(--ink); }
 
     .install-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
-      padding: 7px 10px 7px 14px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md); max-width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px 6px 14px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; max-width: 100%;
     }
-    .install-bar code { font-family: var(--font-mono); font-size: 0.79rem; color: var(--ink); overflow-x: auto; white-space: nowrap; }
+    .install-bar code { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-secondary); overflow-x: auto; white-space: nowrap; }
 
-    footer { padding: var(--space-xl) 0 var(--space-2xl); color: var(--ink-muted); font-size: 0.85rem; }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
+    footer { padding: 32px 0 48px; color: var(--ink-muted); font-size: 0.84rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 
     @media (max-width: 980px) {
       .hero-grid, .track-grid, .guide-grid, .explorer-shell, .split-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .container { padding: 0 var(--space-md); }
-      .kpi-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 16px; }
       .fact-row { grid-template-columns: 1fr; gap: 2px; }
     }
   </style>
@@ -236,73 +180,79 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand-link" href="#top">
-        <img src="bioem.svg" alt="" width="24" height="24">
+        <img src="bioem.svg" alt="" width="20" height="20">
         <span>BioEM-RS</span>
-        <span class="brand-version">v0.1.0</span>
+        <span class="brand-version">v0.1</span>
       </a>
       <nav class="nav-links" aria-label="Primary pages">
         <a href="https://hemang.science/">&larr; hemang.science</a>
-        <a class="active" href="./" aria-current="page">Start Here</a>
-        <a class="nav-thesis" href="thesis/">1. M.Sc. Thesis (T0&ndash;T7)</a>
-        <a class="nav-beyond" href="results/">2. Beyond-Thesis</a>
-        <a class="nav-live" href="live/">Live Runs &amp; Data</a>
+        <a class="active" href="./" aria-current="page">Overview</a>
+        <a href="thesis/">M.Sc. Thesis</a>
+        <a href="results/">Beyond-Thesis</a>
+        <a href="live/">Live Runs &amp; Data</a>
         <a href="explorer/">3D &amp; Hardware</a>
       </nav>
       <div class="topbar-actions">
-        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
-        <a class="btn btn-primary" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
+        <a class="topbar-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Plain-English Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">University of M&uuml;nster &middot; Brain Source Localization Research Hub</span>
-          <h1>Finding where brain signals start &mdash; fast, accurate, and verified</h1>
+          <span class="eyebrow">University of M&uuml;nster &middot; M.Sc. Physics &amp; GPU Bioelectromagnetism</span>
+          <h1>Pinpointing where brain signals start, verified to machine precision</h1>
           <p class="hero-lead">
-            When brain cells fire, tiny electrical voltages (EEG) and magnetic fields (MEG / wearable OPM) reach sensors outside the head. Working backward to pinpoint the exact active millimeter requires realistic 3D head physics. This site separates <strong>Part 1: Official M.Sc. Thesis work</strong> from <strong>Part 2: Separate follow-on lab research</strong> built since this weekend for Münster and Tampere.
+            EEG and wearable OPM-MEG record tiny fields outside the head. Working backward to the active millimeter needs accurate 3D tissue physics. This hub separates Hemang Kumawat&rsquo;s official M.Sc. thesis (T0&ndash;T7) from follow-on GPU research for M&uuml;nster and Tampere.
           </p>
-          <div class="hero-meta">
-            <span><strong>Author:</strong> Hemang Kumawat</span>
-            <span><strong>Scope separation:</strong> Strict Thesis vs. Beyond-Thesis</span>
-            <span><strong>License:</strong> MIT OR Apache-2.0</span>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="thesis/">Read M.Sc. Thesis (T0&ndash;T7)</a>
+            <a class="btn" href="live/">Live Runs &amp; CSV/JSON Data</a>
           </div>
           <div class="install-bar">
             <code id="installCmd">git clone https://github.com/HemangKumawat/bioem-rs &amp;&amp; bioem-rs/bin/test</code>
-            <button class="btn" type="button" data-copy-target="installCmd">Copy</button>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
-            <a class="btn btn-thesis" href="thesis/">1. M.Sc. Thesis (T0&ndash;T7) &rarr;</a>
-            <a class="btn btn-beyond" href="results/">2. Beyond-Thesis Research &rarr;</a>
-            <a class="btn btn-primary" href="live/">Live Runs &amp; Compute-on-the-Fly CSV/JSON &rarr;</a>
+            <button class="btn" type="button" data-copy-target="installCmd" style="height:28px;padding:0 10px;font-size:0.8rem">Copy</button>
           </div>
         </div>
 
-        <div class="kpi-grid" aria-label="Headline numbers at a glance">
-          <div class="kpi-cell">
-            <div class="kpi-value" style="color:var(--thesis)">T0 &ndash; T7</div>
-            <div class="kpi-label">Part 1: M.Sc. Thesis</div>
-            <div class="kpi-note">Textbook code check, 4-sphere &amp; 5.34M human head EEG/OPM, methodology audit.</div>
+        <aside class="ledger" aria-label="Semantically grouped benchmark ledger">
+          <div class="ledger-group">
+            <p class="ledger-head">Accuracy (same input, zero mesh rebuild)</p>
+            <div class="ledger-row">
+              <div class="ledger-label">Solver parity vs. C++ DUNEuro<span class="ledger-note">4-sphere &amp; 5.34M human head EEG/MEG</span></div>
+              <span class="ledger-val good">8&ndash;16 digits</span>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-label">6-tissue vs. 3-tissue head error<span class="ledger-note">Same 5.34M mesh, 90 dipoles, LSUB N=2</span></div>
+              <span class="ledger-val good">0.31 vs 4.31 mm</span>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-label">Patched vs. unpatched MEG bug<span class="ledger-note">Upstream DUNEuro post-processing fix</span></div>
+              <span class="ledger-val good">0.27 vs 3.20 mm</span>
+            </div>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-value" style="color:var(--beyond)">14 Studies</div>
-            <div class="kpi-label">Part 2: Beyond-Thesis</div>
-            <div class="kpi-note">GPU Robin-CEM &amp; N=30 deep tTIS, N=30 OPM helmets, 3&times;3 aniso FEM, phantoms.</div>
+          <div class="ledger-group">
+            <p class="ledger-head">Speed &amp; lifespan scale (RTX 5070 Ti vs. 16-core CPU)</p>
+            <div class="ledger-row">
+              <div class="ledger-label">5.34M-tet EEG transfer solve<span class="ledger-note">10.8 s GPU vs. 181.5 s CPU</span></div>
+              <span class="ledger-val accent">16.8&times; faster</span>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-label">N=30 lifespan uncertainty study<span class="ledger-note">330,000 head evals (12&ndash;81 y), 0.0 MiB swap</span></div>
+              <span class="ledger-val">3.45 h</span>
+            </div>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-value">121 / 121</div>
-            <div class="kpi-label">Machine-checked math proofs</div>
-            <div class="kpi-note">23 Lean 4 modules with zero gaps (0 sorryAx) + pure-Rust GPU unit tests.</div>
+          <div class="ledger-group">
+            <p class="ledger-head">Scope &amp; formal checks</p>
+            <div class="ledger-row">
+              <div class="ledger-label">Sealed studies &amp; Lean 4 theorems<span class="ledger-note">8 thesis + 14 follow-on &middot; 0 unproven gaps</span></div>
+              <span class="ledger-val">22 runs &middot; 121 proofs</span>
+            </div>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-value">0.0 MiB</div>
-            <div class="kpi-label">Memory swap across all runs</div>
-            <div class="kpi-note">Every GPU run logged 4&times;/sec for VRAM, temperature, and energy (Wh).</div>
-          </div>
-        </div>
+        </aside>
       </div>
     </section>
 
@@ -311,15 +261,15 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>First: does our code match official solvers? (Side by side on the exact same input)</h2>
-            <p>Every row below runs the official reference solver and our pure-Rust GPU solver on the <strong>exact same mesh file, electrode coordinates, or matrix</strong> (rebuilt-mesh tests are excluded here so every comparison is strictly 1:1).</p>
+            <h2>Code verification on identical inputs</h2>
+            <p>Each row runs the official reference solver and our Rust GPU solver on the exact same mesh, electrodes, or matrix. Rebuilt-mesh runs are excluded here so every comparison is 1:1.</p>
           </div>
-          <span class="scope-pill scope-thesis">IDENTICAL INPUT ONLY &middot; SIDE BY SIDE</span>
+          <span class="section-meta">Same mesh &middot; Same sensors &middot; Side by side</span>
         </div>
 
         <div class="plain-box" style="margin-bottom:16px">
-          <strong>How to read these numbers in plain English</strong>
-          Both official C++ DUNEuro and our Rust GPU solver solve the exact same physics equation (<code>A x = b</code>) until the numerical error drops below a strict cutoff (<code>1e-12</code> on GPU vs. <code>1e-10</code>&ndash;<code>1e-8</code> in C++ DUNEuro). A difference of <code>1e-11</code> to <code>1e-8</code> means <strong>8 to 11 identical digits</strong> &mdash; <code>0.000000 mm</code> effect on brain location. Here <strong>RDM</strong> = voltage map shape error (lower is better) and <strong>MAG</strong> = signal strength ratio (<code>1.000</code> = exact). The only larger gap (<code>0.67%&ndash;0.83%</code> on 1&ndash;2 MEG edge points) came from 2 real upstream bugs we found and patched in C++ DUNEuro.
+          <strong>Reading these figures:</strong>
+          Both solvers solve the same finite-element system to strict tolerance (1e-12 on GPU vs. 1e-10 to 1e-8 in C++ DUNEuro). A gap of 1e-11 to 1e-8 equals 8 to 11 identical digits and 0.00 mm shift in brain localization. RDM measures voltage map shape error (lower is better); MAG measures amplitude ratio (1.000 is exact).
         </div>
 
         <div class="table-wrap">
@@ -437,17 +387,17 @@
             <h2>Key findings side by side (in plain English)</h2>
             <p>Every headline result below holds the mesh and input data fixed and changes just <strong>one thing at a time</strong>, so you can see immediately how much each choice moves the answer.</p>
           </div>
-          <span class="scope-pill scope-brand">SIDE-BY-SIDE SUMMARY</span>
+          <span class="section-meta">Controlled one-factor comparisons</span>
         </div>
 
         <div class="table-wrap">
           <table class="cmp-table">
             <thead>
               <tr>
-                <th style="width:220px">Question Tested</th>
-                <th>Standard / Baseline</th>
-                <th>Our Method / Upgraded Model</th>
-                <th>What It Means (Plain English)</th>
+                <th style="width:220px">Question tested</th>
+                <th>Baseline</th>
+                <th>Our method</th>
+                <th>What it means</th>
               </tr>
             </thead>
             <tbody>

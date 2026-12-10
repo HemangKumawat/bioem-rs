@@ -15,7 +15,7 @@
       try { localStorage.setItem(KEY, t); } catch (_) {}
     }
     const btn = document.getElementById("themeToggle");
-    if (btn) btn.textContent = t === "dark" ? "Light mode" : "Dark mode";
+    if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
     window.dispatchEvent(new CustomEvent("bioem-theme-change", { detail: { theme: t } }));
     return t;
   }
@@ -29,7 +29,7 @@
     const cur = window.BioemTheme.get();
     const btn = document.getElementById("themeToggle");
     if (btn) {
-      btn.textContent = cur === "dark" ? "Light mode" : "Dark mode";
+      btn.textContent = cur === "dark" ? "Light" : "Dark";
       btn.addEventListener("click", () => window.BioemTheme.toggle());
     }
   });

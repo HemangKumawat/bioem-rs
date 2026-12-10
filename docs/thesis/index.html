@@ -7,129 +7,121 @@
   <link rel="icon" href="../bioem.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared.css" />
   <script src="../theme.js"></script>
   <style>
-    .shell { max-width: var(--max-w); margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 22px; }
+    .shell { max-width: var(--max-w); margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 24px; }
     .masthead {
-      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr); gap: 24px;
-      padding-bottom: 20px; border-bottom: 1px solid var(--border); align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr); gap: 32px;
+      padding: 8px 0 24px; border-bottom: 1px solid var(--border); align-items: start;
     }
     .eyebrow {
-      display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.05em; color: var(--thesis); margin-bottom: 8px;
+      display: block; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 400;
+      color: var(--ink-muted); margin-bottom: 10px;
     }
-    .masthead h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 2.5vw, 2.05rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
-    .masthead p { margin: 0; color: var(--ink-secondary); max-width: 68ch; font-size: 0.95rem; line-height: 1.6; }
-
-    .score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .score-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 13px 15px; display: flex; flex-direction: column; gap: 2px;
-    }
-    .score-val { font-family: var(--font-mono); font-size: 1.28rem; font-weight: 700; color: var(--thesis); line-height: 1.2; }
-    .score-lbl { font-size: 0.84rem; font-weight: 650; color: var(--ink); }
-    .score-sub { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.38; }
+    .masthead h1 { margin: 0 0 12px; font-size: clamp(1.55rem, 2.5vw, 2.05rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.18; }
+    .masthead p { margin: 0; color: var(--ink-secondary); max-width: 62ch; font-size: 0.94rem; line-height: 1.6; }
 
     .story-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .story-step {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 14px 16px; display: flex; flex-direction: column; gap: 5px;
+      padding: 16px; display: flex; flex-direction: column; gap: 6px;
     }
-    .story-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--thesis); text-transform: uppercase; letter-spacing: 0.04em; }
-    .story-title { font-size: 0.94rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .story-num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
+    .story-title { font-size: 0.94rem; font-weight: 500; color: var(--ink); line-height: 1.35; }
     .story-desc { font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.5; }
 
     .filter-bar {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 14px 18px; display: flex; flex-direction: column; gap: 10px;
+      padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;
     }
     .filter-top {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    .filter-status { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-secondary); }
-    .filter-status strong { color: var(--thesis); }
-    .filter-row { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 10px; align-items: center; }
-    .filter-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+    .filter-status { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); }
+    .filter-status strong { color: var(--ink); font-weight: 500; }
+    .filter-row { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 10px; align-items: center; }
+    .filter-label { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
     .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .fpill {
-      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: var(--radius-sm);
-      background: var(--surface-subtle); border: 1px solid var(--border);
-      font-size: 0.82rem; font-weight: 600; color: var(--ink-secondary);
-      transition: background var(--dur-micro), border-color var(--dur-micro), color var(--dur-micro);
+      display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; border-radius: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 400; color: var(--ink-secondary);
+      transition: background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease);
     }
-    .fpill:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--ink); }
-    .fpill.active { background: var(--thesis-tint); border-color: var(--thesis-border); color: var(--thesis); }
-    .fpill .pcnt { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.8; }
+    .fpill:hover { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--ink); }
+    .fpill.active { background: var(--ink); border-color: var(--ink); color: var(--canvas); font-weight: 500; }
+    .fpill .pcnt { font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.75; }
 
-    .pipeline-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .pipeline-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 8px; }
     .pipe-pill {
-      display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: var(--radius-sm);
+      display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px;
       background: var(--surface); border: 1px solid var(--border); color: var(--ink);
-      transition: border-color var(--dur-micro), background var(--dur-micro);
+      transition: border-color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease);
     }
-    .pipe-pill:hover { background: var(--surface-subtle); border-color: var(--thesis); text-decoration: none; }
-    .pipe-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--thesis); }
-    .pipe-name { font-size: 0.82rem; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pipe-pill:hover { background: var(--surface-subtle); border-color: var(--border-strong); text-decoration: none; }
+    .pipe-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--ink); }
+    .pipe-name { font-size: 0.81rem; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .run-list { display: flex; flex-direction: column; gap: 20px; }
     .run-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;
-      scroll-margin-top: 76px;
+      padding: 20px 24px; display: flex; flex-direction: column; gap: 14px;
+      scroll-margin-top: 68px;
     }
     .run-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .chapter-tag {
-      display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-      color: var(--thesis); background: var(--thesis-tint); border: 1px solid var(--thesis-border);
-      border-radius: 999px; padding: 2px 10px; margin-bottom: 6px;
+      display: block; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 400;
+      color: var(--ink-muted); margin-bottom: 4px;
     }
-    .run-title { font-size: 1.2rem; font-weight: 700; margin: 0; letter-spacing: -0.015em; line-height: 1.3; }
-    .run-id { font-family: var(--font-mono); font-size: 0.88rem; color: var(--brand); font-weight: 700; margin-right: 8px; }
-    .tax-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; align-items: center; }
+    .run-title { font-size: 1.16rem; font-weight: 500; margin: 0; letter-spacing: -0.015em; line-height: 1.32; }
+    .run-id { font-family: var(--font-mono); font-size: 0.86rem; color: var(--brand); font-weight: 500; margin-right: 8px; }
+    .tax-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
     .tag {
-      font-family: var(--font-mono); font-size: 0.71rem; font-weight: 600;
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400;
       padding: 2px 8px; border-radius: 4px;
       background: var(--surface-subtle); color: var(--ink-secondary); border: 1px solid var(--border);
     }
-    .tag-muenster { background: var(--thesis-tint); color: var(--thesis); border-color: var(--thesis-border); }
-    .tag-shared { background: var(--brand-tint); color: var(--brand); border-color: color-mix(in srgb, var(--brand) 30%, transparent); }
-    .tag-diff { background: var(--warn-tint); color: var(--warn); border-color: var(--warn-border); }
-    .tag-pass { background: var(--ok-tint); color: var(--ok); border-color: var(--thesis-border); }
+    .tag-muenster, .tag-pass { color: var(--thesis); background: var(--thesis-tint); border-color: var(--thesis-border); }
+    .tag-shared { color: var(--ink-secondary); background: var(--surface-subtle); border-color: var(--border); }
+    .tag-diff { color: var(--warn); background: var(--warn-tint); border-color: var(--warn-border); }
 
     .fig-box {
-      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 8px;
       padding: 12px; overflow-x: auto;
     }
-    .fig-box img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--surface); }
+    .fig-box img { display: block; width: 100%; height: auto; border-radius: 4px; background: var(--surface); }
 
     .artifact-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .art-link {
-      display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: var(--radius-sm);
-      background: var(--surface-subtle); border: 1px solid var(--border);
-      font-family: var(--font-mono); font-size: 0.77rem; font-weight: 600; color: var(--brand);
+      display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; border-radius: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-secondary);
     }
-    .art-link:hover { background: var(--surface-hover); border-color: var(--border-strong); text-decoration: none; }
+    .art-link:hover { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--ink); text-decoration: none; }
 
-    details.spec-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    details.spec-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 8px; }
     details.spec-box summary {
-      cursor: pointer; list-style: none; padding: 10px 14px; font-size: 0.84rem; font-weight: 650;
+      cursor: pointer; list-style: none; padding: 10px 14px; font-size: 0.85rem; font-weight: 500;
       color: var(--ink-secondary); display: flex; align-items: center; justify-content: space-between;
     }
     details.spec-box summary::-webkit-details-marker { display: none; }
     details.spec-box[open] summary { color: var(--ink); border-bottom: 1px solid var(--border); }
-    .spec-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; background: var(--surface); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
-    .proto-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    .proto-table th { text-align: left; vertical-align: top; width: 190px; padding: 6px 10px 6px 0; color: var(--ink-muted); font-weight: 650; border-bottom: 1px solid var(--border); }
-    .proto-table td { padding: 6px 0; color: var(--ink); border-bottom: 1px solid var(--border); }
+    .spec-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; background: var(--surface); border-radius: 0 0 8px 8px; }
+    .proto-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .proto-table th { text-align: left; vertical-align: top; width: 180px; padding: 6px 10px 6px 0; color: var(--ink-muted); font-weight: 500; border-bottom: 1px solid var(--border); }
+    .proto-table td { padding: 6px 0; color: var(--ink-secondary); border-bottom: 1px solid var(--border); }
     .proto-table tr:last-child th, .proto-table tr:last-child td { border-bottom: 0; }
 
     .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .theme-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
-    .theme-btn { border: 0; background: transparent; color: var(--ink-secondary); padding: 5px 11px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
-    .theme-btn.active { background: var(--brand-tint); color: var(--brand); }
+    .theme-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2px; gap: 2px; }
+    .theme-btn { border: 0; background: transparent; color: var(--ink-secondary); padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 400; }
+    .theme-btn.active { background: var(--surface-subtle); color: var(--ink); font-weight: 500; }
+
+    .cmp-meter { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+    .cmp-meter-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 52px; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); }
 
     @media (max-width: 960px) {
       .masthead { grid-template-columns: 1fr; }
@@ -138,7 +130,7 @@
     }
     @media (max-width: 600px) {
       .shell { padding: 16px 16px 48px; }
-      .story-strip, .score-grid { grid-template-columns: 1fr; }
+      .story-strip { grid-template-columns: 1fr; }
       .run-card { padding: 16px; }
       .proto-table th { width: 120px; }
     }
@@ -148,76 +140,82 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand-link" href="../">
-        <img src="../bioem.svg" alt="" width="24" height="24" />
+        <img src="../bioem.svg" alt="" width="20" height="20" />
         <span>BioEM-RS</span>
-        <span class="brand-version">v0.1.0</span>
+        <span class="brand-version">v0.1</span>
       </a>
       <nav class="nav-links" aria-label="Primary pages">
         <a href="https://hemang.science/">&larr; hemang.science</a>
-        <a href="../">Start Here</a>
-        <a class="nav-thesis active" href="./" aria-current="page">1. M.Sc. Thesis (T0&ndash;T7)</a>
-        <a class="nav-beyond" href="../results/">2. Beyond-Thesis</a>
-        <a class="nav-live" href="../live/">Live Runs &amp; Data</a>
+        <a href="../">Overview</a>
+        <a class="active" href="./" aria-current="page">M.Sc. Thesis</a>
+        <a href="../results/">Beyond-Thesis</a>
+        <a href="../live/">Live Runs &amp; Data</a>
         <a href="../explorer/">3D &amp; Hardware</a>
       </nav>
       <div class="topbar-actions">
-        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
-        <a class="btn btn-primary" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
+        <a class="topbar-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark</button>
       </div>
     </div>
   </header>
 
   <main class="shell">
-    <section class="scope-banner" aria-label="Thesis scope notice">
+    <div class="scope-banner" aria-label="Thesis scope notice">
       <div>
-        <span class="scope-kicker">Part 1 &middot; Official M.Sc. Thesis Scope Only (T0&ndash;T7)</span>
-        <span class="scope-text">Every experiment on this page belongs directly to Hemang Kumawat&rsquo;s M.Sc. Physics thesis at IBB M&uuml;nster. Separate follow-on research done for M&uuml;nster &amp; Tampere is kept strictly outside the thesis in Part 2.</span>
+        <span class="scope-kicker">Part 1 &middot; Official M.Sc. Thesis Scope (T0&ndash;T7)</span>
+        <span class="scope-text">Every study below belongs directly to Hemang Kumawat&rsquo;s M.Sc. Physics thesis at IBB M&uuml;nster. Follow-on research for M&uuml;nster and Tampere lives separately in Part 2.</span>
       </div>
-      <a class="btn btn-beyond" href="../results/">View Part 2: Beyond-Thesis Research &rarr;</a>
-    </section>
+      <a class="btn" href="../results/">Beyond-Thesis Research &rarr;</a>
+    </div>
 
     <section class="masthead">
       <div>
         <span class="eyebrow">University of M&uuml;nster &middot; M.Sc. Physics Thesis</span>
         <h1>Validation of the Local Subtraction Approach in Inverse Dipole Fitting for EEG and OPM-MEG Source Analysis</h1>
-        <p>Every study below is written in plain English first, followed by a <strong>side-by-side comparison table</strong> (Baseline vs. Our Method) and the exact sealed figure and JSON file. New to terms like <em>dipole</em> or <em>3-tissue vs 6-tissue</em>? See the <a href="../#guide">60-Second Plain-English Guide</a>.</p>
+        <p>Each study starts with plain-English context, a side-by-side comparison table, and its sealed figure and raw JSON. Need a quick refresher on dipoles or 3-tissue vs. 6-tissue heads? See the <a href="../#guide">60-second guide</a>.</p>
       </div>
-      <div class="score-grid" aria-label="Thesis verification summary">
-        <div class="score-card">
-          <span class="score-val">8 / 8 Verified</span>
-          <span class="score-lbl">Thesis Studies (T0&ndash;T7)</span>
-          <span class="score-sub">All sealed with SHA-256 checksums &amp; raw JSON.</span>
+      <aside class="ledger" aria-label="Thesis headline ledger">
+        <div class="ledger-group">
+          <p class="ledger-head">Code parity &amp; head modeling</p>
+          <div class="ledger-row">
+            <div class="ledger-label">Exact-input parity vs. C++ DUNEuro<span class="ledger-note">Same sphere &amp; 5.34M head files</span></div>
+            <span class="ledger-val good">8&ndash;16 digits</span>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">6-tissue vs. 3-tissue EEG error<span class="ledger-note">Same 5.34M mesh, 90 dipoles, LSUB N=2</span></div>
+            <span class="ledger-val good">0.31 vs 4.31 mm</span>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Patched vs. unpatched MEG bug<span class="ledger-note">C++ DUNEuro post-processing fix</span></div>
+            <span class="ledger-val good">0.27 vs 3.20 mm</span>
+          </div>
         </div>
-        <div class="score-card">
-          <span class="score-val">8&ndash;16 Digits</span>
-          <span class="score-lbl">Exact-Input Code Match</span>
-          <span class="score-sub">Verified against official C++ DUNEuro &amp; formulas.</span>
+        <div class="ledger-group">
+          <p class="ledger-head">Real human data &amp; audit</p>
+          <div class="ledger-row">
+            <div class="ledger-label">Real 1,198-trial SEP &amp; SQUID-SEF<span class="ledger-note">LSUB N=2 vs. Full Subtraction shift</span></div>
+            <span class="ledger-val">0.5&ndash;1.3 mm</span>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Sealed studies &amp; T7 protocol audit<span class="ledger-note">8/8 SHA-256 sealed &middot; 3 noted group diffs</span></div>
+            <span class="ledger-val good">15 pass &middot; 0 fail</span>
+          </div>
         </div>
-        <div class="score-card">
-          <span class="score-val">0.31 vs 4.31 mm</span>
-          <span class="score-lbl">6-Tissue vs 3-Tissue Head</span>
-          <span class="score-sub">Same 5.34M mesh; LSUB2 matches Full Sub (TOST).</span>
-        </div>
-        <div class="score-card">
-          <span class="score-val">15 PASS &middot; 0 FAIL</span>
-          <span class="score-lbl">Methodology Audit (T7)</span>
-          <span class="score-sub">3 documented M&uuml;nster vs. Tampere scope differences.</span>
-        </div>
-      </div>
+      </aside>
     </section>
 
     <!-- FIRST: Exact Identical-Input Side-by-Side Code Verification -->
     <section class="run-card" id="verification-first" aria-label="Exact identical-input side-by-side code verification">
       <div class="run-head">
         <div>
-          <span class="chapter-tag">Code Verification First &middot; Exact Same Input File</span>
-          <h2 class="run-title">Does our solver produce the exact same numbers as official C++ DUNEuro?</h2>
+          <span class="chapter-tag">Code verification &middot; Exact same input file</span>
+          <h2 class="run-title">Solver parity against official C++ DUNEuro and analytical formulas</h2>
         </div>
-        <span class="scope-pill scope-thesis">8&ndash;16 IDENTICAL DIGITS</span>
+        <a class="btn" href="../live/">Download CSV / JSON</a>
       </div>
       <div class="plain-box">
-        <strong>How to read this table in 10 seconds</strong>
-        Every row runs the official reference solver and our pure-Rust GPU solver on the <strong>exact same mesh file, electrode coordinates, and math matrix</strong> (rebuilt-mesh comparisons are excluded). Differences of <code>1e-11</code> to <code>1e-8</code> mean <strong>8 to 11 identical digits</strong> &mdash; <code>0.000000 mm</code> impact on where a brain signal is placed. The only visible gap (<code>0.67%&ndash;0.83%</code> on 1&ndash;2 MEG edge dipoles) came from 2 real bugs we found and patched in C++ DUNEuro.
+        <strong>How to read this table:</strong>
+        Every row runs the official reference solver and our Rust GPU solver on the exact same mesh, electrodes, and matrix (rebuilt-mesh checks are excluded). A difference of 1e-11 to 1e-8 means 8 to 11 identical digits and 0.00 mm shift in source location. The only larger edge delta (0.67&ndash;0.83% on 1&ndash;2 MEG dipoles) came from 2 real upstream C++ DUNEuro bugs we traced and patched.
       </div>
       <div class="table-wrap">
         <table class="cmp-table">
