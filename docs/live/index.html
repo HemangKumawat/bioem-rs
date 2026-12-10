@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Runs &amp; Compute-on-the-Fly Data — BioEM-RS</title>
+  <meta name="description" content="Live status of scheduled ROG RTX 5070 Ti validation runs plus compact, scientist-ready CSV and JSON exports for on-the-fly computation." />
+  <link rel="icon" href="../bioem.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script src="../theme.js"></script>
+  <style>
+    .shell { max-width: var(--max-w); margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 24px; }
+
+    .masthead {
+      display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border); align-items: start;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono);
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--coral); margin-bottom: 8px;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--ok);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent);
+    }
+    .live-dot.idle { background: var(--brand); box-shadow: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .live-dot.pulsing { animation: pulse-live 2s ease-in-out infinite; }
+      @keyframes pulse-live {
+        0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ok) 35%, transparent); }
+        50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ok) 0%, transparent); }
+      }
+    }
+    .masthead h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 2.5vw, 2.05rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+    .masthead p { margin: 0; color: var(--ink-secondary); max-width: 68ch; font-size: 0.95rem; line-height: 1.6; }
+
+    .status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 13px 15px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .stat-val { font-family: var(--font-mono); font-size: 1.28rem; font-weight: 700; color: var(--brand); line-height: 1.2; }
+    .stat-val.active-c { color: var(--ok); }
+    .stat-val.queued-c { color: var(--coral); }
+    .stat-lbl { font-size: 0.84rem; font-weight: 650; color: var(--ink); }
+    .stat-sub { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.38; }
+
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .section-head h2 { margin: 0 0 4px; font-size: 1.32rem; font-weight: 700; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--ink-secondary); font-size: 0.9rem; max-width: 78ch; line-height: 1.7; }
+    .section-head code { white-space: nowrap; }
+    .head-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fpill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-sm);
+      background: var(--surface); border: 1px solid var(--border); font-size: 0.82rem; font-weight: 600;
+      color: var(--ink-secondary); transition: background var(--dur-micro), border-color var(--dur-micro), color var(--dur-micro);
+    }
+    .fpill:hover { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--ink); }
+    .fpill.active { background: var(--brand-tint); border-color: color-mix(in srgb, var(--brand) 40%, transparent); color: var(--brand); }
+    .fpill.active.thesis-pill { background: var(--thesis-tint); border-color: var(--thesis-border); color: var(--thesis); }
+    .fpill.active.beyond-pill { background: var(--beyond-tint); border-color: var(--beyond-border); color: var(--beyond); }
+
+    /* Live Run Cards */
+    .runs-list { display: flex; flex-direction: column; gap: 16px; }
+    .live-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .live-card.is-active { border-left: 4px solid var(--ok); }
+    .live-card.is-queued { border-left: 4px solid var(--border-strong); }
+    .live-card.is-completed { border-left: 4px solid var(--thesis); }
+    .live-card.is-blocked { border-left: 4px solid var(--warn); }
+
+    .live-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .live-title-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
+    .live-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .run-id-tag {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 5px; background: var(--surface-subtle);
+      border: 1px solid var(--border); color: var(--ink);
+    }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .st-running, .st-downloading, .st-verifying { background: var(--ok-tint); color: var(--ok); border: 1px solid var(--thesis-border); }
+    .st-queued { background: var(--surface-subtle); color: var(--ink-secondary); border: 1px solid var(--border); }
+    .st-completed { background: var(--thesis-tint); color: var(--thesis); border: 1px solid var(--thesis-border); }
+    .st-blocked { background: var(--warn-tint); color: var(--warn); border: 1px solid var(--warn-border); }
+
+    .live-card h3 { margin: 0; font-size: 1.06rem; font-weight: 700; line-height: 1.32; color: var(--ink); }
+    .live-q { margin: 0; font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.55; max-width: 86ch; }
+
+    /* 5-Stage Pipeline Stepper */
+    .stage-track {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+      padding: 12px 14px; background: var(--surface-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .stage-node { display: flex; flex-direction: column; gap: 4px; }
+    .stage-bar { height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .stage-node.done .stage-bar { background: var(--thesis); }
+    .stage-node.current .stage-bar { background: var(--ok); }
+    .stage-node.queued-now .stage-bar { background: var(--border-strong); }
+    .stage-label {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .stage-node.done .stage-label { color: var(--thesis); }
+    .stage-node.current .stage-label, .stage-node.queued-now .stage-label { color: var(--ink); font-weight: 700; }
+
+    .step-note {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      font-size: 0.87rem; color: var(--ink); background: var(--surface); border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm); padding: 10px 14px;
+    }
+    .step-note > div { flex: 1; min-width: 0; }
+    .step-note strong { color: var(--brand); font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; margin-right: 6px; }
+
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 0.81rem; color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+    .meta-strip a { font-family: var(--font-sans); font-weight: 600; }
+    .metrics-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+    .metric-chip {
+      font-family: var(--font-mono); font-size: 0.78rem; padding: 4px 10px; border-radius: 6px;
+      background: var(--thesis-tint); border: 1px solid var(--thesis-border); color: var(--thesis); font-weight: 600;
+    }
+
+    /* Finished Runs Workbench */
+    .wb-shell {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .ds-picker-group { display: flex; flex-direction: column; gap: 10px; }
+    .ds-group-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; align-items: start; }
+    .ds-group-lbl {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--ink-muted); padding-top: 7px;
+    }
+    .ds-header {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .ds-header h3 { margin: 0 0 4px; font-size: 1.08rem; font-weight: 700; }
+    .ds-header p { margin: 0; font-size: 0.88rem; color: var(--ink-secondary); max-width: 72ch; }
+    .ds-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* On-the-Fly Calculator Bar */
+    .calc-bar {
+      display: grid; grid-template-columns: minmax(180px, 1.1fr) minmax(170px, 1fr) minmax(260px, 1.4fr);
+      gap: 12px; padding: 14px 16px; background: var(--surface-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); align-items: end;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--ink-muted);
+    }
+    .field input, .field select {
+      min-height: 36px; padding: 6px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      font-family: var(--font-mono); font-size: 0.82rem; width: 100%;
+    }
+    .formula-row { display: grid; grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); gap: 6px; }
+
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px;
+    }
+    .mini-stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 9px 12px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .mini-stat.hi { background: var(--thesis-tint); border-color: var(--thesis-border); }
+    .mini-stat .k { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--ink-muted); font-weight: 700; }
+    .mini-stat .v { font-family: var(--font-mono); font-size: 0.96rem; font-weight: 700; color: var(--ink); }
+    .mini-stat.hi .v { color: var(--thesis); }
+
+    /* Table */
+    .tbl-wrap {
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      overflow-x: auto; max-height: 460px; overflow-y: auto; background: var(--surface);
+    }
+    table.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    table.data-tbl thead th {
+      position: sticky; top: 0; z-index: 2; background: var(--surface-subtle);
+      color: var(--ink); font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700;
+      text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap; cursor: pointer; user-select: none;
+    }
+    table.data-tbl thead th:hover { background: var(--surface-hover); color: var(--brand); }
+    table.data-tbl thead th.num, table.data-tbl tbody td.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    table.data-tbl tbody td {
+      padding: 7px 11px; border-bottom: 1px solid var(--border); color: var(--ink); white-space: nowrap;
+    }
+    table.data-tbl tbody tr:hover td { background: var(--surface-subtle); }
+
+    .snippet-box {
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 12px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .snippet-box pre {
+      margin: 0; font-family: var(--font-mono); font-size: 0.79rem; color: var(--ink);
+      overflow-x: auto; line-height: 1.5; flex: 1; min-width: 240px;
+    }
+
+    @media (max-width: 960px) {
+      .masthead { grid-template-columns: 1fr; }
+      .calc-bar { grid-template-columns: 1fr; }
+      .ds-group-row { grid-template-columns: 1fr; }
+      .stage-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="../">
+        <img src="../bioem.svg" width="22" height="22" alt="" />
+        <span>BioEM-RS</span>
+        <span class="brand-version">v0.1</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary pages">
+        <a href="https://hemang.science/">&larr; hemang.science</a>
+        <a href="../">Start Here</a>
+        <a class="nav-thesis" href="../thesis/">1. M.Sc. Thesis (T0&ndash;T7)</a>
+        <a class="nav-beyond" href="../results/">2. Beyond-Thesis</a>
+        <a class="nav-live active" href="./" aria-current="page">Live Runs &amp; Data</a>
+        <a href="../explorer/">3D &amp; Hardware</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="scope-banner brand">
+      <div class="scope-text">
+        <strong>Live Follow-On Queue &amp; Compute-on-the-Fly Tables</strong> &mdash; Core M.Sc. thesis experiments (<code>T0&ndash;T7</code>) are already complete and sealed. This page tracks newly scheduled external-dataset validations running on ROG RTX 5070 Ti and gives direct compact CSV/JSON tables so you can recompute ratios, medians, or plots on the fly.
+      </div>
+      <button class="btn btn-primary" id="refreshBtn" type="button">Refresh Status</button>
+    </div>
+
+    <section class="masthead">
+      <div>
+        <span class="eyebrow"><span class="live-dot idle" id="liveDot"></span> <span id="hostLabel">ROG RTX 5070 Ti · Live Queue</span></span>
+        <h1>Live Scheduled Runs &amp; On-the-Fly Results Data</h1>
+        <p>Track the exact stage of every follow-on validation run as new experiments are added and sealed, then inspect or download right-sized CSV &amp; JSON tables from finished runs (a few KB per study — zero multi-GB mesh bloat) and run custom filters or ratios straight in your browser or Python.</p>
+      </div>
+      <div class="status-grid" id="statusGrid">
+        <div class="stat-card"><div class="skel" style="height:26px;width:48px"></div><div class="stat-lbl">Active Runs</div><div class="stat-sub">Downloading, computing, or verifying</div></div>
+        <div class="stat-card"><div class="skel" style="height:26px;width:48px"></div><div class="stat-lbl">Scheduled Queue</div><div class="stat-sub">Planned external cross-validations</div></div>
+        <div class="stat-card"><div class="skel" style="height:26px;width:48px"></div><div class="stat-lbl">Completed New Runs</div><div class="stat-sub">Auto-added to data workbench below</div></div>
+        <div class="stat-card"><div class="skel" style="height:26px;width:72px"></div><div class="stat-lbl">Ready CSV/JSON Tables</div><div class="stat-sub" id="updatedSub">Checking manifest timestamp</div></div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: SCHEDULED & ACTIVE RUNS -->
+    <section aria-labelledby="queue-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="queue-heading">1. Scheduled &amp; Live Run Pipeline</h2>
+          <p>Each run progresses through five auditable stages: <code>1. Queued</code> &rarr; <code>2. Data Ready</code> &rarr; <code>3. GPU Compute</code> &rarr; <code>4. Audit &amp; Verify</code> &rarr; <code>5. Sealed Export</code>.</p>
+        </div>
+        <div class="head-controls">
+          <div class="pill-row" id="runFilters">
+            <button class="fpill active" data-filter="all" type="button">All Runs</button>
+            <button class="fpill" data-filter="active" type="button">Active</button>
+            <button class="fpill" data-filter="queued" type="button">Queued</button>
+            <button class="fpill" data-filter="completed" type="button">Completed</button>
+          </div>
+        </div>
+      </div>
+      <div class="runs-list" id="runsList" style="margin-top:16px">
+        <div class="live-card"><div class="skel" style="height:22px;width:55%"></div><div class="skel" style="height:44px;width:100%"></div></div>
+        <div class="live-card"><div class="skel" style="height:22px;width:48%"></div><div class="skel" style="height:44px;width:100%"></div></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FINISHED RUNS COMPUTE-ON-THE-FLY DATA -->
+    <section aria-labelledby="data-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="data-heading">2. Finished Runs &mdash; Scientist-Ready Data (Compute on the Fly)</h2>
+          <p>Compact per-model, per-depth, per-subject, and per-dipole tables from sealed runs. Filter rows, calculate instant medians/p95s or column ratios in-browser, or copy the 4-line Python snippet to pull any table straight into Pandas.</p>
+        </div>
+      </div>
+
+      <div class="wb-shell" style="margin-top:16px">
+        <div class="ds-picker-group" id="dsPicker">
+          <div class="skel" style="height:36px;width:100%"></div>
+        </div>
+
+        <div class="ds-header">
+          <div>
+            <h3 id="dsTitle">Select a finished dataset</h3>
+            <p id="dsDesc"></p>
+          </div>
+          <div class="ds-actions">
+            <a class="btn btn-primary" id="btnCsv" href="#" download>Download CSV</a>
+            <a class="btn" id="btnJson" href="#" download>Download JSON</a>
+            <button class="btn" id="btnCopyCsv" type="button">Copy Filtered CSV</button>
+            <button class="btn" id="btnCopyPy" type="button">Copy Python Snippet</button>
+          </div>
+        </div>
+
+        <div class="calc-bar">
+          <div class="field">
+            <label for="rowFilter">Filter rows (substring, e.g. 6c_, female, N20, oracle)</label>
+            <input id="rowFilter" type="text" placeholder="Filter any column..." autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="statCol">Summary statistics column</label>
+            <select id="statCol"></select>
+          </div>
+          <div class="field">
+            <label>On-the-fly comparison (Col A op Col B)</label>
+            <div class="formula-row">
+              <select id="colA" aria-label="Column A"></select>
+              <select id="opSel" aria-label="Operation">
+                <option value="div">/</option>
+                <option value="sub">&minus;</option>
+              </select>
+              <select id="colB" aria-label="Column B"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-strip" id="statsStrip"></div>
+
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead id="tblHead"></thead>
+            <tbody id="tblBody"></tbody>
+          </table>
+        </div>
+
+        <div class="snippet-box">
+          <pre id="pySnippet"></pre>
+          <span class="mono" id="dsChecksum" style="font-size:0.75rem;color:var(--ink-muted)"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>BioEM-RS &middot; Live Validation Queue &amp; Sealed Scientist Exports &middot; Hemang Kumawat (IBB M&uuml;nster)</span>
+        <span>
+          <a href="../thesis/">M.Sc. Thesis (T0&ndash;T7)</a> &middot;
+          <a href="../results/">Beyond-Thesis Research</a> &middot;
+          <a href="https://github.com/HemangKumawat/bioem-rs" target="_blank" rel="noopener">GitHub Repo</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      let manifest = null;
+      let activeRunFilter = "all";
+      let currentDatasetMeta = null;
+      let currentRows = [];
+      let filteredRows = [];
+      let sortCol = null;
+      let sortAsc = true;
+      const datasetCache = new Map();
+
+      const el = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      function fmtTime(iso) {
+        if (!iso) return "—";
+        return iso.replace("T", " ").replace("Z", " UTC");
+      }
+      function fmtBytes(b) {
+        if (!b) return "0 B";
+        return b >= 1024 ? (b / 1024).toFixed(1) + " KB" : b + " B";
+      }
+      function fmtNum(v) {
+        if (v === null || v === undefined || Number.isNaN(v)) return "—";
+        if (Math.abs(v) > 0 && Math.abs(v) < 1e-4) return v.toExponential(2);
+        if (Number.isInteger(v)) return String(v);
+        return Math.abs(v) >= 100 ? v.toFixed(2) : v.toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+      }
+      function quantile(sorted, q) {
+        if (!sorted.length) return NaN;
+        const pos = (sorted.length - 1) * q;
+        const lo = Math.floor(pos);
+        const hi = Math.ceil(pos);
+        if (lo === hi) return sorted[lo];
+        return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+      }
+
+      function renderSummary() {
+        const c = manifest.counts || {};
+        const hasActive = (c.active || 0) > 0;
+        const dot = el("liveDot");
+        dot.className = "live-dot " + (hasActive ? "pulsing" : "idle");
+        el("hostLabel").textContent = manifest.compute_host || "ROG RTX 5070 Ti";
+
+        el("statusGrid").innerHTML = `
+          <div class="stat-card">
+            <div class="stat-val active-c">${c.active ?? 0}</div>
+            <div class="stat-lbl">Active Right Now</div>
+            <div class="stat-sub">Downloading, computing, or verifying</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val queued-c">${c.queued ?? 0}</div>
+            <div class="stat-lbl">Scheduled Queue</div>
+            <div class="stat-sub">Planned external cross-validations</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">${c.completed ?? 0} / ${c.total ?? 0}</div>
+            <div class="stat-lbl">New Runs Sealed</div>
+            <div class="stat-sub">Auto-exported into workbench below</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">${c.finished_exports ?? 0}</div>
+            <div class="stat-lbl">Ready CSV/JSON Tables</div>
+            <div class="stat-sub">Updated ${esc(fmtTime(manifest.updated_utc))}</div>
+          </div>
+        `;
+      }
+
+      function renderRuns() {
+        const stages = manifest.stages || ["Queued", "Data Ready", "GPU Compute", "Audit & Verify", "Sealed Export"];
+        let runs = manifest.scheduled_runs || [];
+        if (activeRunFilter === "active") runs = runs.filter((r) => ["downloading", "running", "verifying"].includes(r.status));
+        else if (activeRunFilter === "queued") runs = runs.filter((r) => r.status === "queued");
+        else if (activeRunFilter === "completed") runs = runs.filter((r) => r.status === "completed");
+
+        if (!runs.length) {
+          el("runsList").innerHTML = `<div class="live-card"><p class="live-q">No runs match the <strong>${esc(activeRunFilter)}</strong> filter right now.</p></div>`;
+          return;
+        }
+
+        el("runsList").innerHTML = runs.map((r) => {
+          const isActive = ["downloading", "running", "verifying"].includes(r.status);
+          const cardCls = isActive ? "is-active" : r.status === "completed" ? "is-completed" : r.status === "blocked" ? "is-blocked" : "is-queued";
+          const stIdx = Number(r.stage_index ?? 0);
+          const stageHtml = stages.map((st, idx) => {
+            const cls = (r.status === "completed" || idx < stIdx)
+              ? "done"
+              : (idx === stIdx ? (r.status === "queued" ? "queued-now" : "current") : "");
+            const mark = (r.status === "completed" || idx < stIdx) ? "✓" : (idx === stIdx ? `${r.progress_pct ?? 0}%` : "");
+            return `<div class="stage-node ${cls}">
+              <div class="stage-bar"></div>
+              <div class="stage-label"><span>${idx + 1}. ${esc(st)}</span><span>${esc(mark)}</span></div>
+            </div>`;
+          }).join("");
+
+          const metricsEntries = Object.entries(r.live_metrics || {});
+          const metricsHtml = metricsEntries.length
+            ? `<div class="metrics-strip">${metricsEntries.map(([k, v]) => `<span class="metric-chip">${esc(k)}: ${esc(v)}</span>`).join("")}</div>`
+            : "";
+
+          const exportBtn = r.export_slug
+            ? `<button class="btn btn-thesis" type="button" data-jump-export="${esc(r.export_slug)}">Inspect Sealed Table &darr;</button>`
+            : "";
+
+          return `<article class="live-card ${cardCls}">
+            <div class="live-top">
+              <div class="live-title-wrap">
+                <div class="live-badges">
+                  <span class="run-id-tag">${esc(r.id)}</span>
+                  <span class="status-badge st-${esc(r.status)}">${isActive ? '<span class="live-dot pulsing" style="width:6px;height:6px"></span>' : ""}${esc(r.status)}</span>
+                  <span class="scope-pill scope-beyond">${esc(r.track)}</span>
+                  <span class="scope-pill scope-brand">${esc(r.dataset_size)}</span>
+                </div>
+                <h3>${esc(r.title)}</h3>
+              </div>
+              ${exportBtn}
+            </div>
+            <p class="live-q">${esc(r.target_question)}</p>
+            <div class="stage-track" aria-label="Run stages">${stageHtml}</div>
+            <div class="step-note">
+              <div><strong>Current Stage:</strong>${esc(r.current_step)}</div>
+              <span class="mono" style="color:var(--ink-muted);white-space:nowrap">${r.progress_pct ?? 0}%</span>
+            </div>
+            ${metricsHtml}
+            <div class="meta-strip">
+              <span>Dataset: <a href="${esc(r.dataset_url)}" target="_blank" rel="noopener">${esc(r.dataset)}</a></span>
+              <span>Added: ${esc(fmtTime(r.added_utc))}</span>
+              <span>Updated: ${esc(fmtTime(r.updated_utc))}</span>
+              ${r.finished_utc ? `<span>Finished: ${esc(fmtTime(r.finished_utc))}</span>` : ""}
+            </div>
+          </article>`;
+        }).join("");
+
+        el("runsList").querySelectorAll("[data-jump-export]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectDataset(btn.getAttribute("data-jump-export"));
+            el("data-heading").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      function renderDatasetPicker() {
+        const ex = manifest.finished_exports || [];
+        const thesisEx = ex.filter((d) => d.scope === "thesis");
+        const beyondEx = ex.filter((d) => d.scope !== "thesis");
+
+        const mkPills = (list, cls) => list.map((d) => {
+          const shortLbl = d.short_label || d.title.slice(0, 32);
+          const active = currentDatasetMeta && currentDatasetMeta.slug === d.slug ? " active" : "";
+          return `<button class="fpill ${cls}${active}" type="button" data-slug="${esc(d.slug)}">${esc(shortLbl)} <span class="mono" style="opacity:0.75">(${d.n_rows})</span></button>`;
+        }).join("");
+
+        el("dsPicker").innerHTML = `
+          <div class="ds-group-row">
+            <span class="ds-group-lbl">Part 1 · Thesis</span>
+            <div class="pill-row">${mkPills(thesisEx, "thesis-pill")}</div>
+          </div>
+          <div class="ds-group-row">
+            <span class="ds-group-lbl">Part 2 · Beyond / New</span>
+            <div class="pill-row">${mkPills(beyondEx, "beyond-pill")}</div>
+          </div>
+        `;
+
+        el("dsPicker").querySelectorAll("[data-slug]").forEach((btn) => {
+          btn.addEventListener("click", () => selectDataset(btn.getAttribute("data-slug")));
+        });
+      }
+
+      async function selectDataset(slug) {
+        const meta = (manifest.finished_exports || []).find((d) => d.slug === slug);
+        if (!meta) return;
+        currentDatasetMeta = meta;
+        sortCol = null;
+        sortAsc = true;
+        renderDatasetPicker();
+
+        el("dsTitle").textContent = meta.title;
+        el("dsDesc").textContent = `${meta.description} (${meta.n_rows} rows · CSV ${fmtBytes(meta.csv_bytes)} · JSON ${fmtBytes(meta.json_bytes)})`;
+        el("btnCsv").href = meta.csv_path;
+        el("btnJson").href = meta.json_path;
+        el("pySnippet").textContent = meta.python_snippet;
+        el("dsChecksum").textContent = `CSV SHA-256: ${meta.csv_sha256}…`;
+        el("rowFilter").value = "";
+
+        // Populate selectors
+        const numCols = meta.numeric_columns || [];
+        const opts = numCols.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        el("statCol").innerHTML = opts;
+        el("colA").innerHTML = opts;
+        el("colB").innerHTML = opts;
+        if (meta.default_metric && numCols.includes(meta.default_metric)) el("statCol").value = meta.default_metric;
+        if (meta.compare_pair && meta.compare_pair.length === 2) {
+          if (numCols.includes(meta.compare_pair[0])) el("colA").value = meta.compare_pair[0];
+          if (numCols.includes(meta.compare_pair[1])) el("colB").value = meta.compare_pair[1];
+        } else if (numCols.length >= 2) {
+          el("colA").value = numCols[0];
+          el("colB").value = numCols[1];
+        }
+
+        if (!datasetCache.has(slug)) {
+          el("tblBody").innerHTML = `<tr><td colspan="6"><div class="skel" style="height:28px;width:100%"></div></td></tr>`;
+          const resp = await fetch(meta.json_path);
+          const data = await resp.json();
+          datasetCache.set(slug, data.rows || []);
+        }
+        currentRows = datasetCache.get(slug);
+        recomputeAndRenderTable();
+      }
+
+      function recomputeAndRenderTable() {
+        if (!currentDatasetMeta) return;
+        const q = el("rowFilter").value.trim().toLowerCase();
+        filteredRows = q
+          ? currentRows.filter((row) => Object.values(row).some((v) => String(v ?? "").toLowerCase().includes(q)))
+          : [...currentRows];
+
+        if (sortCol) {
+          filteredRows.sort((a, b) => {
+            const va = a[sortCol], vb = b[sortCol];
+            if (va == null && vb == null) return 0;
+            if (va == null) return 1;
+            if (vb == null) return -1;
+            if (typeof va === "number" && typeof vb === "number") return sortAsc ? va - vb : vb - va;
+            return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+          });
+        }
+
+        // Compute summary stats for statCol
+        const col = el("statCol").value;
+        const vals = filteredRows.map((r) => r[col]).filter((v) => typeof v === "number" && Number.isFinite(v)).sort((a, b) => a - b);
+        const n = vals.length;
+        const mean = n ? vals.reduce((s, x) => s + x, 0) / n : NaN;
+        const std = n > 1 ? Math.sqrt(vals.reduce((s, x) => s + (x - mean) ** 2, 0) / (n - 1)) : NaN;
+
+        // Compute pairwise formula (Col A / Col B or Col A - Col B)
+        const cA = el("colA").value;
+        const cB = el("colB").value;
+        const op = el("opSel").value;
+        const pairVals = filteredRows.map((r) => {
+          const a = r[cA], b = r[cB];
+          if (typeof a !== "number" || typeof b !== "number") return NaN;
+          if (op === "div") return b !== 0 ? a / b : NaN;
+          return a - b;
+        }).filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
+        const pairMed = quantile(pairVals, 0.5);
+        const pairLabel = op === "div" ? `med(${cA} / ${cB})` : `med(${cA} − ${cB})`;
+
+        el("statsStrip").innerHTML = `
+          <div class="mini-stat"><span class="k">Filtered Rows</span><span class="v">${filteredRows.length} / ${currentRows.length}</span></div>
+          <div class="mini-stat hi"><span class="k">Median (${esc(col)})</span><span class="v">${fmtNum(quantile(vals, 0.5))}</span></div>
+          <div class="mini-stat"><span class="k">Mean</span><span class="v">${fmtNum(mean)}</span></div>
+          <div class="mini-stat"><span class="k">P95</span><span class="v">${fmtNum(quantile(vals, 0.95))}</span></div>
+          <div class="mini-stat"><span class="k">Min / Max</span><span class="v">${fmtNum(vals[0])} – ${fmtNum(vals[n - 1])}</span></div>
+          <div class="mini-stat"><span class="k">Std Dev</span><span class="v">${fmtNum(std)}</span></div>
+          <div class="mini-stat hi"><span class="k">${esc(pairLabel)}</span><span class="v">${fmtNum(pairMed)}${op === "div" && Number.isFinite(pairMed) ? "×" : ""}</span></div>
+        `;
+
+        // Render table
+        const cols = currentDatasetMeta.columns || [];
+        const numSet = new Set(currentDatasetMeta.numeric_columns || []);
+        el("tblHead").innerHTML = `<tr>${cols.map((c) => {
+          const arrow = sortCol === c ? (sortAsc ? " ▲" : " ▼") : "";
+          return `<th class="${numSet.has(c) ? "num" : ""}" data-sort="${esc(c)}">${esc(c)}${arrow}</th>`;
+        }).join("")}</tr>`;
+
+        el("tblHead").querySelectorAll("th[data-sort]").forEach((th) => {
+          th.addEventListener("click", () => {
+            const c = th.getAttribute("data-sort");
+            if (sortCol === c) sortAsc = !sortAsc;
+            else { sortCol = c; sortAsc = true; }
+            recomputeAndRenderTable();
+          });
+        });
+
+        el("tblBody").innerHTML = filteredRows.map((row) =>
+          `<tr>${cols.map((c) => {
+            const v = row[c];
+            const isNum = numSet.has(c);
+            return `<td class="${isNum ? "num" : ""}">${v === null || v === undefined ? "—" : esc(isNum ? fmtNum(v) : v)}</td>`;
+          }).join("")}</tr>`
+        ).join("");
+      }
+
+      async function loadManifest(bust) {
+        const url = "../data/live_runs.json" + (bust ? "?t=" + Date.now() : "");
+        const resp = await fetch(url);
+        manifest = await resp.json();
+        renderSummary();
+        renderRuns();
+        renderDatasetPicker();
+        if (!currentDatasetMeta && manifest.finished_exports?.length) {
+          await selectDataset("unit4_lifespan_n30_subjects");
+        } else if (currentDatasetMeta) {
+          await selectDataset(currentDatasetMeta.slug);
+        }
+      }
+
+      el("refreshBtn").addEventListener("click", async () => {
+        const btn = el("refreshBtn");
+        const orig = btn.textContent;
+        btn.textContent = "Refreshing…";
+        datasetCache.clear();
+        await loadManifest(true);
+        btn.textContent = "Updated ✓";
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+
+      el("runFilters").querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          el("runFilters").querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeRunFilter = btn.getAttribute("data-filter");
+          renderRuns();
+        });
+      });
+
+      ["rowFilter", "statCol", "colA", "colB", "opSel"].forEach((id) => {
+        el(id).addEventListener(id === "rowFilter" ? "input" : "change", recomputeAndRenderTable);
+      });
+
+      el("btnCopyCsv").addEventListener("click", async () => {
+        if (!currentDatasetMeta || !filteredRows.length) return;
+        const cols = currentDatasetMeta.columns;
+        const csvText = [cols.join(","), ...filteredRows.map((r) => cols.map((c) => JSON.stringify(r[c] ?? "")).join(","))].join("\n");
+        await navigator.clipboard.writeText(csvText);
+        el("btnCopyCsv").textContent = "Copied CSV ✓";
+        setTimeout(() => { el("btnCopyCsv").textContent = "Copy Filtered CSV"; }, 1400);
+      });
+
+      el("btnCopyPy").addEventListener("click", async () => {
+        if (!currentDatasetMeta) return;
+        await navigator.clipboard.writeText(currentDatasetMeta.python_snippet);
+        el("btnCopyPy").textContent = "Copied Python ✓";
+        setTimeout(() => { el("btnCopyPy").textContent = "Copy Python Snippet"; }, 1400);
+      });
+
+      loadManifest(false);
+    })();
+  </script>
+</body>
+</html>

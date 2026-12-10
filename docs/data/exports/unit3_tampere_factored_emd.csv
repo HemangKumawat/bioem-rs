@@ -1,0 +1,7 @@
+source_model,spatial_prior,cortical_med_le_mm,cortical_med_emd_mm,deep_med_le_mm,deep_med_emd_mm,deep_depth_bias_mm,dual_source_emd_mm,matern32_log_ev
+lsub2_muenster,iso,5.501,13.006,4.695,9.827,-2.576,24.637,33708.5
+lsub2_muenster,depth_0p5,5.501,13.407,5.311,10.252,-2.576,19.6,33726.35
+lsub2_muenster,gauss_smooth_10mm,7.076,13.251,4.695,11.407,2.28,18.53,33703.24
+whitney_pbo_tampere,iso,5.501,12.681,5.311,10.125,-4.286,21.828,33696.11
+whitney_pbo_tampere,depth_0p5,5.501,13.398,6.754,10.406,-2.678,21.956,33698.76
+whitney_pbo_tampere,gauss_smooth_10mm,7.076,13.73,4.695,10.573,2.28,23.183,33743.85

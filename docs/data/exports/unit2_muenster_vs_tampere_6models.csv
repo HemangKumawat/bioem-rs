@@ -1,0 +1,7 @@
+source_model,all90_rdm_med_pct,all90_rdm_p95_pct,all90_rdm_max_pct,all90_mag_err_med_pct,shallow_rdm_med_pct,shallow_rdm_p95_pct,eval_s,speedup_vs_full_sub_x
+lsub_n2,0.7137,1.4439,3.2932,0.3872,0.6882,1.3805,0.257,1027.8
+multipolar_venant,4.573,17.0386,138.7398,3.0919,5.479,21.6698,0.003,88045.7
+venant_mixed_moments,4.3918,20.1883,44.4032,3.5549,5.2879,24.1997,0.002,132068.5
+venant_monopolar,4.4956,14.9566,31.1067,4.0595,5.8327,15.4448,0.002,132068.5
+whitney_pbo,3.9398,11.7471,25.8038,3.5365,5.177,12.6065,0.002,132068.5
+partial_integration,6.0149,14.8529,32.5953,4.7626,7.7797,14.9288,0.002,132068.5

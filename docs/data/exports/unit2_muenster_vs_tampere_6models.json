@@ -1,0 +1,89 @@
+{
+  "slug": "unit2_muenster_vs_tampere_6models",
+  "title": "Unit 2 \u00b7 Same-Mesh 6-Model M\u00fcnster vs. Tampere Forward Benchmark",
+  "group": "Beyond-Thesis (Part 2)",
+  "scope": "beyond",
+  "description": "5.34M WWU-6c head-to-head against Full Analytical Subtraction (90 cortical-normal dipoles; 48 shallow <=2 mm from CSF).",
+  "source_sealed_json": "docs/wolters-lab/unit2_aniso_and_source_models.json",
+  "exported_utc": "2026-12-10T23:44:36Z",
+  "n_rows": 6,
+  "columns": [
+    "source_model",
+    "all90_rdm_med_pct",
+    "all90_rdm_p95_pct",
+    "all90_rdm_max_pct",
+    "all90_mag_err_med_pct",
+    "shallow_rdm_med_pct",
+    "shallow_rdm_p95_pct",
+    "eval_s",
+    "speedup_vs_full_sub_x"
+  ],
+  "rows": [
+    {
+      "source_model": "lsub_n2",
+      "all90_rdm_med_pct": 0.7137,
+      "all90_rdm_p95_pct": 1.4439,
+      "all90_rdm_max_pct": 3.2932,
+      "all90_mag_err_med_pct": 0.3872,
+      "shallow_rdm_med_pct": 0.6882,
+      "shallow_rdm_p95_pct": 1.3805,
+      "eval_s": 0.257,
+      "speedup_vs_full_sub_x": 1027.8
+    },
+    {
+      "source_model": "multipolar_venant",
+      "all90_rdm_med_pct": 4.573,
+      "all90_rdm_p95_pct": 17.0386,
+      "all90_rdm_max_pct": 138.7398,
+      "all90_mag_err_med_pct": 3.0919,
+      "shallow_rdm_med_pct": 5.479,
+      "shallow_rdm_p95_pct": 21.6698,
+      "eval_s": 0.003,
+      "speedup_vs_full_sub_x": 88045.7
+    },
+    {
+      "source_model": "venant_mixed_moments",
+      "all90_rdm_med_pct": 4.3918,
+      "all90_rdm_p95_pct": 20.1883,
+      "all90_rdm_max_pct": 44.4032,
+      "all90_mag_err_med_pct": 3.5549,
+      "shallow_rdm_med_pct": 5.2879,
+      "shallow_rdm_p95_pct": 24.1997,
+      "eval_s": 0.002,
+      "speedup_vs_full_sub_x": 132068.5
+    },
+    {
+      "source_model": "venant_monopolar",
+      "all90_rdm_med_pct": 4.4956,
+      "all90_rdm_p95_pct": 14.9566,
+      "all90_rdm_max_pct": 31.1067,
+      "all90_mag_err_med_pct": 4.0595,
+      "shallow_rdm_med_pct": 5.8327,
+      "shallow_rdm_p95_pct": 15.4448,
+      "eval_s": 0.002,
+      "speedup_vs_full_sub_x": 132068.5
+    },
+    {
+      "source_model": "whitney_pbo",
+      "all90_rdm_med_pct": 3.9398,
+      "all90_rdm_p95_pct": 11.7471,
+      "all90_rdm_max_pct": 25.8038,
+      "all90_mag_err_med_pct": 3.5365,
+      "shallow_rdm_med_pct": 5.177,
+      "shallow_rdm_p95_pct": 12.6065,
+      "eval_s": 0.002,
+      "speedup_vs_full_sub_x": 132068.5
+    },
+    {
+      "source_model": "partial_integration",
+      "all90_rdm_med_pct": 6.0149,
+      "all90_rdm_p95_pct": 14.8529,
+      "all90_rdm_max_pct": 32.5953,
+      "all90_mag_err_med_pct": 4.7626,
+      "shallow_rdm_med_pct": 7.7797,
+      "shallow_rdm_p95_pct": 14.9288,
+      "eval_s": 0.002,
+      "speedup_vs_full_sub_x": 132068.5
+    }
+  ]
+}

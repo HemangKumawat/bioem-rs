@@ -1,0 +1,89 @@
+{
+  "slug": "unit3_tampere_factored_emd",
+  "title": "Unit 3 \u00b7 LSUB2 vs. Whitney PBO Distributed Mat\u00e9rn-3/2 RTS & EMD",
+  "group": "Beyond-Thesis (Part 2)",
+  "scope": "beyond",
+  "description": "Balanced cortical/deep localization error, Earth Mover's Distance (mm), depth bias, and log-evidence across 3 factored spatial priors on 5.34M WWU-6c.",
+  "source_sealed_json": "docs/wolters-lab/unit3_tampere_factored_subcortical_emd.json",
+  "exported_utc": "2026-12-10T23:44:36Z",
+  "n_rows": 6,
+  "columns": [
+    "source_model",
+    "spatial_prior",
+    "cortical_med_le_mm",
+    "cortical_med_emd_mm",
+    "deep_med_le_mm",
+    "deep_med_emd_mm",
+    "deep_depth_bias_mm",
+    "dual_source_emd_mm",
+    "matern32_log_ev"
+  ],
+  "rows": [
+    {
+      "source_model": "lsub2_muenster",
+      "spatial_prior": "iso",
+      "cortical_med_le_mm": 5.501,
+      "cortical_med_emd_mm": 13.006,
+      "deep_med_le_mm": 4.695,
+      "deep_med_emd_mm": 9.827,
+      "deep_depth_bias_mm": -2.576,
+      "dual_source_emd_mm": 24.637,
+      "matern32_log_ev": 33708.5
+    },
+    {
+      "source_model": "lsub2_muenster",
+      "spatial_prior": "depth_0p5",
+      "cortical_med_le_mm": 5.501,
+      "cortical_med_emd_mm": 13.407,
+      "deep_med_le_mm": 5.311,
+      "deep_med_emd_mm": 10.252,
+      "deep_depth_bias_mm": -2.576,
+      "dual_source_emd_mm": 19.6,
+      "matern32_log_ev": 33726.35
+    },
+    {
+      "source_model": "lsub2_muenster",
+      "spatial_prior": "gauss_smooth_10mm",
+      "cortical_med_le_mm": 7.076,
+      "cortical_med_emd_mm": 13.251,
+      "deep_med_le_mm": 4.695,
+      "deep_med_emd_mm": 11.407,
+      "deep_depth_bias_mm": 2.28,
+      "dual_source_emd_mm": 18.53,
+      "matern32_log_ev": 33703.24
+    },
+    {
+      "source_model": "whitney_pbo_tampere",
+      "spatial_prior": "iso",
+      "cortical_med_le_mm": 5.501,
+      "cortical_med_emd_mm": 12.681,
+      "deep_med_le_mm": 5.311,
+      "deep_med_emd_mm": 10.125,
+      "deep_depth_bias_mm": -4.286,
+      "dual_source_emd_mm": 21.828,
+      "matern32_log_ev": 33696.11
+    },
+    {
+      "source_model": "whitney_pbo_tampere",
+      "spatial_prior": "depth_0p5",
+      "cortical_med_le_mm": 5.501,
+      "cortical_med_emd_mm": 13.398,
+      "deep_med_le_mm": 6.754,
+      "deep_med_emd_mm": 10.406,
+      "deep_depth_bias_mm": -2.678,
+      "dual_source_emd_mm": 21.956,
+      "matern32_log_ev": 33698.76
+    },
+    {
+      "source_model": "whitney_pbo_tampere",
+      "spatial_prior": "gauss_smooth_10mm",
+      "cortical_med_le_mm": 7.076,
+      "cortical_med_emd_mm": 13.73,
+      "deep_med_le_mm": 4.695,
+      "deep_med_emd_mm": 10.573,
+      "deep_depth_bias_mm": 2.28,
+      "dual_source_emd_mm": 23.183,
+      "matern32_log_ev": 33743.85
+    }
+  ]
+}

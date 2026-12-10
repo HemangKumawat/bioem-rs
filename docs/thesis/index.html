@@ -156,8 +156,9 @@
         <a href="https://hemang.science/">&larr; hemang.science</a>
         <a href="../">Start Here</a>
         <a class="nav-thesis active" href="./" aria-current="page">1. M.Sc. Thesis (T0&ndash;T7)</a>
-        <a class="nav-beyond" href="../results/">2. Beyond-Thesis Research</a>
-        <a href="../explorer/">3D Brain &amp; Hardware</a>
+        <a class="nav-beyond" href="../results/">2. Beyond-Thesis</a>
+        <a class="nav-live" href="../live/">Live Runs &amp; Data</a>
+        <a href="../explorer/">3D &amp; Hardware</a>
       </nav>
       <div class="topbar-actions">
         <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
@@ -294,6 +295,49 @@
       </div>
     </section>
 
+    <!-- Related 2026 Tampere literature side-by-side -->
+    <section class="run-card" id="tampere-2026-positioning" aria-label="Comparison with Tampere 2026 Local Subtraction preprint">
+      <div class="run-head">
+        <div>
+          <span class="chapter-tag">2026 Literature Context &middot; Independent Agreement &amp; Complementary Scope</span>
+          <h2 class="run-title">How this thesis compares to S&ouml;derholm, Lahtinen &amp; Pursiainen (Jul 2026, arXiv:2607.26556)</h2>
+        </div>
+        <a class="btn" href="../live/">Download CSV/JSON Tables &rarr;</a>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th style="width:175px">Dimension</th>
+              <th>S&ouml;derholm, Lahtinen &amp; Pursiainen (Jul 2026)</th>
+              <th>This Thesis (T0&ndash;T7) + Part 2 Bridge</th>
+              <th>Takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Modalities &amp; Data</strong></td>
+              <td class="cmp-ref">EEG only &middot; Synthetic ICBM152 only (Sec. 6 flags real clinical data as future work)</td>
+              <td class="cmp-ours">EEG + Wearable OPM-MEG (triaxial/radial/tangential) + Real human 1,198-trial SEP &amp; SQUID-SEF</td>
+              <td>Fills the OPM-MEG and real human measurement gaps directly.</td>
+            </tr>
+            <tr>
+              <td><strong>Inverse &amp; Models</strong></td>
+              <td class="cmp-ref">Distributed solvers (sLORETA, SHAL1R, SKF); discrete Dipole Scanning omitted from Exp II; no Venant/PI/BEM</td>
+              <td class="cmp-ours">Continuous nonlinear VarPro dipole fitting (Oracle/20/10 dB, zero inverse crime) + all 6 FEM models &amp; OpenMEEG BEM</td>
+              <td>Directly validates continuous dipole fitting and all 6 source models vs. Full Subtraction truth.</td>
+            </tr>
+            <tr>
+              <td><strong>Shared Finding</strong></td>
+              <td class="cmp-ref">Sec. 7: Local Subtraction is best for focal solvers; Whitney shows a heavy error tail at shallow depths (0&ndash;30 mm)</td>
+              <td class="cmp-ours">Independent confirmation: LSUB N=2 beats Whitney PBO overall (0.71% vs. 3.94% RDM) and near surface (1.38% vs. 12.61% shallow p95)</td>
+              <td>Both groups independently confirm Local Subtraction&rsquo;s focal shallow-cortex accuracy.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="filter-bar" id="filter-bar" aria-label="Filter thesis studies">
       <div class="skel" style="height:82px"></div>
     </section>
@@ -306,7 +350,7 @@
     </nav>
 
     <div class="toolbar">
-      <span class="mono" style="font-size:0.8rem;color:var(--ink-muted)" id="poll-note">Loading sealed thesis evidence&hellip;</span>
+      <span class="mono" style="font-size:0.8rem;color:var(--ink-muted)" id="poll-note">Sealed thesis evidence (T0&ndash;T7)</span>
       <div class="theme-toggle" role="group" aria-label="Figure background style">
         <button type="button" class="theme-btn active" id="btn-pub">Light figures (print)</button>
         <button type="button" class="theme-btn" id="btn-dark">Dark figures</button>

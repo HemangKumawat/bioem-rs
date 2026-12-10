@@ -175,6 +175,7 @@ pre code, .install-bar code, td.mono code { background: transparent; border: 0; 
 }
 .nav-links a.nav-thesis { color: var(--thesis); }
 .nav-links a.nav-beyond { color: var(--beyond); }
+.nav-links a.nav-live { color: var(--coral); }
 .nav-links a.active,
 .nav-links a[aria-current="page"] {
   background: var(--brand-tint);
@@ -192,6 +193,12 @@ pre code, .install-bar code, td.mono code { background: transparent; border: 0; 
   background: var(--beyond-tint);
   border-color: var(--beyond-border);
   color: var(--beyond);
+}
+.nav-links a.nav-live.active,
+.nav-links a.nav-live[aria-current="page"] {
+  background: var(--coral-tint);
+  border-color: color-mix(in srgb, var(--coral) 40%, transparent);
+  color: var(--coral);
 }
 .topbar-actions { display: flex; align-items: center; gap: var(--space-sm); }
 
