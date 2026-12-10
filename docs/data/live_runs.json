@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-10T23:44:36Z",
+  "updated_utc": "2026-12-10T23:46:01Z",
   "compute_host": "ROG RTX 5070 Ti (16 GB Blackwell sm_120 \u00b7 24-thread CPU \u00b7 31 GiB RAM)",
   "stages": [
     "Queued",
@@ -11,8 +11,8 @@
   ],
   "counts": {
     "total": 5,
-    "active": 0,
-    "queued": 5,
+    "active": 1,
+    "queued": 4,
     "completed": 0,
     "finished_exports": 9
   },
@@ -22,17 +22,17 @@
       "title": "Official H\u00f6ltershinken (2025) Mesh Parity & T5 Whitney Dipole-Fit Row",
       "track": "Thesis Cross-Verification",
       "scope": "Follow-On Verification",
-      "status": "queued",
-      "stage_index": 0,
-      "progress_pct": 0,
-      "current_step": "Queued next on ROG RTX 5070 Ti: download Zenodo 12575552 official meshes (0.54 GB) and run exact-mesh parity + Whitney H(div) PBO continuous EEG dipole fit.",
+      "status": "downloading",
+      "stage_index": 1,
+      "progress_pct": 35,
+      "current_step": "Downloading official H\u00f6ltershinken (2025) Zenodo 12575552 meshes (realistic 132 MB + multilayer sphere 420 MB) onto ROG /mnt/sn770m-Programs",
       "dataset": "Zenodo 12575552 (H\u00f6ltershinken et al. SISC 2025)",
       "dataset_url": "https://zenodo.org/records/12575552",
       "dataset_size": "0.54 GB (Open)",
       "target_question": "Does bioem-rs match H\u00f6ltershinken (2025) on their exact published meshes (zero mesh-rebuild gap), and how does Tampere Whitney H(div) PBO compare in continuous T5 dipole fitting?",
       "added_utc": "2026-12-10T23:40:41Z",
-      "updated_utc": "2026-12-10T23:40:41Z",
-      "started_utc": null,
+      "updated_utc": "2026-12-10T23:46:01Z",
+      "started_utc": "2026-12-10T23:46:01Z",
       "finished_utc": null,
       "live_metrics": {},
       "export_slug": null
