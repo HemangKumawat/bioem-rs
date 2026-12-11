@@ -771,8 +771,8 @@
             "README",
             p.has_csv ? "CSV + JSON" : "Sealed JSON",
             "Light/Dark SVGs",
+            p.has_thermal_4hz_csv ? "4 Hz temp/power/VRAM CSV + timings" : "Timing breakdown",
             p.has_audit ? "Audit" : null,
-            p.has_telemetry ? "4 Hz GPU log" : null,
             "SHA-256 + verify_pack.py",
           ].filter(Boolean).join(" · ");
           return `<tr>
