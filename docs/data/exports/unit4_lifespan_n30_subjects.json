@@ -5,7 +5,7 @@
   "scope": "beyond",
   "description": "Per-subject morphometry, EEG vs. triaxial OPM skull-conductivity CRLB (%), convex sparse sensor counts (k*), and 9-tissue Sobol ROM accuracy across 30 real heads.",
   "source_sealed_json": "docs/wolters-lab/unit4_tetmesheads_n30_population.json",
-  "exported_utc": "2026-12-10T23:44:36Z",
+  "exported_utc": "2026-12-11T03:01:09Z",
   "n_rows": 30,
   "columns": [
     "subject_id",

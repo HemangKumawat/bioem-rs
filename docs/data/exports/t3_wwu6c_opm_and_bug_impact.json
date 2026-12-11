@@ -5,7 +5,7 @@
   "scope": "thesis",
   "description": "Triaxial/radial/tangential OPM inverse accuracy across 8 models including unpatched Bug #1 (post_process_meg=False) and Bug #2 (order=8) vs. patched LSUB N=2.",
   "source_sealed_json": "docs/wolters-lab/thesis_queue/thesis_t3_wwu6c_opm_inverse.json",
-  "exported_utc": "2026-12-10T23:44:36Z",
+  "exported_utc": "2026-12-11T03:01:09Z",
   "n_rows": 42,
   "columns": [
     "model_id",

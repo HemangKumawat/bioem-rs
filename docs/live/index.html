@@ -438,6 +438,17 @@
         lsub2_gof_pct: { label: "Goodness of fit", unit: "%" },
         lsub2_soft_err_mm: { label: "LSUB2 soft error", unit: "mm" },
         lsub2_grid_err_mm: { label: "LSUB2 grid error", unit: "mm" },
+        orientation: { label: "Dipole orientation", unit: "" },
+        eccentricity: { label: "Eccentricity", unit: "" },
+        d_csf_mm: { label: "Distance to CSF", unit: "mm" },
+        rust_lsub2_rdm_med_pct: { label: "bioem-rs LSUB2 med RDM", unit: "%" },
+        rust_lsub2_rdm_p95_pct: { label: "bioem-rs LSUB2 p95 RDM", unit: "%" },
+        duneuro_lsub2_rdm_med_pct: { label: "C++ DUNEuro LSUB2 med RDM", unit: "%" },
+        rust_lsub3_rdm_med_pct: { label: "bioem-rs LSUB3 med RDM", unit: "%" },
+        whitney_pbo_rdm_med_pct: { label: "Whitney H(div) PBO med RDM", unit: "%" },
+        venant_mixed_rdm_med_pct: { label: "Venant Mixed-Moments med RDM", unit: "%" },
+        pi_rdm_med_pct: { label: "Partial Integration med RDM", unit: "%" },
+        rust_lsub2_mag_err_pct: { label: "bioem-rs LSUB2 |MAG−1|", unit: "%" },
       };
 
       const colLabel = (c) => (COL_META[c]?.label || c.replace(/_/g, " "));

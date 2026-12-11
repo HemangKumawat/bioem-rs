@@ -264,6 +264,12 @@
               <td class="cmp-ours">Our Sarvas &middot; GPU Robin-CEM</td>
               <td>Sarvas: <b>16 identical digits</b> (<code>1.40e-16</code>). GPU electrode model vs. exact direct matrix solver: <b>13 identical digits</b> (<code>1.14e-13</code>).</td>
             </tr>
+            <tr>
+              <td><strong>7. R0 &middot; H&ouml;ltershinken (2025) Official Mesh</strong><span class="cmp-sub">Zenodo 12575552 &middot; 4.88M tets, 200 EEG + 768 MEG, N=2,000 (ecc 0.10&ndash;0.99)</span></td>
+              <td class="cmp-ref">C++ DUNEuro LSUB2 (same file):<br>EEG ecc=0.99: <b>0.376%</b> tang / <b>0.455%</b> rad<br>Mesh load: <b>87.5 s</b> &middot; Transfer: <b>234.2 s</b></td>
+              <td class="cmp-ours">bioem-rs GPU LSUB2 (same file):<br>EEG ecc=0.99: 0.356% tang / 0.432% rad<br>MEG 768-ch ecc=0.99: 0.718% (vs PI 4.54%)<br>Mesh load: <b>0.98 s</b> &middot; Transfer: <b>66.6 s</b></td>
+              <td><b><code>0.0000%</code> max RDM</b> Rust vs. C++ DUNEuro across all 2,000 dipoles; <b>89&times;</b> faster mesh load; MEG/Sarvas amplitude ratio <code>1.000001</code>. <a href="../data/packs/thesis_r0_hoeltershinken2025_parity.zip" download>Download R0 pack (.zip)</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -328,8 +334,8 @@
             <tr>
               <td><strong>Shared Finding</strong></td>
               <td class="cmp-ref">Sec. 7: Local Subtraction is best for focal solvers; Whitney shows a heavy error tail at shallow depths (0&ndash;30 mm)</td>
-              <td class="cmp-ours">Independent confirmation: LSUB N=2 beats Whitney PBO overall (0.71% vs. 3.94% RDM) and near surface (1.38% vs. 12.61% shallow p95)</td>
-              <td>Both groups independently confirm Local Subtraction&rsquo;s focal shallow-cortex accuracy.</td>
+              <td class="cmp-ours">Independent confirmation: LSUB N=2 beats Whitney PBO forward (0.71% vs. 3.94% RDM; 1.38% vs. 12.61% shallow p95) and in real human T5 SEP continuous fitting (R0: Whitney PBO shifts 0.82&ndash;2.65 mm vs. LSUB2, beating PI 2.10&ndash;4.51 mm)</td>
+              <td>Both groups independently confirm Local Subtraction&rsquo;s focal shallow-cortex lead; R0 adds the real-human continuous SEP Whitney PBO row.</td>
             </tr>
           </tbody>
         </table>

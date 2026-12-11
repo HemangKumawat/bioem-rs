@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-11T01:50:09Z",
+  "updated_utc": "2026-12-11T03:01:09Z",
   "compute_host": "ROG RTX 5070 Ti (16 GB Blackwell sm_120 \u00b7 24-thread CPU \u00b7 31 GiB RAM)",
   "stages": [
     "Queued",
@@ -11,10 +11,10 @@
   ],
   "counts": {
     "total": 5,
-    "active": 2,
+    "active": 1,
     "queued": 3,
-    "completed": 0,
-    "finished_exports": 9
+    "completed": 1,
+    "finished_exports": 10
   },
   "scheduled_runs": [
     {
@@ -22,22 +22,30 @@
       "title": "Official H\u00f6ltershinken (2025) Mesh Parity & T5 Whitney Dipole-Fit Row",
       "track": "Thesis Cross-Verification",
       "scope": "Follow-On Verification",
-      "status": "running",
-      "stage_index": 2,
-      "progress_pct": 50,
-      "current_step": "Running R0 Part B (T5 real human SEP: Tampere Whitney H(div) PBO + Venant Mixed-Moments + LSUB2 self-check on 5.34M WWU-6c); Part A official H\u00f6ltershinken 2025 mesh_init.msh queued next on RTX 5070 Ti.",
+      "status": "completed",
+      "stage_index": 4,
+      "progress_pct": 100,
+      "current_step": "Sealed & verified: 0.0000% Rust vs C++ DUNEuro parity on unmodified H\u00f6ltershinken (2025) mesh_init.msh (4.88M tets, 200 EEG, 768 triaxial MEG, N=2,000 dipoles ecc 0.10\u20130.99); T5 real human SEP 0.00 mm self-parity with Tampere Whitney H(div) PBO at 0.82\u20132.65 mm.",
       "dataset": "Zenodo 12575552 (H\u00f6ltershinken et al. SISC 2025)",
       "dataset_url": "https://zenodo.org/records/12575552",
       "dataset_size": "0.54 GB (Open)",
       "target_question": "Does bioem-rs match H\u00f6ltershinken (2025) on their exact published meshes (zero mesh-rebuild gap), and how does Tampere Whitney H(div) PBO compare in continuous T5 dipole fitting?",
       "added_utc": "2026-12-10T23:40:41Z",
-      "updated_utc": "2026-12-11T01:50:09Z",
+      "updated_utc": "2026-12-11T02:59:03Z",
       "started_utc": "2026-12-10T23:46:01Z",
-      "finished_utc": null,
-      "live_metrics": {},
-      "export_slug": null,
+      "finished_utc": "2026-12-11T02:59:03Z",
+      "live_metrics": {
+        "Rust vs DUNEuro EEG (N=2000)": "0.0000% max RDM",
+        "EEG ecc=0.99 LSUB2": "0.356% tang / 0.432% rad",
+        "MEG 768-ch LSUB2": "0.084\u20130.718% (ratio 1.000001)",
+        "T5 SEP Whitney PBO": "0.82\u20132.65 mm (69x scan)",
+        "Peak GPU VRAM / Energy": "1,012 MiB / 35.67 Wh (4 Hz)"
+      },
+      "export_slug": "r0_hoeltershinken2025_parity",
       "data_visibility": "public_open_data",
-      "downloadable": true
+      "downloadable": true,
+      "pack_zip_path": "../data/packs/thesis_r0_hoeltershinken2025_parity.zip",
+      "pack_bytes": 122210
     },
     {
       "id": "R2",
@@ -547,6 +555,54 @@
       "json_bytes": 4254,
       "csv_sha256": "41c5c260ae9c4d4d",
       "python_snippet": "import pandas as pd\ndf = pd.read_csv('https://hemang.science/bioem-rs/data/exports/wave3c_physical_phantoms.csv')\nprint(df.shape, list(df.columns))\nprint(df['lsub2_soft_err_mm'].describe(percentiles=[0.5, 0.95]))"
+    },
+    {
+      "slug": "r0_hoeltershinken2025_parity",
+      "title": "R0 \u00b7 Official H\u00f6ltershinken (2025) Exact-Mesh Parity & T5 Whitney H(div) PBO",
+      "short_label": "R0 \u00b7 H\u00f6ltershinken 2025 + T5 Whitney",
+      "group": "IBB M\u00fcnster + Tampere (Same-Mesh)",
+      "scope": "thesis",
+      "description": "Does bioem-rs match H\u00f6ltershinken (2025) on their unmodified published mesh_init.msh (4.88M tets, zero mesh rebuild), and how does Tampere Whitney H(div) PBO perform in continuous T5 real-human SEP dipole fitting?",
+      "n_rows": 30,
+      "columns": [
+        "modality",
+        "orientation",
+        "eccentricity",
+        "d_csf_mm",
+        "n_dipoles",
+        "rust_lsub2_rdm_med_pct",
+        "rust_lsub2_rdm_p95_pct",
+        "duneuro_lsub2_rdm_med_pct",
+        "rust_lsub3_rdm_med_pct",
+        "whitney_pbo_rdm_med_pct",
+        "venant_mixed_rdm_med_pct",
+        "pi_rdm_med_pct",
+        "rust_lsub2_mag_err_pct"
+      ],
+      "numeric_columns": [
+        "eccentricity",
+        "d_csf_mm",
+        "n_dipoles",
+        "rust_lsub2_rdm_med_pct",
+        "rust_lsub2_rdm_p95_pct",
+        "duneuro_lsub2_rdm_med_pct",
+        "rust_lsub3_rdm_med_pct",
+        "whitney_pbo_rdm_med_pct",
+        "venant_mixed_rdm_med_pct",
+        "pi_rdm_med_pct",
+        "rust_lsub2_mag_err_pct"
+      ],
+      "default_metric": "rust_lsub2_rdm_med_pct",
+      "compare_pair": [
+        "pi_rdm_med_pct",
+        "rust_lsub2_rdm_med_pct"
+      ],
+      "csv_path": "../data/exports/r0_hoeltershinken2025_parity.csv",
+      "json_path": "../data/exports/r0_hoeltershinken2025_parity.json",
+      "csv_bytes": 2852,
+      "json_bytes": 15170,
+      "csv_sha256": "7ba52947ad572128",
+      "python_snippet": "import pandas as pd\ndf = pd.read_csv('https://hemang.science/bioem-rs/data/exports/r0_hoeltershinken2025_parity.csv')\nprint(df.shape, list(df.columns))\nprint(df['rust_lsub2_rdm_med_pct'].describe(percentiles=[0.5, 0.95]))"
     }
   ]
 }
