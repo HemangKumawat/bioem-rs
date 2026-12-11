@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-10T23:59:18Z",
+  "updated_utc": "2026-12-11T01:50:09Z",
   "compute_host": "ROG RTX 5070 Ti (16 GB Blackwell sm_120 \u00b7 24-thread CPU \u00b7 31 GiB RAM)",
   "stages": [
     "Queued",
@@ -24,18 +24,20 @@
       "scope": "Follow-On Verification",
       "status": "running",
       "stage_index": 2,
-      "progress_pct": 40,
-      "current_step": "Both official H\u00f6ltershinken (2025) archives downloaded on ROG (552 MB total); staging exact-mesh parity & T5 Whitney dipole-fit compute.",
+      "progress_pct": 50,
+      "current_step": "Running R0 Part B (T5 real human SEP: Tampere Whitney H(div) PBO + Venant Mixed-Moments + LSUB2 self-check on 5.34M WWU-6c); Part A official H\u00f6ltershinken 2025 mesh_init.msh queued next on RTX 5070 Ti.",
       "dataset": "Zenodo 12575552 (H\u00f6ltershinken et al. SISC 2025)",
       "dataset_url": "https://zenodo.org/records/12575552",
       "dataset_size": "0.54 GB (Open)",
       "target_question": "Does bioem-rs match H\u00f6ltershinken (2025) on their exact published meshes (zero mesh-rebuild gap), and how does Tampere Whitney H(div) PBO compare in continuous T5 dipole fitting?",
       "added_utc": "2026-12-10T23:40:41Z",
-      "updated_utc": "2026-12-10T23:59:18Z",
+      "updated_utc": "2026-12-11T01:50:09Z",
       "started_utc": "2026-12-10T23:46:01Z",
       "finished_utc": null,
       "live_metrics": {},
-      "export_slug": null
+      "export_slug": null,
+      "data_visibility": "public_open_data",
+      "downloadable": true
     },
     {
       "id": "R2",
@@ -55,7 +57,9 @@
       "started_utc": null,
       "finished_utc": null,
       "live_metrics": {},
-      "export_slug": null
+      "export_slug": null,
+      "data_visibility": "public_open_data",
+      "downloadable": true
     },
     {
       "id": "R1",
@@ -75,7 +79,9 @@
       "started_utc": "2026-12-10T23:59:18Z",
       "finished_utc": null,
       "live_metrics": {},
-      "export_slug": null
+      "export_slug": null,
+      "data_visibility": "public_open_data",
+      "downloadable": true
     },
     {
       "id": "R3",
@@ -95,7 +101,9 @@
       "started_utc": null,
       "finished_utc": null,
       "live_metrics": {},
-      "export_slug": null
+      "export_slug": null,
+      "data_visibility": "public_open_data",
+      "downloadable": true
     },
     {
       "id": "R4",
@@ -115,7 +123,9 @@
       "started_utc": null,
       "finished_utc": null,
       "live_metrics": {},
-      "export_slug": null
+      "export_slug": null,
+      "data_visibility": "public_open_data",
+      "downloadable": true
     }
   ],
   "finished_exports": [

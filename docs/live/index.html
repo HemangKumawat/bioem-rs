@@ -303,7 +303,7 @@
       <div class="section-head">
         <div>
           <h2 id="packs-heading">Downloadable experiment packs (.zip)</h2>
-          <p>Download any individual experiment as a self-contained, SHA-256 verified archive organized into five uniform folders: <code>00_README.md</code>, <code>01_data/</code>, <code>02_figures/</code>, <code>03_audit_and_telemetry/</code>, and <code>04_reproduce/verify_pack.py</code>.</p>
+          <p>Download any individual experiment as a self-contained, SHA-256 verified archive organized into five uniform folders: <code>00_README.md</code>, <code>01_data/</code>, <code>02_figures/</code>, <code>03_audit_and_telemetry/</code>, and <code>04_reproduce/verify_pack.py</code>. Downloads cover University of M&uuml;nster public thesis studies and open-science public datasets only; internal university GitLab/private repositories are excluded by a fail-closed build gate.</p>
         </div>
         <div class="pill-row" id="packFilters">
           <button class="fpill active" data-pfilter="all" type="button" id="packCountAll">All</button>
@@ -560,11 +560,12 @@
             ? `<div class="metrics-inline">${metricsEntries.map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join("<span>&middot;</span>")}</div>`
             : "";
 
+          const canDownload = r.downloadable !== false && r.data_visibility !== "internal_uni";
           const actions = [];
-          if (r.pack_zip_path) {
+          if (canDownload && r.pack_zip_path) {
             actions.push(`<a class="btn btn-primary" style="height:32px;padding:0 12px;font-size:0.8rem" href="${esc(r.pack_zip_path)}" download>Download pack (.zip${r.pack_bytes ? " · " + esc(fmtBytes(r.pack_bytes)) : ""})</a>`);
           }
-          if (r.export_slug) {
+          if (canDownload && r.export_slug) {
             actions.push(`<button class="btn" style="height:32px;padding:0 12px;font-size:0.8rem" type="button" data-jump-export="${esc(r.export_slug)}">Open table &darr;</button>`);
           }
           const exportBtn = actions.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${actions.join("")}</div>` : "";
