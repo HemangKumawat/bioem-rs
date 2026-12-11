@@ -253,7 +253,8 @@
             <p id="dsDesc"></p>
           </div>
           <div class="ds-actions">
-            <a class="btn btn-primary" id="btnCsv" href="#" download>Download CSV</a>
+            <a class="btn btn-primary" id="btnPackZip" href="#" download style="display:none">Full pack (.zip)</a>
+            <a class="btn" id="btnCsv" href="#" download>CSV</a>
             <a class="btn" id="btnJson" href="#" download>JSON</a>
             <button class="btn" id="btnCopyCsv" type="button">Copy filtered CSV</button>
             <button class="btn" id="btnCopyPy" type="button">Copy Python</button>
@@ -295,6 +296,36 @@
           <pre id="pySnippet"></pre>
           <span class="mono" id="dsChecksum" style="font-size:0.76rem;color:var(--ink-muted)"></span>
         </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="packs-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="packs-heading">Downloadable experiment packs (.zip)</h2>
+          <p>Download any individual experiment as a self-contained, SHA-256 verified archive organized into five uniform folders: <code>00_README.md</code>, <code>01_data/</code>, <code>02_figures/</code>, <code>03_audit_and_telemetry/</code>, and <code>04_reproduce/verify_pack.py</code>.</p>
+        </div>
+        <div class="pill-row" id="packFilters">
+          <button class="fpill active" data-pfilter="all" type="button">All 22</button>
+          <button class="fpill" data-pfilter="thesis" type="button">Part 1 &middot; Thesis (8)</button>
+          <button class="fpill" data-pfilter="beyond" type="button">Part 2 &middot; Beyond (14)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Experiment pack</th>
+              <th>Track</th>
+              <th>Included contents</th>
+              <th style="text-align:right">Size</th>
+              <th style="text-align:right">Download</th>
+            </tr>
+          </thead>
+          <tbody id="packsBody">
+            <tr><td colspan="5"><div class="skel" style="height:28px;width:100%"></div></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -417,7 +448,9 @@
       };
 
       let manifest = null;
+      let packsManifest = null;
       let activeRunFilter = "all";
+      let activePackFilter = "all";
       let currentDatasetMeta = null;
       let currentRows = [];
       let filteredRows = [];
@@ -609,6 +642,15 @@
         el("dsDesc").textContent = `${meta.description} (${meta.n_rows} rows · CSV ${fmtBytes(meta.csv_bytes)} · JSON ${fmtBytes(meta.json_bytes)})`;
         el("btnCsv").href = meta.csv_path;
         el("btnJson").href = meta.json_path;
+        const matchedPack = (packsManifest?.packs || []).find((p) => p.export_slug === meta.slug);
+        const zBtn = el("btnPackZip");
+        if (matchedPack) {
+          zBtn.style.display = "inline-flex";
+          zBtn.href = matchedPack.zip_path;
+          zBtn.textContent = `Full pack (.zip · ${fmtBytes(matchedPack.zip_bytes)})`;
+        } else {
+          zBtn.style.display = "none";
+        }
         el("pySnippet").textContent = meta.python_snippet;
         el("dsChecksum").textContent = `CSV SHA-256: ${meta.csv_sha256}…`;
         el("rowFilter").value = "";
@@ -707,13 +749,44 @@
         ).join("");
       }
 
+      function renderPacksTable() {
+        const all = packsManifest?.packs || [];
+        const rows = activePackFilter === "all" ? all : all.filter((p) => p.scope === activePackFilter);
+        if (!rows.length) {
+          el("packsBody").innerHTML = `<tr><td colspan="5">No experiment packs found.</td></tr>`;
+          return;
+        }
+        el("packsBody").innerHTML = rows.map((p) => {
+          const parts = [
+            "README",
+            p.has_csv ? "CSV + JSON" : "Sealed JSON",
+            "Light/Dark SVGs",
+            p.has_audit ? "Audit" : null,
+            p.has_telemetry ? "4 Hz GPU log" : null,
+            "SHA-256 + verify_pack.py",
+          ].filter(Boolean).join(" · ");
+          return `<tr>
+            <td><strong>${esc(p.short_label)}</strong><span class="cmp-sub">${esc(p.pack_id)}.zip &middot; ${p.n_files} files &middot; sha256:${esc(p.zip_sha256)}</span></td>
+            <td><span class="mono" style="font-size:0.79rem;color:var(--ink-secondary)">${esc(p.group)}</span></td>
+            <td style="font-size:0.83rem">${esc(parts)}</td>
+            <td class="mono" style="text-align:right;white-space:nowrap">${esc(fmtBytes(p.zip_bytes))}</td>
+            <td style="text-align:right;white-space:nowrap"><a class="btn" style="height:30px;padding:0 11px;font-size:0.8rem" href="${esc(p.zip_path)}" download>Download .zip</a></td>
+          </tr>`;
+        }).join("");
+      }
+
       async function loadManifest(bust) {
-        const url = "../data/live_runs.json" + (bust ? "?t=" + Date.now() : "");
-        const resp = await fetch(url);
+        const suffix = bust ? "?t=" + Date.now() : "";
+        const [resp, presp] = await Promise.all([
+          fetch("../data/live_runs.json" + suffix),
+          fetch("../data/packs_index.json" + suffix).catch(() => null),
+        ]);
         manifest = await resp.json();
+        if (presp && presp.ok) packsManifest = await presp.json();
         renderSummary();
         renderRuns();
         renderDatasetPicker();
+        renderPacksTable();
         if (!currentDatasetMeta && manifest.finished_exports?.length) {
           await selectDataset("unit4_lifespan_n30_subjects");
         } else if (currentDatasetMeta) {
@@ -737,6 +810,15 @@
           btn.classList.add("active");
           activeRunFilter = btn.getAttribute("data-filter");
           renderRuns();
+        });
+      });
+
+      el("packFilters").querySelectorAll("[data-pfilter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          el("packFilters").querySelectorAll("[data-pfilter]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activePackFilter = btn.getAttribute("data-pfilter");
+          renderPacksTable();
         });
       });
 

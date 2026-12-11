@@ -573,6 +573,10 @@
         const sp = STUDY_PLAIN[r.key] || { summary: r.plain_english || r.subtitle || "", limit: "", rows: [] };
         const protoEntries = Object.entries(r.protocol || {});
         const artLinks = [];
+        const pk = PACKS_BY_KEY[r.key];
+        if (pk) {
+          artLinks.push(`<a class="btn btn-primary" style="height:30px;padding:0 12px;font-size:0.8rem" href="${esc(pk.zip_path)}" download title="Includes 00_README.md, 01_data/, 02_figures/, 03_audit_and_telemetry/ (SHA256SUMS), 04_reproduce/verify_pack.py">Download ${esc(r.key)} pack (.zip &middot; ${(pk.zip_bytes / 1024).toFixed(1)} KB)</a>`);
+        }
         if (r.report_name) artLinks.push(`<a class="art-link" href="${RAW_RESULTS_BASE}/${encodeURIComponent(r.report_name)}" target="_blank" rel="noopener noreferrer">Raw JSON &nearr;</a>`);
         if (r.figure_stem) {
           artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_pub.svg" target="_blank" rel="noopener noreferrer">Light SVG &nearr;</a>`);
@@ -592,7 +596,7 @@
                   <span class="tag ${tx.audit === "GROUP_DIFF" ? "tag-diff" : "tag-pass"}">${tx.audit === "GROUP_DIFF" ? "GROUP_DIFF" : "AUDIT PASS"}</span>
                 </div>
               </div>
-              <span class="scope-pill scope-thesis">VERIFIED</span>
+              <span class="scope-pill scope-thesis">Verified</span>
             </div>
 
             <div class="plain-box">
@@ -641,8 +645,16 @@
       render();
     });
 
+    let PACKS_BY_KEY = {};
     async function loadQueue() {
       const bust = `?t=${Date.now()}`;
+      try {
+        const pr = await fetch("../data/packs_index.json" + bust, { cache: "no-store" });
+        if (pr.ok) {
+          const pd = await pr.json();
+          for (const p of (pd.packs || [])) PACKS_BY_KEY[p.site_key] = p;
+        }
+      } catch (_) {}
       for (const [url, lbl] of [[LOCAL_QUEUE_URL, "Sealed thesis dataset"], [RAW_QUEUE_URL, "GitHub raw dataset"]]) {
         try {
           const r = await fetch(url + bust, { cache: "no-store" });
