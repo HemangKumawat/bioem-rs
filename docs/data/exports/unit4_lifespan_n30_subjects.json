@@ -1,11 +1,11 @@
 {
   "slug": "unit4_lifespan_n30_subjects",
-  "title": "Unit 4 \u00b7 N=30 Lifespan Cohort (12\u201381 y) OPM Calibration & Sobol UQ",
+  "title": "Unit 4 \u00b7 N=30 Adult Lifespan Cohort (21.6\u201380.2 y) OPM Calibration & Sobol UQ",
   "group": "Beyond-Thesis (Part 2)",
   "scope": "beyond",
-  "description": "Per-subject morphometry, EEG vs. triaxial OPM skull-conductivity CRLB (%), convex sparse sensor counts (k*), and 9-tissue Sobol ROM accuracy across 30 real heads.",
+  "description": "Per-subject morphometry, single-trial 10 nAm (1 \u00b5V EEG / 15 fT OPM) skull-conductivity CRLB (divide by \u221aN_trials \u2014 e.g. 69.9% \u2192 2.2% at 1,000 trials vs. 10.3% EEG-only), convex sparse sensor counts (k*), and 9-tissue Sobol ROM accuracy across 30 real heads.",
   "source_sealed_json": "docs/wolters-lab/unit4_tetmesheads_n30_population.json",
-  "exported_utc": "2026-12-11T07:56:51Z",
+  "exported_utc": "2026-12-11T08:16:47Z",
   "n_rows": 30,
   "columns": [
     "subject_id",

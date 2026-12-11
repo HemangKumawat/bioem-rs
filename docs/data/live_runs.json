@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-11T08:03:28Z",
+  "updated_utc": "2026-12-11T08:16:47Z",
   "compute_host": "ROG RTX 5070 Ti (16 GB Blackwell sm_120 \u00b7 24-thread CPU \u00b7 31 GiB RAM)",
   "stages": [
     "Queued",
@@ -413,11 +413,11 @@
     },
     {
       "slug": "unit4_lifespan_n30_subjects",
-      "title": "Unit 4 \u00b7 N=30 Lifespan Cohort (12\u201381 y) OPM Calibration & Sobol UQ",
+      "title": "Unit 4 \u00b7 N=30 Adult Lifespan Cohort (21.6\u201380.2 y) OPM Calibration & Sobol UQ",
       "short_label": "Unit 4 \u00b7 N=30 Lifespan OPM",
       "group": "Beyond-Thesis (Part 2)",
       "scope": "beyond",
-      "description": "Per-subject morphometry, EEG vs. triaxial OPM skull-conductivity CRLB (%), convex sparse sensor counts (k*), and 9-tissue Sobol ROM accuracy across 30 real heads.",
+      "description": "Per-subject morphometry, single-trial 10 nAm (1 \u00b5V EEG / 15 fT OPM) skull-conductivity CRLB (divide by \u221aN_trials \u2014 e.g. 69.9% \u2192 2.2% at 1,000 trials vs. 10.3% EEG-only), convex sparse sensor counts (k*), and 9-tissue Sobol ROM accuracy across 30 real heads.",
       "n_rows": 30,
       "columns": [
         "subject_id",
@@ -459,7 +459,7 @@
       "csv_path": "../data/exports/unit4_lifespan_n30_subjects.csv",
       "json_path": "../data/exports/unit4_lifespan_n30_subjects.json",
       "csv_bytes": 3190,
-      "json_bytes": 15005,
+      "json_bytes": 15130,
       "csv_sha256": "3265c585138001a6",
       "python_snippet": "import pandas as pd\ndf = pd.read_csv('https://hemang.science/bioem-rs/data/exports/unit4_lifespan_n30_subjects.csv')\nprint(df.shape, list(df.columns))\nprint(df['joint_tri_crlb_pct'].describe(percentiles=[0.5, 0.95]))"
     },
