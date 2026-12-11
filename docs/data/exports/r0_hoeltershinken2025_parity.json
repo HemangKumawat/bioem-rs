@@ -5,7 +5,7 @@
   "scope": "thesis",
   "description": "Does bioem-rs match H\u00f6ltershinken (2025) on their unmodified published mesh_init.msh (4.88M tets, zero mesh rebuild), and how does Tampere Whitney H(div) PBO perform in continuous T5 real-human SEP dipole fitting?",
   "source_sealed_json": "docs/wolters-lab/r0_hoeltershinken_and_t5_whitney/r0_hoeltershinken2025_parity_table.csv",
-  "exported_utc": "2026-12-11T03:01:09Z",
+  "exported_utc": "2026-12-11T07:56:51Z",
   "n_rows": 30,
   "columns": [
     "modality",

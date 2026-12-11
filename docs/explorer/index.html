@@ -538,7 +538,6 @@ button, input, select { font: inherit; color: inherit; }
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
         <a class="btn primary" id="hw-dl-pub" href="#" target="_blank" rel="noopener">Print SVG (White BG)</a>
         <a class="btn" id="hw-dl-dark" href="#" target="_blank" rel="noopener">Dark SVG</a>
-        <a class="btn" id="hw-dl-csv" href="#" download>Raw 4 Hz CSV</a>
         <button type="button" class="btn" id="hw-copy-md">Copy Spec Table</button>
       </div>
     </div>
@@ -2370,10 +2369,12 @@ button, input, select { font: inherit; color: inherit; }
       darkBtn.style.display = 'none';
     }
     const csvBtn = document.getElementById('hw-dl-csv');
-    if (csvBtn._blobUrl) URL.revokeObjectURL(csvBtn._blobUrl);
-    csvBtn._blobUrl = URL.createObjectURL(new Blob([run.csv || ''], { type: 'text/csv;charset=utf-8' }));
-    csvBtn.href = csvBtn._blobUrl;
-    csvBtn.download = `${run.id}_telemetry.csv`;
+    if (csvBtn) {
+      if (csvBtn._blobUrl) URL.revokeObjectURL(csvBtn._blobUrl);
+      csvBtn._blobUrl = URL.createObjectURL(new Blob([run.csv || ''], { type: 'text/csv;charset=utf-8' }));
+      csvBtn.href = csvBtn._blobUrl;
+      csvBtn.download = `${run.id}_telemetry.csv`;
+    }
 
     // Spillover verdict badge
     const badge = document.getElementById('hw-spill-badge');

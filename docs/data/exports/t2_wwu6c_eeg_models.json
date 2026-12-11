@@ -5,7 +5,7 @@
   "scope": "thesis",
   "description": "All 8 EEG model configurations (6c/3c \u00d7 LSUB N=2/3/4, Venant, PI, Full Sub) across Oracle, 20 dB, and 10 dB SNR (90 dipoles).",
   "source_sealed_json": "docs/wolters-lab/thesis_queue/thesis_t2_wwu6c_eeg_3c_vs_6c.json",
-  "exported_utc": "2026-12-11T03:01:09Z",
+  "exported_utc": "2026-12-11T07:56:51Z",
   "n_rows": 24,
   "columns": [
     "model_id",

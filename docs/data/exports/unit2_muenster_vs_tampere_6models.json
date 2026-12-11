@@ -5,7 +5,7 @@
   "scope": "beyond",
   "description": "5.34M WWU-6c head-to-head against Full Analytical Subtraction (90 cortical-normal dipoles; 48 shallow <=2 mm from CSF).",
   "source_sealed_json": "docs/wolters-lab/unit2_aniso_and_source_models.json",
-  "exported_utc": "2026-12-11T03:01:09Z",
+  "exported_utc": "2026-12-11T07:56:51Z",
   "n_rows": 6,
   "columns": [
     "source_model",

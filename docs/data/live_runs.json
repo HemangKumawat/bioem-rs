@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-11T03:01:09Z",
+  "updated_utc": "2026-12-11T07:56:51Z",
   "compute_host": "ROG RTX 5070 Ti (16 GB Blackwell sm_120 \u00b7 24-thread CPU \u00b7 31 GiB RAM)",
   "stages": [
     "Queued",
@@ -43,9 +43,7 @@
       },
       "export_slug": "r0_hoeltershinken2025_parity",
       "data_visibility": "public_open_data",
-      "downloadable": true,
-      "pack_zip_path": "../data/packs/thesis_r0_hoeltershinken2025_parity.zip",
-      "pack_bytes": 122210
+      "downloadable": true
     },
     {
       "id": "R2",

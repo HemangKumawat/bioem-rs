@@ -5,7 +5,7 @@
   "scope": "beyond",
   "description": "Per-head deep-to-cortex selectivity across tDCS, 4-electrode Grossman tTIS, individualized mTI-D-CMI, universal montage, plus exact vs. linearized 2 kHz CEM error.",
   "source_sealed_json": "docs/wolters-lab/unit5_cem_tdcs_ttis_lifespan.json",
-  "exported_utc": "2026-12-11T03:01:09Z",
+  "exported_utc": "2026-12-11T07:56:51Z",
   "n_rows": 30,
   "columns": [
     "subject_id",

@@ -211,7 +211,7 @@
           <span class="chapter-tag">Code verification &middot; Exact same input file</span>
           <h2 class="run-title">Solver parity against official C++ DUNEuro and analytical formulas</h2>
         </div>
-        <a class="btn" href="../live/">Download CSV / JSON</a>
+        <a class="btn" href="../live/#data-heading">Interactive Tables &rarr;</a>
       </div>
       <div class="plain-box">
         <strong>How to read this table:</strong>
@@ -268,7 +268,7 @@
               <td><strong>7. R0 &middot; H&ouml;ltershinken (2025) Official Mesh</strong><span class="cmp-sub">Zenodo 12575552 &middot; 4.88M tets, 200 EEG + 768 MEG, N=2,000 (ecc 0.10&ndash;0.99)</span></td>
               <td class="cmp-ref">C++ DUNEuro LSUB2 (same file):<br>EEG ecc=0.99: <b>0.376%</b> tang / <b>0.455%</b> rad<br>Mesh load: <b>87.5 s</b> &middot; Transfer: <b>234.2 s</b></td>
               <td class="cmp-ours">bioem-rs GPU LSUB2 (same file):<br>EEG ecc=0.99: 0.356% tang / 0.432% rad<br>MEG 768-ch ecc=0.99: 0.718% (vs PI 4.54%)<br>Mesh load: <b>0.98 s</b> &middot; Transfer: <b>66.6 s</b></td>
-              <td><b><code>0.0000%</code> max RDM</b> Rust vs. C++ DUNEuro across all 2,000 dipoles; <b>89&times;</b> faster mesh load; MEG/Sarvas amplitude ratio <code>1.000001</code>. <a href="../data/packs/thesis_r0_hoeltershinken2025_parity.zip" download>Download R0 pack (.zip)</a></td>
+              <td><b><code>0.0000%</code> max RDM</b> Rust vs. C++ DUNEuro across all 2,000 dipoles; <b>89&times;</b> faster mesh load; MEG/Sarvas amplitude ratio <code>1.000001</code>.</td>
             </tr>
           </tbody>
         </table>
@@ -306,7 +306,7 @@
           <span class="chapter-tag">2026 Literature Context &middot; Independent Agreement &amp; Complementary Scope</span>
           <h2 class="run-title">How this thesis compares to S&ouml;derholm, Lahtinen &amp; Pursiainen (Jul 2026, arXiv:2607.26556)</h2>
         </div>
-        <a class="btn" href="../live/">Download CSV/JSON Tables &rarr;</a>
+        <a class="btn" href="../live/#data-heading">Interactive Tables &rarr;</a>
       </div>
       <div class="table-wrap">
         <table class="cmp-table">
@@ -579,16 +579,10 @@
         const sp = STUDY_PLAIN[r.key] || { summary: r.plain_english || r.subtitle || "", limit: "", rows: [] };
         const protoEntries = Object.entries(r.protocol || {});
         const artLinks = [];
-        const pk = PACKS_BY_KEY[r.key];
-        if (pk) {
-          artLinks.push(`<a class="btn btn-primary" style="height:30px;padding:0 12px;font-size:0.8rem" href="${esc(pk.zip_path)}" download title="Includes 00_README.md, 01_data/, 02_figures/, 03_audit_and_telemetry/ (SHA256SUMS), 04_reproduce/verify_pack.py">Download ${esc(r.key)} pack (.zip &middot; ${(pk.zip_bytes / 1024).toFixed(1)} KB)</a>`);
-        }
-        if (r.report_name) artLinks.push(`<a class="art-link" href="${RAW_RESULTS_BASE}/${encodeURIComponent(r.report_name)}" target="_blank" rel="noopener noreferrer">Raw JSON &nearr;</a>`);
         if (r.figure_stem) {
           artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_pub.svg" target="_blank" rel="noopener noreferrer">Light SVG &nearr;</a>`);
           artLinks.push(`<a class="art-link" href="../figures/${encodeURIComponent(r.figure_stem)}_dark.svg" target="_blank" rel="noopener noreferrer">Dark SVG &nearr;</a>`);
         }
-        if (r.key === "T7") artLinks.push(`<a class="art-link" href="${RAW_RESULTS_BASE}/thesis_tables.tex" target="_blank" rel="noopener noreferrer">thesis_tables.tex &nearr;</a>`);
 
         return `
           <article class="run-card" id="${esc(r.id)}">
@@ -651,16 +645,8 @@
       render();
     });
 
-    let PACKS_BY_KEY = {};
     async function loadQueue() {
       const bust = `?t=${Date.now()}`;
-      try {
-        const pr = await fetch("../data/packs_index.json" + bust, { cache: "no-store" });
-        if (pr.ok) {
-          const pd = await pr.json();
-          for (const p of (pd.packs || [])) PACKS_BY_KEY[p.site_key] = p;
-        }
-      } catch (_) {}
       for (const [url, lbl] of [[LOCAL_QUEUE_URL, "Sealed thesis dataset"], [RAW_QUEUE_URL, "GitHub raw dataset"]]) {
         try {
           const r = await fetch(url + bust, { cache: "no-store" });

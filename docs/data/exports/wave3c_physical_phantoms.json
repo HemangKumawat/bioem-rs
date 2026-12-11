@@ -5,7 +5,7 @@
   "scope": "beyond",
   "description": "Per-dipole physical ground-truth positions, radius, Goodness-of-Fit (%), and FEM Local Subtraction localization errors on real phantom recordings.",
   "source_sealed_json": "docs/wolters-lab/wave3c_physical_hardware_phantoms.json",
-  "exported_utc": "2026-12-11T03:01:09Z",
+  "exported_utc": "2026-12-11T07:56:51Z",
   "n_rows": 12,
   "columns": [
     "phantom",

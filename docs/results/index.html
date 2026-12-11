@@ -221,7 +221,7 @@
   <section class="masthead">
     <div>
       <h1>Beyond-thesis research: population OPM helmets, 2 kHz tTIS, anisotropic FEM &amp; subspace smoothers</h1>
-      <p>Every figure and table loads directly from sealed JSON reports and 4 Hz GPU telemetry. Need a quick refresher on the terms? See the <a href="../#guide">60-second guide</a> or download CSVs on <a href="../live/">Live Runs &amp; Data</a>.</p>
+      <p>Every figure and table loads directly from sealed JSON reports and 4 Hz GPU telemetry. Need a quick refresher on the terms? See the <a href="../#guide">60-second guide</a> or explore interactive tables on <a href="../live/">Live Runs &amp; Data</a>.</p>
     </div>
     <aside class="ledger" id="kpi-strip" aria-label="Beyond-thesis ledger">
       <div class="ledger-group"><div class="skel" style="height:120px"></div></div>
@@ -1082,16 +1082,6 @@ function renderAll() {
       </div>
       <div class="plain-params"><strong>Recorded parameters:</strong> ${pl.params}</div>
     </div>` : "";
-  const curPack = PACKS_BY_KEY[cur.id];
-  const packBtnHtml = curPack
-    ? `<a class="btn btn-primary" style="height:32px;padding:0 12px;font-size:0.8rem" href="${curPack.zip_path}" download title="Hyper-organized ZIP: 00_README.md, 01_data/, 02_figures/, 03_audit_and_telemetry/, 04_reproduce/verify_pack.py">Download pack (.zip &middot; ${(curPack.zip_bytes / 1024).toFixed(1)} KB)</a>`
-    : "";
-  const packBarHtml = curPack
-    ? `<div class="plain-box" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-         <div><strong>Experiment pack (${curPack.n_files} files &middot; ${(curPack.zip_bytes / 1024).toFixed(1)} KB):</strong> <code>00_README.md</code> &middot; <code>01_data/</code>${curPack.has_csv ? " (CSV + JSON)" : " (JSON)"} &middot; <code>02_figures/</code> (light + dark SVG) &middot; <code>03_audit_and_telemetry/</code> (SHA256SUMS) &middot; <code>04_reproduce/verify_pack.py</code></div>
-         <a class="btn" style="height:30px;padding:0 11px;font-size:0.8rem" href="${curPack.zip_path}" download>Download .zip</a>
-       </div>`
-    : "";
   stage.innerHTML = `
     <div class="stage-head">
       <div>
@@ -1100,7 +1090,6 @@ function renderAll() {
         ${curTags}
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        ${packBtnHtml}
         <div class="theme-toggle" role="group" aria-label="Figure background">
           <button type="button" class="theme-btn ${FIG_THEME === "pub" ? "active" : ""}" id="btn-pub">Light figures</button>
           <button type="button" class="theme-btn ${FIG_THEME === "dark" ? "active" : ""}" id="btn-dark">Dark figures</button>
@@ -1132,7 +1121,6 @@ function renderAll() {
       <div class="fig-frame">
         <img src="${figUrl}" alt="${cur.name} publication vector figure" />
       </div>
-      ${packBarHtml}
       <div class="theorem-bar">
         <span class="theorem-bar-title">Machine-checked Lean 4 theorems backing this study (0 sorryAx)</span>
         <div class="theorem-chips">
@@ -1150,14 +1138,10 @@ window.addEventListener("bioem-theme-change", (ev) => {
   if (DATA) renderAll();
 });
 
-let PACKS_BY_KEY = {};
-Promise.all([
-  fetch("../data/breakthroughs.json").then(r => r.json()),
-  fetch("../data/packs_index.json").then(r => r.ok ? r.json() : { packs: [] }).catch(() => ({ packs: [] }))
-])
-  .then(([d, pd]) => {
+fetch("../data/breakthroughs.json")
+  .then(r => r.json())
+  .then(d => {
     DATA = d;
-    for (const p of (pd.packs || [])) PACKS_BY_KEY[p.site_key] = p;
     const h = (window.location.hash || "").replace(/^#/, "");
     if (h && buildPillars(d).some(p => p.id === h)) ACTIVE = h;
     renderKpis(d);
