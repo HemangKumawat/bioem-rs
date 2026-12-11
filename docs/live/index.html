@@ -306,9 +306,9 @@
           <p>Download any individual experiment as a self-contained, SHA-256 verified archive organized into five uniform folders: <code>00_README.md</code>, <code>01_data/</code>, <code>02_figures/</code>, <code>03_audit_and_telemetry/</code>, and <code>04_reproduce/verify_pack.py</code>.</p>
         </div>
         <div class="pill-row" id="packFilters">
-          <button class="fpill active" data-pfilter="all" type="button">All 22</button>
-          <button class="fpill" data-pfilter="thesis" type="button">Part 1 &middot; Thesis (8)</button>
-          <button class="fpill" data-pfilter="beyond" type="button">Part 2 &middot; Beyond (14)</button>
+          <button class="fpill active" data-pfilter="all" type="button" id="packCountAll">All</button>
+          <button class="fpill" data-pfilter="thesis" type="button" id="packCountThesis">Part 1 &middot; Thesis</button>
+          <button class="fpill" data-pfilter="beyond" type="button" id="packCountBeyond">Part 2 &middot; Beyond &amp; New</button>
         </div>
       </div>
       <div class="table-wrap">
@@ -560,9 +560,14 @@
             ? `<div class="metrics-inline">${metricsEntries.map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join("<span>&middot;</span>")}</div>`
             : "";
 
-          const exportBtn = r.export_slug
-            ? `<button class="btn" type="button" data-jump-export="${esc(r.export_slug)}">Open table &darr;</button>`
-            : "";
+          const actions = [];
+          if (r.pack_zip_path) {
+            actions.push(`<a class="btn btn-primary" style="height:32px;padding:0 12px;font-size:0.8rem" href="${esc(r.pack_zip_path)}" download>Download pack (.zip${r.pack_bytes ? " · " + esc(fmtBytes(r.pack_bytes)) : ""})</a>`);
+          }
+          if (r.export_slug) {
+            actions.push(`<button class="btn" style="height:32px;padding:0 12px;font-size:0.8rem" type="button" data-jump-export="${esc(r.export_slug)}">Open table &darr;</button>`);
+          }
+          const exportBtn = actions.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${actions.join("")}</div>` : "";
 
           return `<article class="live-card ${isActive ? "is-active" : ""}">
             <div class="live-top">
@@ -751,6 +756,11 @@
 
       function renderPacksTable() {
         const all = packsManifest?.packs || [];
+        const nTh = all.filter((p) => p.scope === "thesis").length;
+        const nBy = all.filter((p) => p.scope !== "thesis").length;
+        if (el("packCountAll")) el("packCountAll").textContent = `All (${all.length})`;
+        if (el("packCountThesis")) el("packCountThesis").textContent = `Part 1 · Thesis (${nTh})`;
+        if (el("packCountBeyond")) el("packCountBeyond").textContent = `Part 2 · Beyond & New (${nBy})`;
         const rows = activePackFilter === "all" ? all : all.filter((p) => p.scope === activePackFilter);
         if (!rows.length) {
           el("packsBody").innerHTML = `<tr><td colspan="5">No experiment packs found.</td></tr>`;
