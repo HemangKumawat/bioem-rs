@@ -257,7 +257,8 @@ button, input, select { font: inherit; color: inherit; }
       <a href="../thesis/">M.Sc. Thesis</a>
       <a href="../results/">Beyond-Thesis</a>
       <a href="../live/">Data Tables</a>
-      <a class="active" href="./" aria-current="page">3D, Hardware &amp; Runs</a>
+      <a class="active" id="nav-3d-link" href="#3d" aria-current="page">3D Brain</a>
+      <a id="nav-hw-link" href="#hardware">Hardware &amp; Runs</a>
     </nav>
     <div class="topbar-actions">
       <a class="topbar-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
@@ -269,11 +270,11 @@ button, input, select { font: inherit; color: inherit; }
 <main class="page" id="app-root">
   <div class="explorer-subbar">
     <div class="brand-wrap">
-      <span class="brand-title">Interactive 3D Brain &amp; Hardware Telemetry</span>
+      <span class="brand-title" id="subbar-title">Interactive 3D Brain &amp; Real Signals</span>
       <span class="pill pill-teal tnum" id="head-status">5.34M tets &middot; 73 ch &middot; 3,780 fits</span>
       <span class="brand-sub" id="gpu-badge">RTX 5070 Ti Rust GPU &middot; 1,198-trial Real Human SEP</span>
     </div>
-    <div class="seg" role="tablist" aria-label="Explorer section">
+    <div class="seg" role="tablist" aria-label="Explorer section" style="display:none">
       <button type="button" class="seg-btn active" id="view-brain-btn">3D Brain &amp; Real Signals</button>
       <button type="button" class="seg-btn" id="view-hw-btn">Hardware, Energy &amp; Run Log</button>
     </div>
@@ -2410,6 +2411,20 @@ button, input, select { font: inherit; color: inherit; }
     const isHw = view === 'hw';
     document.getElementById('view-brain-btn').classList.toggle('active', !isHw);
     document.getElementById('view-hw-btn').classList.toggle('active', isHw);
+    const nav3d = document.getElementById('nav-3d-link');
+    const navHw = document.getElementById('nav-hw-link');
+    const subTitle = document.getElementById('subbar-title');
+    if (nav3d) {
+      nav3d.classList.toggle('active', !isHw);
+      if (!isHw) nav3d.setAttribute('aria-current', 'page'); else nav3d.removeAttribute('aria-current');
+    }
+    if (navHw) {
+      navHw.classList.toggle('active', isHw);
+      if (isHw) navHw.setAttribute('aria-current', 'page'); else navHw.removeAttribute('aria-current');
+    }
+    if (subTitle) {
+      subTitle.textContent = isHw ? 'Hardware Telemetry, Speedups & Run Log' : 'Interactive 3D Brain & Real Signals';
+    }
     document.getElementById('live-ui').style.display = isHw ? 'none' : 'flex';
     document.getElementById('hw-view').style.display = isHw ? 'flex' : 'none';
     if (isHw) {
@@ -2835,7 +2850,16 @@ button, input, select { font: inherit; color: inherit; }
       jumpToPeak('P22_N25_GFP');
       drawCellChart();
       drawParetoChart();
-      if (['#hardware', '#hw', '#thermals', '#run-log', '#runs'].includes(window.location.hash)) setMainView('hw');
+      const syncHashView = () => {
+        const isHw = ['#hardware', '#hw', '#thermals', '#run-log', '#runs'].includes(window.location.hash);
+        setMainView(isHw ? 'hw' : 'brain');
+      };
+      window.addEventListener('hashchange', syncHashView);
+      const nav3d = document.getElementById('nav-3d-link');
+      const navHw = document.getElementById('nav-hw-link');
+      if (nav3d) nav3d.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', '#3d'); setMainView('brain'); });
+      if (navHw) navHw.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', '#hardware'); setMainView('hw'); });
+      syncHashView();
       requestAnimationFrame(tick);
     } catch (err) {
       document.getElementById('loading-skeleton').innerHTML =
