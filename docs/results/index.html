@@ -286,7 +286,7 @@ const PLAIN_BY_PILLAR = {
   },
   meg_opm: {
     q: "How fast and accurate is our pure-Rust GPU magnetic field (MEG/OPM) solver compared to official 16-core C++ DUNEuro?",
-    f: "Runs 22.8× faster than 16-core C++ DUNEuro while matching it to 4.14e-7, achieves 14.1× lower error than Partial Integration near the skull, and computes tissue derivatives in 0.0 s solver re-setup.",
+    f: "Runs 24.1× faster than 16-core C++ DUNEuro while matching it to 4.14e-7, achieves 14.1× lower error than Partial Integration near the skull, and computes tissue derivatives in 0.0 s solver re-setup.",
     w: "Establishes the fast, verified magnetic forward engine used across all OPM-MEG thesis and beyond-thesis studies — and uncovered two upstream C++ DUNEuro MEG bugs.",
     params: "Schrader 4-sphere + 5.34M WWU-6c + 4.08M Malte-9c + 34.66M Ernie (216-ch triaxial OPM) · 2nd-order element-local MEG multipoles · Euler <= 2.16e-12"
   },
@@ -681,7 +681,7 @@ function buildPillars(d) {
       tableTitle: "Multi-Scale Realistic Head Summary",
       rows: [
         ["Malte-9c (4.08M tets, 9c)", "h_med = 1.69 mm", "PI shallow p95 RDM 34.2% vs lsub2 2.2%"],
-        ["WWU-6c (5.34M tets, 6c)", "h_med = 1.93 mm", "17.0x transfer / 31.2x apply speedup vs C++ DUNEuro"],
+        ["WWU-6c (5.34M tets, 6c)", "h_med = 1.93 mm", "25.8x transfer / 32.3x apply speedup vs C++ DUNEuro"],
         ["SimNIBS Ernie (34.66M tets, 5c)", "h_med = 0.69 mm", "PI shallow p95 RDM 28.29% vs lsub2 1.84%"],
       ]
     },

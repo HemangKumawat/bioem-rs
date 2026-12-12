@@ -1185,8 +1185,8 @@
         plain: "Even when we refine a 3D brain mesh to 34.66 million tetrahedra, simpler approximations still fail near the brain surface (28.3% error), while our GPU Local Subtraction holds 1.84% error and uses ray-tracing cores to measure cortex depth in under 1 millisecond.",
         summary: "Pure-Rust FP64 NVIDIA AMGX transfer solves and analytical Local Subtraction scale cleanly to 34.66M-tet SimNIBS Ernie with Vulkan 1.4 ray-query cortical-to-CSF geometry probing.",
         facts: [
-          ["C++ parity", "1.90e-8 EEG lsub2; 4.14e-7 MEG PI secondary on 5.34M WWU-6c"],
-          ["Speedup", "17.0x EEG / 22.8x MEG GPU transfer vs CPU DUNEuro"],
+          ["C++ parity", "7.93e-9 med (2.32e-8 max) EEG lsub2; 4.14e-7 MEG PI secondary on 5.34M WWU-6c"],
+          ["Speedup", "25.8x EEG / 24.1x MEG GPU transfer (23.1x / 24.1x wall) vs CPU DUNEuro"],
           ["Vulkan RT", "0.808 ms dispatch for 5,000 cortical probes on 34.66M Ernie"],
           ["Lean proofs", "WeakFormWellPosed, AmgGershgorin, TwoGridAmg"]
         ],
@@ -1217,7 +1217,7 @@
         short: "Fig 3: GPU MEG & 3-head adjoints",
         title: "MEG Biot–Savart Parity, Sarvas Validation & Zero-Setup Adjoints",
         base: "fig3_meg_sarvas_and_3head_opm_adjoints",
-        plain: "We compute exact magnetic fields and how sensitive they are to every head tissue without rebuilding the GPU solver — achieving 22.8x speedup over CPU DUNEuro while catching two bugs in upstream C++ DUNEuro.",
+        plain: "We compute exact magnetic fields and how sensitive they are to every head tissue without rebuilding the GPU solver — achieving 24.1x speedup over CPU DUNEuro while catching two bugs in upstream C++ DUNEuro.",
         summary: "Second-order element-local MEG multipole decoupling resolves ultra-shallow dipoles while discrete adjoints compute conductivity derivatives for all tissues reusing the existing GPU AMG hierarchy.",
         facts: [
           ["Euler gatekeep", "max EEG/MEG Euler homogeneity <= 6.5e-12 across 9 heads"],

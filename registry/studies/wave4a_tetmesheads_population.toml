@@ -21,8 +21,8 @@ caratheodory_p4_bound = 10
 caratheodory_p5_bound = 15
 max_rom_heldout_median_rel_l2 = 1.5e-2
 lean_theorems = [
-  "EegOpenProblems.EulerHomogeneity.eeg_euler_homogeneity_neg_one",
-  "EegOpenProblems.EulerHomogeneity.meg_euler_homogeneity_zero",
+  "EegOpenProblems.AdjointSensitivity.euler_scaling_transfer_identity",
+  "EegOpenProblems.MegBiotSavart.meg_euler_zero_homogeneity",
   "EegOpenProblems.NuisanceInformation.efficientInfo_superadditive",
   "EegOpenProblems.OptimalDesign.box_log_efficientInfo_fw_gap",
   "EegOpenProblems.OptimalDesign.caratheodory_d_optimal_support_le",
