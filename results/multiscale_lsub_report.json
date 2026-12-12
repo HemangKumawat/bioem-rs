@@ -1,7 +1,7 @@
 {
   "timestamp_utc": "2026-12-05T19:33:11Z",
   "solver": "pcg_classical",
-  "host": "rogbeast",
+  "host": "gpu-workstation",
   "models": [
     "pi",
     "lsub0",
