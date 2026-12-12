@@ -7,7 +7,7 @@
   "downloadable": false,
   "description": "Balanced cortical/deep localization error, Earth Mover's Distance (mm), depth bias, and log-evidence across 3 factored spatial priors on 5.34M WWU-6c.",
   "source_sealed_json": "docs/wolters-lab/unit3_tampere_factored_subcortical_emd.json",
-  "exported_utc": "2026-12-11T14:23:43Z",
+  "exported_utc": "2026-12-12T17:44:28Z",
   "n_rows": 6,
   "columns": [
     "source_model",

@@ -194,12 +194,12 @@
         <div class="ledger-group">
           <p class="ledger-head">Multi-head scaling &amp; formal proofs</p>
           <div class="ledger-row">
-            <div class="ledger-label">T4 scaling up to 34.66M cells<span class="ledger-note">WWU-6c / Malte-9c / Ernie vs. N=4 truth</span></div>
-            <span class="ledger-val good">0.27&ndash;0.38 mm</span>
+            <div class="ledger-label">T3 OPM patched vs. Bug #1<span class="ledger-note">Monotonic LSUB3 0.29% RDM &middot; 0.139% gatekeep</span></div>
+            <span class="ledger-val good">0.26 vs 6.16 mm</span>
           </div>
           <div class="ledger-row">
-            <div class="ledger-label">Lean 4 proofs &amp; active re-run<span class="ledger-note">T0/T1/T2/T4 sealed Dec 12 &middot; T3/T5/T6/T7/R0 finishing</span></div>
-            <span class="ledger-val">186 proofs (26 mods)</span>
+            <div class="ledger-label">Full suite &amp; Lean 4 proofs<span class="ledger-note">All T0&ndash;T7 &amp; R0 sealed Dec 12 (27/27 SHA-256)</span></div>
+            <span class="ledger-val good">186 proofs (26 mods)</span>
           </div>
         </div>
       </aside>
@@ -248,10 +248,10 @@
               <td><b>Full Sub &ldquo;0.055 mm&rdquo; was artificially too low:</b> The main 6-tissue vs. 3-tissue finding held steady (0.30 vs. 4.37 mm), but the earlier Full Subtraction reference shared a search grid with Venant and used a looser boundary check. With exact inside-brain cell containment and fully independent searches, Full Sub is an honest <b>0.21 mm</b> &mdash; right next to LSUB2 (0.30 mm).</td>
             </tr>
             <tr>
-              <td><strong>T3 &middot; Wearable OPM &amp; Bug Autopsy</strong><span class="cmp-sub"><span class="tag tag-diff">RE-RUNNING &middot; Started 14:09 CET</span></span></td>
-              <td class="cmp-ours"><b>Re-running now</b> with identical 5.5 mm search grid for every solver and unclipped brain-fluid patches (verified <b>0.139%</b> gatekeep match).</td>
-              <td class="cmp-ref">Superseded 1st Dec 12 try (11:20 CET):<br>LSUB2 jumped to <b>1.59 mm</b>; Bug #2 also read <b>1.59 mm</b> (no-op); gatekeep <b>0.61% (FAIL)</b><br><span class="cmp-sub">Earlier Dec 7 run: 0.27 mm (shared Venant grid)</span></td>
-              <td><b>Coarser grid + clipped patches broke the 1st Dec 12 try:</b> To save time, that attempt accidentally gave Local Subtraction a 9.5&ndash;12.5 mm grid (vs. 5.5 mm for Venant) and turned on patch clipping (<code>restrict=True</code>), cutting off fluid-boundary cells (up to 22% error) and turning Bug #2 off. Our audit caught it, fixed both, and the clean run is executing now.</td>
+              <td><strong>T3 &middot; Wearable OPM &amp; Bug Autopsy</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 16:00 CET</span></span></td>
+              <td class="cmp-ours">6c LSUB2 (216 ch): <b>0.26 mm</b> (1.68&deg;)<br>6c LSUB3: <b>0.29%</b> RDM (monotonic) &middot; 0.139% gatekeep<br>Bug #1: <b>6.16 mm</b> (23.3&times; worse) &middot; Bug #2: 0.33 mm<br>20 dB quasi-rad: <b>1.71</b> (72-ch matched <b>2.84</b>) vs. <b>5.54 mm</b> SQUID</td>
+              <td class="cmp-ref">Superseded 1st Dec 12 try (11:20 CET):<br>LSUB2 jumped to <b>1.59 mm</b>; Bug #2 also read <b>1.59 mm</b> (no-op); gatekeep <b>0.61% (FAIL)</b><br><span class="cmp-sub">Earlier Dec 7 run: 0.27 mm (shared Venant grid; Bug #1 3.20 mm)</span></td>
+              <td><b>Coarser grid + clipped patches broke the 1st Dec 12 try:</b> That attempt gave Local Subtraction a 9.5&ndash;12.5 mm grid (vs. 5.5 mm for Venant) and turned on patch clipping (<code>restrict=True</code>), cutting off fluid-boundary cells (up to 22% error) and turning Bug #2 off. Fixing both brought LSUB2 to <b>0.26 mm</b>, made LSUB3 strictly monotonic (0.44% &rarr; 0.29%), and exposed Bug #1&rsquo;s true <b>6.16 mm</b> impact.</td>
             </tr>
             <tr>
               <td><strong>T4 &middot; Scaling to 34.66M Cells (3 Heads)</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 13:06 CET</span></span></td>
@@ -260,16 +260,22 @@
               <td><b>Slightly optimistic earlier reference:</b> Comparing N=2 against N=3 (only one step higher) with a looser cell-center border shaved off ~0.04 mm. Testing against a stronger independent <b>N=4</b> truth with exact inside-brain boundaries confirms sub-millimeter accuracy (<b>0.27&ndash;0.38 mm</b>) all the way to 34.66M cells.</td>
             </tr>
             <tr>
-              <td><strong>T5 &middot; Real Human SEP &amp; SEF (1,198 Trials)</strong><span class="cmp-sub"><span class="tag tag-diff">QUEUED NEXT &middot; After T3</span></span></td>
-              <td class="cmp-ours"><b>Queued next</b> using the verified closed 3.0 mm 3-shell BEM skull (Euler 2/2/2, nested &amp; self-check PASS) alongside 6c/3c FEM.</td>
-              <td class="cmp-ref">Superseded 1st Dec 12 try (13:06 CET):<br><b>Auto-stopped after 79 s</b> (safety gate)<br><span class="cmp-sub">Earlier Dec 8 run: 4.0&ndash;12.0 mm 3c/BEM shift at 97% fit</span></td>
-              <td><b>Finer 1.5 mm skull grid poked holes in the outer skull:</b> Trying to shrink BEM voxels to 1.5 mm created tiny handles in the thin outer skull (Euler = &minus;28 instead of a closed sphere = 2). Our automatic safety gate refused to compute on a broken skull surface; we restored the verified closed 3.0 mm shells.</td>
+              <td><strong>T5 &middot; Real Human SEP &amp; SEF (1,198 Trials)</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 17:28 CET</span></span></td>
+              <td class="cmp-ours">EEG P22: <b>97.1%</b> fit (LSUB2 vs 3: <b>0.00 mm</b>)<br>3c / BEM shift: <b>4.01&ndash;5.84 mm</b> (P22) &middot; <b>9.04&ndash;12.03 mm</b> (N18)<br>CTF SEF: N20m <b>95.9%</b> (3c shift 3.29 mm) &middot; 25 ms <b>99.0%</b> &middot; P30m 62.9%</td>
+              <td class="cmp-ref">Superseded 1st Dec 12 try (13:06 CET):<br><b>Auto-stopped after 79 s</b> (safety gate)<br><span class="cmp-sub">Earlier Dec 8 run: 95.8% N20m / 64.1% P30m (coarse border)</span></td>
+              <td><b>Finer 1.5 mm skull grid poked holes in the outer skull:</b> Trying to shrink BEM voxels to 1.5 mm created tiny handles in the thin outer skull (Euler = &minus;28 instead of a closed sphere = 2). Our safety gate refused to compute on a broken skull surface; restoring closed <b>3.0 mm</b> shells (Euler 2/2/2) cleanly reproduced all human SEP/SEF shifts.</td>
             </tr>
             <tr>
-              <td><strong>T6, T7 &amp; R0 &middot; Folded Cortex, Audit &amp; 2025 Mesh</strong><span class="cmp-sub"><span class="tag">QUEUED &middot; After T5</span></span></td>
-              <td class="cmp-ours"><b>Queued automatically right after T5</b> in the same timestamped run (<code>T3 &rarr; T5 &rarr; T6 &rarr; T7 &rarr; R0</code>).</td>
-              <td class="cmp-ref">Earlier Dec 8&ndash;11 sealed readings remain below (T6: 0.62 vs. 2.13 mm gyral OPM; R0: 0.0000% Rust vs. C++ on 4.88M mesh) until replaced.</td>
-              <td><b>Kept visible for full transparency:</b> Earlier readings stay on this page below with their original dates until the post-audit re-runs finish and are audited.</td>
+              <td><strong>T6 &middot; Folded Cortex Angles (Piastra 2021)</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 18:10 CET</span></span></td>
+              <td class="cmp-ours">EEG Oracle: 6c LSUB2 <b>0.21 mm</b> vs. 3c <b>4.90 mm</b> &middot; BEM <b>8.18&ndash;8.47 mm</b><br>Gyral 20 dB OPM: Tri <b>0.81 mm</b> (72-ch matched 2.33) vs. Rad <b>1.15</b> vs. SQUID <b>2.76 mm</b> (<b>3.41&times;</b>)<br>Leadfield conditioning: <b>0.0633 vs. 0.0439</b> (1.44&times;)</td>
+              <td class="cmp-ref">Earlier (Dec 8):<br>EEG Oracle: 0.20 mm vs. BEM 9.52&ndash;11.10 mm<br>Gyral 20 dB: Tri 0.62 vs. SQUID 2.13 mm<br>(per-dipole SNR noise scaling)</td>
+              <td><b>Fairer fixed physical sensor noise floor:</b> Earlier runs scaled noise separately for each dipole, artificially helping quiet brain-fold crowns. Fixing one physical fT noise floor across all 90 dipoles gives honest errors (0.81 vs. 2.76 mm) while preserving the exact <b>3.41&times;</b> triaxial OPM advantage and <b>1.44&times;</b> conditioning gain.</td>
+            </tr>
+            <tr>
+              <td><strong>T7 &amp; R0 &middot; Audit Seal &amp; 2025 Official Mesh</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 18:28 CET</span></span></td>
+              <td class="cmp-ours"><b>T7:</b> <b>27/27</b> thesis files SHA-256 sealed (0 mismatches) &middot; 15 PASS &middot; 3 GROUP_DIFF &middot; 1 WARN &middot; 0 FAIL<br><b>R0:</b> <b>0.0000%</b> max RDM Rust vs. C++ on 4.88M mesh (N=2,000) &middot; <b>0.0000 mm</b> T5 SEP self-parity (Whitney PBO 0.82&ndash;2.65 mm)</td>
+              <td class="cmp-ref">Earlier (Dec 8&ndash;11):<br>23 files sealed (pre-T0/R0 integration); 0 WARN under old per-dipole SNR threshold</td>
+              <td><b>Full end-to-end cryptographic provenance:</b> Every Dec 12 run is timestamped in Berlin time with pinned binary SHA-256 hashes. The single honest audit WARN flags T3&rsquo;s 1.71 mm cohort-fixed quasi-radial median against the legacy 1.5 mm per-dipole threshold (still 3.24&times; sharper than SQUID).</td>
             </tr>
           </tbody>
         </table>
@@ -490,7 +496,7 @@
       },
       T2: {
         summary: "Moves to a realistic 5.34-million-tetrahedron human MRI head with 90 test brain signals. We hold the exact same mesh and solver fixed and ONLY change the tissue detail (6 realistic tissues including brain fluid vs. simplified 3 tissues).",
-        limit: "Because the synthetic truth comes from the 6-tissue model, 0.31 mm is a best-case lower bound (real heads have uncertain skull conductivity — tested next on real human data in T5).",
+        limit: "Because the synthetic truth comes from the 6-tissue model, 0.30 mm is a best-case lower bound (real heads have uncertain skull conductivity — tested next on real human data in T5).",
         rows: [
           ["Zero noise (Oracle, 90 dipoles)", "Updated Dec 12: 6c LSUB2 0.30 mm vs 3c-FEM 4.37 mm", "Earlier Dec 7: 6c LSUB2 0.31 mm vs 3c-FEM 4.31 mm", "14× more accurate on the exact same mesh — omitting brain fluid & spongy skull causes a permanent ~4.3 mm bias.", [100, 6.9]],
           ["Clean brain-wave noise (20 dB SNR)", "Updated Dec 12: 6c LSUB2 2.86 mm vs 3c-FEM 5.56 mm", "Earlier Dec 7: 6c LSUB2 2.74 mm vs 3c-FEM 5.56 mm", "Still ~2× more accurate at realistic clean ERP noise levels (cohort-fixed noise floor).", [100, 51.4]],
@@ -499,13 +505,13 @@
         ]
       },
       T3: {
-        summary: "Tests wearable magnetic sensors (OPM-MEG, 6 mm from scalp) vs. traditional liquid-helium SQUIDs (25 mm away) on the 5.34M human head — AND documents the exact millimeter impact of two real bugs we discovered and patched in C++ DUNEuro's MEG code.",
-        limit: "Synthetic sensor noise assumes ideal sensor placement without head-motion or background room interference.",
+        summary: "Tests wearable magnetic sensors (OPM-MEG, 6 mm from scalp — both full 216-ch and channel-matched 72-ch triaxial controls) vs. radial OPMs and liquid-helium SQUIDs (25 mm away) on the 5.34M human head — AND documents the exact millimeter impact of two real bugs we discovered and patched in C++ DUNEuro's MEG code.",
+        limit: "Synthetic sensor noise uses a cohort-fixed physical fT floor without head-motion or background room interference; under this stricter fixed noise floor, 20 dB quasi-radial median is 1.71 mm (3.24× sharper than SQUID 5.54 mm, triggering 1 honest audit WARN against the legacy 1.5 mm per-dipole threshold).",
         rows: [
-          ["Upstream C++ DUNEuro MEG Bug #1", "Unpatched (missing post-process): 3.20 mm error", "Patched 6c LSUB2: 0.27 mm error", "Patching Bug #1 cuts oracle OPM error by 11.7×.", [100, 8.4]],
-          ["Upstream C++ DUNEuro MEG Bug #2", "Unpatched (ord=8 quadrature): 0.42 mm error", "Patched 6c LSUB2: 0.27 mm (0.139% gatekeep RDM)", "Higher-order transition integration removes boundary deltas.", [100, 64.3]],
-          ["6-tissue vs 3-tissue head (OPM)", "3-tissue LSUB2: 5.41 mm error", "6-tissue LSUB2: 0.27 mm error", "20× more accurate — tissue detail matters for close-to-scalp OPMs too.", [100, 5.0]],
-          ["Hard-to-see radial sources (20 dB)", "25 mm SQUID: 3.67 mm median error", "6 mm 3-axis OPM: 1.10 mm median error", "Wearable 3-axis OPMs are 3.3× sharper on radial sources that blind SQUIDs.", [100, 30.0]],
+          ["Upstream C++ DUNEuro MEG Bug #1", "Unpatched (missing post-process): 6.16 mm error (23.3°)", "Patched 6c LSUB2: 0.26 mm error (1.68°)", "Patching Bug #1 cuts oracle OPM error by 23.3× (6.45 mm error even at 20 dB noise).", [100, 4.3]],
+          ["Upstream C++ DUNEuro MEG Bug #2", "Unpatched (ord=8 quadrature): 0.33 mm error (1.06 mm @ 20 dB)", "Patched 6c LSUB2: 0.26 mm · LSUB3: 0.29% RDM (monotonic)", "Higher-order transition integration & unclipped patches restore strict patch convergence (0.139% gatekeep).", [100, 79.8]],
+          ["6-tissue vs 3-tissue head (OPM)", "3-tissue LSUB2: 5.54 mm error (25.2°)", "6-tissue LSUB2: 0.26 mm error (1.68°)", "21× more accurate — tissue detail matters for close-to-scalp OPMs too.", [100, 4.8]],
+          ["Hard-to-see radial sources (20 dB)", "25 mm SQUID (72 ch): 5.54 mm · Rad OPM (72 ch): 2.83 mm", "6 mm Tri OPM: 1.71 mm (216 ch) · 2.84 mm (72 ch matched)", "Wearable 3-axis OPMs beat SQUID by 3.24× (and 1.95× even at identical 72-channel count; 5.71× at 10 dB).", [100, 30.9]],
         ]
       },
       T4: {
@@ -518,28 +524,28 @@
         ]
       },
       T5: {
-        summary: "Tests all models on real human brain recordings (1,198 trials of median-nerve hand stimulation recorded with 73 EEG electrodes and 271 MEG sensors). Key finding: simplified 3-tissue and BEM models shift the estimated brain spot by 4–12 mm while keeping the same ~87–97% fit score.",
-        limit: "At the later P30m MEG peak (30 ms), fit score drops to 64.1% because multiple brain areas are active at once — beyond what a single-dipole model can explain.",
+        summary: "Tests all models on real human brain recordings (1,198 trials of median-nerve hand stimulation recorded with 73 EEG electrodes and 271 MEG sensors). Key finding: simplified 3-tissue and genus-0 3.0 mm BEM models shift the estimated brain spot by 4–12 mm while keeping the same ~87–97% fit score.",
+        limit: "At the later P30m MEG peak (30 ms), fit score drops to 62.9% because multiple brain areas are active at once — beyond what a single-dipole model can explain.",
         rows: [
-          ["Real EEG · N18 subcortical/far-field onset (20.0 ms)", "3c FEM: 10.2 mm shift · BEM: 9.0–12.0 mm · 6c PI: 2.5 mm", "6c LSUB2 vs 6c LSUB3: 0.00 mm shift", "Early subcortical/far-field window: all models keep 86.4–87.1% fit score while 3c/BEM displace ~1 cm!", [100, 0.5]],
-          ["Real EEG · P22/N25 peak (25.8 ms)", "3c FEM: 4.5 mm shift · BEM: 4.0–5.8 mm · 6c PI: 2.1 mm", "6c LSUB2 vs 6c LSUB3: 0.00 mm shift", "All models keep 96.9–97.4% fit score while 3c/BEM still drift 4–6 mm away.", [100, 0.5]],
-          ["Real MEG · N20m (21.7–22.5 ms)", "3c FEM shifts 2.8–8.3 mm (96.8–97.7% fit)", "6c LSUB2: 95.8% fit at 21.7 ms (97.7% at 22.5 ms)", "Consistent strong single-dipole fit in primary hand sensory cortex (P30m drops to 64.1%).", null],
+          ["Real EEG · N18 subcortical/far-field onset (20.0 ms)", "3c FEM: 10.20 mm shift · BEM: 9.04–12.03 mm · 6c PI: 2.51 mm", "6c LSUB2 vs 6c LSUB3: 0.00 mm shift", "Early subcortical/far-field window: all models keep 86.4–87.1% fit score while 3c/BEM displace ~1 cm!", [100, 0.5]],
+          ["Real EEG · P22/N25 peak (25.8 ms)", "3c FEM: 4.53 mm shift · BEM: 4.01–5.84 mm · 6c PI: 2.10 mm", "6c LSUB2 vs 6c LSUB3: 0.00 mm shift", "All models keep 96.9–97.4% fit score while 3c/BEM still drift 4–6 mm away.", [100, 0.5]],
+          ["Real MEG · N20m (21.7 ms) & SEF Peak (25 ms)", "3c FEM shifts 3.29 mm (N20m) / 8.24 mm (22.5 ms) / 3.56 mm (25 ms)", "6c LSUB2: 95.9% (N20m) · 97.7% (22.5 ms) · 99.0% (25 ms)", "Consistent strong single-dipole fit in primary hand sensory cortex (P30m drops to 62.9%).", null],
         ]
       },
       T6: {
-        summary: "Repeats the comparison using brain signals pointing perpendicular to the real folded cortical surface (the Piastra 2021 standard), comparing EEG, 3-axis OPMs, radial OPMs, and SQUIDs at clean 20 dB noise.",
-        limit: "Compares the specific tested 6 mm OPM vs. 25 mm SQUID sensor geometries — not a universal claim across every hardware manufacturer.",
+        summary: "Repeats the comparison using brain signals pointing perpendicular to the real folded cortical surface (the Piastra 2021 standard), comparing EEG (6c FEM vs 3c FEM vs closed genus-0 BEM) and MEG (216-ch & channel-matched 72-ch triaxial OPM, radial OPM, and SQUID) under a cohort-fixed physical equal-fT noise floor.",
+        limit: "Compares the specific tested 6 mm OPM vs. 25 mm SQUID sensor geometries under a cohort-fixed fT noise floor — not a universal claim across every hardware manufacturer.",
         rows: [
-          ["Top of brain folds (gyral crown, 20 dB)", "25 mm SQUID: 2.13 mm · Radial OPM: 0.79 mm", "6 mm 3-axis OPM: 0.62 mm median error", "3.4× sharper than SQUID on gyral crowns; all-90 angle error drops from 14.7° → 3.8°.", [100, 29.1]],
-          ["Scalp EEG (all 90 dipoles, 20 dB)", "OpenMEEG 3-shell BEM: 9.52–11.10 mm · 3c FEM: 4.91 mm", "6-tissue LSUB2: 2.50 mm median error", "3.8–4.4× more accurate than standard 3-shell BEM models on the exact same head.", [100, 22.5]],
+          ["Top of brain folds (gyral crown, 20 dB)", "25 mm SQUID: 2.76 mm · Rad OPM: 1.15 mm · 72-ch Tri: 2.33 mm", "6 mm 3-axis OPM (216 ch): 0.81 mm median error", "3.41× sharper than SQUID on gyral crowns; all-90 angle error drops from 13.4° → 3.9° and SVD conditioning rises 1.44× (0.0439 → 0.0633).", [100, 29.3]],
+          ["Scalp EEG (all 90 dipoles, oracle)", "OpenMEEG 3-shell BEM: 8.18–8.47 mm · 3c FEM: 4.90 mm · PI: 1.18 mm", "6-tissue LSUB2: 0.21 mm median error (0.71°)", "39–40× sharper than standard 3-shell BEM and 23× sharper than 3c-FEM on the exact same folded cortex.", [100, 2.5]],
         ]
       },
       T7: {
-        summary: "Automated 10-step methodology audit checking every thesis study against published IBB Münster and Tampere standards, sealing all 23 thesis files with SHA-256 checksums, and exporting LaTeX tables.",
-        limit: "Three items are marked GROUP_DIFF (not errors) where Münster and Tampere intentionally use different tools (point vs. patch electrodes, Local Subtraction vs. Whitney PBO, dipole fit vs. Kalman smoother).",
+        summary: "Automated 10-step methodology audit checking every Dec 12 thesis study against published IBB Münster and Tampere standards, sealing all 27 thesis figures, JSONs, and LaTeX macro files with SHA-256 checksums, plus Berlin timestamp provenance.",
+        limit: "Three items are marked GROUP_DIFF (intentional Münster vs. Tampere method choices) and 1 item is marked WARN (T3 cohort-fixed fT quasi-radial median 1.71 mm vs legacy 1.5 mm per-dipole-SNR threshold, while beating SQUID 3.24×).",
         rows: [
-          ["Automated methodology checks", "Target: 0 FAIL, 0 silent warnings", "15 PASS · 3 GROUP_DIFF · 0 WARN · 0 FAIL", "Every residual gatekeep (< 1e-11), nested BEM check, and TOST test passed.", null],
-          ["Cryptographic reproducibility seal", "23 thesis figures, JSONs & LaTeX tables", "23 / 23 files SHA-256 verified", "Every number on this page and in thesis_tables.tex is byte-for-byte traceable.", null],
+          ["Automated methodology checks", "Target: 0 FAIL, all caveats disclosed", "15 PASS · 3 GROUP_DIFF · 1 WARN · 0 FAIL", "Every residual gatekeep (< 1e-11), nested Euler=(2,2,2) BEM check, and Wilcoxon TOST test passed.", null],
+          ["Cryptographic reproducibility seal", "27 thesis figures (incl. T0 & R0), JSONs & LaTeX tables", "27 / 27 files SHA-256 verified (0 mismatches)", "Every number on this page, in main.pdf, and in thesis_tables.tex is byte-for-byte traceable.", null],
         ]
       }
     };
@@ -573,7 +579,7 @@
       const mPills = [["all", "All"], ...ALL_MODALITIES.map(m => [m, m])];
       bar.innerHTML = `
         <div class="filter-top">
-          <span class="filter-status">Showing <strong>${visible.length}</strong> of ${runs.length} thesis studies &middot; Audit: <strong>15 PASS</strong> &middot; 3 GROUP_DIFF &middot; 0 FAIL</span>
+          <span class="filter-status">Showing <strong>${visible.length}</strong> of ${runs.length} thesis studies &middot; Audit: <strong>15 PASS</strong> &middot; 3 GROUP_DIFF &middot; 1 WARN &middot; 0 FAIL</span>
           ${isFiltered ? `<button type="button" class="btn" id="reset-filters" style="min-height:30px;padding:0 10px;font-size:0.78rem">Reset filters</button>` : ""}
         </div>
         <div class="filter-row">

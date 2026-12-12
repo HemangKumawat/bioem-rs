@@ -232,8 +232,8 @@
               <span class="ledger-val good">0.30 vs 4.37 mm</span>
             </div>
             <div class="ledger-row">
-              <div class="ledger-label">Patched vs. unpatched MEG bug<span class="ledger-note">Upstream DUNEuro post-processing fix</span></div>
-              <span class="ledger-val good">0.27 vs 3.20 mm</span>
+              <div class="ledger-label">Patched vs. unpatched MEG bug<span class="ledger-note">Upstream DUNEuro post-processing fix (Dec 12 sealed)</span></div>
+              <span class="ledger-val good">0.26 vs 6.16 mm</span>
             </div>
           </div>
           <div class="ledger-group">
@@ -405,27 +405,27 @@
             <tbody>
               <tr>
                 <td><strong>6-tissue vs. 3-tissue head</strong><span class="cmp-sub">Thesis T2 &middot; same 5.34M mesh, 0 noise</span></td>
-                <td class="cmp-bad">3-tissue FEM: 4.31 mm error<span class="cmp-sub">19.19% forward shape error</span></td>
-                <td class="cmp-ours">6-tissue LSUB2: 0.31 mm error<span class="cmp-sub">0.42% forward shape error</span></td>
-                <td><b>14&times; more accurate.</b> Skipping brain fluid (CSF) and spongy skull creates a permanent ~4.3 mm location error even with noise-free data.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">3-tissue</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>4.31 mm</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">6-tissue</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:7%"></div></div><span>0.31 mm</span></div></div></td>
+                <td class="cmp-bad">3-tissue FEM: 4.37 mm error<span class="cmp-sub">19.05% forward shape error</span></td>
+                <td class="cmp-ours">6-tissue LSUB2: 0.30 mm error<span class="cmp-sub">0.58% forward shape error</span></td>
+                <td><b>14.5&times; more accurate.</b> Skipping brain fluid (CSF) and spongy skull creates a permanent ~4.4 mm location error even with noise-free data.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">3-tissue</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>4.37 mm</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">6-tissue</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:7%"></div></div><span>0.30 mm</span></div></div></td>
               </tr>
               <tr>
                 <td><strong>Wearable OPM vs. SQUID</strong><span class="cmp-sub">Thesis T6 &middot; top of brain folds, 20 dB</span></td>
-                <td class="cmp-bad">25 mm SQUID: 2.13 mm error<span class="cmp-sub">14.7&deg; median angle error (all 90)</span></td>
-                <td class="cmp-ours">6 mm 3-axis OPM: 0.62 mm error<span class="cmp-sub">3.8&deg; median angle error (all 90)</span></td>
-                <td><b>3.4&times; sharper location</b> and <b>3.9&times; cleaner direction</b> on brain-fold crowns by moving magnetic sensors closer and measuring all 3 axes.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">SQUID</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>2.13 mm</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">3-axis OPM</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:29%"></div></div><span>0.62 mm</span></div></div></td>
+                <td class="cmp-bad">25 mm SQUID: 2.76 mm error<span class="cmp-sub">13.4&deg; median angle error (all 90)</span></td>
+                <td class="cmp-ours">6 mm 3-axis OPM: 0.81 mm error<span class="cmp-sub">3.9&deg; median angle error (all 90)</span></td>
+                <td><b>3.41&times; sharper location</b> and <b>3.4&times; cleaner direction</b> on brain-fold crowns (and 1.44&times; better leadfield conditioning) under a fixed physical fT noise floor.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">SQUID</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>2.76 mm</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">3-axis OPM</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:29%"></div></div><span>0.81 mm</span></div></div></td>
               </tr>
               <tr>
                 <td><strong>Real human hand-nerve data</strong><span class="cmp-sub">Thesis T5 &middot; 1,198 real EEG trials</span></td>
                 <td class="cmp-bad">3c FEM / BEM: 4.0&ndash;12.0 mm shift<span class="cmp-sub">Fit score still looks high (86&ndash;97%)</span></td>
-                <td class="cmp-ours">6c LSUB2 vs LSUB3: 0.00 mm shift<span class="cmp-sub">Identical spot on N20 &amp; P22 peaks</span></td>
+                <td class="cmp-ours">6c LSUB2 vs LSUB3: 0.00 mm shift<span class="cmp-sub">Identical spot on N18, N20 &amp; P22 peaks</span></td>
                 <td><b>High fit score can fool you:</b> simplified models still score 87&ndash;97% fit while shifting the fitted brain spot up to 12 mm away.</td>
               </tr>
               <tr>
                 <td><strong>Fixing 2 C++ DUNEuro bugs</strong><span class="cmp-sub">Thesis T3 &middot; 6 mm 3-axis OPM</span></td>
-                <td class="cmp-bad">Unpatched Bug #1: 3.20 mm error<span class="cmp-sub">Unpatched Bug #2 (ord=8): 0.42 mm</span></td>
-                <td class="cmp-ours">Patched LSUB2: 0.27 mm error<span class="cmp-sub">0.139% gatekeep vs Full Sub</span></td>
-                <td><b>11.7&times; lower error</b> after discovering and fixing two upstream MEG Local Subtraction bugs in C++ DUNEuro.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">Unpatched</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>3.20 mm</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Patched</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:8%"></div></div><span>0.27 mm</span></div></div></td>
+                <td class="cmp-bad">Unpatched Bug #1: 6.16 mm error<span class="cmp-sub">Unpatched Bug #2 (ord=8): 0.33 mm</span></td>
+                <td class="cmp-ours">Patched LSUB2: 0.26 mm error<span class="cmp-sub">0.139% gatekeep vs Full Sub</span></td>
+                <td><b>23.3&times; lower error</b> after discovering and fixing two upstream MEG Local Subtraction bugs in C++ DUNEuro.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">Unpatched</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>6.16 mm</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Patched</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:4%"></div></div><span>0.26 mm</span></div></div></td>
               </tr>
               <tr>
                 <td><strong>Speed &amp; electricity (CPU vs GPU)</strong><span class="cmp-sub">5.34M head &amp; 90-dipole leadfield</span></td>
@@ -599,20 +599,20 @@
             <tbody>
               <tr>
                 <td><strong>T0 Slides 48 &amp; 51</strong><br><span class="mono">Part 1 · Thesis</span></td>
-                <td>Slide 48 coarse brain: Full Sub 0.12 mm, LSUB2 0.12 mm, Rust GPU 0.10 mm med LE (1.57e-9 forward RDM parity vs. C++).</td>
-                <td>On uniform Slide 51 mesh, all subtraction models show the known 1.0&ndash;1.8 mm shallow error; 1 boundary depth had 0.89 mm Rust-vs-C++ inverse fit difference; Venant (2.56&ndash;6.96 mm) and PI (7.74&ndash;15.98 mm) degrade sharply on coarse brain.</td>
+                <td>Slide 48 coarse brain: Full Sub 0.12 mm, LSUB2 0.12 mm, Rust GPU 0.12 mm med LE (<b>0.0000 mm</b> max diff vs. C++, 1.57e-9 forward RDM parity, 5.8&times; faster).</td>
+                <td>On uniform Slide 51 mesh, all subtraction models show the known 1.0&ndash;1.8 mm shallow error; on Slide 48, LSUB2 has 1 outer-boundary spike (1.35 mm, drops to 0.36 mm under LSUB3); Venant (2.49&ndash;6.95 mm) and PI (6.48&ndash;16.42 mm) degrade sharply on coarse brain.</td>
                 <td>Compare direct-vs-subtraction crossover with CutFEM / Mixed-Moments on identical graded meshes.</td>
               </tr>
               <tr>
-                <td><strong>T1 &amp; T2 Noise Floor</strong><br><span class="mono">Part 1 · Thesis</span></td>
-                <td>LSUB2 passes paired TOST vs. Full Sub at oracle, 20 dB, and 10 dB (WWU-6c oracle 0.31 mm vs. 3c 4.31 mm).</td>
-                <td>At 10 dB SNR, sensor noise dominates forward-model differences (6c LSUB2 median 6.85 mm, p95 22.13 mm); 3c-FEM omits CSF and shifts oracle fits by 4.31 mm.</td>
+                <td><strong>T1, T2 &amp; T3 Noise Floor</strong><br><span class="mono">Part 1 · Thesis</span></td>
+                <td>T1 0.085/0.087 mm; T2 WWU-6c oracle <b>0.30 mm</b> vs. 3c <b>4.37 mm</b>; T3 OPM <b>0.26 mm</b> vs. Bug #1 <b>6.16 mm</b> (Wilcoxon TOST PASS 3/3 SNRs).</td>
+                <td>At 10 dB SNR, sensor noise dominates forward-model differences (T2 6c LSUB2 median 6.94 mm); T3 cohort-fixed fT quasi-radial 20 dB median is 1.71 mm (3.24&times; sharper than SQUID 5.54 mm, 1 honest audit WARN vs 1.5 mm legacy threshold).</td>
                 <td>Evaluate multi-epoch averaging / combined EMEG noise floor rather than single-modality 10 dB EEG alone.</td>
               </tr>
               <tr>
                 <td><strong>T5 Real Human SEP/SEF</strong><br><span class="mono">Part 1 · Thesis</span></td>
-                <td>P22 EEG (97.1% GoF) and N20m MEG (95.8&ndash;97.7% GoF) match 6c LSUB2/LSUB3 to 0.00 mm while 3c/BEM shift 4.0&ndash;12.0 mm.</td>
-                <td><strong>P30m drops to 64.1% GoF</strong> (single-dipole abstraction breaks under multi-source cortical activity); 3c-FEM and BEM still report ~97% GoF despite 4&ndash;12 mm localization shifts.</td>
+                <td>P22 EEG (97.1% GoF) and N20m/25ms MEG (95.9&ndash;99.0% GoF) match 6c LSUB2/LSUB3 to 0.00 mm while 3c/BEM shift 4.0&ndash;12.0 mm.</td>
+                <td><strong>P30m drops to 62.9% GoF</strong> (single-dipole abstraction breaks under multi-source cortical activity); 3c-FEM and closed 3.0 mm BEM still report ~97% GoF despite 4&ndash;12 mm localization shifts.</td>
                 <td>Pair single-dipole checks with multi-dipole / distributed RTS fits on P30m and other multi-source windows.</td>
               </tr>
               <tr>
@@ -691,7 +691,7 @@
               <tr>
                 <td class="mono"><strong>T2</strong></td>
                 <td><strong>Realistic 5.34M Head EEG (6c vs 3c FEM)</strong></td>
-                <td>On the identical 5.34M-tet 6-tissue MRI head, Local Subtraction runs 1,029&times; faster than Full Subtraction with sub-mm TOST agreement (0.31 mm oracle), whereas collapsing to 3-tissue FEM causes a 4.31 mm error cliff (3-shell OpenMEEG BEM is evaluated in T5/T6).</td>
+                <td>On the identical 5.34M-tet 6-tissue MRI head, Local Subtraction runs 1,029&times; faster than Full Subtraction with sub-mm agreement (0.30 mm oracle vs 0.21 mm Full Sub), whereas collapsing to 3-tissue FEM causes a 4.37 mm error cliff (3-shell OpenMEEG BEM is evaluated in T5/T6).</td>
                 <td><a href="thesis/#T2_wwu6c_eeg_3c_vs_6c">View T2 &rarr;</a></td>
               </tr>
               <tr>
@@ -721,7 +721,7 @@
               <tr>
                 <td class="mono"><strong>T7</strong></td>
                 <td><strong>10-Step Methodology Audit &amp; Thesis Tables</strong></td>
-                <td>Automated compliance check against M&uuml;nster &amp; Tampere protocols (15 PASS, 3 documented group differences, 0 FAIL) plus auto-generated LaTeX tables and SHA-256 ledger.</td>
+                <td>Automated compliance check against M&uuml;nster &amp; Tampere protocols (15 PASS, 3 documented group differences, 1 honest WARN, 0 FAIL) plus auto-generated LaTeX tables and 27/27 SHA-256 ledger.</td>
                 <td><a href="thesis/#T7_thesis_package_audit">View T7 &rarr;</a></td>
               </tr>
             </tbody>

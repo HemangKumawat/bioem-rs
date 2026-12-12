@@ -1,10 +1,12 @@
 {
   "run_id": "T5_real_sep_sef_6c_3c_bem",
   "smoke": false,
-  "timestamp_utc": "2026-12-08T01:51:35Z",
-  "wall_s": 2724.76,
+  "timestamp_utc": "2026-12-12T16:28:41Z",
+  "wall_s": 5302.46,
   "n_trials": 1198,
   "n_grid_gm_init": 10000,
+  "n_ctf_quadrature_points": 2168,
+  "ctf_quadrature_protocol": "MNE normal 4-pt/coil (8 pts/axial gradiometer) + adaptive Gauss-curl surface quadrature",
   "continuous_submm_refinement": true,
   "sef_primary_svd_rank": 2,
   "icp_head_to_mesh": {
@@ -13,18 +15,29 @@
     "mean_mm": 2.231,
     "max_mm": 7.473
   },
-  "ctf_min_scalp_clearance_mm": 17.37,
+  "ctf_min_scalp_clearance_mm": 16.85,
   "openmeeg_bem_stats": {
     "vertices_per_shell": {
       "inner_skull": 1376,
       "outer_skull": 2088,
       "outer_scalp": 2368
     },
+    "faces_per_shell": {
+      "inner_skull": 2748,
+      "outer_skull": 4172,
+      "outer_scalp": 4732
+    },
     "euler_per_shell": {
       "inner_skull": 2,
       "outer_skull": 2,
       "outer_scalp": 2
     },
+    "build_seconds": 0.26,
+    "solve_seconds": 169.43,
+    "voxel_mm": 3.0,
+    "close_skull_iters": 5,
+    "smooth_sigma": 1.2,
+    "step_size": 3,
     "is_nested": true,
     "genus0_verified": true,
     "conductivities_matched_sm": [
@@ -37,11 +50,11 @@
       0.008,
       0.43
     ],
-    "fwd_rdm_vs_6c_lsub2_0042_med_pct": 21.49,
-    "fwd_rdm_vs_6c_lsub2_0080_med_pct": 22.25
+    "fwd_rdm_vs_6c_lsub2_0042_med_pct": 25.73,
+    "fwd_rdm_vs_6c_lsub2_0080_med_pct": 26.4
   },
   "sep_eeg_fits": {
-    "N20_onset": {
+    "N18_subcortical_farfield_onset": {
       "latency_ms": 20.0,
       "models": {
         "6c_lsub2": {
@@ -457,12 +470,12 @@
             98.91
           ],
           "ori": [
-            0.52944,
-            -0.67351,
-            0.51583
+            0.52893,
+            -0.67361,
+            0.51622
           ],
-          "moment_nAm": 8.037,
-          "gof_pct": 95.799,
+          "moment_nAm": 8.202,
+          "gof_pct": 95.872,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
@@ -473,30 +486,30 @@
             97.31
           ],
           "ori": [
-            0.65816,
-            -0.56955,
-            0.49239
+            0.65724,
+            -0.5704,
+            0.49262
           ],
-          "moment_nAm": 3.749,
-          "gof_pct": 95.706,
+          "moment_nAm": 3.818,
+          "gof_pct": 95.731,
           "shift_vs_6c_lsub2_mm": 2.4,
-          "ori_shift_vs_6c_lsub2_deg": 9.59
+          "ori_shift_vs_6c_lsub2_deg": 9.54
         },
         "3c_lsub2": {
           "xyz_mm": [
-            22.19,
-            41.32,
-            100.62
+            22.24,
+            41.71,
+            101.09
           ],
           "ori": [
-            0.76963,
-            -0.57358,
-            0.28049
+            0.769,
+            -0.57608,
+            0.27708
           ],
-          "moment_nAm": 5.318,
-          "gof_pct": 96.833,
-          "shift_vs_6c_lsub2_mm": 2.84,
-          "ori_shift_vs_6c_lsub2_deg": 20.2
+          "moment_nAm": 5.316,
+          "gof_pct": 96.854,
+          "shift_vs_6c_lsub2_mm": 3.29,
+          "ori_shift_vs_6c_lsub2_deg": 20.31
         }
       }
     },
@@ -506,34 +519,34 @@
         "6c_lsub2": {
           "xyz_mm": [
             15.5,
-            43.5,
-            96.11
+            43.9,
+            96.51
           ],
           "ori": [
-            0.84821,
-            -0.51989,
-            0.1013
+            0.8474,
+            -0.52071,
+            0.10377
           ],
-          "moment_nAm": 10.531,
-          "gof_pct": 97.678,
+          "moment_nAm": 10.486,
+          "gof_pct": 97.69,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
         "6c_pi": {
           "xyz_mm": [
-            15.5,
-            43.5,
-            96.11
+            15.63,
+            43.98,
+            96.67
           ],
           "ori": [
-            0.82875,
-            -0.54888,
-            0.10908
+            0.83804,
+            -0.53412,
+            0.11134
           ],
-          "moment_nAm": 10.846,
-          "gof_pct": 97.701,
-          "shift_vs_6c_lsub2_mm": 0.0,
-          "ori_shift_vs_6c_lsub2_deg": 2.05
+          "moment_nAm": 10.884,
+          "gof_pct": 97.722,
+          "shift_vs_6c_lsub2_mm": 0.22,
+          "ori_shift_vs_6c_lsub2_deg": 1.03
         },
         "3c_lsub2": {
           "xyz_mm": [
@@ -542,14 +555,67 @@
             98.05
           ],
           "ori": [
-            0.82411,
-            -0.51926,
-            0.22631
+            0.82358,
+            -0.51969,
+            0.22723
           ],
-          "moment_nAm": 7.827,
-          "gof_pct": 97.675,
-          "shift_vs_6c_lsub2_mm": 8.32,
-          "ori_shift_vs_6c_lsub2_deg": 7.3
+          "moment_nAm": 7.967,
+          "gof_pct": 97.656,
+          "shift_vs_6c_lsub2_mm": 8.24,
+          "ori_shift_vs_6c_lsub2_deg": 7.21
+        }
+      }
+    },
+    "SEF_peak_25ms": {
+      "latency_ms": 25.0,
+      "models": {
+        "6c_lsub2": {
+          "xyz_mm": [
+            19.93,
+            50.57,
+            93.23
+          ],
+          "ori": [
+            0.89527,
+            -0.4078,
+            0.17941
+          ],
+          "moment_nAm": 20.074,
+          "gof_pct": 99.042,
+          "shift_vs_6c_lsub2_mm": 0.0,
+          "ori_shift_vs_6c_lsub2_deg": 0.0
+        },
+        "6c_pi": {
+          "xyz_mm": [
+            19.53,
+            50.57,
+            93.23
+          ],
+          "ori": [
+            0.88734,
+            -0.40917,
+            0.21264
+          ],
+          "moment_nAm": 24.784,
+          "gof_pct": 99.161,
+          "shift_vs_6c_lsub2_mm": 0.4,
+          "ori_shift_vs_6c_lsub2_deg": 1.96
+        },
+        "3c_lsub2": {
+          "xyz_mm": [
+            23.05,
+            51.19,
+            91.64
+          ],
+          "ori": [
+            0.91301,
+            -0.38301,
+            0.14037
+          ],
+          "moment_nAm": 23.675,
+          "gof_pct": 98.606,
+          "shift_vs_6c_lsub2_mm": 3.56,
+          "ori_shift_vs_6c_lsub2_deg": 2.84
         }
       }
     },
@@ -558,17 +624,17 @@
       "models": {
         "6c_lsub2": {
           "xyz_mm": [
-            18.98,
-            59.98,
-            80.6
+            16.38,
+            64.62,
+            81.87
           ],
           "ori": [
-            0.99165,
-            -0.00125,
-            0.12896
+            0.69229,
+            -0.18401,
+            0.69776
           ],
-          "moment_nAm": 10.523,
-          "gof_pct": 64.102,
+          "moment_nAm": 2.1,
+          "gof_pct": 62.935,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
@@ -579,14 +645,14 @@
             81.87
           ],
           "ori": [
-            0.82299,
-            -0.19704,
-            0.53278
+            0.82279,
+            -0.19729,
+            0.533
           ],
-          "moment_nAm": 4.056,
-          "gof_pct": 63.121,
-          "shift_vs_6c_lsub2_mm": 5.47,
-          "ori_shift_vs_6c_lsub2_deg": 27.74
+          "moment_nAm": 4.137,
+          "gof_pct": 62.767,
+          "shift_vs_6c_lsub2_mm": 0.0,
+          "ori_shift_vs_6c_lsub2_deg": 12.09
         },
         "3c_lsub2": {
           "xyz_mm": [
@@ -595,14 +661,14 @@
             81.87
           ],
           "ori": [
-            0.85119,
-            -0.27318,
-            0.44816
+            0.84963,
+            -0.27392,
+            0.45067
           ],
-          "moment_nAm": 4.55,
-          "gof_pct": 59.606,
-          "shift_vs_6c_lsub2_mm": 5.47,
-          "ori_shift_vs_6c_lsub2_deg": 25.55
+          "moment_nAm": 4.635,
+          "gof_pct": 59.208,
+          "shift_vs_6c_lsub2_mm": 0.0,
+          "ori_shift_vs_6c_lsub2_deg": 17.63
         }
       }
     }
@@ -613,17 +679,17 @@
       "models": {
         "6c_lsub2": {
           "xyz_mm": [
-            13.73,
-            39.18,
-            96.39
+            19.62,
+            40.25,
+            98.51
           ],
           "ori": [
-            0.23549,
-            -0.83821,
-            -0.49188
+            0.44528,
+            0.12008,
+            0.8873
           ],
-          "moment_nAm": 11.899,
-          "gof_pct": 96.361,
+          "moment_nAm": 21.852,
+          "gof_pct": 96.334,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
@@ -634,30 +700,30 @@
             93.29
           ],
           "ori": [
-            0.35453,
-            -0.87531,
-            -0.32885
+            0.35359,
+            -0.87496,
+            -0.33077
           ],
-          "moment_nAm": 49.753,
-          "gof_pct": 97.212,
-          "shift_vs_6c_lsub2_mm": 11.49,
-          "ori_shift_vs_6c_lsub2_deg": 11.78
+          "moment_nAm": 51.294,
+          "gof_pct": 97.287,
+          "shift_vs_6c_lsub2_mm": 15.3,
+          "ori_shift_vs_6c_lsub2_deg": 76.05
         },
         "3c_lsub2": {
           "xyz_mm": [
-            21.39,
+            21.79,
             41.32,
-            99.82
+            100.22
           ],
           "ori": [
-            0.04659,
-            -0.78325,
-            -0.61996
+            0.02438,
+            -0.77433,
+            -0.63231
           ],
-          "moment_nAm": 18.602,
-          "gof_pct": 97.129,
-          "shift_vs_6c_lsub2_mm": 8.66,
-          "ori_shift_vs_6c_lsub2_deg": 13.48
+          "moment_nAm": 19.839,
+          "gof_pct": 97.183,
+          "shift_vs_6c_lsub2_mm": 2.96,
+          "ori_shift_vs_6c_lsub2_deg": 49.97
         }
       }
     },
@@ -666,35 +732,35 @@
       "models": {
         "6c_lsub2": {
           "xyz_mm": [
-            24.65,
-            43.8,
-            99.94
+            25.85,
+            47.0,
+            101.54
           ],
           "ori": [
-            -0.15299,
-            -0.90602,
-            -0.39461
+            -0.70398,
+            -0.60013,
+            -0.3798
           ],
-          "moment_nAm": 22.075,
-          "gof_pct": 97.731,
+          "moment_nAm": 71.052,
+          "gof_pct": 97.748,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
         "6c_pi": {
           "xyz_mm": [
-            24.79,
-            44.91,
-            100.05
+            25.85,
+            45.8,
+            99.54
           ],
           "ori": [
-            -0.27457,
-            -0.76482,
-            -0.58281
+            -0.37604,
+            -0.6934,
+            -0.61465
           ],
-          "moment_nAm": 34.369,
-          "gof_pct": 97.745,
-          "shift_vs_6c_lsub2_mm": 1.12,
-          "ori_shift_vs_6c_lsub2_deg": 15.22
+          "moment_nAm": 38.499,
+          "gof_pct": 97.804,
+          "shift_vs_6c_lsub2_mm": 2.33,
+          "ori_shift_vs_6c_lsub2_deg": 23.89
         },
         "3c_lsub2": {
           "xyz_mm": [
@@ -703,14 +769,67 @@
             95.65
           ],
           "ori": [
-            0.03604,
-            -0.81002,
-            -0.5853
+            0.01982,
+            -0.80468,
+            -0.59338
           ],
-          "moment_nAm": 28.626,
-          "gof_pct": 97.916,
-          "shift_vs_6c_lsub2_mm": 4.56,
-          "ori_shift_vs_6c_lsub2_deg": 16.39
+          "moment_nAm": 31.063,
+          "gof_pct": 97.926,
+          "shift_vs_6c_lsub2_mm": 7.44,
+          "ori_shift_vs_6c_lsub2_deg": 46.03
+        }
+      }
+    },
+    "SEF_peak_25ms": {
+      "latency_ms": 25.0,
+      "models": {
+        "6c_lsub2": {
+          "xyz_mm": [
+            19.41,
+            49.77,
+            92.8
+          ],
+          "ori": [
+            0.90259,
+            -0.37422,
+            0.21282
+          ],
+          "moment_nAm": 24.696,
+          "gof_pct": 99.071,
+          "shift_vs_6c_lsub2_mm": 0.0,
+          "ori_shift_vs_6c_lsub2_deg": 0.0
+        },
+        "6c_pi": {
+          "xyz_mm": [
+            19.01,
+            48.97,
+            91.6
+          ],
+          "ori": [
+            0.80077,
+            -0.59698,
+            0.04877
+          ],
+          "moment_nAm": 28.544,
+          "gof_pct": 99.155,
+          "shift_vs_6c_lsub2_mm": 1.5,
+          "ori_shift_vs_6c_lsub2_deg": 16.95
+        },
+        "3c_lsub2": {
+          "xyz_mm": [
+            23.05,
+            50.79,
+            91.24
+          ],
+          "ori": [
+            0.39575,
+            -0.84342,
+            -0.36335
+          ],
+          "moment_nAm": 38.106,
+          "gof_pct": 98.658,
+          "shift_vs_6c_lsub2_mm": 4.09,
+          "ori_shift_vs_6c_lsub2_deg": 53.45
         }
       }
     },
@@ -719,17 +838,17 @@
       "models": {
         "6c_lsub2": {
           "xyz_mm": [
-            33.33,
-            32.55,
-            102.72
+            33.73,
+            32.15,
+            102.32
           ],
           "ori": [
-            0.35547,
-            -0.08406,
-            0.9309
+            0.14041,
+            0.29173,
+            0.94614
           ],
-          "moment_nAm": 98.184,
-          "gof_pct": 77.263,
+          "moment_nAm": 237.307,
+          "gof_pct": 78.317,
           "shift_vs_6c_lsub2_mm": 0.0,
           "ori_shift_vs_6c_lsub2_deg": 0.0
         },
@@ -740,14 +859,14 @@
             107.83
           ],
           "ori": [
-            -0.4676,
-            -0.46294,
-            -0.75302
+            -0.46763,
+            -0.46265,
+            -0.75318
           ],
-          "moment_nAm": 148.229,
-          "gof_pct": 85.336,
-          "shift_vs_6c_lsub2_mm": 15.41,
-          "ori_shift_vs_6c_lsub2_deg": 34.08
+          "moment_nAm": 153.32,
+          "gof_pct": 85.653,
+          "shift_vs_6c_lsub2_mm": 16.05,
+          "ori_shift_vs_6c_lsub2_deg": 24.04
         },
         "3c_lsub2": {
           "xyz_mm": [
@@ -756,14 +875,14 @@
             81.87
           ],
           "ori": [
-            0.47607,
-            0.72713,
-            0.49462
+            0.44598,
+            0.75237,
+            0.48482
           ],
-          "moment_nAm": 10.624,
-          "gof_pct": 59.731,
-          "shift_vs_6c_lsub2_mm": 41.84,
-          "ori_shift_vs_6c_lsub2_deg": 55.35
+          "moment_nAm": 11.845,
+          "gof_pct": 59.363,
+          "shift_vs_6c_lsub2_mm": 42.11,
+          "ori_shift_vs_6c_lsub2_deg": 42.2
         }
       }
     }
@@ -784,5 +903,14 @@
     "openmeeg_bem_3c_0042": 6.93,
     "openmeeg_bem_3c_0080": 10.37
   },
+  "p22_eeg_vs_sef25ms_meg_colocalization_mm": {
+    "6c_lsub2": 15.73,
+    "6c_lsub3": 15.73,
+    "6c_pi": 16.75,
+    "3c_lsub2": 13.93,
+    "openmeeg_bem_3c_0042": 12.31,
+    "openmeeg_bem_3c_0080": 15.88
+  },
+  "peak_physiology_note": "20.00 ms EEG peak (`N18_subcortical_farfield_onset`) reflects early subcortical/thalamocortical N18 far-field activity; cortical Left S1 headline comparisons use `N20_P22_cortical` (22.50 ms), `P22_N25` (25.83 ms), and `P30` (33.33 ms) paired with `N20m` (21.67 ms) and `SEF_peak_25ms`.",
   "figure_stem": "fig_t5_real_sep_sef_6c_3c_bem"
 }

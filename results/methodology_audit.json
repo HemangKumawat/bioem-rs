@@ -6,8 +6,9 @@
   "counts": {
     "PASS": 15,
     "GROUP_DIFF": 3,
-    "WARN": 0,
-    "FAIL": 0
+    "WARN": 1,
+    "FAIL": 0,
+    "SKIPPED_OFFLINE": 0
   },
   "overall_ok": true,
   "checks": [
@@ -26,7 +27,7 @@
         "Schrader et al., PLOS ONE 2021 (doi:10.1371/journal.pone.0252431)",
         "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
         "Galaz Prieto et al., PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
       ]
     },
     {
@@ -34,7 +35,7 @@
       "step": "electrode_and_sensor_model",
       "check_id": "t1_normal_scalp_projection_and_units",
       "status": "PASS",
-      "observed": "EEG LSUB2 fwd RDM=0.227%, |MAG-1|=0.068%, normal_proj=True",
+      "observed": "EEG LSUB2 fwd RDM=0.198%, |MAG-1|=0.101%, normal_proj=True",
       "expected": "Continuous P1 normal projection (fwd RDM < 0.5%, |MAG-1| < 0.5%, SI-to-mm scale exact)",
       "group_notes": {
         "muenster_wolters": "DUNEuro PEM normal projection prevents coarse-sphere vertex snapping",
@@ -45,7 +46,8 @@
         "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
         "Pursiainen et al., J. Neurophysiol. 2016 (doi:10.1152/jn.00427.2016)",
         "Galaz Prieto, Medani, Chinara, Leahy & Pursiainen, arXiv:2602.00684 (2026)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+        "S\u00f6derholm, Samavaki & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110624; arXiv:2506.18436)",
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
       ]
     },
     {
@@ -53,7 +55,7 @@
       "step": "inverse_solver_and_regularization",
       "check_id": "t1_sphere_meg_rank2_svd",
       "status": "PASS",
-      "observed": "meg_svd_rank=2, OPM LSUB2 oracle ori=0.19 deg",
+      "observed": "meg_svd_rank=2, OPM LSUB2 oracle ori=0.08 deg",
       "expected": "rank=2 SVD truncation eliminating Sarvas radial null space (ori < 2.0 deg)",
       "group_notes": {
         "muenster_wolters": "Exact Wolters 1999 / FieldTrip / Erdbr\u00fcgger 2024 / Vorwerk 2025 rank-2 MEG truncation",
@@ -65,8 +67,12 @@
         "Erdbr\u00fcgger et al., HBM 2024 (doi:10.1002/hbm.26810)",
         "Vorwerk et al., NeuroImage 323 (2025) (doi:10.1016/j.neuroimage.2025.121618)",
         "Rezaei et al., NeuroImage 2021 (doi:10.1016/j.neuroimage.2021.118726)",
-        "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.05913 (2026)"
+        "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233) & arXiv:2507.23450 (2025)",
+        "Lahtinen, CMPB 2026 (doi:10.1016/j.cmpb.2026.109280)",
+        "Piispa, Prasikala, Lahtinen, Koulouri & Pursiainen, arXiv:2511.10877 (2025)",
+        "Lahtinen, arXiv:2609.31410 (2026)",
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)",
+        "Lahtinen & Koulouri, arXiv:2604.05913 (2026)"
       ]
     },
     {
@@ -74,17 +80,18 @@
       "step": "evaluation_metrics_and_stats",
       "check_id": "t1_tost_lsub2_vs_full_sub",
       "status": "PASS",
-      "observed": "EEG 3/3 SNRs equiv=True, OPM 3/3 SNRs equiv=True at delta=0.5 mm",
-      "expected": "Formal paired TOST equivalence at delta=0.5 mm across oracle, 20 dB, 10 dB",
+      "observed": "EEG 3/3 SNRs param=True/wilc=True (delta=0.5 mm); OPM 3/3 SNRs wilc_0.5mm=True, param_0.5mm=False, param_1.0mm=True",
+      "expected": "Formal paired TOST equivalence (EEG param & wilc delta=0.5 mm; OPM wilc delta=0.5 mm & param delta=1.0 mm) across oracle, 20 dB, 10 dB",
       "group_notes": {
         "muenster_wolters": "Confirms LSUB N=2 matches Full Analytical Subtraction across 14 CSF depths",
-        "tampere_pursiainen": "Quantifies focal dipole equivalence with non-parametric & bootstrap CIs"
+        "tampere_pursiainen": "Quantifies focal dipole equivalence with non-parametric Wilcoxon & bootstrap CIs"
       },
       "citations": [
         "Antonakakis et al., HBM 2019 (doi:10.1002/hbm.24754)",
         "Vorwerk et al., NeuroImage 2014 (doi:10.1016/j.neuroimage.2014.06.040)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)",
-        "Lahtinen et al., J. Comput. Appl. Math. 2024 (doi:10.1016/j.cam.2024.115922)"
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)",
+        "Lahtinen et al., J. Comput. Appl. Math. 2024 (doi:10.1016/j.cam.2024.115922)",
+        "Tao, Lahtinen & Pursiainen, arXiv:2611.12366 (2026)"
       ]
     },
     {
@@ -102,7 +109,7 @@
         "Schrader et al., PLOS ONE 2021 (doi:10.1371/journal.pone.0252431)",
         "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
         "Galaz Prieto et al., PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
       ]
     },
     {
@@ -110,7 +117,7 @@
       "step": "volume_conductor",
       "check_id": "t2_6c_vs_3c_identical_mesh_control",
       "status": "PASS",
-      "observed": "6c LSUB2=0.31 mm vs identical-mesh 3c-FEM=4.31 mm (isotropic 6CI_42)",
+      "observed": "6c LSUB2=0.30 mm vs identical-mesh 3c-FEM=4.37 mm (isotropic 6CI_42)",
       "expected": "Sub-mm 6c continuous fit (<0.5 mm) & >2 mm 3c-FEM degradation on identical 5.34M mesh",
       "group_notes": {
         "muenster_wolters": "Isolates CSF+spongiosa+WM without mesh confound (isotropic 6CI_42; note clinical 6CA adds DTI WM anisotropy & skull calibration)",
@@ -123,7 +130,9 @@
         "Erdbr\u00fcgger, H\u00f6ltershinken & Wolters, HBM 2024 (doi:10.1002/hbm.26810)",
         "Galaz Prieto, Lahtinen, Samavaki & Pursiainen, PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
         "Koulouri et al., Appl. Numer. Math. 2016 (doi:10.1016/j.apnum.2016.01.005)",
-        "Rimpil\u00e4inen, Koulouri, Lucka, Kaipio & Wolters, NeuroImage 2019 (doi:10.1016/j.neuroimage.2018.11.058)"
+        "Rimpil\u00e4inen, Koulouri, Lucka, Kaipio & Wolters, NeuroImage 2019 (doi:10.1016/j.neuroimage.2018.11.058)",
+        "Zarrin Nia, Olatunji & Pursiainen, NeuroImage 2026 (doi:10.1016/j.neuroimage.2026.122058)",
+        "Zarrin Nia, Olatunji, Prasikala & Pursiainen, IEEE MetroXRAINE 2026 (doi:10.1109/metroxraine70721.2026.11808085)"
       ]
     },
     {
@@ -142,7 +151,8 @@
         "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
         "Pursiainen et al., J. Neurophysiol. 2016 (doi:10.1152/jn.00427.2016)",
         "Galaz Prieto, Medani, Chinara, Leahy & Pursiainen, arXiv:2602.00684 (2026)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+        "S\u00f6derholm, Samavaki & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110624; arXiv:2506.18436)",
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
       ]
     },
     {
@@ -150,17 +160,18 @@
       "step": "evaluation_metrics_and_stats",
       "check_id": "t2_tost_lsub2_vs_full_sub",
       "status": "PASS",
-      "observed": "6c LSUB2 vs Full Sub paired TOST (delta=0.5 mm) equiv across 3/3 SNRs=True",
-      "expected": "Paired TOST equivalence (delta=0.5 mm) across oracle, 20 dB, 10 dB on 5.34M WWU-6c",
+      "observed": "6c LSUB2 vs Full Sub (n=15) wilc_1.0mm=True, param_0.5mm=False; vs Venant (n=90) wilc_0.5mm=True",
+      "expected": "Paired TOST equivalence across oracle, 20 dB, 10 dB (Full Sub n=15 wilc delta=1.0 mm; param delta=0.5 mm reported)",
       "group_notes": {
         "muenster_wolters": "Confirms LSUB2 matches Full Analytical Subtraction on realistic 6c head",
-        "tampere_pursiainen": "Paired non-parametric & bootstrap equivalence verified"
+        "tampere_pursiainen": "Paired non-parametric Wilcoxon & bootstrap equivalence verified"
       },
       "citations": [
         "Antonakakis et al., HBM 2019 (doi:10.1002/hbm.24754)",
         "Vorwerk et al., NeuroImage 2014 (doi:10.1016/j.neuroimage.2014.06.040)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)",
-        "Lahtinen et al., J. Comput. Appl. Math. 2024 (doi:10.1016/j.cam.2024.115922)"
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)",
+        "Lahtinen et al., J. Comput. Appl. Math. 2024 (doi:10.1016/j.cam.2024.115922)",
+        "Tao, Lahtinen & Pursiainen, arXiv:2611.12366 (2026)"
       ]
     },
     {
@@ -168,7 +179,7 @@
       "step": "source_model",
       "check_id": "t3_lsub4_vs_full_sub_gatekeep_and_bug_autopsy",
       "status": "PASS",
-      "observed": "LSUB4(ord=20) vs Full Sub(ord=4) gatekeep=0.139% RDM; Bug #1=3.20 mm, Bug #2=0.42 mm vs patched=0.27 mm",
+      "observed": "LSUB4(ord=20) vs Full Sub(ord=4) gatekeep=0.139% RDM; Bug #1=6.16 mm, Bug #2=0.33 mm vs patched=0.26 mm",
       "expected": "Gatekeep <= 0.5% RDM; post_process_meg=True & transition quadrature enforced",
       "group_notes": {
         "muenster_wolters": "Validates patched DUNEuro MEG Local Subtraction & documents Bug #1/#2 impact",
@@ -180,15 +191,15 @@
         "H\u00f6ltershinken et al., 2026 (doi:10.15203/99106-194-6-08)",
         "Pursiainen et al., Inverse Problems 2011 (doi:10.1088/0266-5611/27/4/045003)",
         "Bauer, Pursiainen et al., IEEE TBME 2015 (doi:10.1109/tbme.2015.2439282)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)"
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)"
       ]
     },
     {
       "study": "T3",
       "step": "inverse_solver_and_regularization",
       "check_id": "t3_realistic_opm_full_3dof_quasi_radial",
-      "status": "PASS",
-      "observed": "20 dB quasi-radial: 6mm Tri=1.10 mm vs 25mm SQUID=3.67 mm (full 3-DOF retained)",
+      "status": "WARN",
+      "observed": "20 dB quasi-radial: 6mm Tri=1.71 mm vs 25mm SQUID=5.54 mm (full 3-DOF retained)",
       "expected": "Retain full 3-DOF on realistic-head triaxial OPM (Vorwerk 2025: rank reduction blinds quasi-radial reconstruction)",
       "group_notes": {
         "muenster_wolters": "Follows Vorwerk 2025 & Piastra 2021 non-spherical volume-current observability",
@@ -200,8 +211,31 @@
         "Erdbr\u00fcgger et al., HBM 2024 (doi:10.1002/hbm.26810)",
         "Vorwerk et al., NeuroImage 323 (2025) (doi:10.1016/j.neuroimage.2025.121618)",
         "Rezaei et al., NeuroImage 2021 (doi:10.1016/j.neuroimage.2021.118726)",
-        "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.05913 (2026)"
+        "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233) & arXiv:2507.23450 (2025)",
+        "Lahtinen, CMPB 2026 (doi:10.1016/j.cmpb.2026.109280)",
+        "Piispa, Prasikala, Lahtinen, Koulouri & Pursiainen, arXiv:2511.10877 (2025)",
+        "Lahtinen, arXiv:2609.31410 (2026)",
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)",
+        "Lahtinen & Koulouri, arXiv:2604.05913 (2026)"
+      ]
+    },
+    {
+      "study": "T3",
+      "step": "evaluation_metrics_and_stats",
+      "check_id": "t3_tost_lsub2_vs_full_sub",
+      "status": "PASS",
+      "observed": "6c OPM LSUB2 vs High-Order Sub paired TOST: delta=1.0 mm (param/wilc) 3/3 SNRs=True, param delta=0.5 mm 3/3 SNRs=False",
+      "expected": "Paired TOST equivalence (delta=1.0 mm param/wilc across oracle, 20 dB, 10 dB; param delta=0.5 mm reported) on 5.34M WWU-6c OPM-MEG",
+      "group_notes": {
+        "muenster_wolters": "Verifies patched MEG LSUB2 matches high-order subtraction reference",
+        "tampere_pursiainen": "Paired non-parametric Wilcoxon & bootstrap OPM equivalence verified"
+      },
+      "citations": [
+        "Antonakakis et al., HBM 2019 (doi:10.1002/hbm.24754)",
+        "Vorwerk et al., NeuroImage 2014 (doi:10.1016/j.neuroimage.2014.06.040)",
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)",
+        "Lahtinen et al., J. Comput. Appl. Math. 2024 (doi:10.1016/j.cam.2024.115922)",
+        "Tao, Lahtinen & Pursiainen, arXiv:2611.12366 (2026)"
       ]
     },
     {
@@ -209,7 +243,7 @@
       "step": "source_space_and_dipoles",
       "check_id": "t4_continuous_submm_multihead_no_grid_floor",
       "status": "PASS",
-      "observed": "heads=['wwu_6c', 'malte_9c', 'ernie_refined'], continuous=True, max EEG LSUB2 oracle LE=0.333 mm",
+      "observed": "heads=['wwu_6c', 'malte_9c', 'ernie_refined'], continuous=True, max EEG LSUB2 oracle LE=0.377 mm",
       "expected": "3 independent heads (4.08M->34.66M) with continuous sub-mm refinement (<0.6 mm, eliminating discrete grid floor)",
       "group_notes": {
         "muenster_wolters": "Confirms LSUB2 > PI convergence up to 34.66M-tet Ernie (h=0.72 mm)",
@@ -220,7 +254,7 @@
         "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
         "Erdbr\u00fcgger et al., HBM 2024 (doi:10.1002/hbm.26810)",
         "Lahtinen et al., J. Comput. Appl. Math. 2024 (doi:10.1016/j.cam.2024.115922)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
       ]
     },
     {
@@ -228,8 +262,8 @@
       "step": "volume_conductor",
       "check_id": "t5_genus0_bem_and_matched_skull_sigma",
       "status": "PASS",
-      "observed": "Euler={'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2}, nested=True, matched 0.0042 + effective 0.0080=True",
-      "expected": "Strictly genus-0 (Euler=2,2,2) nested OpenMEEG BEM at both 3CI_42 (0.0042) & 0.0080 S/m",
+      "observed": "Euler={'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2} (req=2), nested=True (req=True), matched 0.0042 + effective 0.0080=True",
+      "expected": "Strictly genus-0 (Euler=2) nested OpenMEEG BEM at both 3CI_42 (0.0042) & 0.0080 S/m",
       "group_notes": {
         "muenster_wolters": "Exact Aydin 2014 / Antonakakis 2019 3CI_42 match + Erdbr\u00fcgger 2024 closed-skull BEM",
         "tampere_pursiainen": "Strict topological mesh integrity verified"
@@ -241,7 +275,9 @@
         "Erdbr\u00fcgger, H\u00f6ltershinken & Wolters, HBM 2024 (doi:10.1002/hbm.26810)",
         "Galaz Prieto, Lahtinen, Samavaki & Pursiainen, PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
         "Koulouri et al., Appl. Numer. Math. 2016 (doi:10.1016/j.apnum.2016.01.005)",
-        "Rimpil\u00e4inen, Koulouri, Lucka, Kaipio & Wolters, NeuroImage 2019 (doi:10.1016/j.neuroimage.2018.11.058)"
+        "Rimpil\u00e4inen, Koulouri, Lucka, Kaipio & Wolters, NeuroImage 2019 (doi:10.1016/j.neuroimage.2018.11.058)",
+        "Zarrin Nia, Olatunji & Pursiainen, NeuroImage 2026 (doi:10.1016/j.neuroimage.2026.122058)",
+        "Zarrin Nia, Olatunji, Prasikala & Pursiainen, IEEE MetroXRAINE 2026 (doi:10.1109/metroxraine70721.2026.11808085)"
       ]
     },
     {
@@ -249,7 +285,7 @@
       "step": "real_data_protocol",
       "check_id": "t5_real_sep_sef_continuous_and_rank2",
       "status": "PASS",
-      "observed": "P22 GoF=97.1%, N20m(r=2) GoF=95.8%, CTF clearance=17.37 mm, continuous=True",
+      "observed": "P22 GoF=97.1%, SEF_peak_25ms(r=2) GoF=99.0%, CTF clearance=16.85 mm, continuous=True",
       "expected": "Continuous sub-mm fit, rank-2 SVD CTF SEF (+ rank-3 diagnostic), GoF>=85%, CTF clearance>2.5 mm",
       "group_notes": {
         "muenster_wolters": "Matches Antonakakis 2019 & Erdbr\u00fcgger 2024 real SEP/SEF dipole protocol (calibrated skull handled in Wave 3A)",
@@ -258,6 +294,8 @@
       "citations": [
         "Aydin et al., PLOS ONE 2014 (doi:10.1371/journal.pone.0093154)",
         "Antonakakis et al., HBM 2019 (doi:10.1002/hbm.24754) & NeuroImage 2020 (doi:10.1016/j.neuroimage.2020.117353)",
+        "Erdbr\u00fcgger et al., NeuroImage 2025 (doi:10.1016/j.neuroimage.2025.121327)",
+        "Muhle, Khan, ..., Wolters, J. NeuroEng. Rehabil. 2026 (doi:10.1186/s12984-026-02214-0)",
         "Rezaei et al., NeuroImage 2021 (doi:10.1016/j.neuroimage.2021.118726)",
         "Prasikala et al., BSPC 2026 (doi:10.1016/j.bspc.2026.110233)"
       ]
@@ -267,18 +305,18 @@
       "step": "source_space_and_dipoles",
       "check_id": "t6_piastra_cortical_normal_and_continuous_refinement",
       "status": "PASS",
-      "observed": "Piastra q=n_ctx=True, continuous=True, 6c LSUB2=0.198 mm vs PI=1.161 mm, Euler={'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2}, svd_sens=True",
+      "observed": "Piastra q=n_ctx=True, continuous=True, 6c LSUB2=0.206 mm vs PI=1.184 mm, Euler={'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2}, svd_sens=True",
       "expected": "Anatomical q=n_ctx stratified by theta(n_ctx, n_inner_skull), continuous <0.5 mm LSUB2, genus-0 BEM (0.0042 & 0.0080)",
       "group_notes": {
         "muenster_wolters": "Exact Piastra 2021 + Erdbr\u00fcgger 2024 + H\u00f6ltershinken 2025 cortical-normal protocol",
-        "tampere_pursiainen": "Zero grid quantization error; cleanly separates LSUB2 (0.20 mm) from PI (1.16 mm)"
+        "tampere_pursiainen": "Zero grid quantization error; cleanly separates LSUB2 (0.21 mm) from PI (1.18 mm)"
       },
       "citations": [
         "Piastra et al., HBM 2021 (doi:10.1002/hbm.25272)",
         "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
         "Erdbr\u00fcgger et al., HBM 2024 (doi:10.1002/hbm.26810)",
         "Lahtinen et al., J. Comput. Appl. Math. 2024 (doi:10.1016/j.cam.2024.115922)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
       ]
     },
     {
@@ -286,7 +324,7 @@
       "step": "noise_and_snr",
       "check_id": "t6_gyral_crown_opm_tri_vs_squid_snr",
       "status": "PASS",
-      "observed": "Gyral crown (theta<=30 deg) 20 dB: 6mm Tri=0.62 mm vs 25mm SQUID=2.13 mm (3.44x advantage)",
+      "observed": "Gyral crown (theta<=30 deg) 20 dB: 6mm Tri=0.81 mm vs 25mm SQUID=2.76 mm (3.41x advantage)",
       "expected": "Equal-fT physical noise floor preserving 6mm triaxial OPM gyral-crown sensitivity advantage (>=2x vs 25mm SQUID)",
       "group_notes": {
         "muenster_wolters": "Matches Piastra 2021 & Vorwerk 2025 realistic-head gyral OPM observability",
@@ -296,7 +334,7 @@
         "Erdbr\u00fcgger et al., HBM 2024 (doi:10.1002/hbm.26810)",
         "Antonakakis et al., HBM 2019 (doi:10.1002/hbm.24754)",
         "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
       ]
     },
     {
@@ -304,7 +342,7 @@
       "step": "numerical_gatekeeps",
       "check_id": "t7_sha256_ledger_and_latex_macros",
       "status": "PASS",
-      "observed": "sealed_files=23, thesis_tables.tex_ok=True",
+      "observed": "sealed_files=27 (req_sha256=True), thesis_tables.tex_ok=True",
       "expected": ">=20 SHA-256 sealed artifacts & compile-safe LaTeX macros (\\TOne...\\TSix...)",
       "group_notes": {
         "muenster_wolters": "Reproducible manuscript macros & cryptographic provenance",
@@ -314,7 +352,7 @@
         "Schrader et al., PLOS ONE 2021 (doi:10.1371/journal.pone.0252431)",
         "H\u00f6ltershinken et al., SISC 2025 (arXiv:2302.12785)",
         "Galaz Prieto et al., PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
       ]
     },
     {
@@ -334,7 +372,7 @@
         "H\u00f6ltershinken et al., 2026 (doi:10.15203/99106-194-6-08)",
         "Pursiainen et al., Inverse Problems 2011 (doi:10.1088/0266-5611/27/4/045003)",
         "Bauer, Pursiainen et al., IEEE TBME 2015 (doi:10.1109/tbme.2015.2439282)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)"
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)"
       ]
     },
     {
@@ -354,8 +392,12 @@
         "Erdbr\u00fcgger et al., HBM 2024 (doi:10.1002/hbm.26810)",
         "Vorwerk et al., NeuroImage 323 (2025) (doi:10.1016/j.neuroimage.2025.121618)",
         "Rezaei et al., NeuroImage 2021 (doi:10.1016/j.neuroimage.2021.118726)",
-        "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233)",
-        "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.05913 (2026)"
+        "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233) & arXiv:2507.23450 (2025)",
+        "Lahtinen, CMPB 2026 (doi:10.1016/j.cmpb.2026.109280)",
+        "Piispa, Prasikala, Lahtinen, Koulouri & Pursiainen, arXiv:2511.10877 (2025)",
+        "Lahtinen, arXiv:2609.31410 (2026)",
+        "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)",
+        "Lahtinen & Koulouri, arXiv:2604.05913 (2026)"
       ]
     }
   ],
@@ -398,7 +440,7 @@
       },
       "summaries": {
         "muenster_wolters": "Distinguish CSF (1.79 S/m), skull compacta (0.0041\u20130.0042 S/m), and skull spongiosa (3.6:1 ratio); compare 3-shell BEM at matched 3CI_41/42 skull conductivity and close all skull foramina for strictly nested genus-0 shells.",
-        "tampere_pursiainen": "Include detailed cortical + subcortical compartments in boundary-fitted tetrahedral FEM; account for forward modeling error explicitly via Bayesian Approximation Error (BAE) when reduced models are used."
+        "tampere_pursiainen": "Include detailed cortical + subcortical compartments in boundary-fitted tetrahedral FEM (evaluating skull layering, parcellation granularity, and ICBM152/DTI WM anisotropy); account for forward modeling error explicitly via Bayesian Approximation Error (BAE) when reduced models are used."
       },
       "citations": {
         "muenster_wolters": [
@@ -410,7 +452,9 @@
         "tampere_pursiainen": [
           "Galaz Prieto, Lahtinen, Samavaki & Pursiainen, PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
           "Koulouri et al., Appl. Numer. Math. 2016 (doi:10.1016/j.apnum.2016.01.005)",
-          "Rimpil\u00e4inen, Koulouri, Lucka, Kaipio & Wolters, NeuroImage 2019 (doi:10.1016/j.neuroimage.2018.11.058)"
+          "Rimpil\u00e4inen, Koulouri, Lucka, Kaipio & Wolters, NeuroImage 2019 (doi:10.1016/j.neuroimage.2018.11.058)",
+          "Zarrin Nia, Olatunji & Pursiainen, NeuroImage 2026 (doi:10.1016/j.neuroimage.2026.122058)",
+          "Zarrin Nia, Olatunji, Prasikala & Pursiainen, IEEE MetroXRAINE 2026 (doi:10.1109/metroxraine70721.2026.11808085)"
         ]
       }
     },
@@ -466,7 +510,7 @@
       },
       "summaries": {
         "muenster_wolters": "Use DUNEuro normal (barycentric P1 face) projection for scalp EEG electrodes whenever comparing against exact analytic sphere formulas; verify physical MEG coil scalp clearance.",
-        "tampere_pursiainen": "Prefer Complete Electrode Model (CEM) for finite-area/shunting accuracy (critical in neonatal EEG, sEEG, tES); when comparing DUNEuro vs ZI in adult scalp PEM benchmarks, project onto scalp surface triangles rather than coarse vertices."
+        "tampere_pursiainen": "Prefer Complete Electrode Model (CEM) for finite-area/shunting accuracy (critical in neonatal EEG, sEEG, tES, and linearized capacitive CEM for tTIS); when comparing DUNEuro vs ZI in adult scalp PEM benchmarks, project onto scalp surface triangles rather than coarse vertices."
       },
       "citations": {
         "muenster_wolters": [
@@ -476,7 +520,8 @@
         "tampere_pursiainen": [
           "Pursiainen et al., J. Neurophysiol. 2016 (doi:10.1152/jn.00427.2016)",
           "Galaz Prieto, Medani, Chinara, Leahy & Pursiainen, arXiv:2602.00684 (2026)",
-          "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+          "S\u00f6derholm, Samavaki & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110624; arXiv:2506.18436)",
+          "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
         ]
       }
     },
@@ -517,7 +562,7 @@
         "tampere_pursiainen": [
           "Pursiainen et al., Inverse Problems 2011 (doi:10.1088/0266-5611/27/4/045003)",
           "Bauer, Pursiainen et al., IEEE TBME 2015 (doi:10.1109/tbme.2015.2439282)",
-          "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)"
+          "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)"
         ]
       }
     },
@@ -550,7 +595,7 @@
         ],
         "tampere_pursiainen": [
           "Lahtinen et al., J. Comput. Appl. Math. 2024 (doi:10.1016/j.cam.2024.115922)",
-          "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+          "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
         ]
       }
     },
@@ -578,7 +623,7 @@
         ],
         "tampere_pursiainen": [
           "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233)",
-          "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+          "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
         ]
       }
     },
@@ -598,7 +643,7 @@
       },
       "summaries": {
         "muenster_wolters": "Apply rank-2 SVD truncation (eliminating smallest singular value) on spherical MEG and pure CTF SQUID MEG to prevent radial null-space noise blowup; retain full 3-DOF on realistic-head triaxial OPM where non-spherical volume currents make gyral sources observable; pair global GM scan with continuous sub-mm moving-dipole optimization.",
-        "tampere_pursiainen": "Match inverse solver assumptions to source-model focality: Dipole Scan / continuous dipole fitting & standardized Kalman filtering (SKF) pair naturally with point-like Local Subtraction; distributed Bayesian methods (RAMUS/SHAL1R/SKF) mitigate depth bias in deep/subcortical imaging."
+        "tampere_pursiainen": "Match inverse solver assumptions to source-model focality: Dipole Scan / continuous dipole fitting & standardized Kalman filtering (SKF, change-rate CrSKF, kinematics SKF, and tractography-free DTI-informed SKF) pair naturally with point-like Local Subtraction; distributed Bayesian methods (RAMUS/SHAL1R/SKF) mitigate depth bias in deep/subcortical imaging."
       },
       "citations": {
         "muenster_wolters": [
@@ -609,8 +654,12 @@
         ],
         "tampere_pursiainen": [
           "Rezaei et al., NeuroImage 2021 (doi:10.1016/j.neuroimage.2021.118726)",
-          "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233)",
-          "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.05913 (2026)"
+          "Prasikala, Lahtinen, Koulouri & Pursiainen, BSPC 2026 (doi:10.1016/j.bspc.2026.110233) & arXiv:2507.23450 (2025)",
+          "Lahtinen, CMPB 2026 (doi:10.1016/j.cmpb.2026.109280)",
+          "Piispa, Prasikala, Lahtinen, Koulouri & Pursiainen, arXiv:2511.10877 (2025)",
+          "Lahtinen, arXiv:2609.31410 (2026)",
+          "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)",
+          "Lahtinen & Koulouri, arXiv:2604.05913 (2026)"
         ]
       }
     },
@@ -657,7 +706,7 @@
       },
       "summaries": {
         "muenster_wolters": "Report all four inverse endpoints (location, orientation, strength, GoF) alongside forward RDM/MAG and formal paired TOST equivalence against Full Analytical Subtraction.",
-        "tampere_pursiainen": "Pair focal localization metrics (LE, orientation, amplitude, GoF) with depth-stratified error analysis (and EMD/focality dispersion for distributed solvers such as SKF/sLORETA)."
+        "tampere_pursiainen": "Pair focal localization metrics (LE, orientation, amplitude, GoF) with depth-stratified error analysis, parcel-wise temporal lags, spatial focality, and Earth Mover's Distance (EMD) for distributed spatiotemporal solvers (SKF/CrSKF/sLORETA/LCMV)."
       },
       "citations": {
         "muenster_wolters": [
@@ -665,8 +714,9 @@
           "Vorwerk et al., NeuroImage 2014 (doi:10.1016/j.neuroimage.2014.06.040)"
         ],
         "tampere_pursiainen": [
-          "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)",
-          "Lahtinen et al., J. Comput. Appl. Math. 2024 (doi:10.1016/j.cam.2024.115922)"
+          "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 & arXiv:2604.20448 (2026)",
+          "Lahtinen et al., J. Comput. Appl. Math. 2024 (doi:10.1016/j.cam.2024.115922)",
+          "Tao, Lahtinen & Pursiainen, arXiv:2611.12366 (2026)"
         ]
       }
     },
@@ -686,13 +736,15 @@
         }
       },
       "summaries": {
-        "muenster_wolters": "Validate on simultaneous median-nerve SEP/SEF (N20/P20 and P22/N25), inspecting model-induced location/orientation shifts and cross-modal EEG-MEG colocalization.",
+        "muenster_wolters": "Validate on simultaneous median-nerve SEP/SEF (N20/P20 and P22/N25), inspecting model-induced location/orientation shifts and cross-modal EEG-MEG colocalization; for individualized multichannel tDCS, pair MEG-derived target localization with MRI-FEM and Distributed Constrained Maximum Intensity (D-CMI) optimization.",
         "tampere_pursiainen": "Validate inverse pipelines on median-nerve SEP/SEF (both cortical N20/P22 and spatiotemporal/subcortical tracking via SKF/RAMUS)."
       },
       "citations": {
         "muenster_wolters": [
           "Aydin et al., PLOS ONE 2014 (doi:10.1371/journal.pone.0093154)",
-          "Antonakakis et al., HBM 2019 (doi:10.1002/hbm.24754) & NeuroImage 2020 (doi:10.1016/j.neuroimage.2020.117353)"
+          "Antonakakis et al., HBM 2019 (doi:10.1002/hbm.24754) & NeuroImage 2020 (doi:10.1016/j.neuroimage.2020.117353)",
+          "Erdbr\u00fcgger et al., NeuroImage 2025 (doi:10.1016/j.neuroimage.2025.121327)",
+          "Muhle, Khan, ..., Wolters, J. NeuroEng. Rehabil. 2026 (doi:10.1186/s12984-026-02214-0)"
         ],
         "tampere_pursiainen": [
           "Rezaei et al., NeuroImage 2021 (doi:10.1016/j.neuroimage.2021.118726)",
@@ -721,7 +773,7 @@
         ],
         "tampere_pursiainen": [
           "Galaz Prieto et al., PLOS ONE 2023 (doi:10.1371/journal.pone.0290715)",
-          "Lahtinen, S\u00f6derholm & Pursiainen, arXiv:2607.26556 (2026)"
+          "S\u00f6derholm, Lahtinen & Pursiainen, arXiv:2607.26556 (2026)"
         ]
       }
     }

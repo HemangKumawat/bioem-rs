@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "view_only": true,
-  "updated_utc": "2026-12-12T13:49:13Z",
+  "updated_utc": "2026-12-12T17:30:33Z",
   "compute_host": "Dedicated CUDA GPU Workstation (RTX 5070 Ti 16 GB Blackwell sm_120 \u00b7 24-thread CPU \u00b7 31 GiB RAM)",
   "stages": [
     "Queued",
@@ -12,9 +12,9 @@
   ],
   "counts": {
     "total": 7,
-    "active": 1,
+    "active": 0,
     "queued": 4,
-    "completed": 2,
+    "completed": 3,
     "finished_exports": 10
   },
   "scheduled_runs": [
@@ -51,23 +51,23 @@
       "title": "Priority #1 M.Sc. Thesis Continuation: Corrected T3, T5, T6, T7 & R0",
       "track": "M.Sc. Thesis (Priority #1)",
       "scope": "Official M.Sc. Thesis",
-      "status": "running",
-      "stage_index": 2,
-      "progress_pct": 35,
-      "current_step": "Started 2026-12-12 14:09 CET after catching and fixing two defects in the first Dec 12 pass: (1) T3 now uses an identical 5.5 mm grid and unclipped patches for every solver (0.139% gatekeep verified); (2) T5 restored verified closed 3.0 mm BEM shells (Euler 2/2/2) after the 1.5 mm attempt tripped the genus-0 safety gate (Euler -28). Running T3 -> T5 -> T6 -> T7 -> R0 sequentially.",
+      "status": "completed",
+      "stage_index": 4,
+      "progress_pct": 100,
+      "current_step": "Completed & sealed (2026-12-12 14:09\u201318:28 CET, 4h 19m 27s): T3 OPM LSUB2 0.26 mm vs Bug #1 6.16 mm (23.3x), monotonic LSUB3 0.29% RDM, 0.139% gatekeep; T5 real SEP 97.1% P22 & SEF 95.9% N20m / 99.0% 25ms with closed Euler 2/2/2 3.0 mm BEM (4.01\u201312.03 mm 3c/BEM shifts); T6 EEG 0.21 mm vs BEM 8.18\u20138.47 mm, Gyral OPM 0.81 vs SQUID 2.76 mm (3.41x, SVD 0.0633 vs 0.0439); T7 27/27 SHA-256 sealed (0 mismatches) & R0 0.0000% max RDM.",
       "dataset": "Zenodo 3888381 (WWU-6c + Real 1,198-trial SEP/SEF) & Zenodo 12575552",
       "dataset_url": "https://zenodo.org/records/3888381",
       "dataset_size": "5.34M & 4.88M tets",
       "target_question": "Confirm OPM-MEG bug autopsy (T3), real human SEP/SEF (T5), Piastra cortical-normal angles (T6), final SHA-256 audit (T7), and 2025 mesh parity (R0) under identical post-audit code.",
       "added_utc": "2026-12-12T13:09:12Z",
-      "updated_utc": "2026-12-12T13:49:13Z",
+      "updated_utc": "2026-12-12T17:28:39Z",
       "started_utc": "2026-12-12T13:09:12Z",
-      "finished_utc": null,
+      "finished_utc": "2026-12-12T17:28:39Z",
       "live_metrics": {
-        "Active stage": "T3 OPM-MEG inverse",
-        "Next stages": "T5 -> T6 -> T7 -> R0",
-        "T3 gatekeep": "0.139% RDM verified",
-        "T5 BEM check": "Euler 2/2/2 closed"
+        "T3 OPM vs Bug #1": "0.26 vs 6.16 mm (23.3x)",
+        "T5 P22 / N20m / 25ms": "97.1% / 95.9% / 99.0% GoF",
+        "T6 Gyral OPM vs SQUID": "0.81 vs 2.76 mm (3.41x)",
+        "T7 Seal & R0 Parity": "27/27 SHA-256 \u00b7 0.0000%"
       },
       "export_slug": "t3_wwu6c_opm_and_bug_impact",
       "data_visibility": "public_open_data",
@@ -82,21 +82,21 @@
       "status": "completed",
       "stage_index": 4,
       "progress_pct": 100,
-      "current_step": "Sealed & verified: 0.0000% Rust vs C++ DUNEuro parity on unmodified H\u00f6ltershinken (2025) mesh_init.msh (4.88M tets, 200 EEG, 768 triaxial MEG, N=2,000 dipoles ecc 0.10\u20130.99); T5 real human SEP 0.00 mm self-parity with Tampere Whitney H(div) PBO at 0.82\u20132.65 mm.",
+      "current_step": "Re-verified & sealed on Dec 12 (18:10\u201318:28 CET, 18m 06s): 0.0000% max RDM Rust vs C++ DUNEuro across all 2,000 dipoles on unmodified Hoeltershinken (2025) mesh_init.msh (4.88M tets, 200 EEG, 768 MEG, unit ratio 1.000000); 0.0000 mm self-parity across all 4 T5 real human SEP peaks with Tampere Whitney H(div) PBO at 0.82\u20132.65 mm.",
       "dataset": "Zenodo 12575552 (H\u00f6ltershinken et al. SISC 2025)",
       "dataset_url": "https://zenodo.org/records/12575552",
       "dataset_size": "0.54 GB (Open)",
       "target_question": "Does bioem-rs match H\u00f6ltershinken (2025) on their exact published meshes (zero mesh-rebuild gap), and how does Tampere Whitney H(div) PBO compare in continuous T5 dipole fitting?",
       "added_utc": "2026-12-10T23:40:41Z",
-      "updated_utc": "2026-12-11T02:59:03Z",
-      "started_utc": "2026-12-10T23:46:01Z",
-      "finished_utc": "2026-12-11T02:59:03Z",
+      "updated_utc": "2026-12-12T17:28:39Z",
+      "started_utc": "2026-12-12T17:10:33Z",
+      "finished_utc": "2026-12-12T17:28:39Z",
       "live_metrics": {
         "Rust vs DUNEuro EEG (N=2000)": "0.0000% max RDM",
         "EEG ecc=0.99 LSUB2": "0.356% tang / 0.432% rad",
-        "MEG 768-ch LSUB2": "0.084\u20130.718% (ratio 1.000001)",
-        "T5 SEP Whitney PBO": "0.82\u20132.65 mm (69x scan)",
-        "Peak GPU VRAM / Energy": "1,012 MiB / 35.67 Wh (4 Hz)"
+        "MEG 768-ch LSUB2": "0.084\u20130.718% (ratio 1.0)",
+        "T5 SEP Self-Parity": "0.0000 mm (4/4 peaks)",
+        "T5 SEP Whitney PBO": "0.82\u20132.65 mm (106x scan)"
       },
       "export_slug": "r0_hoeltershinken2025_parity",
       "data_visibility": "public_open_data",
@@ -254,8 +254,8 @@
         "pub_sub_tang_mm"
       ],
       "json_path": "../data/exports/t0_drechsler_lew_slide48_51.json",
-      "json_bytes": 18173,
-      "json_sha256": "5df17e8a051b2606"
+      "json_bytes": 18196,
+      "json_sha256": "7c96762a829364d2"
     },
     {
       "slug": "t2_wwu6c_eeg_models",
@@ -303,8 +303,8 @@
         "le_p95_mm"
       ],
       "json_path": "../data/exports/t2_wwu6c_eeg_models.json",
-      "json_bytes": 11848,
-      "json_sha256": "16538b87ba168b34"
+      "json_bytes": 11850,
+      "json_sha256": "0559f1d0a72bc177"
     },
     {
       "slug": "t3_wwu6c_opm_and_bug_impact",
@@ -315,7 +315,7 @@
       "view_only": true,
       "downloadable": false,
       "description": "Triaxial/radial/tangential OPM inverse accuracy across 8 models including unpatched Bug #1 (post_process_meg=False) and Bug #2 (order=8) vs. patched LSUB N=2.",
-      "n_rows": 42,
+      "n_rows": 51,
       "columns": [
         "model_id",
         "sensor_array",
@@ -347,8 +347,8 @@
         "le_p95_mm"
       ],
       "json_path": "../data/exports/t3_wwu6c_opm_and_bug_impact.json",
-      "json_bytes": 16317,
-      "json_sha256": "d54dbcf1b05108b2"
+      "json_bytes": 19740,
+      "json_sha256": "7683bd3b325815ae"
     },
     {
       "slug": "t5_real_human_sep_sef",
@@ -359,7 +359,7 @@
       "view_only": true,
       "downloadable": false,
       "description": "Continuous dipole coordinates (x,y,z mm), dipole moment (nAm), Goodness-of-Fit (%), and millimeter shifts vs. 6c LSUB N=2 on Zenodo 3888381.",
-      "n_rows": 33,
+      "n_rows": 36,
       "columns": [
         "modality",
         "component",
@@ -389,8 +389,8 @@
         "shift_vs_6c_lsub2_mm"
       ],
       "json_path": "../data/exports/t5_real_human_sep_sef.json",
-      "json_bytes": 11046,
-      "json_sha256": "387e6d31bea3f4fa"
+      "json_bytes": 12121,
+      "json_sha256": "19b6b9a61b662d85"
     },
     {
       "slug": "unit2_muenster_vs_tampere_6models",
@@ -430,7 +430,7 @@
       ],
       "json_path": "../data/exports/unit2_muenster_vs_tampere_6models.json",
       "json_bytes": 2795,
-      "json_sha256": "80230f704064b0fd"
+      "json_sha256": "072068b2e81e45e1"
     },
     {
       "slug": "unit3_tampere_factored_emd",
@@ -469,7 +469,7 @@
       ],
       "json_path": "../data/exports/unit3_tampere_factored_emd.json",
       "json_bytes": 2795,
-      "json_sha256": "60e06c568c2da361"
+      "json_sha256": "8a078ec560ee5766"
     },
     {
       "slug": "unit4_lifespan_n30_subjects",
@@ -520,7 +520,7 @@
       ],
       "json_path": "../data/exports/unit4_lifespan_n30_subjects.json",
       "json_bytes": 15176,
-      "json_sha256": "b74a7f80c64eebec"
+      "json_sha256": "ecfd971f43d9f296"
     },
     {
       "slug": "unit5_lifespan_n30_cem_ttis",
@@ -567,7 +567,7 @@
       ],
       "json_path": "../data/exports/unit5_lifespan_n30_cem_ttis.json",
       "json_bytes": 13121,
-      "json_sha256": "f6281ae698c459c9"
+      "json_sha256": "fc3f9139fd12aeff"
     },
     {
       "slug": "wave3c_physical_phantoms",
@@ -609,7 +609,7 @@
       ],
       "json_path": "../data/exports/wave3c_physical_phantoms.json",
       "json_bytes": 4300,
-      "json_sha256": "695a69cc422dfb62"
+      "json_sha256": "445c0fdd6003fe96"
     },
     {
       "slug": "r0_hoeltershinken2025_parity",
@@ -656,7 +656,7 @@
       ],
       "json_path": "../data/exports/r0_hoeltershinken2025_parity.json",
       "json_bytes": 15216,
-      "json_sha256": "d7fe28aed99accd8"
+      "json_sha256": "bdd54d614f7e6ffd"
     }
   ]
 }
