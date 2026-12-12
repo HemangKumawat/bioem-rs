@@ -7,7 +7,7 @@
   "downloadable": false,
   "description": "Continuous dipole coordinates (x,y,z mm), dipole moment (nAm), Goodness-of-Fit (%), and millimeter shifts vs. 6c LSUB N=2 on Zenodo 3888381.",
   "source_sealed_json": "docs/wolters-lab/thesis_queue/thesis_t5_real_sep_sef_6c_3c_bem.json",
-  "exported_utc": "2026-12-12T17:44:28Z",
+  "exported_utc": "2026-12-12T18:05:15Z",
   "n_rows": 36,
   "columns": [
     "modality",

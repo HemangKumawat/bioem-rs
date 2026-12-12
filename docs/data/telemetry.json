@@ -66,7 +66,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -295,7 +295,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -489,7 +489,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -688,7 +688,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -887,7 +887,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -1081,7 +1081,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -1287,7 +1287,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -1493,7 +1493,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -1699,7 +1699,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -1900,7 +1900,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -2089,7 +2089,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -2278,7 +2278,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -2467,7 +2467,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -2668,7 +2668,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -2869,7 +2869,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -3070,7 +3070,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -3271,7 +3271,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -3472,7 +3472,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -3673,7 +3673,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -3905,7 +3905,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -4065,7 +4065,7 @@
       "has_pub_svg": false
     },
     {
-      "id": "rog_idle_baseline",
+      "id": "gpu_idle_baseline",
       "spec": {
         "captured_utc": "2026-12-05T10:34:50+00:00",
         "hostname": "linux-gpu-workstation",
@@ -4118,7 +4118,7 @@
             "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
           },
           {
-            "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+            "raw": "nvme1n1 NVMe SSD 2TB       1.8T nvme"
           }
         ],
         "software": {
@@ -4129,12 +4129,12 @@
           "git_sha": null
         },
         "extra": {
-          "run_name": "rog_idle_baseline_pre_update",
+          "run_name": "gpu_idle_baseline_pre_update",
           "command": "python3 -c 'import time; time.sleep(3.0)'"
         }
       },
       "summary": {
-        "run_name": "rog_idle_baseline_pre_update",
+        "run_name": "gpu_idle_baseline_pre_update",
         "hostname": "linux-gpu-workstation",
         "n_samples": 10,
         "duration_s": 2.503,

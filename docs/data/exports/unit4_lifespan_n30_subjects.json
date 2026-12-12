@@ -7,7 +7,7 @@
   "downloadable": false,
   "description": "Per-subject morphometry, single-trial 10 nAm (1 \u00b5V EEG / 15 fT OPM) skull-conductivity CRLB (divide by \u221aN_trials \u2014 e.g. 69.9% \u2192 2.2% at 1,000 trials vs. 10.3% EEG-only), convex sparse sensor counts (k*), and 9-tissue Sobol ROM accuracy across 30 real heads.",
   "source_sealed_json": "docs/wolters-lab/unit4_tetmesheads_n30_population.json",
-  "exported_utc": "2026-12-12T17:44:28Z",
+  "exported_utc": "2026-12-12T18:05:15Z",
   "n_rows": 30,
   "columns": [
     "subject_id",

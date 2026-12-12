@@ -570,7 +570,7 @@ def fig6_hardware_energy_and_lean(th: dict) -> str:
     ernie_ms = float((w3d.get("pod_rom_gatekeep") or {}).get("ms_per_rom_eval", 4.66))
 
     parts = [
-        sans(24, 30, f"Fig. 6 — Reproducible Compute Efficiency (4 Hz ROGBEAST Telemetry) & {n_thms}/{n_thms} Lean 4 Verification", th["ink"], 15, weight="700"),
+        sans(24, 30, f"Fig. 6 — Reproducible Compute Efficiency (4 Hz GPU Workstation Telemetry) & {n_thms}/{n_thms} Lean 4 Verification", th["ink"], 15, weight="700"),
         sans(24, 48, f"NVIDIA RTX 5070 Ti (Blackwell SM 12.0, 16 GiB GDDR7, CUDA 13.5, Omarchy 4.6) · 0 MiB proc swap · {n_mods} Lean modules · 0 sorryAx", th["muted"], 11.5),
     ]
 

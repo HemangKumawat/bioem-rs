@@ -18,7 +18,7 @@
       "started_berlin": "2026-12-11 23:00:12 CET",
       "finished_utc": "2026-12-11T22:04:29Z",
       "finished_berlin": "2026-12-11 23:04:29 CET",
-      "wall_s": null,
+      "wall_s": 257.0,
       "exit_code": 0,
       "output_file": "<data_root>/thesis_queue_r5/gatekeep_rust_lsub_vs_duneuro.json",
       "output_bytes": 11286,
@@ -281,11 +281,11 @@
     {
       "run_id": "T7",
       "status": "PASS",
-      "started_utc": "2026-12-12T17:10:32Z",
-      "started_berlin": "2026-12-12 18:10:32 CET",
-      "finished_utc": "2026-12-12T17:10:33Z",
-      "finished_berlin": "2026-12-12 18:10:33 CET",
-      "wall_s": 1.13,
+      "started_utc": "2026-12-12T17:59:44Z",
+      "started_berlin": "2026-12-12 18:59:44 CET",
+      "finished_utc": "2026-12-12T17:59:44Z",
+      "finished_berlin": "2026-12-12 18:59:44 CET",
+      "wall_s": 0.4,
       "exit_code": 0,
       "cmd": [
         "<data_root>/track_a_venv/bin/python3",
@@ -301,9 +301,9 @@
         "--threads",
         "16"
       ],
-      "output_file": "<data_root>/thesis_queue_r5/thesis_t7_audit_summary.json",
-      "output_bytes": 3048,
-      "output_sha256": "7fa1ab4d3118cfaadd5be5c25410e933bedce6208db459f39cad4567bf279796"
+      "output_file": "docs/wolters-lab/thesis_queue/thesis_t7_audit_summary.json",
+      "output_bytes": 3209,
+      "output_sha256": "adec0335426c42a6e8652ec91eb03f6cf2800a5ca535087a3cca895c29336729"
     },
     {
       "run_id": "R0",
@@ -331,6 +331,6 @@
       "output_sha256": "0f857b7e57c5846e3a70d5af45587940a59eefae866794772f10f7052bd268b7"
     }
   ],
-  "updated_utc": "2026-12-12T17:28:39Z",
-  "updated_berlin": "2026-12-12 18:28:39 CET"
+  "updated_utc": "2026-12-12T17:59:44Z",
+  "updated_berlin": "2026-12-12 18:59:44 CET"
 }

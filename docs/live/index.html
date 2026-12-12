@@ -445,20 +445,16 @@
 
         el("hostLabel").textContent = (manifest.compute_host || "Dedicated CUDA GPU Workstation") + " · Static snapshot " + fmtTime(manifest.updated_utc);
 
-        const activeNote = hasActive
-          ? activeRuns.map((r) => `${r.id} (${r.status}, ${r.progress_pct ?? 0}%)`).join(", ")
-          : "None running at snapshot time";
-
         el("statusLedger").innerHTML = `
           <div class="ledger-group">
-            <p class="ledger-head">Run ledger snapshot (as of ${esc(fmtTime(manifest.updated_utc))})</p>
+            <p class="ledger-head">Sealed dataset snapshot (${esc(fmtTime(manifest.updated_utc))})</p>
             <div class="ledger-row">
-              <div class="ledger-label">In progress at snapshot<span class="ledger-note">${esc(activeNote)}</span></div>
-              <span class="ledger-val ${hasActive ? "good" : ""}">${c.active ?? 0} active</span>
+              <div class="ledger-label">Completed thesis &amp; verification runs<span class="ledger-note">All Priority #1 thesis stages (T0&ndash;T7 &amp; R0) sealed Dec 12</span></div>
+              <span class="ledger-val good">${c.completed ?? 0} / ${c.total ?? 0} sealed</span>
             </div>
             <div class="ledger-row">
-              <div class="ledger-label">Tracked validation runs<span class="ledger-note">${c.completed ?? 0} completed &middot; ${c.queued ?? 0} queued</span></div>
-              <span class="ledger-val">${c.completed ?? 0} / ${c.total ?? 0} sealed</span>
+              <div class="ledger-label">Queued beyond-thesis extensions<span class="ledger-note">R1&ndash;R4 follow-on studies scheduled separately</span></div>
+              <span class="ledger-val">${c.queued ?? 0} queued</span>
             </div>
           </div>
           <div class="ledger-group">
@@ -472,88 +468,7 @@
       }
 
       function renderRuns() {
-        const stages = manifest.stages || ["Queued", "Data ready", "GPU compute", "Audit & verify", "Sealed export"];
-        let runs = manifest.scheduled_runs || [];
-        if (activeRunFilter === "active") runs = runs.filter((r) => ["downloading", "running", "verifying"].includes(r.status));
-        else if (activeRunFilter === "queued") runs = runs.filter((r) => r.status === "queued");
-        else if (activeRunFilter === "completed") runs = runs.filter((r) => r.status === "completed");
-
-        if (!runs.length) {
-          el("runsList").innerHTML = `<div class="live-card"><p class="live-q">No runs match the ${esc(activeRunFilter)} filter right now.</p></div>`;
-          return;
-        }
-
-        el("runsList").innerHTML = runs.map((r) => {
-          const isActive = ["downloading", "running", "verifying"].includes(r.status);
-          const stIdx = Number(r.stage_index ?? 0);
-          const stText = r.status.charAt(0).toUpperCase() + r.status.slice(1);
-          const statusSpan = isActive
-            ? `<span class="st-active">In progress (at snapshot)</span>`
-            : r.status === "completed"
-            ? `<span class="st-completed">Completed</span>`
-            : r.status === "blocked"
-            ? `<span class="st-blocked">Blocked</span>`
-            : `<span>Queued</span>`;
-
-          const stageHtml = stages.map((st, idx) => {
-            const cls = (r.status === "completed" || idx < stIdx)
-              ? "done"
-              : (idx === stIdx ? (r.status === "queued" ? "queued-now" : "current") : "");
-            const mark = (r.status === "completed" || idx < stIdx) ? "Done" : (idx === stIdx ? `${r.progress_pct ?? 0}%` : "");
-            return `<div class="stage-node ${cls}">
-              <div class="stage-bar"></div>
-              <div class="stage-label"><span>${idx + 1}. ${esc(st)}</span><span>${esc(mark)}</span></div>
-            </div>`;
-          }).join("");
-
-          const metricsEntries = Object.entries(r.live_metrics || {});
-          const metricsHtml = metricsEntries.length
-            ? `<div class="metrics-inline">${metricsEntries.map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join("<span>&middot;</span>")}</div>`
-            : "";
-
-          const actions = [];
-          if (r.export_slug) {
-            actions.push(`<button class="btn" style="height:32px;padding:0 12px;font-size:0.8rem" type="button" data-jump-export="${esc(r.export_slug)}">Open table &darr;</button>`);
-          }
-          const exportBtn = actions.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${actions.join("")}</div>` : "";
-
-          return `<article class="live-card ${isActive ? "is-active" : ""}">
-            <div class="live-top">
-              <div>
-                <div class="live-meta-line">
-                  <span class="run-code">${esc(r.id)}</span>
-                  <span>&middot;</span>
-                  ${statusSpan}
-                  <span>&middot;</span>
-                  <span>${esc(r.track)}</span>
-                  <span>&middot;</span>
-                  <span>${esc(r.dataset_size)}</span>
-                </div>
-                <h3>${esc(r.title)}</h3>
-              </div>
-              ${exportBtn}
-            </div>
-            <p class="live-q">${esc(r.target_question)}</p>
-            <div class="stage-track" aria-label="Run stages">${stageHtml}</div>
-            <div class="step-line">
-              <div><strong>Current step:</strong>${esc(r.current_step)}</div>
-              <span class="step-pct">${r.progress_pct ?? 0}%</span>
-            </div>
-            ${metricsHtml}
-            <div class="meta-strip">
-              <span>Dataset: <a href="${esc(r.dataset_url)}" target="_blank" rel="noopener">${esc(r.dataset)}</a></span>
-              <span>Updated ${esc(fmtTime(r.updated_utc))}</span>
-              ${r.finished_utc ? `<span>Finished ${esc(fmtTime(r.finished_utc))}</span>` : ""}
-            </div>
-          </article>`;
-        }).join("");
-
-        el("runsList").querySelectorAll("[data-jump-export]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            selectDataset(btn.getAttribute("data-jump-export"));
-            el("data-heading").scrollIntoView({ behavior: "smooth" });
-          });
-        });
+        // Run log moved to dedicated Hardware & Runs tab (/explorer/#run-log)
       }
 
       function renderDatasetPicker() {

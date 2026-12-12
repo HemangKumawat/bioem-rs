@@ -8,7 +8,7 @@ one declarative TOML/JSON file into `registry/` without touching engine code.
 CLI:
     python3 -m bioem.registry list
     python3 -m bioem.registry validate
-    python3 -m bioem.registry plan cert_ernie35m --host rogbeast
+    python3 -m bioem.registry plan cert_ernie35m --host default
 """
 
 from __future__ import annotations

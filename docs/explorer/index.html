@@ -611,7 +611,7 @@ button, input, select { font: inherit; color: inherit; }
       <div class="panel-head">
         <div>
           <h2 class="panel-title">Run Log: Start Time, Finish Time, Duration &amp; Hardware</h2>
-          <span class="panel-sub">Exact Berlin (CET) timestamps, wall-clock duration, hardware specs (RTX 5070 Ti 16 GiB &middot; i7-13700 16-thread &middot; 31 GiB RAM), and SHA-256 verification prefixes for the Dec 12 thesis re-run and sealed GPU campaigns</span>
+          <span class="panel-sub">Exact Berlin (CET) timestamps, wall-clock duration, hardware specs (RTX 5070 Ti 16 GiB &middot; i7-13700 16-thread &middot; 31 GiB RAM), and raw workstation SHA-256 prefixes (public repository copies have local filesystem paths sanitized)</span>
         </div>
         <span class="pill pill-teal tnum">Post-Audit Re-Run &middot; Static Record</span>
       </div>
@@ -718,20 +718,20 @@ button, input, select { font: inherit; color: inherit; }
                 <td class="tnum">RTX 5070 Ti + OpenMEEG &middot; <code>sha:7994dc30</code></td>
               </tr>
               <tr>
-                <td><strong>T7 &middot; Cryptographic Thesis Seal &amp; Tables</strong><span class="cmp-sub">Thesis &middot; 27/27 files SHA-256 sealed (0 mismatches) + macros</span></td>
-                <td><span class="cmp-tag cmp-tag-teal">PASS</span></td>
-                <td class="tnum">2026-12-12 18:10:32 CET</td>
-                <td class="tnum">2026-12-12 18:10:33 CET</td>
-                <td class="tnum">1.1 s</td>
-                <td class="tnum">15 PASS &middot; 3 GROUP_DIFF &middot; 1 WARN &middot; 0 FAIL</td>
-              </tr>
-              <tr>
                 <td><strong>R0 &middot; H&ouml;ltershinken (2025) Official Mesh</strong><span class="cmp-sub">Thesis Cross-Check &middot; 4.88M tets, 0.0000% Rust vs. C++ &amp; T5 Whitney</span></td>
                 <td><span class="cmp-tag cmp-tag-teal">PASS (Dec 12)</span></td>
                 <td class="tnum">2026-12-12 18:10:33 CET</td>
                 <td class="tnum">2026-12-12 18:28:39 CET</td>
                 <td class="tnum">18m 06s</td>
                 <td class="tnum">RTX 5070 Ti (pinned <code>b1ced5bd</code>) &middot; <code>sha:0f857b7e</code></td>
+              </tr>
+              <tr>
+                <td><strong>T7 &middot; Cryptographic Thesis Seal &amp; Tables</strong><span class="cmp-sub">Thesis &middot; 25/25 files SHA-256 sealed (0 mismatches) + macros</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">PASS</span></td>
+                <td class="tnum">2026-12-12 18:59:44 CET</td>
+                <td class="tnum">2026-12-12 18:59:44 CET</td>
+                <td class="tnum">0.43 s</td>
+                <td class="tnum">15 PASS &middot; 3 GROUP_DIFF &middot; 1 WARN &middot; 0 FAIL &middot; <code>sha:adec0335</code></td>
               </tr>
               <tr>
                 <td><strong>Unit 4A &middot; N=30 Lifespan OPM &amp; 330k Sobol</strong><span class="cmp-sub">Beyond-Thesis &middot; 124.2M tets combined (ages 21&ndash;80)</span></td>

@@ -7,7 +7,7 @@
   "downloadable": false,
   "description": "Median inverse localization error (mm) across 14 CSF depths on 360k & 161k 4-sphere meshes vs. published M\u00fcnster reference curves.",
   "source_sealed_json": "docs/wolters-lab/t0_slide48_51_drechsler_lew_validation.json",
-  "exported_utc": "2026-12-12T17:44:28Z",
+  "exported_utc": "2026-12-12T18:05:15Z",
   "n_rows": 28,
   "columns": [
     "slide",

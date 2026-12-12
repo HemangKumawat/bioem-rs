@@ -16,14 +16,14 @@
 | `T2` | `electrode_and_sensor_model` | `t2_pem_vs_tampere_cem` | **GROUP_DIFF** | 73 fitted scalp electrodes snapped identically across truth & all FEM models (0.85 mm median vertex snap on 5.34M mesh; 0.00 mm truth-vs-model mismatch) |
 | `T2` | `evaluation_metrics_and_stats` | `t2_tost_lsub2_vs_full_sub` | **PASS** | 6c LSUB2 vs Full Sub (n=15) wilc_1.0mm=True, param_0.5mm=False; vs Venant (n=90) wilc_0.5mm=True |
 | `T3` | `source_model` | `t3_lsub4_vs_full_sub_gatekeep_and_bug_autopsy` | **PASS** | LSUB4(ord=20) vs Full Sub(ord=4) gatekeep=0.139% RDM; Bug #1=6.16 mm, Bug #2=0.33 mm vs patched=0.26 mm |
-| `T3` | `inverse_solver_and_regularization` | `t3_realistic_opm_full_3dof_quasi_radial` | **WARN** | 20 dB quasi-radial: 6mm Tri=1.71 mm vs 25mm SQUID=5.54 mm (full 3-DOF retained) |
+| `T3` | `inverse_solver_and_regularization` | `t3_realistic_opm_full_3dof_quasi_radial` | **WARN** | 20 dB quasi-radial: 6mm Tri=1.71 mm vs 25mm SQUID=5.54 mm (3.23x better, full 3-DOF retained; threshold qr_tri < 1.50 mm legacy per-dipole bound exceeded slightly under cohort-fixed equal-fT noise) |
 | `T3` | `evaluation_metrics_and_stats` | `t3_tost_lsub2_vs_full_sub` | **PASS** | 6c OPM LSUB2 vs High-Order Sub paired TOST: delta=1.0 mm (param/wilc) 3/3 SNRs=True, param delta=0.5 mm 3/3 SNRs=False |
 | `T4` | `source_space_and_dipoles` | `t4_continuous_submm_multihead_no_grid_floor` | **PASS** | heads=['wwu_6c', 'malte_9c', 'ernie_refined'], continuous=True, max EEG LSUB2 oracle LE=0.377 mm |
 | `T5` | `volume_conductor` | `t5_genus0_bem_and_matched_skull_sigma` | **PASS** | Euler={'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2} (req=2), nested=True (req=True), matched 0.0042 + effective 0.0080=True |
 | `T5` | `real_data_protocol` | `t5_real_sep_sef_continuous_and_rank2` | **PASS** | P22 GoF=97.1%, SEF_peak_25ms(r=2) GoF=99.0%, CTF clearance=16.85 mm, continuous=True |
 | `T6` | `source_space_and_dipoles` | `t6_piastra_cortical_normal_and_continuous_refinement` | **PASS** | Piastra q=n_ctx=True, continuous=True, 6c LSUB2=0.206 mm vs PI=1.184 mm, Euler={'inner_skull': 2, 'outer_skull': 2, 'outer_scalp': 2}, svd_sens=True |
 | `T6` | `noise_and_snr` | `t6_gyral_crown_opm_tri_vs_squid_snr` | **PASS** | Gyral crown (theta<=30 deg) 20 dB: 6mm Tri=0.81 mm vs 25mm SQUID=2.76 mm (3.41x advantage) |
-| `T7` | `numerical_gatekeeps` | `t7_sha256_ledger_and_latex_macros` | **PASS** | sealed_files=27 (req_sha256=True), thesis_tables.tex_ok=True |
+| `T7` | `numerical_gatekeeps` | `t7_sha256_ledger_and_latex_macros` | **PASS** | sealed_files=25 (req_sha256=True), thesis_tables.tex_ok=True |
 | `ALL` | `source_model` | `cross_group_lsub_vs_hdiv_pbo` | **GROUP_DIFF** | Thesis suite validates DUNEuro Local Subtraction vs Full Sub, Venant, and PI (Münster focus); Tampere H(div)/Whitney/PBO comparison cited verbatim from Lahtinen, Söderholm & Pursiainen (2026, arXiv:2607.26556) |
 | `ALL` | `inverse_solver_and_regularization` | `cross_group_dipole_fit_vs_tampere_bayesian_skf` | **GROUP_DIFF** | T1-T6 validate single-dipole VarPro fitting (thesis title); Tampere standardized Bayesian/Kalman solvers (SKF, Stationary OU-RTS, Matérn-3/2 C^1 RTS, BAE, 223k NYHead) validated in BioEM-RS Pillars 2, 3, 6, 7 |
 

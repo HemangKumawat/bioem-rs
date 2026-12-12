@@ -198,7 +198,7 @@
             <span class="ledger-val good">0.26 vs 6.16 mm</span>
           </div>
           <div class="ledger-row">
-            <div class="ledger-label">Full suite &amp; Lean 4 proofs<span class="ledger-note">All T0&ndash;T7 &amp; R0 sealed Dec 12 (27/27 SHA-256)</span></div>
+            <div class="ledger-label">Full suite &amp; Lean 4 proofs<span class="ledger-note">All T0&ndash;T7 &amp; R0 sealed Dec 12 (25/25 SHA-256)</span></div>
             <span class="ledger-val good">186 proofs (26 mods)</span>
           </div>
         </div>
@@ -272,8 +272,8 @@
               <td><b>Fairer fixed physical sensor noise floor:</b> Earlier runs scaled noise separately for each dipole, artificially helping quiet brain-fold crowns. Fixing one physical fT noise floor across all 90 dipoles gives honest errors (0.81 vs. 2.76 mm) while preserving the exact <b>3.41&times;</b> triaxial OPM advantage and <b>1.44&times;</b> conditioning gain.</td>
             </tr>
             <tr>
-              <td><strong>T7 &amp; R0 &middot; Audit Seal &amp; 2025 Official Mesh</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 18:28 CET</span></span></td>
-              <td class="cmp-ours"><b>T7:</b> <b>27/27</b> thesis files SHA-256 sealed (0 mismatches) &middot; 15 PASS &middot; 3 GROUP_DIFF &middot; 1 WARN &middot; 0 FAIL<br><b>R0:</b> <b>0.0000%</b> max RDM Rust vs. C++ on 4.88M mesh (N=2,000) &middot; <b>0.0000 mm</b> T5 SEP self-parity (Whitney PBO 0.82&ndash;2.65 mm)</td>
+              <td><strong>T7 &amp; R0 &middot; Audit Seal &amp; 2025 Official Mesh</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 18:59 CET</span></span></td>
+              <td class="cmp-ours"><b>T7:</b> <b>25/25</b> thesis files SHA-256 sealed (0 mismatches) &middot; 15 PASS &middot; 3 GROUP_DIFF &middot; 1 WARN &middot; 0 FAIL<br><b>R0:</b> <b>0.0000%</b> max RDM Rust vs. C++ on 4.88M mesh (N=2,000) &middot; <b>0.0000 mm</b> T5 SEP self-parity (Whitney PBO 0.82&ndash;2.65 mm)</td>
               <td class="cmp-ref">Earlier (Dec 8&ndash;11):<br>23 files sealed (pre-T0/R0 integration); 0 WARN under old per-dipole SNR threshold</td>
               <td><b>Full end-to-end cryptographic provenance:</b> Every Dec 12 run is timestamped in Berlin time with pinned binary SHA-256 hashes. The single honest audit WARN flags T3&rsquo;s 1.71 mm cohort-fixed quasi-radial median against the legacy 1.5 mm per-dipole threshold (still 3.24&times; sharper than SQUID).</td>
             </tr>
@@ -344,9 +344,9 @@
             </tr>
             <tr>
               <td><strong>7. R0 &middot; H&ouml;ltershinken (2025) Official Mesh</strong><span class="cmp-sub">Zenodo 12575552 &middot; 4.88M tets, 200 EEG + 768 MEG, N=2,000 (ecc 0.10&ndash;0.99)</span></td>
-              <td class="cmp-ref">C++ DUNEuro LSUB2 (same file):<br>EEG ecc=0.99: <b>0.376%</b> tang / <b>0.455%</b> rad<br>Mesh load: <b>87.5 s</b> &middot; Transfer: <b>234.2 s</b></td>
-              <td class="cmp-ours">bioem-rs GPU LSUB2 (same file):<br>EEG ecc=0.99: 0.356% tang / 0.432% rad<br>MEG 768-ch ecc=0.99: 0.718% (vs PI 4.54%)<br>Mesh load: <b>0.98 s</b> &middot; Transfer: <b>66.6 s</b></td>
-              <td><b><code>0.0000%</code> max RDM</b> Rust vs. C++ DUNEuro across all 2,000 dipoles; <b>89&times;</b> faster mesh load; MEG/Sarvas amplitude ratio <code>1.000001</code>.</td>
+              <td class="cmp-ref">C++ DUNEuro LSUB2 (matched res.):<br>EEG ecc=0.99: <b>0.356%</b> tang / <b>0.432%</b> rad<br>(unrest.: 0.376% / 0.455%)<br>2,000-dip eval: <b>3.66 s</b> &middot; GPU TM: <b>51.1 s</b></td>
+              <td class="cmp-ours">bioem-rs GPU LSUB2 (matched res.):<br>EEG ecc=0.99: <b>0.356%</b> tang / <b>0.432%</b> rad<br>MEG 768-ch ecc=0.99: 0.718% (vs PI 4.54%)<br>2,000-dip eval: <b>2.18 s</b> &middot; MEG: <b>232.9 s</b></td>
+              <td><b><code>0.0000%</code> max RDM</b> Rust vs. C++ DUNEuro across all 2,000 dipoles (matched res., unrest., and PI); MEG/Sarvas amplitude ratio <code>1.000000</code>.</td>
             </tr>
           </tbody>
         </table>
@@ -480,28 +480,28 @@
         summary: "Before testing human brains, we verify our solver on a classic textbook sphere with directional (1:10) skull conductivity and 748 electrodes. On the exact same mesh file, our Rust GPU solver matches official C++ DUNEuro to 9 identical digits while running 6.9× faster.",
         limit: "Separate rebuilt-mesh reproductions of Drechsler & Lew (2009) Slides 48/51 are also recorded for completeness, but intentionally excluded from exact code-parity claims because the meshes are newly generated.",
         rows: [
-          ["Identical 1.86M-tet 1:10 skull mesh (EEG)", "C++ DUNEuro LSUB2: 0.1803000000% med RDM (299.1 s)", "Our Rust GPU LSUB2: 0.1803000000% med RDM (43.4 s)", "9 identical digits (1.57e-9 diff) at 6.9× speedup (12.7× vs Full Sub 550.6 s).", [100, 14.5]],
-          ["Rebuilt Slide 48 sphere (coarse brain)", "Updated Dec 12: Full Sub 0.118 mm · LSUB2 0.115 mm (Rust vs C++ diff 0.0000 mm)", "Earlier Dec 9: Full Sub 0.119 mm · LSUB2 0.115 mm (old 1-ray vs 3-ray mismatch 0.89 mm)", "Fixed 1-ray vs 3-ray comparison: Rust GPU now matches C++ DUNEuro to 0.0000 mm.", null],
-          ["Rebuilt Slide 51 sphere (uniform mesh)", "Updated Dec 12: Full Sub 1.107 mm · LSUB2 1.029 mm (Rust vs C++ diff 0.0000 mm)", "Earlier Dec 9: Full Sub 1.107 mm · LSUB2 1.023 mm (0.02 mm diff)", "Reproduces the expected 1.0–1.8 mm shallow-depth limit on a uniform mesh with 0.0000 mm solver mismatch.", null],
+          ["Identical 1.86M-tet 1:10 skull mesh (EEG)", "C++ DUNEuro LSUB2: 0.1803000000% med RDM (434.2 s, 3 rays)", "Our Rust GPU LSUB2: 0.1803000000% med RDM (74.2 s, 3 rays)", "9 identical digits (1.57e-9 fwd diff) & 0.0000 mm max inverse diff at 5.8× speedup (35.2× vs Full Sub 2,611 s).", [100, 17.1]],
+          ["Rebuilt Slide 48 sphere (coarse brain)", "Earlier Dec 9: Full Sub 0.119 mm · LSUB2 0.115 mm (1-ray vs 3-ray mismatch 0.89 mm)", "Updated Dec 12: Full Sub 0.118 mm (max 0.55) · LSUB2 0.115 mm (0.0000 mm Rust vs C++)", "Fixed 1-ray vs 3-ray comparison: Rust GPU now matches C++ DUNEuro to 0.0000 mm across all 3 rays × 14 depths.", null],
+          ["Rebuilt Slide 51 sphere (uniform mesh)", "Earlier Dec 9: Full Sub 1.107 mm · LSUB2 1.023 mm (0.02 mm diff)", "Updated Dec 12: Full Sub 1.107 mm · LSUB2 1.029 mm (0.0000 mm Rust vs C++)", "Reproduces the expected 1.0–1.8 mm shallow-depth limit on a uniform mesh with 0.0000 mm solver mismatch.", null],
         ]
       },
       T1: {
         summary: "Tests how well fast Local Subtraction locates 84 known brain signals inside an exact 4-layer sphere (where exact textbook formulas exist) for both scalp EEG and wearable OPM magnetic sensors across 3 noise levels.",
         limit: "At very high sensor noise (10 dB), random noise dominates over differences between source models.",
         rows: [
-          ["4-Sphere EEG (zero noise, 84 dipoles)", "Updated Dec 12: LSUB2 0.085 mm · Full Sub 0.43 mm · Venant 0.58 mm · PI 3.65 mm", "Earlier Dec 8: LSUB2 0.79 mm · Full Sub 0.93 mm · PI 3.83 mm", "9.3× sharper after fixing exact sphere borders, independent scans, and quadrature precision.", [100, 10.8]],
-          ["4-Sphere 6mm OPM (zero noise, 84 dipoles)", "Updated Dec 12: LSUB2 0.087 mm (0.079°) · Full Sub 0.090 mm · PI 2.55 mm", "Earlier Dec 8: LSUB2 0.91 mm (0.186°) · Full Sub 0.88 mm", "10.4× sharper once shallow searches stopped getting clipped by the old rough border check.", [100, 9.6]],
-          ["Equivalence check (EEG & OPM, 3 SNRs)", "Target margin: within ±0.50 mm of Full Sub (Wilcoxon & paired-t)", "Updated Dec 12 TOST: PASS on 3/3 SNRs (oracle, 20 dB, 10 dB)", "Proves LSUB N=2 matches slow Full Subtraction across all noise levels.", null],
+          ["4-Sphere EEG (zero noise, 84 dipoles)", "Earlier Dec 8: LSUB2 0.79 mm · Full Sub 0.93 mm · PI 3.83 mm", "Updated Dec 12: LSUB2 0.085 mm · Full Sub 0.43 mm · Venant 0.58 mm · PI 3.65 mm", "9.3× sharper after fixing exact sphere borders, independent scans, and quadrature precision.", [100, 10.8]],
+          ["4-Sphere 6mm OPM (zero noise, 42 tang dipoles)", "Earlier Dec 8: LSUB2 0.91 mm (0.186°) · Full Sub 0.88 mm", "Updated Dec 12: LSUB2 0.087 mm (0.079°) · Full Sub 0.090 mm · PI 2.55 mm", "10.4× sharper once shallow searches stopped getting clipped by the old rough border check.", [100, 9.6]],
+          ["Equivalence check (EEG & OPM, 3 SNRs)", "Target margin: ±0.50 mm (EEG param+Wilc.; OPM Wilc.) / ±1.00 mm (OPM param)", "Updated Dec 12 TOST: EEG PASS 3/3 (both ±0.50 mm) · OPM PASS 3/3 (Wilc. ±0.50 & param ±1.00 mm)", "Proves LSUB N=2 matches slow Full Subtraction across all noise levels (OPM param ±0.50 skewed in LSUB2's favor by 1 Full Sub boundary outlier).", null],
         ]
       },
       T2: {
         summary: "Moves to a realistic 5.34-million-tetrahedron human MRI head with 90 test brain signals. We hold the exact same mesh and solver fixed and ONLY change the tissue detail (6 realistic tissues including brain fluid vs. simplified 3 tissues).",
         limit: "Because the synthetic truth comes from the 6-tissue model, 0.30 mm is a best-case lower bound (real heads have uncertain skull conductivity — tested next on real human data in T5).",
         rows: [
-          ["Zero noise (Oracle, 90 dipoles)", "Updated Dec 12: 6c LSUB2 0.30 mm vs 3c-FEM 4.37 mm", "Earlier Dec 7: 6c LSUB2 0.31 mm vs 3c-FEM 4.31 mm", "14× more accurate on the exact same mesh — omitting brain fluid & spongy skull causes a permanent ~4.3 mm bias.", [100, 6.9]],
-          ["Clean brain-wave noise (20 dB SNR)", "Updated Dec 12: 6c LSUB2 2.86 mm vs 3c-FEM 5.56 mm", "Earlier Dec 7: 6c LSUB2 2.74 mm vs 3c-FEM 5.56 mm", "Still ~2× more accurate at realistic clean ERP noise levels (cohort-fixed noise floor).", [100, 51.4]],
-          ["Heavy noise (10 dB SNR)", "Updated Dec 12: 6c LSUB2 6.94 mm vs 3c-FEM 8.45 mm", "Earlier Dec 7: 6c LSUB2 6.85 mm vs 3c-FEM 8.43 mm", "Random noise starts dominating both models (honest physical ceiling).", [100, 82.1]],
-          ["LSUB2 vs Full Subtraction (6-tissue)", "Updated Dec 12: Full Sub 0.21 mm vs LSUB2 0.30 mm (TOST PASS)", "Earlier Dec 7: Full Sub 0.055 mm (artificially low from shared starting grid)", "With fully independent scans and exact inside-brain cell containment, Full Sub is an honest 0.21 mm.", null],
+          ["Zero noise (Oracle, 90 dipoles)", "3c-FEM (same mesh): 4.37 mm (Earlier Dec 7: 4.31 mm)", "Updated Dec 12 6c LSUB2: 0.30 mm (Earlier Dec 7: 0.31 mm)", "14.5× more accurate on the exact same mesh — omitting brain fluid & spongy skull causes a permanent ~4.4 mm bias.", [100, 6.9]],
+          ["Clean brain-wave noise (20 dB SNR)", "3c-FEM (same mesh): 5.56 mm (Earlier Dec 7: 5.56 mm)", "Updated Dec 12 6c LSUB2: 2.86 mm (Earlier Dec 7: 2.74 mm)", "Still ~2× more accurate at realistic clean ERP noise levels (cohort-fixed noise floor).", [100, 51.4]],
+          ["Heavy noise (10 dB SNR)", "3c-FEM (same mesh): 8.45 mm (Earlier Dec 7: 8.43 mm)", "Updated Dec 12 6c LSUB2: 6.94 mm (Earlier Dec 7: 6.85 mm)", "Random noise starts dominating both models (honest physical ceiling).", [100, 82.1]],
+          ["LSUB2 vs Full Subtraction (6-tissue, n=15)", "Earlier Dec 7 Full Sub: 0.055 mm (artificially low from shared starting grid)", "Updated Dec 12: Full Sub 0.21 mm vs LSUB2 0.30 mm (Wilc. TOST ±0.5 mm 2/3 & ±1.0 mm 3/3)", "With fully independent scans and exact inside-brain cell containment, Full Sub is an honest 0.21 mm (median paired diff +0.026 mm).", null],
         ]
       },
       T3: {
@@ -518,9 +518,9 @@
         summary: "Checks that sub-millimeter accuracy holds across three completely different human head anatomies and mesh densities — from 4.08 million to 34.66 million tetrahedra.",
         limit: "Because these are three different human heads (not nested refinements of one head), this proves cross-head robustness rather than single-head mesh-convergence.",
         rows: [
-          ["WWU-6c head (5.34M tets, 1.82 mm)", "Updated Dec 12 (vs N=4): LSUB2 0.27 mm · PI 1.07 mm (0.43% EEG / 0.76% MEG RDM)", "Earlier Dec 8 (vs N=3): LSUB2 0.245 mm (0.39% RDM)", "4× more accurate than PI with exact inside-brain containment.", [100, 25.4]],
-          ["Malte-9c head (4.08M tets, 1.63 mm)", "Updated Dec 12 (vs N=4): LSUB2 0.38 mm · PI 1.22 mm (0.46% EEG / 0.83% MEG RDM)", "Earlier Dec 8 (vs N=3): LSUB2 0.333 mm (0.41% RDM)", "Sub-millimeter accuracy holds on a 9-tissue head anatomy.", null],
-          ["Ernie refined (34.66M tets, 0.72 mm)", "Updated Dec 12 (vs N=4): LSUB2 0.32 mm · PI 0.70 mm (0.43% EEG / 0.57% MEG RDM)", "Earlier Dec 8 (vs N=3): LSUB2 0.271 mm (0.27% RDM)", "Even at 34.66M ultra-fine tets, LSUB2 stays >2× sharper than PI against independent N=4 truth.", null],
+          ["WWU-6c head (5.34M tets, 1.82 mm)", "PI: 1.07 mm (Earlier Dec 8 LSUB2 vs N=3: 0.245 mm, 0.39% RDM)", "Updated Dec 12 (vs N=4): LSUB2 0.27 mm (0.43% EEG / 0.76% MEG RDM)", "4× more accurate than PI with exact inside-brain containment.", [100, 25.4]],
+          ["Malte-9c head (4.08M tets, 1.63 mm)", "PI: 1.22 mm (Earlier Dec 8 LSUB2 vs N=3: 0.333 mm, 0.41% RDM)", "Updated Dec 12 (vs N=4): LSUB2 0.38 mm (0.46% EEG / 0.83% MEG RDM)", "Sub-millimeter accuracy holds on a 9-tissue head anatomy.", null],
+          ["Ernie refined (34.66M tets, 0.72 mm)", "PI: 0.70 mm (Earlier Dec 8 LSUB2 vs N=3: 0.271 mm, 0.27% RDM)", "Updated Dec 12 (vs N=4): LSUB2 0.32 mm (0.43% EEG / 0.57% MEG RDM)", "Even at 34.66M ultra-fine tets, LSUB2 stays >2× sharper than PI against independent N=4 truth.", null],
         ]
       },
       T5: {
@@ -541,11 +541,11 @@
         ]
       },
       T7: {
-        summary: "Automated 10-step methodology audit checking every Dec 12 thesis study against published IBB Münster and Tampere standards, sealing all 27 thesis figures, JSONs, and LaTeX macro files with SHA-256 checksums, plus Berlin timestamp provenance.",
-        limit: "Three items are marked GROUP_DIFF (intentional Münster vs. Tampere method choices) and 1 item is marked WARN (T3 cohort-fixed fT quasi-radial median 1.71 mm vs legacy 1.5 mm per-dipole-SNR threshold, while beating SQUID 3.24×).",
+        summary: "Automated 10-step methodology audit checking every Dec 12 thesis study against published IBB Münster and Tampere standards, sealing all 25 thesis figures, JSONs, and LaTeX macro files with SHA-256 checksums, plus Berlin timestamp provenance.",
+        limit: "Three items are marked GROUP_DIFF (intentional Münster vs. Tampere method choices) and 1 item is marked WARN (T3 cohort-fixed fT quasi-radial median 1.71 mm vs legacy 1.50 mm per-dipole-SNR threshold, while beating SQUID 3.24×).",
         rows: [
           ["Automated methodology checks", "Target: 0 FAIL, all caveats disclosed", "15 PASS · 3 GROUP_DIFF · 1 WARN · 0 FAIL", "Every residual gatekeep (< 1e-11), nested Euler=(2,2,2) BEM check, and Wilcoxon TOST test passed.", null],
-          ["Cryptographic reproducibility seal", "27 thesis figures (incl. T0 & R0), JSONs & LaTeX tables", "27 / 27 files SHA-256 verified (0 mismatches)", "Every number on this page, in main.pdf, and in thesis_tables.tex is byte-for-byte traceable.", null],
+          ["Cryptographic reproducibility seal", "25 thesis figures (incl. T0 & R0), JSONs & LaTeX tables", "25 / 25 files SHA-256 verified (0 mismatches)", "Every number on this page, in main.pdf, and in thesis_tables.tex is byte-for-byte traceable.", null],
         ]
       }
     };

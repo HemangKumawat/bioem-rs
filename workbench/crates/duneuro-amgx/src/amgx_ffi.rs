@@ -1,7 +1,7 @@
 //! Safe zero-dependency FFI wrapper around NVIDIA AMGX (`libamgxsh.so`, BSD-3).
 //!
-//! Uses `dlopen`/`dlsym` so the crate compiles cleanly on CPU-only hosts (e.g. `TheBigDeck`)
-//! and binds natively to `libamgxsh.so` on GPU hosts (e.g. `ROG_Beast` RTX 5070 Ti).
+//! Uses `dlopen`/`dlsym` so the crate compiles cleanly on CPU-only hosts
+//! and binds natively to `libamgxsh.so` on CUDA GPU workstations (e.g. RTX 5070 Ti).
 
 use std::ffi::{CStr, CString, c_char, c_int, c_void};
 use std::fmt;

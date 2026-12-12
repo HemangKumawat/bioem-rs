@@ -199,8 +199,8 @@
       "step": "inverse_solver_and_regularization",
       "check_id": "t3_realistic_opm_full_3dof_quasi_radial",
       "status": "WARN",
-      "observed": "20 dB quasi-radial: 6mm Tri=1.71 mm vs 25mm SQUID=5.54 mm (full 3-DOF retained)",
-      "expected": "Retain full 3-DOF on realistic-head triaxial OPM (Vorwerk 2025: rank reduction blinds quasi-radial reconstruction)",
+      "observed": "20 dB quasi-radial: 6mm Tri=1.71 mm vs 25mm SQUID=5.54 mm (3.23x better, full 3-DOF retained; threshold qr_tri < 1.50 mm legacy per-dipole bound exceeded slightly under cohort-fixed equal-fT noise)",
+      "expected": "Retain full 3-DOF on realistic-head triaxial OPM (Vorwerk 2025); PASS requires qr_tri < qr_sq and qr_tri < 1.50 mm",
       "group_notes": {
         "muenster_wolters": "Follows Vorwerk 2025 & Piastra 2021 non-spherical volume-current observability",
         "tampere_pursiainen": "Focal dipole fit; Tampere distributed SKF/OU-RTS benchmarked separately in BioEM-RS Pillars 2-3 & 6-7"
@@ -342,7 +342,7 @@
       "step": "numerical_gatekeeps",
       "check_id": "t7_sha256_ledger_and_latex_macros",
       "status": "PASS",
-      "observed": "sealed_files=27 (req_sha256=True), thesis_tables.tex_ok=True",
+      "observed": "sealed_files=25 (req_sha256=True), thesis_tables.tex_ok=True",
       "expected": ">=20 SHA-256 sealed artifacts & compile-safe LaTeX macros (\\TOne...\\TSix...)",
       "group_notes": {
         "muenster_wolters": "Reproducible manuscript macros & cryptographic provenance",

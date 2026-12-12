@@ -5,7 +5,7 @@ set_option linter.style.longLine false
 /-!
 # Auto-Generated BioEM-RS Algebraic Kernels & Machine-Checked Laws
 
-AUTO-GENERATED FROM `specs/bioem_kernels.py` (SHA-256: `8d8ce6b139120e4593f9bf10403e916f09ac82722a69d0ac9350434ca0dcd569`).
+AUTO-GENERATED FROM `specs/bioem_kernels.py` (SHA-256: `811ad88941160f509bf123bc1f0b77d6f04a4aba610f8858be6ad1791d044616`).
 DO NOT EDIT BY HAND — run `python3 scripts/compile_bioem_spec.py --write`.
 
 Lanyon-style single-source compilation: the exact same SymPy AST emits:

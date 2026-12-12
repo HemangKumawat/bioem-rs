@@ -605,8 +605,8 @@
               </tr>
               <tr>
                 <td><strong>T1, T2 &amp; T3 Noise Floor</strong><br><span class="mono">Part 1 · Thesis</span></td>
-                <td>T1 0.085/0.087 mm; T2 WWU-6c oracle <b>0.30 mm</b> vs. 3c <b>4.37 mm</b>; T3 OPM <b>0.26 mm</b> vs. Bug #1 <b>6.16 mm</b> (Wilcoxon TOST PASS 3/3 SNRs).</td>
-                <td>At 10 dB SNR, sensor noise dominates forward-model differences (T2 6c LSUB2 median 6.94 mm); T3 cohort-fixed fT quasi-radial 20 dB median is 1.71 mm (3.24&times; sharper than SQUID 5.54 mm, 1 honest audit WARN vs 1.5 mm legacy threshold).</td>
+                <td>T1 0.085/0.087 mm (EEG param+Wilc. &plusmn;0.5 mm 3/3; OPM Wilc. &plusmn;0.5 mm 3/3); T2 WWU-6c oracle <b>0.30 mm</b> vs. 3c <b>4.37 mm</b> (Wilc. &plusmn;0.5 mm 2/3, &plusmn;1.0 mm 3/3); T3 OPM <b>0.26 mm</b> vs. Bug #1 <b>6.16 mm</b> (Wilc. &plusmn;0.5 mm 3/3).</td>
+                <td>At 10 dB SNR, sensor noise dominates forward-model differences (T2 6c LSUB2 median 6.94 mm); T3 cohort-fixed fT quasi-radial 20 dB median is 1.71 mm (3.24&times; sharper than SQUID 5.54 mm, 1 honest audit WARN vs legacy 1.50 mm per-dipole bound).</td>
                 <td>Evaluate multi-epoch averaging / combined EMEG noise floor rather than single-modality 10 dB EEG alone.</td>
               </tr>
               <tr>
@@ -721,7 +721,7 @@
               <tr>
                 <td class="mono"><strong>T7</strong></td>
                 <td><strong>10-Step Methodology Audit &amp; Thesis Tables</strong></td>
-                <td>Automated compliance check against M&uuml;nster &amp; Tampere protocols (15 PASS, 3 documented group differences, 1 honest WARN, 0 FAIL) plus auto-generated LaTeX tables and 27/27 SHA-256 ledger.</td>
+                <td>Automated compliance check against M&uuml;nster &amp; Tampere protocols (15 PASS, 3 documented group differences, 1 honest WARN, 0 FAIL) plus auto-generated LaTeX tables and 25/25 SHA-256 ledger.</td>
                 <td><a href="thesis/#T7_thesis_package_audit">View T7 &rarr;</a></td>
               </tr>
             </tbody>
@@ -809,20 +809,20 @@
         <div class="section-head">
           <div>
             <h2>Visual figure gallery (plain-English captions + exact numbers)</h2>
-            <p>Browse our dual-theme publication charts below. Every chart is tagged as <strong>Beyond-Thesis</strong> (see the <a href="thesis/">M.Sc. Thesis Hub</a> for T0&ndash;T7 thesis figures).</p>
+            <p>Browse our dual-theme publication charts below &mdash; spanning <strong>T0 Code Validation</strong> (Part 1 Thesis) plus all 14 <strong>Beyond-Thesis</strong> figures (see the <a href="thesis/">M.Sc. Thesis Hub</a> for the full T0&ndash;T7 thesis series).</p>
           </div>
         </div>
 
         <div class="filter-bar">
           <div class="tab-row" role="tablist" aria-label="Filter results by domain" id="domainTabs">
-            <button class="tab-btn" role="tab" aria-selected="true" data-domain="all" type="button">All (14)</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-domain="forward" type="button">3D Head Physics &amp; FEM (6)</button>
+            <button class="tab-btn" role="tab" aria-selected="true" data-domain="all" type="button">All (15)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-domain="forward" type="button">3D Head Physics &amp; FEM (7)</button>
             <button class="tab-btn" role="tab" aria-selected="false" data-domain="inverse" type="button">Brain Source Imaging &amp; Phantoms (4)</button>
             <button class="tab-btn" role="tab" aria-selected="false" data-domain="uq" type="button">Wearable OPM, Lifespan &amp; UQ (4)</button>
           </div>
           <div class="nav-controls">
             <button class="btn" id="prevFig" type="button">Previous</button>
-            <span class="counter-mono" id="figCounter">1 / 14</span>
+            <span class="counter-mono" id="figCounter">1 / 15</span>
             <button class="btn" id="nextFig" type="button">Next</button>
           </div>
         </div>
@@ -887,7 +887,7 @@
                 <td><strong>2. Executable tests &amp; registry</strong></td>
                 <td><span class="status-pill">PASS</span></td>
                 <td class="mono">./bin/test</td>
-                <td>44 / 44 Rust unit tests across 5 crates, <code>clippy -D warnings</code> clean, 27 / 27 declarative studies validated, <code>bioem.uq</code> delta ellipsoid containment verified, 8 / 8 offscreen CLI contract tests passing.</td>
+                <td>44 / 44 Rust unit tests across 5 crates, <code>clippy -D warnings</code> clean, 28 / 28 declarative studies validated, <code>bioem.uq</code> delta ellipsoid containment verified, 8 / 8 offscreen CLI contract tests passing.</td>
               </tr>
               <tr>
                 <td><strong>3. Citation &amp; DOI grounding</strong></td>
@@ -1075,12 +1075,12 @@
         plain: "Before running realistic head experiments, we rebuilt both textbook sphere meshes from Prof. Wolters' lecture Slides 46–51 (with 1:10 directional skull conductivity and 748 electrodes) and proved our code reproduces the published curves — with 9-digit agreement (1.57e-9) between our pure-Rust GPU solver and official C++ DUNEuro.",
         summary: "Exact dual-mesh validation on tet360k (332,744 nodes / 1.86M tets, coarse brain + fine skull) and tet161k (165,182 nodes / 962k tets, uniform ~3–4 mm^3) against noise-free De Munck & Peters (1993) 1:10 anisotropic analytical truth across all 14 depths.",
         facts: [
-          ["Rust vs C++", "1.57e-9 tang / 7.63e-10 rad fwd RDM on 1.86M-tet 1:10 skull"],
-          ["Slide 48 (360k)", "Full Sub 0.12 (max 0.45) mm; LSUB2 max 0.20 mm; Venant max 6.96 vs pub 6.88 mm"],
-          ["Slide 51 (161k)", "r = 0.998 vs published Slide 51; max |Rust - C++| = 0.020 mm across all 28"],
-          ["Recorded specs", "Full parameter manifest in T0_exact_parameters_manifest.csv (4/4 audit PASS)"]
+          ["Rust vs C++", "1.57e-9 tang / 7.63e-10 rad fwd RDM on 1.86M-tet 1:10 skull; 0.0000 mm max inverse diff"],
+          ["Slide 48 (360k)", "Full Sub 0.118 (max 0.551) mm; LSUB2 0.115 (max 1.354) mm; LSUB3 max 0.360 mm; Venant max 6.95 vs pub 6.88 mm"],
+          ["Slide 51 (161k)", "LSUB2 1.029 (max 1.838) mm, r = 0.998 vs published Slide 51; max |Rust - C++| = 0.0000 mm (all 3 rays x 14 depths)"],
+          ["Recorded specs", "Full parameter manifest in T0_exact_parameters_manifest.csv (4/4 audit PASS, 5.8x Rust GPU speedup)"]
         ],
-        limit: "Single outermost radial dipole (1 mm below CSF) on tet360k reaches 1.26 mm (Full Sub) / 0.88 mm (LSUB2); median |Rust - C++| LE across all 28 dipoles is 0.008 mm (tet360k) and 0.007 mm (tet161k)."
+        limit: "Single outermost boundary depth (1 mm below CSF) on coarse-brain tet360k reaches 1.35 mm tang / 0.75 mm rad for LSUB2 (collapsing to 0.36 mm tang under LSUB3; Full Sub 0.55 mm tang / 1.24 mm rad), while Rust GPU and C++ DUNEuro LSUB2 agree to 0.0000 mm on both meshes."
       },
       {
         slug: "cem-tdcs-ttis-n30",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "view_only": true,
-  "updated_utc": "2026-12-12T17:30:33Z",
+  "updated_utc": "2026-12-12T17:59:44Z",
   "compute_host": "Dedicated CUDA GPU Workstation (RTX 5070 Ti 16 GB Blackwell sm_120 \u00b7 24-thread CPU \u00b7 31 GiB RAM)",
   "stages": [
     "Queued",
@@ -54,20 +54,20 @@
       "status": "completed",
       "stage_index": 4,
       "progress_pct": 100,
-      "current_step": "Completed & sealed (2026-12-12 14:09\u201318:28 CET, 4h 19m 27s): T3 OPM LSUB2 0.26 mm vs Bug #1 6.16 mm (23.3x), monotonic LSUB3 0.29% RDM, 0.139% gatekeep; T5 real SEP 97.1% P22 & SEF 95.9% N20m / 99.0% 25ms with closed Euler 2/2/2 3.0 mm BEM (4.01\u201312.03 mm 3c/BEM shifts); T6 EEG 0.21 mm vs BEM 8.18\u20138.47 mm, Gyral OPM 0.81 vs SQUID 2.76 mm (3.41x, SVD 0.0633 vs 0.0439); T7 27/27 SHA-256 sealed (0 mismatches) & R0 0.0000% max RDM.",
+      "current_step": "Completed & sealed (2026-12-12 14:09\u201318:59 CET): T3 OPM LSUB2 0.26 mm vs Bug #1 6.16 mm (23.3x), monotonic LSUB3 0.29% RDM, 0.139% gatekeep; T5 real SEP 97.1% P22 & SEF 95.9% N20m / 99.0% 25ms with closed Euler 2/2/2 3.0 mm BEM (4.01\u201312.03 mm 3c/BEM shifts); T6 EEG 0.21 mm vs BEM 8.18\u20138.47 mm, Gyral OPM 0.81 vs SQUID 2.76 mm (3.41x, SVD 0.0633 vs 0.0439); T7 25/25 SHA-256 sealed (0 mismatches) & R0 0.0000% max RDM.",
       "dataset": "Zenodo 3888381 (WWU-6c + Real 1,198-trial SEP/SEF) & Zenodo 12575552",
       "dataset_url": "https://zenodo.org/records/3888381",
       "dataset_size": "5.34M & 4.88M tets",
       "target_question": "Confirm OPM-MEG bug autopsy (T3), real human SEP/SEF (T5), Piastra cortical-normal angles (T6), final SHA-256 audit (T7), and 2025 mesh parity (R0) under identical post-audit code.",
       "added_utc": "2026-12-12T13:09:12Z",
-      "updated_utc": "2026-12-12T17:28:39Z",
+      "updated_utc": "2026-12-12T17:59:44Z",
       "started_utc": "2026-12-12T13:09:12Z",
-      "finished_utc": "2026-12-12T17:28:39Z",
+      "finished_utc": "2026-12-12T17:59:44Z",
       "live_metrics": {
         "T3 OPM vs Bug #1": "0.26 vs 6.16 mm (23.3x)",
         "T5 P22 / N20m / 25ms": "97.1% / 95.9% / 99.0% GoF",
         "T6 Gyral OPM vs SQUID": "0.81 vs 2.76 mm (3.41x)",
-        "T7 Seal & R0 Parity": "27/27 SHA-256 \u00b7 0.0000%"
+        "T7 Seal & R0 Parity": "25/25 SHA-256 \u00b7 0.0000%"
       },
       "export_slug": "t3_wwu6c_opm_and_bug_impact",
       "data_visibility": "public_open_data",
@@ -255,7 +255,7 @@
       ],
       "json_path": "../data/exports/t0_drechsler_lew_slide48_51.json",
       "json_bytes": 18196,
-      "json_sha256": "7c96762a829364d2"
+      "json_sha256": "e6ee26498afd2ebb"
     },
     {
       "slug": "t2_wwu6c_eeg_models",
@@ -304,7 +304,7 @@
       ],
       "json_path": "../data/exports/t2_wwu6c_eeg_models.json",
       "json_bytes": 11850,
-      "json_sha256": "0559f1d0a72bc177"
+      "json_sha256": "f32918cb44830cd7"
     },
     {
       "slug": "t3_wwu6c_opm_and_bug_impact",
@@ -348,7 +348,7 @@
       ],
       "json_path": "../data/exports/t3_wwu6c_opm_and_bug_impact.json",
       "json_bytes": 19740,
-      "json_sha256": "7683bd3b325815ae"
+      "json_sha256": "a42d57bb276e745a"
     },
     {
       "slug": "t5_real_human_sep_sef",
@@ -390,7 +390,7 @@
       ],
       "json_path": "../data/exports/t5_real_human_sep_sef.json",
       "json_bytes": 12121,
-      "json_sha256": "19b6b9a61b662d85"
+      "json_sha256": "33b9b85b4d63d8f3"
     },
     {
       "slug": "unit2_muenster_vs_tampere_6models",
@@ -430,7 +430,7 @@
       ],
       "json_path": "../data/exports/unit2_muenster_vs_tampere_6models.json",
       "json_bytes": 2795,
-      "json_sha256": "072068b2e81e45e1"
+      "json_sha256": "84e164a5025ec7ec"
     },
     {
       "slug": "unit3_tampere_factored_emd",
@@ -469,7 +469,7 @@
       ],
       "json_path": "../data/exports/unit3_tampere_factored_emd.json",
       "json_bytes": 2795,
-      "json_sha256": "8a078ec560ee5766"
+      "json_sha256": "f54650cbdf064e05"
     },
     {
       "slug": "unit4_lifespan_n30_subjects",
@@ -520,7 +520,7 @@
       ],
       "json_path": "../data/exports/unit4_lifespan_n30_subjects.json",
       "json_bytes": 15176,
-      "json_sha256": "ecfd971f43d9f296"
+      "json_sha256": "5c1a39857f021116"
     },
     {
       "slug": "unit5_lifespan_n30_cem_ttis",
@@ -567,7 +567,7 @@
       ],
       "json_path": "../data/exports/unit5_lifespan_n30_cem_ttis.json",
       "json_bytes": 13121,
-      "json_sha256": "fc3f9139fd12aeff"
+      "json_sha256": "33a79b58c0942199"
     },
     {
       "slug": "wave3c_physical_phantoms",
@@ -609,7 +609,7 @@
       ],
       "json_path": "../data/exports/wave3c_physical_phantoms.json",
       "json_bytes": 4300,
-      "json_sha256": "445c0fdd6003fe96"
+      "json_sha256": "6d6415a0441b9024"
     },
     {
       "slug": "r0_hoeltershinken2025_parity",
@@ -630,6 +630,7 @@
         "rust_lsub2_rdm_med_pct",
         "rust_lsub2_rdm_p95_pct",
         "duneuro_lsub2_rdm_med_pct",
+        "duneuro_lsub2_unrest_rdm_med_pct",
         "rust_lsub3_rdm_med_pct",
         "whitney_pbo_rdm_med_pct",
         "venant_mixed_rdm_med_pct",
@@ -643,6 +644,7 @@
         "rust_lsub2_rdm_med_pct",
         "rust_lsub2_rdm_p95_pct",
         "duneuro_lsub2_rdm_med_pct",
+        "duneuro_lsub2_unrest_rdm_med_pct",
         "rust_lsub3_rdm_med_pct",
         "whitney_pbo_rdm_med_pct",
         "venant_mixed_rdm_med_pct",
@@ -655,8 +657,8 @@
         "rust_lsub2_rdm_med_pct"
       ],
       "json_path": "../data/exports/r0_hoeltershinken2025_parity.json",
-      "json_bytes": 15216,
-      "json_sha256": "bdd54d614f7e6ffd"
+      "json_bytes": 16734,
+      "json_sha256": "ef1b588a0f093415"
     }
   ]
 }

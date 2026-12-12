@@ -525,7 +525,7 @@ function buildPillars(d) {
       id: "lean_hardware",
       name: `${leanThms}/${leanThms} Lean 4 Proofs & 4 Hz Telemetry`,
       badge: "0 sorryAx",
-      desc: "Complete formal verification architecture (formalization.yaml v0.4), speedups, and reproducible ROGBEAST provenance.",
+      desc: "Complete formal verification architecture (formalization.yaml v0.4), speedups, and reproducible GPU Workstation provenance.",
       fig: "fig6_hardware_energy_and_lean_verification",
       theorems: [
         `${leanMods} Lean 4 Modules (${leanThms} Theorems)`,
@@ -538,7 +538,7 @@ function buildPillars(d) {
         { k: "4 Hz Telemetry Runs Sealed", v: `${d.telemetry_count || 12} runs`, n: "VRAM, power (W), idle-subtracted Wh, 0.0 MiB swap", cls: "amber" },
         { k: "SHA-256 Sealed Artifacts", v: `${d.ledger_count || 110}+ files`, n: "Full cryptographic provenance ledger" },
       ],
-      tableTitle: "ROGBEAST Verified Hardware Stack",
+      tableTitle: "GPU Workstation Verified Hardware Stack",
       rows: [
         ["GPU & Compute Architecture", "RTX 5070 Ti (16,303 MiB GDDR7)", "Blackwell SM 12.0, 4th-gen RT Cores, FP64 AMGX"],
         ["Host OS & Drivers", "Omarchy 4.6.0-1 · Linux 7.3.6", "NVIDIA 620.73.04 · CUDA 13.5 · Vulkan 1.4.357"],

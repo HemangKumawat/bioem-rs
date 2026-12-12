@@ -1,5 +1,5 @@
 import EegOpenProblems
-/-! Run `lake env lean AxiomCheck.lean`. All 167 public theorems and lemmas across all 25 imported
+/-! Run `lake env lean AxiomCheck.lean`. All 186 public theorems and lemmas across all 26 imported
 modules use only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 zero `sorryAx` and zero custom axioms. -/
 open EegOpenProblems
