@@ -199,7 +199,7 @@
       <a href="../">Overview</a>
       <a href="../thesis/">M.Sc. Thesis</a>
       <a class="active" href="./" aria-current="page">Beyond-Thesis</a>
-      <a href="../live/">Live Runs &amp; Data</a>
+      <a href="../live/">Run Ledger &amp; Data</a>
       <a href="../explorer/">3D &amp; Hardware</a>
     </nav>
     <div class="topbar-actions">
@@ -221,7 +221,7 @@
   <section class="masthead">
     <div>
       <h1>Beyond-thesis research: population OPM helmets, 2 kHz tTIS, anisotropic FEM &amp; subspace smoothers</h1>
-      <p>Every figure and table loads directly from sealed JSON reports and 4 Hz GPU telemetry. Need a quick refresher on the terms? See the <a href="../#guide">60-second guide</a> or explore interactive tables on <a href="../live/">Live Runs &amp; Data</a>.</p>
+      <p>Every figure and table loads directly from sealed JSON reports and 4 Hz GPU telemetry. Need a quick refresher on the terms? See the <a href="../#guide">60-second guide</a> or explore interactive tables on <a href="../live/">Run Ledger &amp; Data</a>.</p>
     </div>
     <aside class="ledger" id="kpi-strip" aria-label="Beyond-thesis ledger">
       <div class="ledger-group"><div class="skel" style="height:120px"></div></div>
@@ -262,7 +262,7 @@ const PLAIN_BY_PILLAR = {
   cem_tdcs_ttis_unit5: {
     q: "Can a pure-Rust GPU Complete Electrode Model reproduce landmark EEG/tDCS/tTIS papers, protect clinical tDCS against drying electrode gel, and steer deep-brain temporal interference across aging (ages 21–80)?",
     f: "Matches independent SciPy direct sparse LU to 1.14e-13 (real) and 1.45e-13 (complex128). On 5.34M WWU-6c, exact 2 kHz capacitive CEM converges in 5 Krylov steps (1.37e-11 vs 40.3% 1st-order error, 0.0 s re-setup), and Minimax CEM D-CMI keeps 10x dry-anode voltage at 24.4 V vs 93.7 V Bipolar / 46.3 V D-CMI. Across 30 adult heads (ages 21.6–80.2 y, 124.2M tets), multichannel mTI-D-CMI lifts deep-brain selectivity 2.17x over deep tDCS (median 1.04 vs 0.45, crossing >1.0 in 17/30 heads) and remains age-resilient.",
-    w: "Unifies Münster's clinical D-CMI tDCS optimization and Tampere's Complete Electrode Model + capacitive tTIS inside one zero-setup GPU engine backed by 14 new Lean 4 theorems (121/121 total) and 5/5 audit PASS.",
+    w: "Unifies Münster's clinical D-CMI tDCS optimization and Tampere's Complete Electrode Model + capacitive tTIS inside one zero-setup GPU engine backed by Lean 4 theorems (186/186 Mathlib total across 26 modules + 629 guards) and 5/5 audit PASS.",
     params: "Schrader 4-sphere (Z in [1e-5, 50] Ohm·m^2, 3 skull regimes) + 5.34M WWU-6c (73 r=6 mm patches, real N20 S1, 2 kHz wt=0.628) + 30 TetMesHeads 9c heads (72 patches, 124.2M tets) · 67.2 Wh GPU · 0.0 MiB swap"
   },
   tetmesheads_n30_unit4a: {
@@ -339,9 +339,9 @@ const PLAIN_BY_PILLAR = {
   },
   lean_hardware: {
     q: "How do we guarantee the mathematics has no hidden flaws and that every GPU number is reproducible?",
-    f: "121 mathematical theorems across 23 Lean 4 modules compile with zero gaps (0 sorryAx). Every GPU run is monitored at 4 Hz for power, VRAM, and swap (0.0 MiB swap everywhere) with SHA-256 checksums.",
+    f: "186 public Mathlib-backed theorems & lemmas across 26 imported modules (100% axiom-checked in AxiomCheck.lean, including 19 single-AST bioem-spec proofs, plus 629 standalone software-contract guards across 9 proof/*.lean files) compile with zero gaps (0 sorryAx). Every GPU run is monitored at 4 Hz for power, VRAM, and swap (per-run swap spillover logged transparently) with SHA-256 checksums.",
     w: "Gives supervisors and reviewers machine-checked mathematical proof alongside complete hardware energy and reproducibility logs.",
-    params: "Lean 4 v4.36.0-rc2 + Mathlib (23 modules, 121 theorems) · RTX 5070 Ti 16 GiB GDDR7 · 16/16 duneuro-amgx Rust tests · 4 Hz NVML telemetry"
+    params: "Lean 4 v4.36.0-rc2 + Mathlib (26 modules, 186/186 theorems) + 629 guards · RTX 5070 Ti 16 GiB GDDR7 · 67/67 Rust tests · 4 Hz NVML telemetry"
   }
 };
 
@@ -383,8 +383,8 @@ function buildPillars(d) {
   const u4 = r.unit4_tetmesheads_n30_population || {};
   const u5 = r.unit5_cem_tdcs_ttis_lifespan || {};
 
-  const leanThms = d.lean_theorems_verified || 121;
-  const leanMods = d.lean_modules_count || 23;
+  const leanThms = d.lean_theorems_verified || 186;
+  const leanMods = d.lean_modules_count || 25;
   const regStudies = d.registry_studies_count || 27;
 
   const wwuMeg = (mg.heads && mg.heads.wwu_6c) || {};
@@ -437,7 +437,7 @@ function buildPillars(d) {
   const u5a = u5.experiment_5a_scipy_lu_and_pursiainen2017 || {};
   const u5gk = u5a.gatekeep || {};
   const u5b = u5.experiment_5b_wwu6c_dcmi_minimax_capacitive || {};
-  const u5cap = u5b.capacitive_2khz_soderholm_vs_exact || {};
+  const u5cap = u5b.capacitive_2khz_exact_vs_first_order_rc || u5b.capacitive_2khz_soderholm_vs_exact || {};
   const u5asym = u5b.nonlinear_gpu_asymmetric_anode_dry_10x_plus_resistive_skull || {};
   const u5c = (u5.experiment_5c_tetmesheads_n30_lifespan_tdcs_ttis || {}).cohort_summary || {};
   const u5d = u5c.distributions || {};
@@ -464,7 +464,7 @@ function buildPillars(d) {
       ],
       metrics: [
         { k: "Independent SciPy LU Parity", v: `${u5gk.scipy_lu_dc_max_rel_err?.toExponential(2) ?? "1.14e-13"} / ${u5gk.scipy_lu_complex128_max_rel_err?.toExponential(2) ?? "1.45e-13"}`, n: `Real DC / Complex128 LU · Reciprocity ${u5gk.cem_helmholtz_reciprocity_rel_err?.toExponential(2) ?? "3.71e-12"} · Gen-CEM Euler ${u5gk.gpu_cem_euler_rel_err?.toExponential(2) ?? "5.80e-14"}`, cls: "teal" },
-        { k: "WWU-6c 2 kHz Capacitive CEM", v: `${((u5cap.soderholm_lin_complex_rel_err ?? 0.4034) * 100).toFixed(1)}% -> ${u5cap.exact_complex_rel_err?.toExponential(2) ?? "1.37e-11"}`, n: `Söderholm (2026) 1st-order error vs Shift-Invariant Real-Arnoldi (5 iters, 0.0 s re-setup); -30.2 deg terminal vs -0.02 deg brain`, cls: "teal" },
+        { k: "WWU-6c 2 kHz Capacitive CEM", v: `${(((u5cap.first_order_rc_perturbation_rel_err ?? u5cap.soderholm_lin_complex_rel_err ?? 0.4034)) * 100).toFixed(1)}% -> ${u5cap.exact_complex_rel_err?.toExponential(2) ?? "1.37e-11"}`, n: `1st-order RC perturbation baseline vs Shift-Invariant Real-Arnoldi exact parallel-RC solve (5 iters, 0.0 s re-setup); -30.2 deg terminal vs -0.02 deg brain`, cls: "teal" },
         { k: "10x Dry-Anode Peak Voltage (GPU)", v: `${u5asym.bipolar_2elec?.compliance_vpp_V?.toFixed(1) ?? "93.7"} V -> ${u5asym.minimax_robust_cem_dcmi?.compliance_vpp_V?.toFixed(1) ?? "24.4"} V`, n: `Bipolar 93.7 V · D-CMI 46.3 V · Minimax CEM D-CMI 24.4 V (<30 V clinical limit) at 99.9% worst-case S1 E_dir`, cls: "amber" },
         { k: "N=30 Deep-to-Cortex Selectivity", v: `${u5d.deep_tdcs_selectivity?.median?.toFixed(2) ?? "0.45"} -> ${u5d.deep_4elec_ttis_selectivity?.median?.toFixed(2) ?? "0.61"} -> ${u5d.deep_mti_dcmi_selectivity?.median?.toFixed(2) ?? "1.04"}`, n: `2.17x median gain over deep tDCS (17/30 > 1.0, max 1.46); Age vs mTI sel r=${u5r.age_vs_deep_mti_selectivity?.pearson_r?.toFixed(2) ?? "+0.33"} · 67.2 Wh · 0.0 MiB swap`, cls: "teal" },
       ],
@@ -473,7 +473,7 @@ function buildPillars(d) {
         ["5A. Somersalo (1992) & Pursiainen/Lew/Wolters (2017)", "Z in [1e-5, 50] Ohm·m^2 · 3 skulls", "Adult low-Z shunting -5.83% rad / -6.34% tan MAG; clinical Z=0.5 RDM=0.008%; neonatal fontanelle flips rad sign (+1.58%); FD(ln Z)=1.08e-9"],
         ["5B. Muhle/Wolters (2026) WWU-6c S1 D-CMI & Minimax", "5.34M tets · 73 r=6 mm patches", "4x1 HD yields 0.0038 V/m on tangential S1; D-CMI raises focality 0.40 -> 0.60; Minimax CEM keeps 24.4 V under 10x anode drying + -40% skull"],
         ["Observed Limits & Open Gaps (Unit 5+6)", "Universal M1: -13.9% to 110.9% · 17/30 <10 tris", "8/30 heads <50% eff under universal M1 template (needs individual MRI); 17/30 TetMesHeads have >=1 coarse patch (<10 scalp tris); N=30 is isotropic-only (no DTI)"],
-        ["5B. Söderholm/Pursiainen (BSPC 2026) 2 kHz Capacitive", "5 Krylov iters · 0.0 s re-setup", "1st-order linearization has 40.3% complex residual on WWU-6c (41–46% across 6 aging decades) vs Exact Real-Arnoldi <= 3.14e-11"],
+        ["5B. Parallel-RC 2 kHz Capacitive CEM (inspired by Söderholm et al. BSPC 2026)", "5 Krylov iters · 0.0 s re-setup", "1st-order RC perturbation baseline has 40.3% complex residual on WWU-6c (41–46% across 6 aging decades) vs Exact Real-Arnoldi <= 3.14e-11"],
         ["5C. Grossman (2017) + First N=30 Lifespan Aging Study", "124.2M tets · Ages 21.6–80.2 y", "30/30 monotonic win (tDCS < 4el-tTIS < mTI-D-CMI); Universal template: M1 E_dir drops to 70.7% (min -13.9%) vs Deep mTI sel 94.9%; Audit 5/5 PASS"],
       ]
     },
@@ -489,8 +489,8 @@ function buildPillars(d) {
       fig: "fig13_unit4_tetmesheads_n30",
       theorems: [
         "Nuisance.efficientInfo_superadditive",
-        "OptimalDesign.frank_wolfe_duality_gap_nonneg",
-        "OptimalDesign.caratheodory_dopt_support_bound",
+        "OptimalDesign.box_log_efficientInfo_fw_gap",
+        "OptimalDesign.caratheodory_d_optimal_support_le",
         "PodGalerkinRom.pod_cea_optimality",
         "MegBiotSavart.meg_euler_zero_homogeneity"
       ],
@@ -813,7 +813,7 @@ function buildPillars(d) {
       desc: "Six age/sex-stratified 9-compartment adult anatomies (21.6–74.0 y, 24.82M tets, 66k Sobol heads, 9 heads total).",
       fig: "fig10_population_tetmesheads_9c",
       theorems: [
-        "EulerHomogeneity.eeg_euler_homogeneity_neg_one",
+        "AdjointSensitivity.euler_scaling_transfer_identity",
         "NuisanceInformation.efficientInfo_superadditive",
         "OptimalDesign.box_log_efficientInfo_fw_gap",
         "PodGalerkinRom.pod_cea_optimality"
@@ -849,7 +849,7 @@ function buildPillars(d) {
       metrics: [
         { k: "Machine-Checked Lean 4 Theorems", v: `${leanThms} / ${leanThms}`, n: `0 sorryAx across ${leanMods} bioEM verification modules`, cls: "teal" },
         { k: "Declarative Registry Validation", v: `${regStudies} / ${regStudies} studies`, n: "Zero hardcoded paths, 395/395 pytest PASS", cls: "teal" },
-        { k: "4 Hz Telemetry Runs Sealed", v: `${d.telemetry_count || 12} runs`, n: "VRAM, power (W), idle-subtracted Wh, 0.0 MiB swap", cls: "amber" },
+        { k: "4 Hz Telemetry Runs Sealed", v: `${d.telemetry_count || 12} runs`, n: "VRAM, power (W), idle-subtracted Wh, & swap spillover audited", cls: "amber" },
         { k: "SHA-256 Sealed Artifacts", v: `${d.ledger_count || 110}+ files`, n: "Full cryptographic provenance ledger" },
       ],
       tableTitle: "Verified GPU Hardware Stack & 16-Core CPU (32 GB RAM) vs. GPU Speedup",
@@ -867,8 +867,8 @@ function buildPillars(d) {
 
 function renderKpis(d) {
   const strip = document.getElementById("kpi-strip");
-  const leanThms = d.lean_theorems_verified || 121;
-  const leanMods = d.lean_modules_count || 23;
+  const leanThms = d.lean_theorems_verified || 186;
+  const leanMods = d.lean_modules_count || 25;
   const nJson = Object.keys(d.reports || {}).length;
   const nFig = (d.figures || []).length;
   strip.innerHTML = `

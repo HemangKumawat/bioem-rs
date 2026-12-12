@@ -1,8 +1,8 @@
-# EEG/MEG/OPM Bioelectromagnetism Open Problems — Lean 4 Formalization (`107 / 107` Theorems)
+# EEG/MEG/OPM Bioelectromagnetism Open Problems — Lean 4 Formalization (`186 / 186` Theorems & Lemmas)
 
 Standalone **Lean 4** + **Mathlib** formalization supporting `bioem-rs`, the BioEM Open-Problems Ontology, and the IBB Münster / Tampere University verification suite.
 
-- **Verified Theorems:** **`107 / 107`** across **21 modules** (checked in [`AxiomCheck.lean`](AxiomCheck.lean))
+- **Verified Declarations:** **`186 / 186`** across **26 modules** (100% axiom-checked in [`AxiomCheck.lean`](AxiomCheck.lean); includes `19` auto-generated kernel theorems in `GeneratedKernels.lean` byte-locked to `specs/bioem_kernels.py` alongside `generated_kernels.rs`, `generated_laws.py`, and `thesis/generated_equations.tex`)
 - **Axioms Used:** Strictly standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) — **zero `sorry`**, **zero custom axioms**, **zero unproved megatheorems**
 - **Build Policy:** `warn.sorry = true`, `warningAsError = true`, `autoImplicit = false`, `relaxedAutoImplicit = false` in [`lakefile.toml`](lakefile.toml)
 - **Metadata:** Mathlib Initiative [`formalization.yaml`](formalization.yaml) (`v0.4` schema compliant)
@@ -18,12 +18,12 @@ Standalone **Lean 4** + **Mathlib** formalization supporting `bioem-rs`, the Bio
 
 lake exe cache get              # download prebuilt Mathlib oleans
 lake build                      # strict build (warn.sorry = true, warningAsError = true)
-lake env lean AxiomCheck.lean   # audit all 107 theorems: strictly [propext, Classical.choice, Quot.sound]
+lake env lean AxiomCheck.lean   # audit all 186 declarations: strictly [propext, Classical.choice, Quot.sound]
 ```
 
 ---
 
-## Module Overview (`21` Modules · `107` Audited Theorems)
+## Module Overview (`26` Modules · `186` Audited Declarations)
 
 | Module | Theorems | Research Layer / Problems | Core Verified Content |
 |---|---:|---|---|
@@ -35,23 +35,28 @@ lake env lean AxiomCheck.lean   # audit all 107 theorems: strictly [propext, Cla
 | [`TwoGridAmg.lean`](EegOpenProblems/TwoGridAmg.lean) | 4 | L1 (GPU AMGX two-grid convergence) | Galerkin coarse projection idempotency & `K`-symmetry, Pythagorean `K`-energy orthogonality, coarse-correction energy non-increase, and geometric `k`-cycle energy contraction |
 | [`PodGalerkinRom.lean`](EegOpenProblems/PodGalerkinRom.lean) | 6 | L1–L2 (`calibration-uncertainty`, `tes-robust`) | Affine stiffness projection, Galerkin orthogonality, energy Pythagoras, Céa optimality, computable a-posteriori residual bound & exact span reproduction |
 | [`EmpiricalCriteria.lean`](EegOpenProblems/EmpiricalCriteria.lean) | 1 | L1–L2 (`opm-orientation`, `transfer-test`) | Transfer-matrix Lipschitz residual bound + empirical predicate definitions |
-| [`NuisanceInformation.lean`](EegOpenProblems/NuisanceInformation.lean) | 9 | L2 (`skull-bound`, `opm-orientation`, `model-error-bae`) | Schur-complement efficient Fisher info, scalar CRB, monotonicity, exact superadditivity excess formula, strictness iff, and finite-sum superadditivity |
+| [`NuisanceInformation.lean`](EegOpenProblems/NuisanceInformation.lean) | 10 | L2 (`skull-bound`, `opm-orientation`, `model-error-bae`) | Schur-complement efficient Fisher info, scalar CRB, monotonicity, exact superadditivity excess formula, strictness iff, and finite-sum superadditivity |
 | [`GaussianCrlb.lean`](EegOpenProblems/GaussianCrlb.lean) | 4 | L2 (`skull-bound`, `opm-orientation`) | Linear-Gaussian Slepian–Bangs Fisher PSD, multimodal block-additive Fisher info, exact finite-sample Gauss–Markov / Cramér–Rao Loewner lower bound & joint EMEG CRLB tightening bridge |
 | [`OptimalDesign.lean`](EegOpenProblems/OptimalDesign.lean) | 10 | L2 (`skull-bound`, `opm-orientation`) | Weighted Fisher PSD & triaxial Loewner dominance, cardinality-`k` box top-`k` LMO bound, Schur concavity & dual linear bound, global Frank–Wolfe duality certificate for discrete `k`-site OPM placement, matrix `log det` concavity, Kiefer–Wolfowitz D-optimal equivalence bound, and Carathéodory `p(p+1)/2` support bounds |
-| [`MixedRank.lean`](EegOpenProblems/MixedRank.lean) | 8 | L3 (`mixed-rank-unbiased`) | Complete if-and-only-if theory of mixed-rank dipole scan unbiasedness (DOF-normalized & additive) + strict bias counterexamples for raw RV and naive `score / rank` |
-| [`DipoleScan.lean`](EegOpenProblems/DipoleScan.lean) | 3 | L3 (`multi-source`) | Single-dipole scan least-squares residual & sLORETA score equivalence + two-source ghost counterexample |
-| [`InverseIdentifiability.lean`](EegOpenProblems/InverseIdentifiability.lean) | 3 | L3 (`depth-bias`, `extended-source-uncertainty`) | Silent source existence, observational indistinguishability, and `2k`-spark sparse uniqueness |
+| [`MixedRank.lean`](EegOpenProblems/MixedRank.lean) | 11 | L3 (`mixed-rank-unbiased`) | Complete if-and-only-if theory of mixed-rank dipole scan unbiasedness (DOF-normalized & additive) + strict bias counterexamples for raw RV and naive `score / rank` |
+| [`DipoleScan.lean`](EegOpenProblems/DipoleScan.lean) | 5 | L3 (`multi-source`) | Single-dipole scan least-squares residual & sLORETA score equivalence + two-source ghost counterexample |
+| [`InverseIdentifiability.lean`](EegOpenProblems/InverseIdentifiability.lean) | 4 | L3 (`depth-bias`, `extended-source-uncertainty`) | Silent source existence, observational indistinguishability, and `2k`-spark sparse uniqueness |
 | [`Regularisation.lean`](EegOpenProblems/Regularisation.lean) | 2 | L3 (`hierarchical-priors`) | Positive-definiteness of Tikhonov normal matrix & unique solvability for `λ > 0` |
 | [`SubspaceKalman.lean`](EegOpenProblems/SubspaceKalman.lean) | 16 | L3 (`kalman-scaling`, `depth-bias`) | Exact invariant-subspace SKF predict/update/invSqrt/standardization, BDF2 velocity noise & cross-cov, `3×3` Block-sLORETA zero-bias & scale-invariance, exact RTS smoother (`gain`, `mean`, `cov`), plus Stationary OU & Matérn-3/2 Lyapunov prior invariance |
 | [`ConformalLocalization.lean`](EegOpenProblems/ConformalLocalization.lean) | 3 | L3 (`calibration-uncertainty`, `bioem.uq`) | Finite-sample distribution-free split-conformal coverage lower bound `≥ 1 - α` & injective equality |
 | [`RobustStimulation.lean`](EegOpenProblems/RobustStimulation.lean) | 2 | L4 (`tes-robust`, `tes-solvers`) | Convexity of tES current constraints & convexity of worst-case robust misfit |
 | [`FactoredSubspacePrior.lean`](EegOpenProblems/FactoredSubspacePrior.lean) | 7 | L3 (`kalman-scaling`, `anatomical-priors`, `opm-skf-drift`) | Factored spatial priors `P_0 = B Bᵀ`, Gavish–Donoho truncated-SVD projectors, unbounded RW/CR variance growth vs stationary OU invariance & exact Zeffiro `kf_sL_update.m:18` omitted-`sqrt` defect |
-| [`AnisotropicTensorFem.lean`](EegOpenProblems/AnisotropicTensorFem.lean) | 8 | L0–L2 (`dti-white-matter-anisotropy`, `skull-anisotropy`) | Full `3×3` SPD tensor FEM symmetry, PSD, uniform ellipticity coercivity & AMG spectral equivalence, Helmholtz reciprocity, affine POD–Galerkin Céa optimality & degree-`-1` tensor Euler scaling |
-| [`DeltaEllipsoid.lean`](EegOpenProblems/DeltaEllipsoid.lean) | 7 | L3 (`calibration-uncertainty`, `bioem.uq`) | Variable-projection orthogonality & Loewner Fisher monotonicity, rank-1 delta covariance SPD & Loewner inflation, exact Sherman–Morrison inverse, Mahalanobis monotonicity & geometric ellipsoid containment `E_plug ⊆ E_δ` |
+| [`AnisotropicTensorFem.lean`](EegOpenProblems/AnisotropicTensorFem.lean) | 9 | L0–L2 (`dti-white-matter-anisotropy`, `skull-anisotropy`) | Full `3×3` SPD tensor FEM symmetry, PSD, uniform ellipticity coercivity & AMG spectral equivalence, Helmholtz reciprocity, affine POD–Galerkin Céa optimality & degree-`-1` tensor Euler scaling |
+| [`DeltaEllipsoid.lean`](EegOpenProblems/DeltaEllipsoid.lean) | 11 | L3 (`calibration-uncertainty`, `bioem.uq`) | Variable-projection orthogonality & Loewner Fisher monotonicity, rank-1 delta covariance SPD & Loewner inflation, exact Sherman–Morrison inverse, Mahalanobis monotonicity & geometric ellipsoid containment `E_plug ⊆ E_δ` |
+| [`CompleteElectrodeModel.lean`](EegOpenProblems/CompleteElectrodeModel.lean) | 10 | L1–L4 (`cem-robin-fem`, `tes-impedance-uncertainty`) | Coupled CEM symmetry, Robin energy identity, PSD & pinned coercivity, Somersalo shunting monotonicity, Helmholtz reciprocity, discrete impedance adjoint & generalized CEM Euler conservation |
+| [`TemporalInterference.lean`](EegOpenProblems/TemporalInterference.lean) | 6 | L4 (`tes-ti`, `cem-robin-fem`) | Directional TI envelope non-negativity, homogeneity, subadditivity, equal-amplitude tightness, non-negative-quadrant concavity & parallel-RC admittance magnitude bound |
+| [`CutFemWellPosed.lean`](EegOpenProblems/CutFemWellPosed.lean) | 10 | L1–L3 (`cutfem-ghost-penalty`, `continuous-dipole-sens`) | Unfitted sliver conditioning blowup, ghost-penalty uniform coercivity/conditioning, SPD stiffness, Strang's First Lemma & Céa corollary, exact transfer-matrix dipole derivative |
+| [`HierarchicalBayes.lean`](EegOpenProblems/HierarchicalBayes.lean) | 22 | L3 (`hierarchical-priors`, `ramus`, `champagne-sbl`) | Woodbury IAS duality & monotonic Gibbs descent (Gamma & Inv-Gamma), SHAL1R unit variance, RAMUS bias-variance identity, active-set Loewner pruning bounds, depth-weighted scale & Champagne SBL global min |
+| [`GeneratedKernels.lean`](EegOpenProblems/GeneratedKernels.lean) | 19 | L0–L4 (`bioem-spec` 4-target compiler) | Auto-generated single-AST proofs byte-locked to Rust (`generated_kernels.rs`), Python (`generated_laws.py`), and LaTeX (`thesis/generated_equations.tex`): consistent P1 CEM triangle mass SPD/conservation, anisotropic LSUB transition charge neutrality & reciprocity, MEG Gauss–curl face antisymmetry & degree-`0` homogeneity, capacitive RC compliance, EEG `S/m ↔ S/mm` dimensional invariance, Owen/Jansen Sobol shift invariance & evoked variance reduction |
 
 ---
 
-## Item-to-Lean Correspondence (All `107` Audited Declarations)
+## Item-to-Lean Correspondence (Core Index; All `186 / 186` Declarations Audited in `AxiomCheck.lean`)
 
 ### Paper A — Forward Physics, GPU Adjoints, Two-Grid AMG & POD-Galerkin Model Reduction (`25` Theorems)
 

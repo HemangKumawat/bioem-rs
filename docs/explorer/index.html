@@ -256,7 +256,7 @@ button, input, select { font: inherit; color: inherit; }
       <a href="../">Overview</a>
       <a href="../thesis/">M.Sc. Thesis</a>
       <a href="../results/">Beyond-Thesis</a>
-      <a href="../live/">Live Runs &amp; Data</a>
+      <a href="../live/">Run Ledger &amp; Data</a>
       <a class="active" href="./" aria-current="page">3D &amp; Hardware</a>
     </nav>
     <div class="topbar-actions">
@@ -359,7 +359,7 @@ button, input, select { font: inherit; color: inherit; }
 
           <!-- Colorbar (bottom-left) -->
           <div class="overlay-bl" id="stage-colorbar">
-            <span style="font-size:11px;color:var(--ink);font-weight:550" id="cb-title">Live Scalp Potential (&mu;V)</span>
+            <span style="font-size:11px;color:var(--ink);font-weight:550" id="cb-title">Scalp Potential (&mu;V)</span>
             <div class="colorbar" id="cb-bar" style="background:linear-gradient(90deg,#1D4ED8,#3B82F6,#DCE7F3,#FB7185,#E11D48)"></div>
             <div class="cb-ticks"><span id="cb-min">-2.4 &mu;V</span><span id="cb-mid">0</span><span id="cb-max">+2.4 &mu;V</span></div>
           </div>
@@ -570,7 +570,7 @@ button, input, select { font: inherit; color: inherit; }
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title" id="hw-chart-title">Live 4 Hz GPU Memory, Power &amp; Temperature Traces</h2>
+            <h2 class="panel-title" id="hw-chart-title">Recorded 4 Hz GPU Memory, Power &amp; Temperature Traces</h2>
             <span class="panel-sub" id="hw-chart-sub">Hover anywhere to scrub exact unsmoothed sensor readings across all 4 tracks</span>
           </div>
           <div class="seg">
@@ -599,7 +599,7 @@ button, input, select { font: inherit; color: inherit; }
         <div class="spec-list" id="hw-spec-list"></div>
         <div style="padding:10px 12px;border-top:1px solid var(--border)">
           <div class="callout-box">
-            <strong>Live auto-discovery:</strong> Every post-update verification run (<code>Sphere-4L</code>, <code>WWU-6c</code>, <code>Malte-9c</code>, <code>Ernie-Refined 5.97M</code>, <code>Unit 5+6 CEM tDCS/tTIS</code>) drops its raw 4 Hz CSV + Print/Dark SVGs into <code>workbench/data/telemetry/</code> &mdash; hit <strong>Refresh</strong> above to compare runs immediately with zero server restart.
+            <strong>Recorded telemetry:</strong> Every verification run (<code>Sphere-4L</code>, <code>WWU-6c</code>, <code>Malte-9c</code>, <code>Ernie-Refined 5.97M</code>, <code>Unit 5+6 CEM tDCS/tTIS</code>) records its raw 4 Hz CSV + Print/Dark SVGs into <code>workbench/data/telemetry/</code> for reproducible inspection.
           </div>
         </div>
       </aside>
@@ -1895,7 +1895,7 @@ button, input, select { font: inherit; color: inherit; }
     const cMid = document.getElementById('cb-mid');
     const cMax = document.getElementById('cb-max');
     if (state.mode === 'sep') {
-      title.textContent = 'Live Scalp Potential (µV)';
+      title.textContent = 'Scalp Potential (µV)';
       bar.style.background = 'linear-gradient(90deg,#1D4ED8,#3B82F6,#DCE7F3,#FB7185,#E11D48)';
       cMin.textContent = '-2.4 µV'; cMid.textContent = '0'; cMax.textContent = '+2.4 µV';
     } else if (state.dipMetric === 'rdm') {
@@ -1931,7 +1931,7 @@ button, input, select { font: inherit; color: inherit; }
     document.getElementById('insp-sep').style.display = mode === 'sep' ? 'flex' : 'none';
     document.getElementById('insp-dip').style.display = mode === 'dipoles' ? 'flex' : 'none';
     document.getElementById('stage-title').textContent = mode === 'sep'
-      ? 'Interactive 3D WWU-6c Head & Live Human SEP'
+      ? 'Interactive 3D WWU-6c Head & Human SEP'
       : '90 Stratified Cortical Dipoles · 6c FEM vs 3-Shell BEM';
     updateColorbar();
     if (mode === 'dipoles') {
@@ -2087,7 +2087,7 @@ button, input, select { font: inherit; color: inherit; }
             `pos: (${best.fit.pos.map(v => v.toFixed(1)).join(', ')}) mm`);
         } else if (best.kind === 'elec') {
           showTip(e.clientX, e.clientY,
-            `<strong>Electrode ${best.name}</strong><br>Live SEP: ${best.uv >= 0 ? '+' : ''}${best.uv.toFixed(3)} &mu;V`);
+            `<strong>Electrode ${best.name}</strong><br>SEP: ${best.uv >= 0 ? '+' : ''}${best.uv.toFixed(3)} &mu;V`);
         } else if (best.kind === 'dipole') {
           const unit = state.dipMetric === 'rdm' ? '%' : ' mm';
           showTip(e.clientX, e.clientY,
@@ -2370,10 +2370,9 @@ button, input, select { font: inherit; color: inherit; }
     }
     const csvBtn = document.getElementById('hw-dl-csv');
     if (csvBtn) {
-      if (csvBtn._blobUrl) URL.revokeObjectURL(csvBtn._blobUrl);
-      csvBtn._blobUrl = URL.createObjectURL(new Blob([run.csv || ''], { type: 'text/csv;charset=utf-8' }));
-      csvBtn.href = csvBtn._blobUrl;
-      csvBtn.download = `${run.id}_telemetry.csv`;
+      csvBtn.style.display = 'none';
+      csvBtn.removeAttribute('href');
+      csvBtn.removeAttribute('download');
     }
 
     // Spillover verdict badge

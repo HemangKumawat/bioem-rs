@@ -3,9 +3,11 @@
   "title": "T5 \u00b7 Real Human 1,198-Trial Median-Nerve SEP & SQUID-SEF Fits",
   "group": "M.Sc. Thesis (Part 1)",
   "scope": "thesis",
+  "view_only": true,
+  "downloadable": false,
   "description": "Continuous dipole coordinates (x,y,z mm), dipole moment (nAm), Goodness-of-Fit (%), and millimeter shifts vs. 6c LSUB N=2 on Zenodo 3888381.",
   "source_sealed_json": "docs/wolters-lab/thesis_queue/thesis_t5_real_sep_sef_6c_3c_bem.json",
-  "exported_utc": "2026-12-11T07:56:51Z",
+  "exported_utc": "2026-12-11T14:23:43Z",
   "n_rows": 33,
   "columns": [
     "modality",

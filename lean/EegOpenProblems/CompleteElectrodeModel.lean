@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Complete Electrode Model (CEM): Coercivity, Shunting, Reciprocity & Euler Law
+# Complete Electrode Model (CEM): PSD Energy, Pinned Coercivity, Shunting, Reciprocity & Euler Law
 
 Problems `cem-robin-fem`, `tes-impedance-uncertainty`, and `GROUP_DIFF #1` (bridging
 Tampere University's Complete Electrode Model — Somersalo, Cheney & Isaacson 1992;
@@ -11,15 +11,18 @@ IBB Münster's GPU adjoint FEM stack).
 For a volume stiffness matrix `K(σ) = ∑_k σ_k K^(k)` on interior/scalp nodes `n` and
 `L` finite-area scalp electrode patches `E_ℓ` with contact impedances `Z_ℓ > 0`, the
 coupled Complete Electrode Model (CEM) operator on `(u, U) : (n ⊕ L) → ℝ` is
-`M(σ, Z) = ∑_k σ_k M_vol^(k) + ∑_ℓ (1 / Z_ℓ) M_surf^(ℓ)`, where each surface patch
-operator has the rank-sum quadratic form `∑_j w_{ℓ,j} (u_j - U_ℓ)²`.
+`M(σ, Z) = ∑_k σ_k M_vol^(k) + ∑_ℓ (1 / Z_ℓ) M_surf^(ℓ)`. Here `surfacePatchMatrix` models
+a lumped/diagonal-node patch quadrature `∑_j w_{ℓ,j} (u_j - U_ℓ)²` (whereas the Rust P1 FEM
+assembler `cem.rs` integrates the consistent P1 triangle mass matrix on each surface triangle).
 
 Machine-checked here (zero `sorry`):
 * `cem_surface_block_symm` — each electrode Robin surface operator is symmetric.
 * `cem_stiffness_symm` — the coupled CEM matrix `M(σ, Z)` is symmetric.
 * `cem_surface_energy_eq` — exact Robin boundary energy identity
   `⟨(u, U), M_surf^(ℓ) (u, U)⟩ = ∑_j w_{ℓ,j} (u_j - U_ℓ)²`.
-* `cem_energy_nonneg` — CEM energy is non-negative for `σ_k ≥ 0`, `Z_ℓ > 0`, `w ≥ 0`.
+* `cem_energy_nonneg` — unpinned CEM energy is PSD (`≥ 0`) for `σ_k ≥ 0`, `Z_ℓ > 0`, `w ≥ 0`.
+* `cem_pinned_energy_pos` — strict positive definiteness (`> 0`) on non-zero pinned states
+  whenever the grounded volume operator is coercive and every electrode couples to a weighted node.
 * `cem_shunting_monotone_in_impedance` — lowering contact impedance (`0 < Z' ≤ Z`)
   monotonically increases the CEM quadratic form (`M(σ, Z') ⪰ M(σ, Z)`), formally proving
   Somersalo (1992) / Pursiainen (2017) electrode shunting monotonicity.
@@ -120,6 +123,60 @@ theorem cem_energy_nonneg [Fintype L] [Fintype κ]
     rw [cem_surface_energy_eq]
     refine mul_nonneg (one_div_nonneg.mpr (le_of_lt (hZ ℓ))) ?_
     exact Finset.sum_nonneg fun j _ => mul_nonneg (hw ℓ j) (sq_nonneg _)
+
+/-- Strict positive definiteness (pinned coercivity) of the grounded CEM operator: if the volume
+energy is strictly positive whenever the nodal field `x ∘ Sum.inl` is non-zero, and every
+electrode `ℓ` attaches to at least one node `j` with `w ℓ j > 0`, then every non-zero state `x`
+has strictly positive coupled CEM energy. -/
+theorem cem_pinned_energy_pos [Fintype L] [Fintype κ]
+    (σ : κ → ℝ) (hσ : ∀ k, 0 ≤ σ k)
+    (Mvol : κ → Matrix (n ⊕ L) (n ⊕ L) ℝ) (hVolPsd : ∀ k x, 0 ≤ dotProduct x (Mvol k *ᵥ x))
+    (hVolStrict : ∀ x : (n ⊕ L) → ℝ, (∃ j : n, x (Sum.inl j) ≠ 0) →
+      0 < dotProduct x ((∑ k, σ k • Mvol k) *ᵥ x))
+    (Z : L → ℝ) (hZ : ∀ ℓ, 0 < Z ℓ)
+    (w : L → n → ℝ) (hw : ∀ ℓ j, 0 ≤ w ℓ j)
+    (hPatchNonempty : ∀ ℓ : L, ∃ j : n, 0 < w ℓ j)
+    (x : (n ⊕ L) → ℝ) (hx : x ≠ 0) :
+    0 < dotProduct x ((∑ k, σ k • Mvol k + ∑ ℓ, (1 / Z ℓ) • surfacePatchMatrix (w ℓ) ℓ) *ᵥ x) := by
+  rw [Matrix.add_mulVec, dotProduct_add]
+  have hSurfNonneg :
+      0 ≤ dotProduct x ((∑ ℓ, (1 / Z ℓ) • surfacePatchMatrix (w ℓ) ℓ) *ᵥ x) := by
+    simp only [Matrix.sum_mulVec, dotProduct_sum, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
+    refine Finset.sum_nonneg fun ℓ _ => ?_
+    rw [cem_surface_energy_eq]
+    exact mul_nonneg (one_div_nonneg.mpr (le_of_lt (hZ ℓ)))
+      (Finset.sum_nonneg fun j _ => mul_nonneg (hw ℓ j) (sq_nonneg _))
+  have hVolNonneg : 0 ≤ dotProduct x ((∑ k, σ k • Mvol k) *ᵥ x) := by
+    simp only [Matrix.sum_mulVec, dotProduct_sum, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
+    exact Finset.sum_nonneg fun k _ => mul_nonneg (hσ k) (hVolPsd k x)
+  by_cases hNode : ∃ j : n, x (Sum.inl j) ≠ 0
+  · exact add_pos_of_pos_of_nonneg (hVolStrict x hNode) hSurfNonneg
+  · push Not at hNode
+    have hElec : ∃ ℓ : L, x (Sum.inr ℓ) ≠ 0 := by
+      by_contra hAll
+      push Not at hAll
+      apply hx
+      funext a
+      cases a with
+      | inl j => exact hNode j
+      | inr ℓ => exact hAll ℓ
+    rcases hElec with ⟨ℓ₀, hℓ₀⟩
+    rcases hPatchNonempty ℓ₀ with ⟨j₀, hj₀⟩
+    have hSurfPos :
+        0 < dotProduct x ((∑ ℓ, (1 / Z ℓ) • surfacePatchMatrix (w ℓ) ℓ) *ᵥ x) := by
+      simp only [Matrix.sum_mulVec, dotProduct_sum, Matrix.smul_mulVec, dotProduct_smul,
+        smul_eq_mul]
+      refine Finset.sum_pos' (fun ℓ _ => ?_) ⟨ℓ₀, Finset.mem_univ ℓ₀, ?_⟩
+      · rw [cem_surface_energy_eq]
+        exact mul_nonneg (one_div_nonneg.mpr (le_of_lt (hZ ℓ)))
+          (Finset.sum_nonneg fun j _ => mul_nonneg (hw ℓ j) (sq_nonneg _))
+      · rw [cem_surface_energy_eq]
+        refine mul_pos (one_div_pos.mpr (hZ ℓ₀)) ?_
+        refine Finset.sum_pos' (fun j _ => mul_nonneg (hw ℓ₀ j) (sq_nonneg _))
+          ⟨j₀, Finset.mem_univ j₀, ?_⟩
+        rw [hNode j₀, zero_sub, neg_sq]
+        exact mul_pos hj₀ (sq_pos_of_ne_zero hℓ₀)
+    exact add_pos_of_nonneg_of_pos hVolNonneg hSurfPos
 
 /-- Somersalo (1992) / Pursiainen (2017) Electrode Shunting Monotonicity Theorem:
 lowering contact impedance (`0 < Z' ℓ ≤ Z ℓ`) monotonically increases the coupled CEM

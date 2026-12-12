@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Variable-Projection & Delta-Method Calibrated Confidence Ellipsoids (`bioem.uq`)
 
-Problem `calibration-uncertainty` and package `bioem.uq` (IBB, University of Münster).
+Problem `calibration-uncertainty` and package `bioem.uq` (Wolters Lab IBB Münster).
 
 In single-dipole EEG/MEG localization with an independently calibrated scalar conductivity
 parameter (variance `v ≥ 0`), `bioem.uq.confidence_regions`:

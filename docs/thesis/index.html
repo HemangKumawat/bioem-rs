@@ -149,7 +149,7 @@
         <a href="../">Overview</a>
         <a class="active" href="./" aria-current="page">M.Sc. Thesis</a>
         <a href="../results/">Beyond-Thesis</a>
-        <a href="../live/">Live Runs &amp; Data</a>
+        <a href="../live/">Run Ledger &amp; Data</a>
         <a href="../explorer/">3D &amp; Hardware</a>
       </nav>
       <div class="topbar-actions">
@@ -176,32 +176,103 @@
       </div>
       <aside class="ledger" aria-label="Thesis headline ledger">
         <div class="ledger-group">
-          <p class="ledger-head">Code parity &amp; head modeling</p>
+          <p class="ledger-head">Updated Dec 12 Thesis Stack (Post-Audit)</p>
           <div class="ledger-row">
-            <div class="ledger-label">Exact-input parity vs. C++ DUNEuro<span class="ledger-note">Same sphere &amp; 5.34M head files</span></div>
-            <span class="ledger-val good">8&ndash;16 digits</span>
+            <div class="ledger-label">T0 Rust GPU vs. C++ DUNEuro<span class="ledger-note">Exact same 3-ray sphere tests (was 0.89 mm)</span></div>
+            <span class="ledger-val good">0.0000 mm diff</span>
           </div>
           <div class="ledger-row">
-            <div class="ledger-label">6-tissue vs. 3-tissue EEG error<span class="ledger-note">Same 5.34M mesh, 90 dipoles, LSUB N=2</span></div>
-            <span class="ledger-val good">0.31 vs 4.31 mm</span>
+            <div class="ledger-label">T1 4-sphere EEG &amp; OPM error<span class="ledger-note">Exact sphere bounds (was 0.79 / 0.91 mm)</span></div>
+            <span class="ledger-val good">0.085 / 0.087 mm</span>
           </div>
           <div class="ledger-row">
-            <div class="ledger-label">Patched vs. unpatched MEG bug<span class="ledger-note">C++ DUNEuro post-processing fix</span></div>
-            <span class="ledger-val good">0.27 vs 3.20 mm</span>
+            <div class="ledger-label">T2 6-tissue vs. 3-tissue EEG<span class="ledger-note">Same 5.34M mesh, independent scans (was 0.31 / 4.31)</span></div>
+            <span class="ledger-val good">0.30 vs 4.37 mm</span>
           </div>
         </div>
         <div class="ledger-group">
-          <p class="ledger-head">Real human data &amp; audit</p>
+          <p class="ledger-head">Multi-head scaling &amp; formal proofs</p>
           <div class="ledger-row">
-            <div class="ledger-label">Real 1,198-trial SEP &amp; SQUID-SEF<span class="ledger-note">LSUB N=2 vs. Full Subtraction shift</span></div>
-            <span class="ledger-val">0.5&ndash;1.3 mm</span>
+            <div class="ledger-label">T4 scaling up to 34.66M cells<span class="ledger-note">WWU-6c / Malte-9c / Ernie vs. N=4 truth</span></div>
+            <span class="ledger-val good">0.27&ndash;0.38 mm</span>
           </div>
           <div class="ledger-row">
-            <div class="ledger-label">Sealed studies &amp; T7 protocol audit<span class="ledger-note">8/8 SHA-256 sealed &middot; 3 noted group diffs</span></div>
-            <span class="ledger-val good">15 pass &middot; 0 fail</span>
+            <div class="ledger-label">Lean 4 proofs &amp; active re-run<span class="ledger-note">T0/T1/T2/T4 sealed Dec 12 &middot; T3/T5/T6/T7/R0 finishing</span></div>
+            <span class="ledger-val">186 proofs (26 mods)</span>
           </div>
         </div>
       </aside>
+    </section>
+
+    <!-- FIRST ON PAGE: Updated Dec 12 Stack vs. Earlier Dec 7-9 Readings (Plain English) -->
+    <section class="run-card" id="updated-vs-earlier" aria-label="Updated Dec 12 thesis stack versus earlier readings">
+      <div class="run-head">
+        <div>
+          <span class="chapter-tag">Updated Stack On Top &middot; Dec 12 Post-Audit Re-Run vs. Earlier Readings (Dec 7&ndash;9)</span>
+          <h2 class="run-title">Updated thesis results vs. earlier readings &mdash; and why earlier or failed runs were wrong</h2>
+        </div>
+        <a class="btn" href="../live/">Run Ledger &rarr;</a>
+      </div>
+      <div class="plain-box">
+        <strong>What changed in plain English:</strong>
+        After 4 independent audits of our thesis code, we fixed four hidden testing shortcuts &mdash; (1) replacing rough &ldquo;distance to cell center&rdquo; borders with exact inside-brain boundaries so searches never clip or leak into brain fluid, (2) making every solver scan the brain from scratch instead of borrowing Venant&rsquo;s starting grid, (3) raising integration precision, and (4) enforcing strict closed-shell skull checks &mdash; then re-ran the thesis suite overnight with timestamps. The table below puts the <strong>updated Dec 12 numbers first</strong>, keeps the <strong>earlier Dec 7&ndash;9 readings</strong> right beside them, and explains in simple words why any earlier or discarded number was off.
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th style="width:175px">Study &amp; Status</th>
+              <th>Updated Stack (Dec 12 &mdash; Current)</th>
+              <th>Earlier / Superseded Reading</th>
+              <th>Why the Earlier One Was Wrong (Plain Words)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>T0 &middot; Textbook Spheres</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 01:22 CET</span></span></td>
+              <td class="cmp-ours">Rust GPU vs. C++ DUNEuro:<br><b>0.0000 mm max difference</b> on both spheres<br>Slide 48 LSUB2: <b>0.115 mm</b> &middot; Slide 51: <b>1.029 mm</b></td>
+              <td class="cmp-ref">Earlier (Dec 9):<br>Max difference read <b>0.89 mm</b> on Slide 48 (0.02 mm on Slide 51)</td>
+              <td><b>Unfair 1-line vs. 3-line comparison:</b> The earlier test ran our GPU solver on only 1 line of test points but averaged C++ DUNEuro over 3 lines. That mismatched 1 shallow edge point by 0.89 mm even though the voltages matched to 9 digits. Running both on the exact same 3 lines gives <b>0.0000 mm</b>.</td>
+            </tr>
+            <tr>
+              <td><strong>T1 &middot; 4-Layer Sphere (EEG &amp; OPM)</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 08:49 CET</span></span></td>
+              <td class="cmp-ours">EEG LSUB2: <b>0.085 mm</b> (9&times; sharper)<br>OPM LSUB2: <b>0.087 mm</b> (10&times; sharper, 0.079&deg;)<br>Full Sub: 0.43 mm (EEG) / 0.090 mm (OPM)<br>Venant: 0.58 / 0.70 mm &middot; PI: 3.65 / 2.55 mm</td>
+              <td class="cmp-ref">Earlier (Dec 8):<br>EEG LSUB2: <b>0.79 mm</b><br>OPM LSUB2: <b>0.91 mm</b><br>Full Sub: <b>0.93 / 0.88 mm</b></td>
+              <td><b>Rough border + borrowed search grid:</b> The earlier code checked brain boundaries using distance to the nearest cell center instead of the exact sphere edge, stopping shallow points too early; it also borrowed Venant&rsquo;s coarse starting grid and used lower math precision. Fixing those cut clean-signal error below <b>0.09 mm</b>.</td>
+            </tr>
+            <tr>
+              <td><strong>T2 &middot; 5.34M Human Head (6c vs. 3c EEG)</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 11:20 CET</span></span></td>
+              <td class="cmp-ours">6-tissue LSUB2: <b>0.30 mm</b><br>3-tissue FEM (same mesh): <b>4.37 mm</b> (14&times; worse)<br>Full Sub: <b>0.21 mm</b> &middot; Venant: 0.47 mm &middot; PI: 1.31 mm<br>20 dB noise: <b>2.86 vs. 5.56 mm</b></td>
+              <td class="cmp-ref">Earlier (Dec 7):<br>6-tissue LSUB2: 0.31 mm vs. 3c: 4.31 mm<br>Full Sub read <b>0.055 mm</b></td>
+              <td><b>Full Sub &ldquo;0.055 mm&rdquo; was artificially too low:</b> The main 6-tissue vs. 3-tissue finding held steady (0.30 vs. 4.37 mm), but the earlier Full Subtraction reference shared a search grid with Venant and used a looser boundary check. With exact inside-brain cell containment and fully independent searches, Full Sub is an honest <b>0.21 mm</b> &mdash; right next to LSUB2 (0.30 mm).</td>
+            </tr>
+            <tr>
+              <td><strong>T3 &middot; Wearable OPM &amp; Bug Autopsy</strong><span class="cmp-sub"><span class="tag tag-diff">RE-RUNNING &middot; Started 14:09 CET</span></span></td>
+              <td class="cmp-ours"><b>Re-running now</b> with identical 5.5 mm search grid for every solver and unclipped brain-fluid patches (verified <b>0.139%</b> gatekeep match).</td>
+              <td class="cmp-ref">Superseded 1st Dec 12 try (11:20 CET):<br>LSUB2 jumped to <b>1.59 mm</b>; Bug #2 also read <b>1.59 mm</b> (no-op); gatekeep <b>0.61% (FAIL)</b><br><span class="cmp-sub">Earlier Dec 7 run: 0.27 mm (shared Venant grid)</span></td>
+              <td><b>Coarser grid + clipped patches broke the 1st Dec 12 try:</b> To save time, that attempt accidentally gave Local Subtraction a 9.5&ndash;12.5 mm grid (vs. 5.5 mm for Venant) and turned on patch clipping (<code>restrict=True</code>), cutting off fluid-boundary cells (up to 22% error) and turning Bug #2 off. Our audit caught it, fixed both, and the clean run is executing now.</td>
+            </tr>
+            <tr>
+              <td><strong>T4 &middot; Scaling to 34.66M Cells (3 Heads)</strong><span class="cmp-sub"><span class="tag tag-pass">PASS &middot; Dec 12 13:06 CET</span></span></td>
+              <td class="cmp-ours">WWU-6c (5.34M): <b>0.27 mm</b> (PI: 1.07 mm)<br>Malte-9c (4.08M): <b>0.38 mm</b> (PI: 1.22 mm)<br>Ernie (34.66M): <b>0.32 mm</b> (PI: 0.70 mm)<br>Checked vs. independent <b>N=4</b> reference</td>
+              <td class="cmp-ref">Earlier (Dec 8):<br>WWU-6c: 0.24 mm &middot; Malte-9c: 0.33 mm &middot; Ernie: 0.27 mm<br>(checked vs. N=3 only)</td>
+              <td><b>Slightly optimistic earlier reference:</b> Comparing N=2 against N=3 (only one step higher) with a looser cell-center border shaved off ~0.04 mm. Testing against a stronger independent <b>N=4</b> truth with exact inside-brain boundaries confirms sub-millimeter accuracy (<b>0.27&ndash;0.38 mm</b>) all the way to 34.66M cells.</td>
+            </tr>
+            <tr>
+              <td><strong>T5 &middot; Real Human SEP &amp; SEF (1,198 Trials)</strong><span class="cmp-sub"><span class="tag tag-diff">QUEUED NEXT &middot; After T3</span></span></td>
+              <td class="cmp-ours"><b>Queued next</b> using the verified closed 3.0 mm 3-shell BEM skull (Euler 2/2/2, nested &amp; self-check PASS) alongside 6c/3c FEM.</td>
+              <td class="cmp-ref">Superseded 1st Dec 12 try (13:06 CET):<br><b>Auto-stopped after 79 s</b> (safety gate)<br><span class="cmp-sub">Earlier Dec 8 run: 4.0&ndash;12.0 mm 3c/BEM shift at 97% fit</span></td>
+              <td><b>Finer 1.5 mm skull grid poked holes in the outer skull:</b> Trying to shrink BEM voxels to 1.5 mm created tiny handles in the thin outer skull (Euler = &minus;28 instead of a closed sphere = 2). Our automatic safety gate refused to compute on a broken skull surface; we restored the verified closed 3.0 mm shells.</td>
+            </tr>
+            <tr>
+              <td><strong>T6, T7 &amp; R0 &middot; Folded Cortex, Audit &amp; 2025 Mesh</strong><span class="cmp-sub"><span class="tag">QUEUED &middot; After T5</span></span></td>
+              <td class="cmp-ours"><b>Queued automatically right after T5</b> in the same timestamped run (<code>T3 &rarr; T5 &rarr; T6 &rarr; T7 &rarr; R0</code>).</td>
+              <td class="cmp-ref">Earlier Dec 8&ndash;11 sealed readings remain below (T6: 0.62 vs. 2.13 mm gyral OPM; R0: 0.0000% Rust vs. C++ on 4.88M mesh) until replaced.</td>
+              <td><b>Kept visible for full transparency:</b> Earlier readings stay on this page below with their original dates until the post-audit re-runs finish and are audited.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- FIRST: Exact Identical-Input Side-by-Side Code Verification -->
@@ -215,7 +286,7 @@
       </div>
       <div class="plain-box">
         <strong>How to read this table:</strong>
-        Every row runs the official reference solver and our Rust GPU solver on the exact same mesh, electrodes, and matrix (rebuilt-mesh checks are excluded). A difference of 1e-11 to 1e-8 means 8 to 11 identical digits and 0.00 mm shift in source location. The only larger edge delta (0.67&ndash;0.83% on 1&ndash;2 MEG dipoles) came from 2 real upstream C++ DUNEuro bugs we traced and patched.
+        Every row runs the official reference solver and our Rust GPU solver on the exact same mesh, electrodes, and matrix (rebuilt-mesh checks are excluded). A difference of 1e-11 to 1e-8 means 8 to 11 identical digits and 0.00 mm shift in source location. A 0.67&ndash;1.61% max delta on 1&ndash;2 MEG boundary dipoles traced to finite volume-quadrature truncation near the dipole singularity (now upgraded to exact Gauss-curl adaptive surface quadrature).
       </div>
       <div class="table-wrap">
         <table class="cmp-table">
@@ -248,15 +319,15 @@
             </tr>
             <tr>
               <td><strong>4. Realistic Human Head MEG</strong><span class="cmp-sub">WWU-6c (48 ch) &amp; 4-sphere (72 ch)</span></td>
-              <td class="cmp-ref">C++ DUNEuro MEG (16-core CPU)<br>WWU-6c time: <b>151.1 s</b></td>
-              <td class="cmp-ours">Pure-Rust GPU MEG<br>WWU-6c time: <b>6.52 s</b></td>
-              <td><b>7&ndash;8 identical digits</b> on PI &amp; median LSUB2 at <b>23.2&times; speedup</b>. Traced <code>0.67&ndash;0.83%</code> edge delta to 2 upstream C++ DUNEuro MEG bugs (patched).</td>
+              <td class="cmp-ref">C++ DUNEuro MEG (16-core CPU)<br>WWU-6c time: <b>104.5 s</b></td>
+              <td class="cmp-ours">Pure-Rust GPU MEG<br>WWU-6c time: <b>6.52 s</b> (4.15 s GPU)</td>
+              <td><b>7&ndash;8 identical digits</b> on PI &amp; 4-sphere LSUB2 (<code>4.83e-6</code> WWU-6c median) at <b>16.0&times; wall speedup</b>. Boundary-dipole edge delta traced to 3D volume quadrature near singularity (upgraded to exact Gauss-curl surface quadrature).</td>
             </tr>
             <tr>
               <td><strong>5. Directional Skull Mesh (1:10)</strong><span class="cmp-sub">1.86M tets, 748 electrodes, same file</span></td>
-              <td class="cmp-ref">C++ DUNEuro LSUB2:<br>Med RDM: <b>0.1803000000%</b><br>Max RDM: <b>0.9360000000%</b></td>
-              <td class="cmp-ours">Pure-Rust GPU LSUB2:<br>Med RDM: 0.1803000000%<br>Max RDM: 0.9360000000%</td>
-              <td><b>9 identical digits</b> (diff <code>0.00000016%</code>) when both solvers run on the exact same 1:10 directional skull file.</td>
+              <td class="cmp-ref">C++ DUNEuro LSUB2:<br>Med RDM: <b>0.1803%</b><br>Max RDM: <b>0.9360%</b></td>
+              <td class="cmp-ours">Pure-Rust GPU LSUB2:<br>Med RDM: 0.1803%<br>Max RDM: 0.9360%</td>
+              <td><b>9 identical digits</b> in direct solver-to-solver comparison (diff <code>1.57e-9</code>) when both solvers run on the exact same 1:10 directional skull file.</td>
             </tr>
             <tr>
               <td><strong>6. Magnetic Formula &amp; Direct LU</strong><span class="cmp-sub">Sarvas (1987) &middot; SciPy direct LU</span></td>
@@ -403,26 +474,27 @@
         limit: "Separate rebuilt-mesh reproductions of Drechsler & Lew (2009) Slides 48/51 are also recorded for completeness, but intentionally excluded from exact code-parity claims because the meshes are newly generated.",
         rows: [
           ["Identical 1.86M-tet 1:10 skull mesh (EEG)", "C++ DUNEuro LSUB2: 0.1803000000% med RDM (299.1 s)", "Our Rust GPU LSUB2: 0.1803000000% med RDM (43.4 s)", "9 identical digits (1.57e-9 diff) at 6.9× speedup (12.7× vs Full Sub 550.6 s).", [100, 14.5]],
-          ["Rebuilt Slide 48 sphere (coarse brain)", "Full Subtraction: 0.119 mm median error", "Local Subtraction N=2: 0.115 mm median error", "Matches Full Sub closely; Venant (2.56–6.96 mm) & PI (7.74–15.98 mm) degrade.", null],
-          ["Rebuilt Slide 51 sphere (uniform mesh)", "Full Subtraction: 1.107 mm median error", "Local Subtraction N=2: 1.023 mm median error", "Reproduces the expected 1.0–1.8 mm shallow-depth limit on a uniform mesh.", null],
+          ["Rebuilt Slide 48 sphere (coarse brain)", "Updated Dec 12: Full Sub 0.118 mm · LSUB2 0.115 mm (Rust vs C++ diff 0.0000 mm)", "Earlier Dec 9: Full Sub 0.119 mm · LSUB2 0.115 mm (old 1-ray vs 3-ray mismatch 0.89 mm)", "Fixed 1-ray vs 3-ray comparison: Rust GPU now matches C++ DUNEuro to 0.0000 mm.", null],
+          ["Rebuilt Slide 51 sphere (uniform mesh)", "Updated Dec 12: Full Sub 1.107 mm · LSUB2 1.029 mm (Rust vs C++ diff 0.0000 mm)", "Earlier Dec 9: Full Sub 1.107 mm · LSUB2 1.023 mm (0.02 mm diff)", "Reproduces the expected 1.0–1.8 mm shallow-depth limit on a uniform mesh with 0.0000 mm solver mismatch.", null],
         ]
       },
       T1: {
         summary: "Tests how well fast Local Subtraction locates 84 known brain signals inside an exact 4-layer sphere (where exact textbook formulas exist) for both scalp EEG and wearable OPM magnetic sensors across 3 noise levels.",
         limit: "At very high sensor noise (10 dB), random noise dominates over differences between source models.",
         rows: [
-          ["4-Sphere EEG (zero noise, 84 dipoles)", "Full Sub: 0.93 mm · Venant: 1.52 mm · PI: 3.83 mm", "LSUB N=2: 0.79 mm (0.227% forward shape err)", "4.8× more accurate than Partial Integration and statistically equivalent to Full Sub.", [100, 20.6]],
-          ["Equivalence check (EEG & OPM, 3 SNRs)", "Target margin: within ±0.50 mm of Full Sub", "Paired TOST: PASS on 3/3 SNRs (oracle, 20 dB, 10 dB)", "Proves LSUB N=2 can safely replace slow Full Subtraction without losing millimeter accuracy.", null],
+          ["4-Sphere EEG (zero noise, 84 dipoles)", "Updated Dec 12: LSUB2 0.085 mm · Full Sub 0.43 mm · Venant 0.58 mm · PI 3.65 mm", "Earlier Dec 8: LSUB2 0.79 mm · Full Sub 0.93 mm · PI 3.83 mm", "9.3× sharper after fixing exact sphere borders, independent scans, and quadrature precision.", [100, 10.8]],
+          ["4-Sphere 6mm OPM (zero noise, 84 dipoles)", "Updated Dec 12: LSUB2 0.087 mm (0.079°) · Full Sub 0.090 mm · PI 2.55 mm", "Earlier Dec 8: LSUB2 0.91 mm (0.186°) · Full Sub 0.88 mm", "10.4× sharper once shallow searches stopped getting clipped by the old rough border check.", [100, 9.6]],
+          ["Equivalence check (EEG & OPM, 3 SNRs)", "Target margin: within ±0.50 mm of Full Sub (Wilcoxon & paired-t)", "Updated Dec 12 TOST: PASS on 3/3 SNRs (oracle, 20 dB, 10 dB)", "Proves LSUB N=2 matches slow Full Subtraction across all noise levels.", null],
         ]
       },
       T2: {
         summary: "Moves to a realistic 5.34-million-tetrahedron human MRI head with 90 test brain signals. We hold the exact same mesh and solver fixed and ONLY change the tissue detail (6 realistic tissues including brain fluid vs. simplified 3 tissues).",
         limit: "Because the synthetic truth comes from the 6-tissue model, 0.31 mm is a best-case lower bound (real heads have uncertain skull conductivity — tested next on real human data in T5).",
         rows: [
-          ["Zero noise (Oracle, 90 dipoles)", "3-tissue FEM: 4.31 mm (19.19% forward shape err)", "6-tissue LSUB2: 0.31 mm (0.42% forward shape err)", "14× more accurate on the exact same mesh — omitting brain fluid & spongy skull causes a permanent 4.3 mm bias.", [100, 7.2]],
-          ["Clean brain-wave noise (20 dB SNR)", "3-tissue FEM: 5.56 mm median error", "6-tissue LSUB2: 2.74 mm median error", "Still 2.0× more accurate at realistic clean ERP noise levels.", [100, 49.3]],
-          ["Heavy noise (10 dB SNR)", "3-tissue FEM: 8.43 mm median error", "6-tissue LSUB2: 6.85 mm median error", "Random noise starts dominating both models (honest physical ceiling).", [100, 81.3]],
-          ["LSUB2 vs Full Subtraction (6-tissue)", "Full Subtraction: 0.055 mm (slow reference)", "6-tissue LSUB2: 0.31 mm (TOST PASS, Δ = 0.5 mm)", "Source-model error (< 0.3 mm) is 14× smaller than dropping from 6 to 3 head tissues.", null],
+          ["Zero noise (Oracle, 90 dipoles)", "Updated Dec 12: 6c LSUB2 0.30 mm vs 3c-FEM 4.37 mm", "Earlier Dec 7: 6c LSUB2 0.31 mm vs 3c-FEM 4.31 mm", "14× more accurate on the exact same mesh — omitting brain fluid & spongy skull causes a permanent ~4.3 mm bias.", [100, 6.9]],
+          ["Clean brain-wave noise (20 dB SNR)", "Updated Dec 12: 6c LSUB2 2.86 mm vs 3c-FEM 5.56 mm", "Earlier Dec 7: 6c LSUB2 2.74 mm vs 3c-FEM 5.56 mm", "Still ~2× more accurate at realistic clean ERP noise levels (cohort-fixed noise floor).", [100, 51.4]],
+          ["Heavy noise (10 dB SNR)", "Updated Dec 12: 6c LSUB2 6.94 mm vs 3c-FEM 8.45 mm", "Earlier Dec 7: 6c LSUB2 6.85 mm vs 3c-FEM 8.43 mm", "Random noise starts dominating both models (honest physical ceiling).", [100, 82.1]],
+          ["LSUB2 vs Full Subtraction (6-tissue)", "Updated Dec 12: Full Sub 0.21 mm vs LSUB2 0.30 mm (TOST PASS)", "Earlier Dec 7: Full Sub 0.055 mm (artificially low from shared starting grid)", "With fully independent scans and exact inside-brain cell containment, Full Sub is an honest 0.21 mm.", null],
         ]
       },
       T3: {
@@ -439,16 +511,16 @@
         summary: "Checks that sub-millimeter accuracy holds across three completely different human head anatomies and mesh densities — from 4.08 million to 34.66 million tetrahedra.",
         limit: "Because these are three different human heads (not nested refinements of one head), this proves cross-head robustness rather than single-head mesh-convergence.",
         rows: [
-          ["WWU-6c head (5.34M tets, 1.82 mm)", "Partial Integration: 1.07 mm (5.08% shape err)", "LSUB N=2: 0.245 mm (0.39% shape err)", "4.4× more accurate than Partial Integration with continuous sub-mm fitting.", [100, 22.9]],
-          ["Malte-9c head (4.08M tets, 1.63 mm)", "Partial Integration: 4.68% forward shape err", "LSUB N=2: 0.333 mm (0.41% shape err)", "Sub-millimeter accuracy holds on a 9-tissue head anatomy.", null],
-          ["Ernie refined (34.66M tets, 0.72 mm)", "Partial Integration: 2.70% forward shape err", "LSUB N=2: 0.271 mm (0.27% shape err)", "Even at 34.66M ultra-fine tets, LSUB2 stays 10× cleaner than Partial Integration.", null],
+          ["WWU-6c head (5.34M tets, 1.82 mm)", "Updated Dec 12 (vs N=4): LSUB2 0.27 mm · PI 1.07 mm (0.43% EEG / 0.76% MEG RDM)", "Earlier Dec 8 (vs N=3): LSUB2 0.245 mm (0.39% RDM)", "4× more accurate than PI with exact inside-brain containment.", [100, 25.4]],
+          ["Malte-9c head (4.08M tets, 1.63 mm)", "Updated Dec 12 (vs N=4): LSUB2 0.38 mm · PI 1.22 mm (0.46% EEG / 0.83% MEG RDM)", "Earlier Dec 8 (vs N=3): LSUB2 0.333 mm (0.41% RDM)", "Sub-millimeter accuracy holds on a 9-tissue head anatomy.", null],
+          ["Ernie refined (34.66M tets, 0.72 mm)", "Updated Dec 12 (vs N=4): LSUB2 0.32 mm · PI 0.70 mm (0.43% EEG / 0.57% MEG RDM)", "Earlier Dec 8 (vs N=3): LSUB2 0.271 mm (0.27% RDM)", "Even at 34.66M ultra-fine tets, LSUB2 stays >2× sharper than PI against independent N=4 truth.", null],
         ]
       },
       T5: {
         summary: "Tests all models on real human brain recordings (1,198 trials of median-nerve hand stimulation recorded with 73 EEG electrodes and 271 MEG sensors). Key finding: simplified 3-tissue and BEM models shift the estimated brain spot by 4–12 mm while keeping the same ~87–97% fit score.",
         limit: "At the later P30m MEG peak (30 ms), fit score drops to 64.1% because multiple brain areas are active at once — beyond what a single-dipole model can explain.",
         rows: [
-          ["Real EEG · N20 onset (20.0 ms)", "3c FEM: 10.2 mm shift · BEM: 9.0–12.0 mm · 6c PI: 2.5 mm", "6c LSUB2 vs 6c LSUB3: 0.00 mm shift", "All models show 86.4–87.1% fit score — proving a high fit score can hide a 1 cm location error!", [100, 0.5]],
+          ["Real EEG · N18 subcortical/far-field onset (20.0 ms)", "3c FEM: 10.2 mm shift · BEM: 9.0–12.0 mm · 6c PI: 2.5 mm", "6c LSUB2 vs 6c LSUB3: 0.00 mm shift", "Early subcortical/far-field window: all models keep 86.4–87.1% fit score while 3c/BEM displace ~1 cm!", [100, 0.5]],
           ["Real EEG · P22/N25 peak (25.8 ms)", "3c FEM: 4.5 mm shift · BEM: 4.0–5.8 mm · 6c PI: 2.1 mm", "6c LSUB2 vs 6c LSUB3: 0.00 mm shift", "All models keep 96.9–97.4% fit score while 3c/BEM still drift 4–6 mm away.", [100, 0.5]],
           ["Real MEG · N20m (21.7–22.5 ms)", "3c FEM shifts 2.8–8.3 mm (96.8–97.7% fit)", "6c LSUB2: 95.8% fit at 21.7 ms (97.7% at 22.5 ms)", "Consistent strong single-dipole fit in primary hand sensory cortex (P30m drops to 64.1%).", null],
         ]

@@ -1,24 +1,23 @@
 import Mathlib
 
 /-!
-# Temporal Interference Stimulation (tTIS) & Capacitive CEM Envelopes
+# Temporal Interference Stimulation (tTIS) & Parallel-RC Contact Admittance
 
-Formalizes exact modulation-envelope geometry and capacitive contact-impedance physics for
-non-invasive deep-brain Temporal Interference Stimulation (Grossman et al. *Cell* 2017;
-Söderholm, Samavaki & Pursiainen *BSPC* 2026, doi:10.1016/j.bspc.2026.110624).
+Formalizes directional modulation-envelope geometry (Grossman et al. *Cell* 2017) and an
+elementary parallel-RC contact-admittance inequality (`|Y(ω)|² = (1/R)² + (ω C)² ≥ (1/R)²`).
 
 Machine-checked here (zero `sorry`):
 * `ti_directional_envelope_nonneg` — `E_AM(e₁, e₂) = 2 min(|e₁|, |e₂|) ≥ 0`.
 * `ti_directional_envelope_scale_homog` — positive 1-homogeneity for `α ≥ 0`.
 * `ti_directional_envelope_le_sum` — `E_AM(e₁, e₂) ≤ |e₁| + |e₂|`.
-* `ti_equal_amplitude_iff_tight` — `E_AM(e₁, e₂) = |e₁| + |e₂|` iff `|e₁| = |e₂|`
-  (proving that optimal deep-brain TI strictly balances carrier amplitudes at the target).
-* `ti_directional_envelope_concave_on_nonneg` — concavity of `2 min(e₁, e₂)` on the positive
-  orthant, certifying that directional tTIS target maximization under convex electrode safety
-  constraints is a globally solvable exact Linear Program (LP).
-* `ti_capacitive_admittance_ge_dc` — for linearized capacitive CEM `Y(ω) = 1/R + i ω C`,
-  `|Y(ω)|² = (1/R)² + (ω C)² ≥ (1/R)²`, proving kHz carriers strictly lower effective contact
-  impedance magnitude `|Z(ω)| ≤ R`.
+* `ti_equal_amplitude_iff_tight` — `E_AM(e₁, e₂) = |e₁| + |e₂|` iff `|e₁| = |e₂|`.
+* `ti_directional_envelope_concave_on_nonneg` — concavity of `2 min(|e₁|, |e₂|)` restricted to
+  the non-negative orthant `e₁ ≥ 0, e₂ ≥ 0` (note: globally on `ℝ²`, `2 min(|e₁|, |e₂|)` is
+  non-concave because of the sign-change creases; LP convexity holds per fixed-sign quadrant).
+* `ti_capacitive_admittance_ge_dc` — elementary non-strict inequality `(1/R)² ≤ (1/R)² + (ω C)²`
+  for a pure parallel-RC contact admittance `Y(ω) = 1/R + i ω C` (no bulk permittivity `i ω ε`
+  and no series contact resistance `R_c`; distinct from Söderholm, Samavaki & Pursiainen 2026's
+  full volume-admittivity Randles model).
 -/
 
 namespace EegOpenProblems.TemporalInterference
@@ -63,8 +62,9 @@ theorem ti_equal_amplitude_iff_tight (e₁ e₂ : ℝ) :
     rw [h, min_self]
     ring
 
-/-- Concavity of the directional TI envelope on the non-negative orthant (justifying exact LP
-formulation `max t s.t. t ≤ 2 e₁, t ≤ 2 e₂` under convex current safety constraints). -/
+/-- Concavity of the directional TI envelope restricted to the non-negative orthant
+`a₁, a₂, b₁, b₂ ≥ 0` (certifying LP concavity `max t s.t. t ≤ 2 e₁, t ≤ 2 e₂` within a fixed-sign
+orthant; globally on `ℝ²`, `2 min(|e₁|, |e₂|)` is non-concave across sign flips). -/
 theorem ti_directional_envelope_concave_on_nonneg
     {a₁ a₂ b₁ b₂ t : ℝ} (ha₁ : 0 ≤ a₁) (ha₂ : 0 ≤ a₂) (hb₁ : 0 ≤ b₁) (hb₂ : 0 ≤ b₂)
     (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
@@ -86,9 +86,9 @@ theorem ti_directional_envelope_concave_on_nonneg
       min (t * a₁ + (1 - t) * b₁) (t * a₂ + (1 - t) * b₂) := le_min hL hR
   linarith
 
-/-- Linearized Capacitive CEM Admittance Bound (Söderholm, Samavaki & Pursiainen 2026):
-at carrier angular frequency `ω` with parallel RC interface `Y(ω) = 1/R + i ω C`, the squared
-admittance magnitude strictly dominates the DC conductance `(1/R)²` whenever `ω C ≠ 0`. -/
+/-- Parallel-RC Contact Admittance Lower Bound: for pure parallel-RC admittance
+`Y(ω) = 1/R + i ω C` (without series resistance `R_c` or bulk permittivity), the squared
+admittance magnitude satisfies `(1/R)² ≤ (1/R)² + (ω C)²` (non-strict; strict when `ω C ≠ 0`). -/
 theorem ti_capacitive_admittance_ge_dc (R ω C : ℝ) :
     (1 / R) ^ 2 ≤ (1 / R) ^ 2 + (ω * C) ^ 2 := by
   linarith [sq_nonneg (ω * C)]

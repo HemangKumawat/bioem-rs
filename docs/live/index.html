@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Runs &amp; Compute-on-the-Fly Data — BioEM-RS</title>
-  <meta name="description" content="Live status of scheduled ROG RTX 5070 Ti validation runs plus compact, scientist-ready CSV and JSON exports for on-the-fly computation." />
+  <title>Run Ledger &amp; Interactive Tables — BioEM-RS</title>
+  <meta name="description" content="Static record of verified GPU validation runs plus interactive view-only scientific tables." />
   <link rel="icon" href="../bioem.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -190,7 +190,7 @@
         <a href="../">Overview</a>
         <a href="../thesis/">M.Sc. Thesis</a>
         <a href="../results/">Beyond-Thesis</a>
-        <a class="active" href="./" aria-current="page">Live Runs &amp; Data</a>
+        <a class="active" href="./" aria-current="page">Run Ledger &amp; Data</a>
         <a href="../explorer/">3D &amp; Hardware</a>
       </nav>
       <div class="topbar-actions">
@@ -203,11 +203,11 @@
   <main class="shell">
     <section class="masthead">
       <div>
-        <span class="eyebrow"><span class="live-dot idle" id="liveDot"></span> <span id="hostLabel">ROG RTX 5070 Ti &middot; Follow-on queue</span></span>
-        <h1>Live scheduled runs &amp; compute-on-the-fly data</h1>
-        <p>Core M.Sc. thesis studies (T0&ndash;T7 &amp; R0) are sealed. Follow newly scheduled external-dataset validations below stage by stage, or filter and compute summary statistics interactively from finished runs.</p>
+        <span class="eyebrow"><span id="hostLabel">Dedicated CUDA GPU Workstation &middot; Static Run Snapshot</span></span>
+        <h1>Run ledger &amp; interactive tables</h1>
+        <p>Static snapshot of verified thesis and follow-on GPU runs (updated whenever a validation pass finishes &mdash; not a real-time stream). Filter rows and compute summary statistics interactively below from sealed view-only tables.</p>
         <div class="masthead-actions">
-          <button class="btn btn-primary" id="refreshBtn" type="button">Refresh status</button>
+          <a class="btn btn-primary" href="../thesis/">Updated M.Sc. Thesis Stack &rarr;</a>
           <a class="btn" href="#data-heading">Jump to interactive tables</a>
         </div>
       </div>
@@ -219,8 +219,8 @@
     <section aria-labelledby="queue-heading">
       <div class="section-head">
         <div>
-          <h2 id="queue-heading">Scheduled &amp; active validation pipeline</h2>
-          <p>Five auditable stages per run: Queued &rarr; Data ready &rarr; GPU compute &rarr; Audit &amp; verify &rarr; Sealed export.</p>
+          <h2 id="queue-heading">Validation run ledger (static snapshot)</h2>
+          <p>Priority #1 M.Sc. Thesis re-runs execute first, followed by Priority #2 Beyond-Thesis external validations. Updated when runs finish.</p>
         </div>
         <div class="pill-row" id="runFilters">
           <button class="fpill active" data-filter="all" type="button">All</button>
@@ -458,32 +458,31 @@
         const runs = manifest.scheduled_runs || [];
         const activeRuns = runs.filter((r) => ["downloading", "running", "verifying"].includes(r.status));
         const hasActive = activeRuns.length > 0;
-        const totalCsvKb = ((manifest.finished_exports || []).reduce((s, e) => s + (e.csv_bytes || 0), 0) / 1024).toFixed(1);
+        const totalJsonKb = ((manifest.finished_exports || []).reduce((s, e) => s + (e.json_bytes || 0), 0) / 1024).toFixed(1);
 
-        el("liveDot").className = "live-dot " + (hasActive ? "pulsing" : "idle");
-        el("hostLabel").textContent = manifest.compute_host || "ROG RTX 5070 Ti";
+        el("hostLabel").textContent = (manifest.compute_host || "Dedicated CUDA GPU Workstation") + " · Static snapshot " + fmtTime(manifest.updated_utc);
 
         const activeNote = hasActive
           ? activeRuns.map((r) => `${r.id} (${r.status}, ${r.progress_pct ?? 0}%)`).join(", ")
-          : "All scheduled runs waiting in queue";
+          : "None running at snapshot time";
 
         el("statusLedger").innerHTML = `
           <div class="ledger-group">
-            <p class="ledger-head">Follow-on GPU queue (updated ${esc(fmtTime(manifest.updated_utc))})</p>
+            <p class="ledger-head">Run ledger snapshot (as of ${esc(fmtTime(manifest.updated_utc))})</p>
             <div class="ledger-row">
-              <div class="ledger-label">Active right now<span class="ledger-note">${esc(activeNote)}</span></div>
-              <span class="ledger-val ${hasActive ? "good" : ""}">${c.active ?? 0} running</span>
+              <div class="ledger-label">In progress at snapshot<span class="ledger-note">${esc(activeNote)}</span></div>
+              <span class="ledger-val ${hasActive ? "good" : ""}">${c.active ?? 0} active</span>
             </div>
             <div class="ledger-row">
-              <div class="ledger-label">Scheduled external validations<span class="ledger-note">${c.completed ?? 0} completed &middot; ${c.queued ?? 0} queued</span></div>
+              <div class="ledger-label">Tracked validation runs<span class="ledger-note">${c.completed ?? 0} completed &middot; ${c.queued ?? 0} queued</span></div>
               <span class="ledger-val">${c.completed ?? 0} / ${c.total ?? 0} sealed</span>
             </div>
           </div>
           <div class="ledger-group">
-            <p class="ledger-head">Scientist-ready compute-on-the-fly exports</p>
+            <p class="ledger-head">View-only interactive scientific tables</p>
             <div class="ledger-row">
-              <div class="ledger-label">Sealed CSV &amp; JSON tables<span class="ledger-note">Compact per-model, per-head &amp; per-dipole rows</span></div>
-              <span class="ledger-val accent">${c.finished_exports ?? 0} studies (${totalCsvKb} KB CSV)</span>
+              <div class="ledger-label">Sealed interactive JSON tables<span class="ledger-note">Compact per-model, per-head &amp; per-dipole rows (view-only)</span></div>
+              <span class="ledger-val accent">${c.finished_exports ?? 0} studies (${totalJsonKb} KB JSON)</span>
             </div>
           </div>
         `;
@@ -506,7 +505,7 @@
           const stIdx = Number(r.stage_index ?? 0);
           const stText = r.status.charAt(0).toUpperCase() + r.status.slice(1);
           const statusSpan = isActive
-            ? `<span class="st-active"><span class="live-dot pulsing" style="width:6px;height:6px"></span>${esc(stText)}</span>`
+            ? `<span class="st-active">In progress (at snapshot)</span>`
             : r.status === "completed"
             ? `<span class="st-completed">Completed</span>`
             : r.status === "blocked"
@@ -720,16 +719,6 @@
           await selectDataset(currentDatasetMeta.slug);
         }
       }
-
-      el("refreshBtn").addEventListener("click", async () => {
-        const btn = el("refreshBtn");
-        const orig = btn.textContent;
-        btn.textContent = "Refreshing…";
-        datasetCache.clear();
-        await loadManifest(true);
-        btn.textContent = "Updated";
-        setTimeout(() => { btn.textContent = orig; }, 1200);
-      });
 
       el("runFilters").querySelectorAll("[data-filter]").forEach((btn) => {
         btn.addEventListener("click", () => {

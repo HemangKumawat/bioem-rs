@@ -3,8 +3,8 @@ import Mathlib
 /-!
 # Algebraic Two-Grid Multigrid (AMG) Energy-Norm Contraction
 
-Machine-checked foundations for mesh-independent geometric convergence of Galerkin algebraic
-multigrid (`duneuro-amgx` classical AMG-PCG on 4M–35M tet FEM meshes):
+Machine-checked algebraic two-grid Galerkin energy-norm contraction bounds (given a smoother
+energy contraction factor `ρ`, without asserting mesh-independence of `ρ` itself):
 
 * `galerkin_coarse_proj_idempotent` — for Galerkin coarse matrix `K_c = Pᵀ K P` with inverse
   `KcInv`, `Π_c = P K_c⁻¹ Pᵀ K` satisfies `Π_c * Π_c = Π_c` and `K * Π_c = Π_cᵀ * K`.
@@ -134,10 +134,17 @@ theorem galerkin_coarse_energy_nonincreasing
     exact Finset.sum_nonneg (fun i _ => mul_self_nonneg ((B *ᵥ (Pc *ᵥ e)) i))
   linarith
 
-/-- Two-Grid AMG Energy Contraction: if the smoother `S` contracts `K`-energy by `ρ²`
-(`(S e)ᵀ K (S e) ≤ ρ² (eᵀ K e)`) for `K = Bᵀ B`, then the two-grid propagator `E_TG = C * S`
-satisfies `(E_TG e)ᵀ K (E_TG e) ≤ ρ² (eᵀ K e)` for every error vector `e`, and `k` two-grid
-iterations contract `K`-energy geometrically by `(ρ²) ^ k`. -/
+/-- Galerkin Coarse-Grid Preservation of a Smoother Energy Contraction Bound:
+given ANY operator `S` satisfying the global `K`-energy contraction hypothesis
+`(S v)ᵀ K (S v) ≤ ρ² (vᵀ K v)` for `K = Bᵀ B`, composing with the Galerkin coarse-grid
+error projector `C = I - P_K` cannot increase `K`-energy, so `E = C * S` inherits the same
+geometric factor `(ρ²)^k`.
+
+**Scope note:** Local smoothers (Jacobi, Gauss–Seidel, `ℓ₁`-Jacobi) satisfy a uniform `ρ < 1`
+only on high-frequency modes (on smooth modes `ρ → 1 - O(h²)` as `h → 0`). Proving mesh-independent
+two-grid convergence (`ρ` independent of `h`) additionally requires the smoothing property combined
+with the weak approximation property (Hackbusch 1985; Falgout & Vassilevski 2004 Theorem 4.3),
+which is NOT formalized in this algebraic lemma. -/
 theorem two_grid_energy_contraction
     (B : Matrix n n ℝ) (P : Matrix n c ℝ) (KcInv : Matrix c c ℝ) (S : Matrix n n ℝ) (ρ : ℝ)
     (hKc_sym : KcInvᵀ = KcInv)

@@ -5,12 +5,15 @@ import EegOpenProblems.AmgGershgorin
 import EegOpenProblems.AnisotropicTensorFem
 import EegOpenProblems.CompleteElectrodeModel
 import EegOpenProblems.ConformalLocalization
+import EegOpenProblems.CutFemWellPosed
 import EegOpenProblems.DipoleScan
 import EegOpenProblems.EmpiricalCriteria
 import EegOpenProblems.FactoredSubspacePrior
 import EegOpenProblems.ForwardDerivatives
 import EegOpenProblems.GaussianCrlb
+import EegOpenProblems.GeneratedKernels
 import EegOpenProblems.DeltaEllipsoid
+import EegOpenProblems.HierarchicalBayes
 import EegOpenProblems.InverseIdentifiability
 import EegOpenProblems.MegBiotSavart
 import EegOpenProblems.MixedRank

@@ -7,7 +7,7 @@ import EegOpenProblems.PodGalerkinRom
 # Helmholtz Reciprocity, Affine POD–Galerkin Céa Optimality & Euler Scaling
 
 Problems `dti-white-matter-anisotropy`, `skull-anisotropy`, and `parametric-aniso-rom`
-(IBB, University of Münster & Tampere University).
+(Wolters Lab IBB Münster & Tampere University).
 
 In realistic anisotropic human head models (DTI white-matter tensors and tangential/radial skull
 compartments), each mesh element `e` carries a symmetric positive-definite `d × d` conductivity

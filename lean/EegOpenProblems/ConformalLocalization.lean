@@ -1,26 +1,28 @@
 import Mathlib
 
 /-!
-# Finite-Sample Distribution-Free Split-Conformal Coverage Bound
+# Deterministic Finite-Sample Order-Statistic Lemma for Split-Conformal Coverage
 
 Problems `calibration-uncertainty` and `model-error-bae` (upgrading asymptotic delta regions
-in `bioem.uq`, which drop to `28.6%` plug-in / `81.2%` nonlinear Wald coverage, to
-exact finite-sample coverage guarantees).
+in `honest_regions`, which drop to `28.6%` plug-in / `81.2%` nonlinear Wald coverage, to
+finite-sample split-conformal coverage bounds).
 
-Given `n + 1` exchangeable nonconformity scores `s : Fin (n + 1) → ℝ` (e.g. whitened dipole
-localization errors across conductivity-perturbation draws), choosing the rank-`k` order
-statistic `q = s (Tuple.sort s k)` covers at least `k + 1` of the `n + 1` exchangeable draws
-regardless of the head-model nonlinearity or score distribution.
+Given any `n + 1` real nonconformity scores `s : Fin (n + 1) → ℝ`, choosing the rank-`k` order
+statistic `q = s (Tuple.sort s k)` covers at least `k + 1` of the `n + 1` indices regardless of
+the head-model nonlinearity or score distribution.
 
 Machine-checked here (zero `sorry`):
 * `conformal_count_ge` — at least `k + 1` indices satisfy `s i ≤ s (Tuple.sort s k)`.
-* `conformal_coverage_ge` — the empirical exchangeability coverage fraction is at least
+* `conformal_coverage_ge` — the empirical fraction of covered indices is at least
   `(k + 1) / (n + 1)` (hence `≥ 1 - α` whenever `k + 1 ≥ (n + 1)(1 - α)`).
-* `conformal_count_eq_of_injective` — without ties (`Function.Injective s`), coverage is
-  EXACTLY `(k + 1) / (n + 1)` (giving the sharp upper bound `< 1 - α + 1/(n + 1)`).
+* `conformal_count_eq_of_injective` — without ties (`Function.Injective s`), the count is
+  EXACTLY `k + 1` (giving the sharp upper bound `< 1 - α + 1/(n + 1)`).
 
-Not checked: whether real clinical subjects are exchangeable with a chosen simulation/calibration
-cohort; exchangeability is an empirical design assumption checked on real data (SEF / Localize-MI).
+Not checked: the measure-theoretic / probabilistic bridge from this deterministic finite-sample
+order-statistic inequality to marginal probability `P(s_{n+1} ≤ q̂) ≥ 1 - α` under exchangeable
+draws (uniform permutation invariance over `Equiv.Perm (Fin (n + 1))` and equivalence to the
+calibration-only split quantile), nor whether clinical subjects are exchangeable with a chosen
+calibration cohort (an empirical assumption validated on real SEF / Localize-MI data).
 -/
 
 open Finset
@@ -48,8 +50,8 @@ theorem conformal_count_ge {n : ℕ} (s : Fin (n + 1) → ℝ) (k : Fin (n + 1))
     _ ≤ (Finset.univ.filter fun i : Fin (n + 1) => s i ≤ s (σ k)).card :=
       Finset.card_le_card hsub
 
-/-- Finite-sample marginal coverage guarantee: for any target `1 - α ≤ (k + 1) / (n + 1)`,
-exchangeable coverage is at least `1 - α`. -/
+/-- Deterministic order-statistic coverage fraction: for any target `1 - α ≤ (k + 1) / (n + 1)`,
+at least a `1 - α` fraction of the `n + 1` scores satisfy `s i ≤ s (Tuple.sort s k)`. -/
 theorem conformal_coverage_ge {n : ℕ} (s : Fin (n + 1) → ℝ) (k : Fin (n + 1))
     {α : ℝ} (hα : 1 - α ≤ ((k.val + 1 : ℕ) : ℝ) / ((n + 1 : ℕ) : ℝ)) :
     1 - α ≤

@@ -5,7 +5,7 @@ import Mathlib
 # Céa Energy Optimality & Certified A-Posteriori Residual Bound
 
 Problems `calibration-uncertainty`, `model-error-bae`, `tes-robust`, and realistic-head UQ
-(IBB, University of Münster & Tampere University).
+(Wolters Lab IBB Münster & Tampere University).
 
 For a multi-compartment tetrahedral FEM stiffness matrix `K(σ) = ∑ c, σ c • Kcomp c`
 and a reduced POD basis `V : Matrix n r ℝ` (`r ≪ n`, e.g. `r = 24` vs `n = 885,214` on WWU-6c):

@@ -4,8 +4,11 @@ version: "v0.4"
 project:
   name: "eeg-open-problems"
   description: >-
-    Machine-checked Lean 4 formalization (107 theorems across 21 modules, zero sorry,
-    standard Lean axioms only) of core mathematical foundations for EEG/MEG/OPM
+    Machine-checked Lean 4 formalization (186 public theorems and lemmas across 26 modules,
+    100% axiom-checked in AxiomCheck.lean, zero sorry, standard Lean axioms only, including
+    19 single-AST auto-generated kernel theorems in GeneratedKernels.lean compiled jointly
+    with Rust, Python, and LaTeX via bioem-spec) of core
+    mathematical foundations for EEG/MEG/OPM
     bioelectromagnetism: finite-element well-posedness, anisotropic 3x3 SPD conductivity
     tensor FEM (coercivity, spectral equivalence, Helmholtz reciprocity, affine POD-Galerkin
     Céa optimality, and Euler scaling), discrete adjoint sensitivities (EEG degree -1 and
@@ -118,12 +121,12 @@ automation:
       framework: "Antigravity CLI"
       tool_setup: "Lean 4.36.0-rc2 + Mathlib4 with warningAsError=true, warn.sorry=true, autoImplicit=false, and automated AxiomCheck.lean verification."
       cost:
-        hardware: "CPU-only Lean kernel verification on Linux workstation; paired empirical FEM/MEG/SKF verification on RTX 5070 Ti (ROGBEAST)."
+        hardware: "CPU-only Lean kernel verification on Linux workstation; paired empirical FEM/MEG/SKF verification on dedicated CUDA GPU workstation (RTX 5070 Ti)."
       prompting_notes: "Iterative formalization driven by open-problem research ontology and paired numerical falsifiers (zero sorry, zero custom axioms)."
   notes: >-
-    Every theorem in AxiomCheck.lean (107/107) compiles cleanly with warn.sorry=true and
-    warningAsError=true, and depends solely on the three standard Lean axioms
-    (propext, Classical.choice, Quot.sound).
+    Every public theorem and lemma in AxiomCheck.lean (186/186 across 26 modules) compiles cleanly
+    with warn.sorry=true and warningAsError=true, and depends solely on the three standard Lean
+    axioms (propext, Classical.choice, Quot.sound).
 
 status:
   scope: >-
@@ -294,6 +297,22 @@ status:
       file: "EegOpenProblems/DeltaEllipsoid.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.GeneratedKernels.cem_triangle_mass_energy_nonneg"
+      file: "EegOpenProblems/GeneratedKernels.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.GeneratedKernels.aniso_lsub_charge_neutral"
+      file: "EegOpenProblems/GeneratedKernels.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.GeneratedKernels.meg_gauss_curl_homog_deg_zero"
+      file: "EegOpenProblems/GeneratedKernels.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EegOpenProblems.GeneratedKernels.eeg_potential_unit_invariant"
+      file: "EegOpenProblems/GeneratedKernels.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 fidelity:
   divergences: "See README.md#formalization-notes"
@@ -302,6 +321,6 @@ review:
   status: "agent-reviewed"
   notes: >-
     Verified via Lean 4.36.0-rc2 kernel with warn.sorry=true, warningAsError=true,
-    autoImplicit=false, AxiomCheck.lean audit (107/107 theorems across 21 modules use strictly
-    standard Lean axioms), and paired numerical gatekeeping against C++ DUNEuro, LFPykit/Sarvas,
-    dense LAPACK, and exhaustive combinatorial brute-force checks.
+    autoImplicit=false, AxiomCheck.lean audit (186/186 theorems and lemmas across 26 modules use
+    strictly standard Lean axioms), and paired numerical gatekeeping against C++ DUNEuro,
+    LFPykit/Sarvas, dense LAPACK, and exhaustive combinatorial brute-force checks.

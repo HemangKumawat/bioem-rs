@@ -1,6 +1,7 @@
 import EegOpenProblems
-/-! Run `lake env lean AxiomCheck.lean`. All 121 theorems use only standard Lean axioms
-(`propext`, `Classical.choice`, `Quot.sound`) — zero `sorryAx` and zero custom axioms. -/
+/-! Run `lake env lean AxiomCheck.lean`. All 167 public theorems and lemmas across all 25 imported
+modules use only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) —
+zero `sorryAx` and zero custom axioms. -/
 open EegOpenProblems
 #print axioms Nuisance.efficientInfo_le
 #print axioms Nuisance.crb_scalar_nuisance
@@ -123,3 +124,68 @@ open EegOpenProblems
 #print axioms TemporalInterference.ti_equal_amplitude_iff_tight
 #print axioms TemporalInterference.ti_directional_envelope_concave_on_nonneg
 #print axioms TemporalInterference.ti_capacitive_admittance_ge_dc
+#print axioms CutFemWellPosed.sq_le_two_sq_add_two_sub_sq
+#print axioms CutFemWellPosed.sum_sq_le_two_sum_sq_add_two_sum_sub_sq
+#print axioms CutFemWellPosed.unfitted_sliver_cond_blowup
+#print axioms CutFemWellPosed.ghost_penalty_uniform_coercivity
+#print axioms CutFemWellPosed.ghost_penalty_uniform_cond_bound
+#print axioms CutFemWellPosed.cutfem_matrix_posDef
+#print axioms CutFemWellPosed.cutfem_cea_quasi_optimality
+#print axioms CutFemWellPosed.transfer_matrix_pos_deriv
+#print axioms CutFemWellPosed.dipole_potential_hasDerivAt
+#print axioms HierarchicalBayes.source_precision_posDef
+#print axioms HierarchicalBayes.sensor_gram_posDef
+#print axioms HierarchicalBayes.ias_woodbury_duality
+#print axioms HierarchicalBayes.ias_x_step_global_min
+#print axioms HierarchicalBayes.inv_gamma_update_pos
+#print axioms HierarchicalBayes.inv_gamma_update_global_min
+#print axioms HierarchicalBayes.gamma_update_pos
+#print axioms HierarchicalBayes.gamma_update_stationary
+#print axioms HierarchicalBayes.gamma_update_global_min
+#print axioms HierarchicalBayes.ias_inv_gamma_monotone_descent
+#print axioms HierarchicalBayes.ias_gamma_monotone_descent
+#print axioms HierarchicalBayes.shal1r_unit_standardized_variance
+#print axioms HierarchicalBayes.ramus_average_bias_variance
+#print axioms HierarchicalBayes.ramus_average_le_mean_error
+#print axioms HierarchicalBayes.active_set_gram_exact_split
+#print axioms HierarchicalBayes.active_set_gram_posDef
+#print axioms HierarchicalBayes.active_set_loewner_lower
+#print axioms HierarchicalBayes.active_set_loewner_upper
+#print axioms HierarchicalBayes.active_set_quad_form_error_bound
+#print axioms HierarchicalBayes.depth_weighted_scale_pos
+#print axioms HierarchicalBayes.champagne_update_pos
+#print axioms HierarchicalBayes.champagne_aux_global_min
+#print axioms AnisotropicTensorFem.aniso_energy_eq_sum
+#print axioms CompleteElectrodeModel.dot_diffVec
+#print axioms CompleteElectrodeModel.cem_pinned_energy_pos
+#print axioms CutFemWellPosed.cutfem_strang_quasi_optimality
+#print axioms DeltaEllipsoid.rankOne_transpose
+#print axioms DeltaEllipsoid.rankOne_mulVec
+#print axioms DeltaEllipsoid.rankOne_qf
+#print axioms DeltaEllipsoid.rankOne_posSemidef
+#print axioms DipoleScan.symm_dot
+#print axioms DipoleScan.resid_expand
+#print axioms Identifiability.nActive_sub_le
+#print axioms MixedRank.rv_nonneg
+#print axioms MixedRank.rv_self_eq_zero
+#print axioms MixedRank.integral_rv_eq_general
+#print axioms Nuisance.qf_efficientInfo_eq
+#print axioms GeneratedKernels.cem_triangle_mass_nodal_row_sum_zero
+#print axioms GeneratedKernels.cem_triangle_mass_edof_row_sum_zero
+#print axioms GeneratedKernels.cem_triangle_mass_energy_sos
+#print axioms GeneratedKernels.cem_triangle_mass_energy_nonneg
+#print axioms GeneratedKernels.cem_triangle_mass_energy_zero_iff
+#print axioms GeneratedKernels.aniso_lsub_reduces_to_isotropic
+#print axioms GeneratedKernels.aniso_lsub_symmetry_adjoint
+#print axioms GeneratedKernels.aniso_lsub_charge_neutral
+#print axioms GeneratedKernels.meg_gauss_curl_antisymmetric_normal
+#print axioms GeneratedKernels.meg_gauss_curl_orthog_normal
+#print axioms GeneratedKernels.meg_gauss_curl_homog_deg_zero
+#print axioms GeneratedKernels.rc_impedance_sq_le_dc
+#print axioms GeneratedKernels.pairwise_compliance_shift_invariant
+#print axioms GeneratedKernels.conductivity_unit_roundtrip
+#print axioms GeneratedKernels.eeg_potential_unit_invariant
+#print axioms GeneratedKernels.sobol_owen_s1_shift_invariant
+#print axioms GeneratedKernels.sobol_jansen_st_shift_invariant
+#print axioms GeneratedKernels.sobol_jansen_st_nonneg
+#print axioms GeneratedKernels.evoked_var_le_single_trial

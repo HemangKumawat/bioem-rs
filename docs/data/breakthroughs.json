@@ -529,8 +529,8 @@
               "max_rhs_zero_sum_err": 1.709e-15,
               "max_transfer_true_rel": 1.007e-12,
               "outputs": [
-                "/tmp/camp_f_ernie_refined_otstlg2v/ernie_opm_10k/ernie35m_opm216_pi.bin",
-                "/tmp/camp_f_ernie_refined_otstlg2v/ernie_opm_10k/ernie35m_opm216_lsub2.bin"
+                "<ephemeral-scratch>",
+                "<ephemeral-scratch>"
               ]
             },
             "wall_s": 245.18,
@@ -2653,12 +2653,12 @@
             "max_rhs_zero_sum_err": 1.506e-15,
             "max_transfer_true_rel": 9.992e-13,
             "outputs": [
-              "/tmp/meg_gate_schrader_4sphere_8a0fxv0j/rust_meg_pi.bin",
-              "/tmp/meg_gate_schrader_4sphere_8a0fxv0j/rust_meg_lsub2.bin",
-              "/tmp/meg_gate_schrader_4sphere_8a0fxv0j/rust_meg_lsub2_unrest.bin",
-              "/tmp/meg_gate_schrader_4sphere_8a0fxv0j/rust_meg_pi_sec.bin",
-              "/tmp/meg_gate_schrader_4sphere_8a0fxv0j/rust_meg_lsub2_sec.bin",
-              "/tmp/meg_gate_schrader_4sphere_8a0fxv0j/rust_meg_lsub2_unrest_sec.bin"
+              "<ephemeral-scratch>",
+              "<ephemeral-scratch>",
+              "<ephemeral-scratch>",
+              "<ephemeral-scratch>",
+              "<ephemeral-scratch>",
+              "<ephemeral-scratch>"
             ]
           },
           "rust_wall_s": 1.865,
@@ -2880,10 +2880,10 @@
             "max_rhs_zero_sum_err": 3.392e-15,
             "max_transfer_true_rel": 9.751e-13,
             "outputs": [
-              "/tmp/meg_gate_wwu_6c_fzzoenhw/rust_meg_pi.bin",
-              "/tmp/meg_gate_wwu_6c_fzzoenhw/rust_meg_lsub2.bin",
-              "/tmp/meg_gate_wwu_6c_fzzoenhw/rust_meg_pi_sec.bin",
-              "/tmp/meg_gate_wwu_6c_fzzoenhw/rust_meg_lsub2_sec.bin"
+              "<ephemeral-scratch>",
+              "<ephemeral-scratch>",
+              "<ephemeral-scratch>",
+              "<ephemeral-scratch>"
             ]
           },
           "rust_wall_s": 6.515,
@@ -3217,7 +3217,7 @@
     "multiscale_lsub_report": {
       "timestamp_utc": "2026-12-05T19:33:11Z",
       "solver": "pcg_classical",
-      "host": "rogbeast",
+      "host": "gpu-workstation",
       "models": [
         "pi",
         "lsub0",
@@ -11203,49 +11203,49 @@
         "max_transfer_true_rel": 9.953e-13,
         "models": {
           "pi": {
-            "file": "/tmp/sphere4_patch_h0qxjp6d/lf_pi.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.0,
             "us_per_dip": 0.4,
             "avg_rhs_nnz": 4.0,
             "max_charge_conservation_err": 1.956e-16
           },
           "lsub0": {
-            "file": "/tmp/sphere4_patch_h0qxjp6d/lf_lsub0.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.007,
             "us_per_dip": 7.3,
             "avg_rhs_nnz": 35.0,
             "max_charge_conservation_err": 1.853e-13
           },
           "lsub1": {
-            "file": "/tmp/sphere4_patch_h0qxjp6d/lf_lsub1.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.046,
             "us_per_dip": 51.6,
             "avg_rhs_nnz": 144.0,
             "max_charge_conservation_err": 2.647e-16
           },
           "lsub2": {
-            "file": "/tmp/sphere4_patch_h0qxjp6d/lf_lsub2.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.131,
             "us_per_dip": 145.2,
             "avg_rhs_nnz": 380.0,
             "max_charge_conservation_err": 3.056e-16
           },
           "lsub3": {
-            "file": "/tmp/sphere4_patch_h0qxjp6d/lf_lsub3.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.262,
             "us_per_dip": 290.8,
             "avg_rhs_nnz": 799.0,
             "max_charge_conservation_err": 4.119e-16
           },
           "lsub1_unrest": {
-            "file": "/tmp/sphere4_patch_h0qxjp6d/lf_lsub1_unrest.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.047,
             "us_per_dip": 52.6,
             "avg_rhs_nnz": 145.0,
             "max_charge_conservation_err": 2.44e-16
           },
           "lsub2_unrest": {
-            "file": "/tmp/sphere4_patch_h0qxjp6d/lf_lsub2_unrest.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.183,
             "us_per_dip": 203.8,
             "avg_rhs_nnz": 390.0,
@@ -11977,49 +11977,49 @@
         "max_transfer_true_rel": 9.953e-13,
         "models": {
           "pi": {
-            "file": "/tmp/ultra_sphere4_gahgx9lg/lf_pi.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.0,
             "us_per_dip": 0.9,
             "avg_rhs_nnz": 4.0,
             "max_charge_conservation_err": 1.92e-16
           },
           "lsub0": {
-            "file": "/tmp/ultra_sphere4_gahgx9lg/lf_lsub0.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.006,
             "us_per_dip": 12.7,
             "avg_rhs_nnz": 53.0,
             "max_charge_conservation_err": 1.104e-15
           },
           "lsub1": {
-            "file": "/tmp/ultra_sphere4_gahgx9lg/lf_lsub1.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.035,
             "us_per_dip": 73.7,
             "avg_rhs_nnz": 245.0,
             "max_charge_conservation_err": 5.243e-16
           },
           "lsub2": {
-            "file": "/tmp/ultra_sphere4_gahgx9lg/lf_lsub2.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.09,
             "us_per_dip": 186.7,
             "avg_rhs_nnz": 616.0,
             "max_charge_conservation_err": 9.67e-16
           },
           "lsub3": {
-            "file": "/tmp/ultra_sphere4_gahgx9lg/lf_lsub3.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.182,
             "us_per_dip": 380.1,
             "avg_rhs_nnz": 1193.0,
             "max_charge_conservation_err": 1.261e-15
           },
           "lsub1_unrest": {
-            "file": "/tmp/ultra_sphere4_gahgx9lg/lf_lsub1_unrest.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.035,
             "us_per_dip": 72.8,
             "avg_rhs_nnz": 258.0,
             "max_charge_conservation_err": 3.842e-16
           },
           "lsub2_unrest": {
-            "file": "/tmp/ultra_sphere4_gahgx9lg/lf_lsub2_unrest.bin",
+            "file": "<ephemeral-scratch>",
             "rhs_and_lf_s": 0.12,
             "us_per_dip": 249.7,
             "avg_rhs_nnz": 701.0,
@@ -13798,7 +13798,7 @@
         "min_coil_radius_mm": 97.92,
         "gpu_lsub2_meta": {
           "mode": "meg-leadfield-msh",
-          "mesh": "/tmp/wave3c_phantoms_zlk5xcsk/phantom_sphere_75mm.msh",
+          "mesh": "<ephemeral-scratch>",
           "models": "lsub2",
           "quad_order": "2",
           "preset": "pcg_classical",
@@ -13819,7 +13819,7 @@
           "max_rhs_zero_sum_err": 2.509e-15,
           "max_transfer_true_rel": 1.002e-12,
           "outputs": [
-            "/tmp/wave3c_phantoms_zlk5xcsk/bti245_lsub2.bin"
+            "<ephemeral-scratch>"
           ],
           "wall_s": 14.16
         },
@@ -14520,7 +14520,7 @@
         ],
         "gpu_lsub2_meta": {
           "mode": "meg-leadfield-msh",
-          "mesh": "/tmp/wave3c_phantoms_zlk5xcsk/phantom_sphere_75mm.msh",
+          "mesh": "<ephemeral-scratch>",
           "models": "lsub2",
           "quad_order": "2",
           "preset": "pcg_classical",
@@ -14541,7 +14541,7 @@
           "max_rhs_zero_sum_err": 2.005e-15,
           "max_transfer_true_rel": 9.998e-13,
           "outputs": [
-            "/tmp/wave3c_phantoms_zlk5xcsk/kernel_opm_lsub2.bin"
+            "<ephemeral-scratch>"
           ],
           "wall_s": 14.45
         },
@@ -22719,7 +22719,7 @@
   ],
   "telemetry_count": 21,
   "ledger_count": 207,
-  "lean_theorems_verified": 121,
-  "lean_modules_count": 23,
+  "lean_theorems_verified": 167,
+  "lean_modules_count": 25,
   "registry_studies_count": 27
 }

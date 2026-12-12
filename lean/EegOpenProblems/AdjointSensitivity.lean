@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Exact Discrete Adjoint Conductivity Sensitivity & Euler Homogeneity Identity
 
-Problems `fem-derivatives`, `calibration-uncertainty`, and axiom `A0.3` (IBB, University of Münster).
+Problems `fem-derivatives`, `calibration-uncertainty`, and axiom `A0.3` (Wolters Lab IBB Münster).
 
 For a symmetric invertible FEM stiffness matrix `K(σ) = ∑_k σ_k K^(k)` assembled from per-tissue
 unit stiffnesses `K^(k)`, the EEG transfer matrix is `T(σ) = R K(σ)⁻¹` and the lead field for

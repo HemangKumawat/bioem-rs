@@ -4,7 +4,7 @@ import Mathlib
 # MEG / OPM-MEG Biot-Savart Transfer, Global Scale Invariance, Discrete Adjoint & Sarvas Silence
 
 Problems `fem-derivatives`, `opm-orientation`, `skull-bound`, and Axiom `A0.3`
-(IBB, University of Münster & Tampere University).
+(Wolters Lab IBB Münster & Tampere University).
 
 For a symmetric invertible P1 FEM stiffness matrix `K(σ) = ∑_k σ_k K^(k)` and a Biot-Savart
 secondary magnetic-field RHS matrix `S(σ) = ∑_k σ_k S^(k)` (piecewise-constant `σ ∇u` integrated

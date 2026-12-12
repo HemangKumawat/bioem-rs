@@ -899,7 +899,7 @@
         },
         "extra": {
           "run_name": "wave3e_convex_opm_design_bounds",
-          "command": "$BIOEM_DATA_ROOT/track_a_venv/bin/python $BIOEM_WORK_ROOT/duneuro_gpu/scripts/run_wave3e_convex_opm_design_bounds.py --host rogbeast --wlt1-json $BIOEM_DATA_ROOT/marathon_out/wave3e_wlt1_rust.json --out-json $BIOEM_DATA_ROOT/marathon_out/wave3e_convex_opm_design_bounds.json"
+          "command": "$BIOEM_DATA_ROOT/track_a_venv/bin/python $BIOEM_WORK_ROOT/duneuro_gpu/scripts/run_wave3e_convex_opm_design_bounds.py --host gpu-workstation --wlt1-json $BIOEM_DATA_ROOT/marathon_out/wave3e_wlt1_rust.json --out-json $BIOEM_DATA_ROOT/marathon_out/wave3e_convex_opm_design_bounds.json"
         }
       },
       "summary": {

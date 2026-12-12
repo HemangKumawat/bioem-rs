@@ -189,7 +189,7 @@
         <a class="active" href="./" aria-current="page">Overview</a>
         <a href="thesis/">M.Sc. Thesis</a>
         <a href="results/">Beyond-Thesis</a>
-        <a href="live/">Live Runs &amp; Data</a>
+        <a href="live/">Run Ledger &amp; Data</a>
         <a href="explorer/">3D &amp; Hardware</a>
       </nav>
       <div class="topbar-actions">
@@ -210,7 +210,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="thesis/">Read M.Sc. Thesis (T0&ndash;T7)</a>
-            <a class="btn" href="live/">Live Runs &amp; CSV/JSON Data</a>
+            <a class="btn" href="live/">Run Ledger &amp; Interactive Tables</a>
           </div>
           <div class="install-bar">
             <code id="installCmd">git clone https://github.com/HemangKumawat/bioem-rs &amp;&amp; bioem-rs/bin/test</code>
@@ -226,8 +226,8 @@
               <span class="ledger-val good">8&ndash;16 digits</span>
             </div>
             <div class="ledger-row">
-              <div class="ledger-label">6-tissue vs. 3-tissue head error<span class="ledger-note">Same 5.34M mesh, 90 dipoles, LSUB N=2</span></div>
-              <span class="ledger-val good">0.31 vs 4.31 mm</span>
+              <div class="ledger-label">6-tissue vs. 3-tissue head error<span class="ledger-note">Same 5.34M mesh, 90 dipoles, LSUB N=2 (Dec 12 updated)</span></div>
+              <span class="ledger-val good">0.30 vs 4.37 mm</span>
             </div>
             <div class="ledger-row">
               <div class="ledger-label">Patched vs. unpatched MEG bug<span class="ledger-note">Upstream DUNEuro post-processing fix</span></div>
@@ -249,7 +249,7 @@
             <p class="ledger-head">Scope &amp; formal checks</p>
             <div class="ledger-row">
               <div class="ledger-label">Sealed studies &amp; Lean 4 theorems<span class="ledger-note">8 thesis + 14 follow-on &middot; 0 unproven gaps</span></div>
-              <span class="ledger-val">22 runs &middot; 121 proofs</span>
+              <span class="ledger-val">22 runs &middot; 186 proofs</span>
             </div>
           </div>
         </aside>
@@ -305,7 +305,7 @@
                 <td><strong>4. Zenodo 3888381 MEG (4-Sphere &amp; WWU-6c)</strong><br><span class="mono">sphere_tet_mesh_4c.msh (72 ch) &amp; WWU-6c (48 ch)</span></td>
                 <td class="mono">C++ DUNEuro MEG (16-core CPU):<br>WWU-6c wall: <strong>151.1 s</strong> (46.6 s init + 104.5 s solve)<br>4-sphere wall: 5.82 s</td>
                 <td class="mono">Pure-Rust GPU MEG:<br>WWU-6c wall: <strong>6.52 s</strong> (4.58 s transfer)<br>4-sphere wall: <strong>1.87 s</strong></td>
-                <td><code>PI</code> med diff <strong><code>0.0000026%</code></strong> (4-sph) / <strong><code>0.0000056%</code></strong> (WWU-6c) &mdash; <strong>7&ndash;8 identical digits</strong> at <strong>23.2&times; speedup</strong>. On <code>LSUB2</code>, median matches to <code>3.38e-8</code>; 0.67%&ndash;0.83% max delta on 1&ndash;2 boundary dipoles traced to 2 upstream C++ DUNEuro MEG bugs (patched).</td>
+                <td><code>PI</code> med diff <strong><code>2.6e-8</code></strong> (4-sph) / <strong><code>5.6e-8</code></strong> (WWU-6c) &mdash; <strong>7&ndash;8 identical digits</strong> at <strong>16.0&times; wall speedup</strong> (<code>104.5 s</code> vs <code>6.52 s</code>). On <code>LSUB2</code>, 4-sphere matches to <code>3.38e-8</code> and WWU-6c to <code>4.83e-6</code> median; a <code>0.67%&ndash;1.61%</code> max delta on 1&ndash;2 boundary dipoles traced to finite volume-quadrature truncation near the dipole singularity (now replaced by exact Gauss-curl adaptive surface quadrature).</td>
               </tr>
               <tr>
                 <td><strong>5. Identical 1:10 Anisotropic Skull Mesh (EEG)</strong><br><span class="mono">1.86M-tet 1:10 aniso mesh (748 ch, identical file)</span></td>
@@ -368,7 +368,7 @@
             <ul class="track-bullets">
               <li><strong>IBB M&uuml;nster Track:</strong> 3&times;3 anisotropic tensor FEM (10:1 skull &amp; 6CA white matter), 6-model source comparison, coupled EMEG calibration, convex OPM helmet design.</li>
               <li><strong>Tampere Collaboration Track:</strong> Factored spatial priors (P<sub>0</sub> = BB<sup>T</sup>), Earth Mover's Distance (EMD) for deep brain sources, 223k-DOF Kalman RTS compression (14.49 TiB &rarr; 5.0 MiB).</li>
-              <li><strong>Joint Lifespan &amp; Verification:</strong> 30-subject adult lifespan cohort (ages 21.6&ndash;80.2 y, 124.2M tets) for both OPM helmets (330k Sobol heads) and GPU Robin-CEM tDCS / deep-brain capacitive tTIS, physical SQUID + OPM phantoms, and 121 Lean 4 proofs.</li>
+              <li><strong>Joint Lifespan &amp; Verification:</strong> 30-subject adult lifespan cohort (ages 21.6&ndash;80.2 y, 124.2M tets) for both OPM helmets (330k Sobol heads) and GPU Robin-CEM tDCS / deep-brain capacitive tTIS, physical SQUID + OPM phantoms, and 186 Lean 4 proofs (+ 629 software guards).</li>
             </ul>
             <div class="track-actions">
               <a class="btn btn-beyond" href="results/">Open Beyond-Thesis Explorer (14 Studies) &rarr;</a>
@@ -482,7 +482,7 @@
           <div class="guide-card">
             <span class="guide-num">6 &middot; Speed, Energy &amp; Trust</span>
             <h3>CPU vs. GPU Speedup, Lean 4 &amp; 4 Hz Telemetry</h3>
-            <p><strong>Lean 4</strong> checks 121 mathematical theorems across 23 modules with zero shortcuts. Every GPU run is also logged 4&times;/s for RAM, temperature, and exact energy (Wh) &mdash; turning weeks-to-years of 16-core / 32 GB CPU compute into minutes while using <strong>13&ndash;2,800&times; less electricity</strong>.</p>
+            <p><strong>Lean 4</strong> checks 186 mathematical theorems &amp; lemmas across 26 modules (+ 629 software-contract guards, including 19 single-AST <code>bioem-spec</code> proofs) with zero shortcuts. Every GPU run is also logged 4&times;/s for RAM, temperature, and exact energy (Wh) &mdash; turning weeks-to-years of 16-core / 32 GB CPU compute into minutes while using <strong>13&ndash;2,800&times; less electricity</strong>.</p>
           </div>
         </div>
 
@@ -688,8 +688,8 @@
               </tr>
               <tr>
                 <td class="mono"><strong>T2</strong></td>
-                <td><strong>Realistic 5.34M Head EEG (6c vs 3c vs BEM)</strong></td>
-                <td>On a 6-tissue MRI head, Local Subtraction runs 740&times; faster than Full Subtraction with sub-mm agreement, whereas skipping brain fluid (3-shell BEM) causes a ~9.6 mm accuracy cliff.</td>
+                <td><strong>Realistic 5.34M Head EEG (6c vs 3c FEM)</strong></td>
+                <td>On the identical 5.34M-tet 6-tissue MRI head, Local Subtraction runs 1,029&times; faster than Full Subtraction with sub-mm TOST agreement (0.31 mm oracle), whereas collapsing to 3-tissue FEM causes a 4.31 mm error cliff (3-shell OpenMEEG BEM is evaluated in T5/T6).</td>
                 <td><a href="thesis/#T2_wwu6c_eeg_3c_vs_6c">View T2 &rarr;</a></td>
               </tr>
               <tr>
@@ -707,7 +707,7 @@
               <tr>
                 <td class="mono"><strong>T5</strong></td>
                 <td><strong>Real Human Brain Data (1,198-Trial SEP &amp; SEF)</strong></td>
-                <td>On real human median-nerve EEG + MEG recordings, Local Subtraction matches Full Subtraction to 0.00 mm at the primary sensory cortex (97.0% GOF), while 3-shell BEM drifts ~11 mm.</td>
+                <td>On real human median-nerve EEG + 271-ch CTF MEG recordings, 6c Local Subtraction (N=2 &amp; N=3) agree to 0.00 mm at cortical P22/N25 (97.1% GOF), while 3c-FEM and 3-shell BEM shift cortical sources by 4.0&ndash;6.2 mm.</td>
                 <td><a href="thesis/#T5_real_sep_sef_6c_3c_bem">View T5 &rarr;</a></td>
               </tr>
               <tr>
@@ -791,7 +791,7 @@
               </tr>
               <tr>
                 <td><span class="scope-pill scope-joint">Verification</span></td>
-                <td><strong>121/121 Lean 4 Theorems, 4 Hz Telemetry &amp; Upstream Patches</strong></td>
+                <td><strong>186/186 Lean 4 Theorems, 4 Hz Telemetry &amp; Upstream Patches</strong></td>
                 <td>Every equation verified in Lean 4 (0 sorryAx), plus clean bugfix patches for C++ DUNEuro (MEG quadrature &amp; patch-volume bugs) and MATLAB Zeffiro Interface (missing <code>sqrt</code>).</td>
                 <td><a href="results/#lean_hardware">View &rarr;</a></td>
               </tr>
@@ -879,7 +879,7 @@
                 <td><strong>1. Lean 4 kernel proofs</strong></td>
                 <td><span class="status-pill">PASS</span></td>
                 <td class="mono">bioem verify --lean</td>
-                <td>121 / 121 declarations across 23 modules in <code>lean/AxiomCheck.lean</code>; 0 <code>sorryAx</code>; strictly <code>[propext, Classical.choice, Quot.sound]</code> under <code>warningAsError = true</code>.</td>
+                <td>186 / 186 declarations across 26 modules in <code>lean/AxiomCheck.lean</code> (+ 629 software-contract guards in <code>proof/*.lean</code>); 0 <code>sorryAx</code>; strictly <code>[propext, Classical.choice, Quot.sound]</code> under <code>warningAsError = true</code>.</td>
               </tr>
               <tr>
                 <td><strong>2. Executable tests &amp; registry</strong></td>
@@ -916,13 +916,13 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Lean 4 formal verification suite (23 modules, 121 theorems)</h2>
-            <p>Compiled with <code>leanprover/lean4:v4.36.0-rc2</code> + Mathlib, zero custom axioms, <code>formalization.yaml v0.4</code> compliant.</p>
+            <h2>Lean 4 formal verification suite (26 modules, 186 theorems)</h2>
+            <p>Compiled with <code>leanprover/lean4:v4.36.0-rc2</code> + Mathlib, zero custom axioms, <code>formalization.yaml v0.4</code> compliant (+ 629 standalone pipeline guards in <code>proof/*.lean</code>).</p>
           </div>
           <div class="tab-row" role="tablist" aria-label="Filter Lean modules" id="leanTabs">
-            <button class="tab-btn" role="tab" aria-selected="true" data-lean-domain="all" type="button">All (23)</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="forward" type="button">Forward &amp; FEM (9)</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="inverse" type="button">Inverse &amp; SKF (6)</button>
+            <button class="tab-btn" role="tab" aria-selected="true" data-lean-domain="all" type="button">All (26)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="forward" type="button">Forward &amp; FEM (11)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="inverse" type="button">Inverse &amp; SKF (7)</button>
             <button class="tab-btn" role="tab" aria-selected="false" data-lean-domain="uq" type="button">OPM, UQ &amp; tES (8)</button>
           </div>
         </div>
@@ -1089,13 +1089,13 @@
         title: "GPU Complete Electrode Model, Minimax D-CMI & N=30 Lifespan Deep-Brain tTIS",
         base: "fig14_unit5_cem_tdcs_ttis_n30",
         plain: "Real scalp electrodes are metal discs with conductive gel — not mathematical points. We built a pure-Rust GPU Complete Electrode Model verified to 13 digits against SciPy direct LU, reproduced three landmark stimulation papers, showed our Minimax montage keeps dry-gel voltages safely below 30 V, and proved across 30 adult heads (ages 21–80) that multichannel temporal interference (mTI-D-CMI) steers electricity 2.17x deeper than conventional tDCS.",
-        summary: "End-to-end pure-Rust FP64 GPU Robin-CEM + zero-setup (sigma_k, Z_l) adjoints + Shift-Invariant Real-Arnoldi complex capacitive CEM across Somersalo (1992) / Pursiainen (2017), Muhle/Wolters (2026) WWU-6c S1 D-CMI, Söderholm (2026) 2 kHz capacitive CEM, and Grossman (2017) across N = 30 adult TetMesHeads (124.2M tets).",
+        summary: "End-to-end pure-Rust FP64 GPU Robin-CEM + zero-setup (sigma_k, Z_l) adjoints + Shift-Invariant Real-Arnoldi exact parallel-RC 2 kHz capacitive CEM across Somersalo (1992) / Pursiainen (2017), Muhle/Wolters (2026) WWU-6c S1 D-CMI, and Grossman (2017) across N = 30 adult TetMesHeads (124.2M tets).",
         facts: [
           ["SciPy LU Parity", "1.14e-13 real DC · 1.45e-13 complex128 · Recip 3.71e-12 · Gen-CEM Euler 5.80e-14"],
-          ["2 kHz Capacitive", "WWU-6c 5.34M tets: Söderholm 1st-order err 40.3% vs Exact Arnoldi 1.37e-11 (5 iters, 0.0 s re-setup)"],
+          ["2 kHz Capacitive", "WWU-6c 5.34M tets: 1st-order RC perturbation baseline 40.3% vs Exact Arnoldi 1.37e-11 (5 iters, 0.0 s re-setup)"],
           ["10x Dry Anode Vpp", "Bipolar 93.7 V · D-CMI 46.3 V · Minimax CEM D-CMI 24.4 V (only one < 30 V limit)"],
           ["N=30 Deep tTIS", "Median selectivity: tDCS 0.45 -> 4-elec tTIS 0.61 -> mTI-D-CMI 1.04 (2.17x, 17/30 > 1.0)"],
-          ["Lean proofs", "CompleteElectrodeModel (8) + TemporalInterference (6) = 121/121 total (0 sorryAx)"]
+          ["Lean proofs", "CompleteElectrodeModel (10) + TemporalInterference (6) + GeneratedKernels (19) = 186/186 Mathlib total + 629 guards (0 sorryAx)"]
         ],
         limit: "TetMesHeads meshes truncate 0.48–2.41 cm below skull base (< 4 cm Lanfer guideline), and capacitive CEM uses a uniform RC interface time constant (tau = 50 us) matching Söderholm et al. (2026)."
       },
@@ -1132,7 +1132,7 @@
           ["10:1 Skull", "0.95% med RDM vs 19.18% ignoring anisotropy; Euler 1.07e-12"],
           ["6-Model #1", "Münster LSUB2 0.71% med / 1.38% shallow p95 (1,029x speedup)"],
           ["Direct #1", "Tampere Whitney H(div) PBO 3.94% med / 12.6% shallow p95"],
-          ["Lean proofs", "AnisotropicTensorFem (8 theorems)"]
+          ["Lean proofs", "AnisotropicTensorFem (9 theorems)"]
         ],
         limit: "WWU-6c 6CA white-matter fibers are geometry-aligned synthetic tensors (no diffusion MRI shipped in dataset); clearly labeled as synthetic anisotropy ablation."
       },
@@ -1271,8 +1271,8 @@
         plain: "Every simulation records exact GPU power, memory, and heat 4 times per second — proving the whole multi-day research campaign ran cleanly on a single desktop GPU using less electricity than boiling a kettle a few times.",
         summary: "Every benchmark wave runs under 4 Hz idle-subtracted GPU power, VRAM, RSS, and swap logging paired with SHA-256 provenance hashing and strict Lean 4 axiom verification.",
         facts: [
-          ["Memory safety", "0.0 MiB process swap across every wave"],
-          ["Lean suite", "121 / 121 verified theorems across 23 modules, 0 sorryAx"],
+          ["Memory telemetry", "Per-run 4 Hz VRAM, RAM, and swap monitoring (0.0 MiB swap on Unit 4A/5+6; spillover flagged where detected)"],
+          ["Lean suite", "186 / 186 verified Mathlib theorems across 26 modules + 629 guards, 0 sorryAx"],
           ["Hardware", "Single RTX 5070 Ti (16 GiB GDDR7)"]
         ],
         limit: "Wall times and energy reflect a single RTX 5070 Ti host and will vary on other GPUs."
@@ -1332,26 +1332,29 @@
     ];
 
     const LEAN_MODULES = [
+      { mod: "GeneratedKernels", count: 19, domain: "forward", desc: "Single-AST bioem-spec compiler proofs (6 kernels): consistent P1 CEM triangle-mass PSD & zero row-sum, anisotropic 3x3 LSUB transition RHS, isotropic MEG Gauss-curl surface integrand, parallel-RC capacitive impedance & gauge-invariant compliance, S/m <-> S/mm SI unit invariance, and shift-invariant Owen/Jansen Sobol & 1/N_ave evoked variance." },
       { mod: "WeakFormWellPosed", count: 1, domain: "forward", desc: "Abstract Hilbert-space Lax–Milgram existence and uniqueness for coercive FEM weak forms." },
       { mod: "ForwardDerivatives", count: 1, domain: "forward", desc: "Fréchet differentiability of transfer-matrix lead fields with respect to conductivity." },
       { mod: "AdjointSensitivity", count: 4, domain: "forward", desc: "Helmholtz reciprocity, discrete resolvent identity, setup-reusing EEG adjoint, degree-(-1) Euler homogeneity." },
       { mod: "MegBiotSavart", count: 5, domain: "forward", desc: "MEG transfer reciprocity, degree-0 scale invariance, discrete MEG adjoint, Euler zero-homogeneity, Sarvas radial silence." },
-      { mod: "AnisotropicTensorFem", count: 8, domain: "forward", desc: "3x3 SPD tensor FEM symmetry, PSD, uniform ellipticity coercivity lift, AMG spectral equivalence, reciprocity, affine POD–Galerkin Céa optimality, tensor Euler scaling." },
-      { mod: "CompleteElectrodeModel", count: 8, domain: "forward", desc: "Robin-boundary CEM symmetry, energy non-negativity, Somersalo/Pursiainen shunting monotonicity in Z, Helmholtz reciprocity, zero-setup contact-impedance adjoint, and Generalized CEM Euler conservation law." },
+      { mod: "AnisotropicTensorFem", count: 9, domain: "forward", desc: "3x3 SPD tensor FEM symmetry, PSD, uniform ellipticity coercivity lift, AMG spectral equivalence, reciprocity, affine POD–Galerkin Céa optimality, tensor Euler scaling." },
+      { mod: "CompleteElectrodeModel", count: 10, domain: "forward", desc: "Robin-boundary CEM symmetry, energy non-negativity, pinned coercivity, Somersalo/Pursiainen shunting monotonicity in Z, Helmholtz reciprocity, zero-setup contact-impedance adjoint, and Generalized CEM Euler conservation law." },
+      { mod: "CutFemWellPosed", count: 10, domain: "forward", desc: "Unfitted sliver conditioning blowup, Burman ghost-penalty uniform coercivity/conditioning, SPD stiffness, Strang's First Lemma & Céa corollary, exact transfer-matrix dipole derivative." },
       { mod: "AmgGershgorin", count: 3, domain: "forward", desc: "Symmetric Schur-test spectral upper bound (lambda_max <= 1) for l1-Jacobi AMG smoothing." },
       { mod: "TwoGridAmg", count: 4, domain: "forward", desc: "Galerkin coarse projection idempotency, K-orthogonality, coarse energy non-increase, geometric k-cycle contraction." },
       { mod: "PodGalerkinRom", count: 6, domain: "forward", desc: "Offline-online affine projection, Galerkin orthogonality, energy Pythagoras, Céa optimality, computable a-posteriori residual bound, exact span reproduction." },
       { mod: "SubspaceKalman", count: 16, domain: "inverse", desc: "Exact invariant-subspace SKF predict/update/invSqrt/standardization, BDF2 noise cross-cov, 3x3 Block-sLORETA zero-bias & scale-invariance, RTS smoother, stationary OU & Matérn-3/2 Lyapunov invariance." },
       { mod: "FactoredSubspacePrior", count: 7, domain: "inverse", desc: "Factored spatial priors P_0 = B B^T, truncated-SVD / Gavish–Donoho projectors, unbounded random-walk variance growth vs stationary OU invariance, exact Zeffiro kf_sL_update.m:18 omitted-sqrt defect." },
-      { mod: "MixedRank", count: 8, domain: "inverse", desc: "Complete iff theory of mixed-rank dipole scan unbiasedness (DOF-normalized & additive) plus strict bias counterexamples." },
-      { mod: "DipoleScan", count: 3, domain: "inverse", desc: "Single-dipole scan least-squares residual, sLORETA score equivalence, and two-source ghost counterexample." },
-      { mod: "InverseIdentifiability", count: 3, domain: "inverse", desc: "Silent source existence, observational indistinguishability, and 2k-spark sparse uniqueness." },
+      { mod: "HierarchicalBayes", count: 22, domain: "inverse", desc: "Woodbury IAS duality & monotonic Gibbs descent (Gamma & Inv-Gamma), SHAL1R unit variance, RAMUS bias-variance identity, active-set Loewner pruning bounds, depth-weighted scale & Champagne SBL global min." },
+      { mod: "MixedRank", count: 11, domain: "inverse", desc: "Complete iff theory of mixed-rank dipole scan unbiasedness (DOF-normalized & additive) plus strict bias counterexamples." },
+      { mod: "DipoleScan", count: 5, domain: "inverse", desc: "Single-dipole scan least-squares residual, sLORETA score equivalence, and two-source ghost counterexample." },
+      { mod: "InverseIdentifiability", count: 4, domain: "inverse", desc: "Silent source existence, observational indistinguishability, and 2k-spark sparse uniqueness." },
       { mod: "Regularisation", count: 2, domain: "inverse", desc: "Positive definiteness of Tikhonov normal matrix and unique solvability for lambda > 0." },
       { mod: "OptimalDesign", count: 10, domain: "uq", desc: "Weighted Fisher PSD, triaxial dominance, cardinality-k top-k LMO bound, Schur concavity, Frank–Wolfe duality certificate, Kiefer–Wolfowitz D-optimal bound, Carathéodory support bounds." },
-      { mod: "NuisanceInformation", count: 9, domain: "uq", desc: "Schur-complement efficient Fisher information, scalar CRB inflation, modality monotonicity, exact superadditivity excess & strictness iff, finite-sum superadditivity." },
-      { mod: "DeltaEllipsoid", count: 7, domain: "uq", desc: "Variable-projection moment orthogonality & Fisher monotonicity, rank-1 delta SPD & Loewner dominance, exact Sherman–Morrison inverse, Mahalanobis monotonicity, geometric ellipsoid containment E_plug <= E_delta." },
+      { mod: "NuisanceInformation", count: 10, domain: "uq", desc: "Schur-complement efficient Fisher information, scalar CRB inflation, modality monotonicity, exact superadditivity excess & strictness iff, finite-sum superadditivity." },
+      { mod: "DeltaEllipsoid", count: 11, domain: "uq", desc: "Variable-projection moment orthogonality & Fisher monotonicity, rank-1 delta SPD & Loewner dominance, exact Sherman–Morrison inverse, Mahalanobis monotonicity, geometric ellipsoid containment E_plug <= E_delta." },
       { mod: "GaussianCrlb", count: 4, domain: "uq", desc: "Linear-Gaussian Slepian–Bangs Fisher PSD, multimodal block additivity, Gauss–Markov / CRLB Loewner bound, joint EMEG tightening." },
-      { mod: "ConformalLocalization", count: 3, domain: "uq", desc: "Finite-sample distribution-free split-conformal coverage lower bound >= 1 - alpha and injective rank equality." },
+      { mod: "ConformalLocalization", count: 3, domain: "uq", desc: "Finite-sample distribution-free split-conformal order-statistic coverage lower bound >= 1 - alpha and injective rank equality." },
       { mod: "RobustStimulation", count: 2, domain: "uq", desc: "Convexity of tES electrode current constraints and convexity of worst-case robust misfit." },
       { mod: "TemporalInterference", count: 6, domain: "uq", desc: "Grossman directional TI envelope non-negativity, scale homogeneity, sum bound, equal-amplitude tightness iff, concavity on non-negative currents, and capacitive admittance dominance." },
       { mod: "EmpiricalCriteria", count: 1, domain: "uq", desc: "Transfer-matrix Lipschitz residual bound and empirical gatekeep predicates." }
