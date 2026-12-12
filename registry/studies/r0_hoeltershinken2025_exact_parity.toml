@@ -1,0 +1,37 @@
+# Priority #1 — M.Sc. Thesis Completion Research (IBB Muenster)
+# Run R0: Official Hoeltershinken (2025) Exact-Mesh Parity + T5 Whitney H(div) PBO Row
+[study]
+id = "r0_hoeltershinken2025_exact_parity"
+title = "R0: Official Hoeltershinken (2025) Zenodo 12575552 Exact-Mesh EEG/MEG Parity & T5 Real-Human SEP Whitney H(div) PBO Row"
+moat = "research_moat"
+priority = 1
+scope = "thesis_completion"
+group = "ibb_muenster"
+cross_group_comparison = "tampere_pursiainen"
+head = "wwu_6c"
+runner = "run_r0_hoeltershinken_parity_and_t5_whitney"
+solvers = ["pcg_aggregation", "pcg_classical"]
+dataset_doi = "10.5281/zenodo.12575552"
+dataset_url = "https://zenodo.org/records/12575552"
+dataset_root = "${data_root}/r0_zenodo_12575552/unpacked/multilayer_sphere_data"
+eccentricities = [0.1, 0.5459, 0.7688, 0.8803, 0.936, 0.9639, 0.9778, 0.9848, 0.9883, 0.99]
+
+[gates]
+max_gpu_true_rel = 1e-11
+max_rust_vs_duneuro_eeg_med_rdm = 1e-4
+max_rust_vs_duneuro_meg_med_rdm = 1e-4
+max_lsub2_vs_analytic_eeg_ecc09639_med_rdm = 0.01
+max_lsub2_vs_analytic_meg_ecc09639_med_rdm = 0.02
+require_t5_whitney_gof_gt_pct = 80.0
+lean_theorems = [
+  "EegOpenProblems.WeakForm.weak_form_exists_unique",
+  "EegOpenProblems.MegBiotSavart.meg_transfer_reciprocity",
+  "EegOpenProblems.MegBiotSavart.sarvas_radial_dipole_silent",
+  "proof/FemForwardInvariants.lean",
+  "proof/ThesisPipelineInvariants.lean",
+]
+
+[telemetry]
+interval_s = 0.25
+baseline_s = 3.0
+cooldown_s = 3.0

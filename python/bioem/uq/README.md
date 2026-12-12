@@ -152,9 +152,8 @@ systemd-run --user --scope -p MemoryMax=1G nice -n 19 \
   --out $BIOEM_DATA_ROOT/bioem-results/bioem.uq/eeg_e3_s3.npz
 ```
 
-The task-local `config/timeouts.env` is a copy of the harness policy at
-`$HOME/.claude/lib/timeouts.env` on Hetzner; that home path is absent
-on ROG. Copy it with the script before replay. Choose a fresh output name;
+The task-local `config/timeouts.env` defines the per-job timeout policy for
+this replay script. Copy it with the script before replay. Choose a fresh output name;
 the script refuses to overwrite existing evidence. Fixture/code hashes and
 exact commands are also in the handoff.
 

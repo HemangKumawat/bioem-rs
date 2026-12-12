@@ -239,8 +239,8 @@
           <div class="ledger-group">
             <p class="ledger-head">Speed &amp; lifespan scale (RTX 5070 Ti vs. 16-core CPU)</p>
             <div class="ledger-row">
-              <div class="ledger-label">5.34M-tet EEG transfer solve<span class="ledger-note">10.8 s GPU vs. 181.5 s CPU</span></div>
-              <span class="ledger-val accent">16.8&times; faster</span>
+              <div class="ledger-label">5.34M-tet EEG transfer solve<span class="ledger-note">8.24 s GPU vs. 190.65 s CPU</span></div>
+              <span class="ledger-val accent">23.1&times; faster</span>
             </div>
             <div class="ledger-row">
               <div class="ledger-label">N=30 lifespan uncertainty study<span class="ledger-note">330,000 head evals (21.6&ndash;80.2 y), 0.0 MiB swap</span></div>
@@ -287,9 +287,9 @@
             <tbody>
               <tr>
                 <td><strong>1. Zenodo 3888381 4-Sphere EEG (LSUB N=2)</strong><br><span class="mono">sphere_tet_mesh_4c.msh (306k tets, 70 ch, 900 dip)</span></td>
-                <td class="mono">C++ DUNEuro vs. analytical:<br>Med RDM: <strong>3.26445375662%</strong><br>Max RDM: <strong>8.46748884341%</strong><br>Med MAG: <strong>1.00180886731</strong><br>Wall: 6.10 s (CPU)</td>
-                <td class="mono">Pure-Rust GPU vs. analytical:<br>Med RDM: <strong>3.26445375665%</strong><br>Max RDM: <strong>8.46748884341%</strong><br>Med MAG: <strong>1.00180886731</strong><br>Wall: <strong>1.60 s</strong> (1.11 s GPU)</td>
-                <td><strong>11 identical digits</strong> (med diff <code>0.00000000013%</code>, max <code>1.12e-11</code>). Same 11-digit match for <code>PI</code> (<code>5.07962099022%</code> vs. <code>5.07962099024%</code>), <code>LSUB0</code>, <code>LSUB1</code>, and unrestricted <code>LSUB2</code>. <strong>3.8&times; faster.</strong></td>
+                <td class="mono">C++ DUNEuro vs. analytical:<br>Med RDM: <strong>3.26445375662%</strong><br>Max RDM: <strong>8.46748884341%</strong><br>Med MAG: <strong>1.00180886731</strong><br>Wall: 6.46 s (CPU)</td>
+                <td class="mono">Pure-Rust GPU vs. analytical:<br>Med RDM: <strong>3.26445375665%</strong><br>Max RDM: <strong>8.46748884341%</strong><br>Med MAG: <strong>1.00180886731</strong><br>Wall: <strong>1.63 s</strong> (1.09 s GPU)</td>
+                <td><strong>11 identical digits</strong> (med diff <code>0.00000000013%</code>, max <code>1.12e-11</code>). Same 11-digit match for <code>PI</code> (<code>5.07962099022%</code> vs. <code>5.07962099024%</code>), <code>LSUB0</code>, <code>LSUB1</code>, and unrestricted <code>LSUB2</code>. <strong>4.0&times; faster.</strong></td>
               </tr>
               <tr>
                 <td><strong>2. Zenodo 3888381 Analytical EEG Table</strong><br><span class="mono">sphere_eeg_analytical.txt (900 dip &times; 70 ch)</span></td>
@@ -299,15 +299,15 @@
               </tr>
               <tr>
                 <td><strong>3. Zenodo 3888381 WWU-6c Human Head EEG</strong><br><span class="mono">realistic_tet_mesh_6c.msh (5.34M tets, 73 ch, 30 dip)</span></td>
-                <td class="mono">C++ DUNEuro (16-core CPU):<br>Exact same 5.34M mesh &amp; <code>0.0 mm</code> matched electrodes<br>Wall: <strong>181.5 s</strong> (31.6 s init + 149.9 s solve)</td>
-                <td class="mono">Pure-Rust GPU (<code>duneuro-amgx</code>):<br>Residual &le; <code>9.41e-13</code><br>Wall: <strong>10.8 s</strong> (8.72 s GPU)</td>
-                <td><code>LSUB2</code> med diff <strong><code>0.00000077%</code></strong> (<code>7.74e-9</code>, max <code>1.90e-8</code>; <code>PI</code> med <code>9.73e-9</code>) &mdash; <strong>8 identical digits</strong> at <strong>16.8&times; speedup</strong>. Caught silent vertex-1 fallback bug in C++ DUNEuro on electrode 56.</td>
+                <td class="mono">C++ DUNEuro (16-core CPU):<br>Exact same 5.34M mesh &amp; <code>0.0 mm</code> matched electrodes<br>Wall: <strong>190.65 s</strong> (32.20 s init + 158.45 s solve)</td>
+                <td class="mono">Pure-Rust GPU (<code>duneuro-amgx</code>):<br>Residual &le; <code>9.41e-13</code><br>Wall: <strong>8.24 s</strong> (6.08 s GPU)</td>
+                <td><code>LSUB2</code> med diff <strong><code>0.00000079%</code></strong> (<code>7.93e-9</code>, max <code>2.32e-8</code>; <code>PI</code> med <code>9.53e-9</code>) &mdash; <strong>8 identical digits</strong> at <strong>23.1&times; speedup</strong> (<code>25.8&times;</code> transfer). Caught silent vertex-1 fallback bug in C++ DUNEuro on electrode 56.</td>
               </tr>
               <tr>
                 <td><strong>4. Zenodo 3888381 MEG (4-Sphere &amp; WWU-6c)</strong><br><span class="mono">sphere_tet_mesh_4c.msh (72 ch) &amp; WWU-6c (48 ch)</span></td>
-                <td class="mono">C++ DUNEuro MEG (16-core CPU):<br>WWU-6c wall: <strong>151.1 s</strong> (46.6 s init + 104.5 s solve)<br>4-sphere wall: 5.82 s</td>
-                <td class="mono">Pure-Rust GPU MEG:<br>WWU-6c wall: <strong>6.52 s</strong> (4.58 s transfer)<br>4-sphere wall: <strong>1.87 s</strong></td>
-                <td><code>PI</code> med diff <strong><code>2.6e-8</code></strong> (4-sph) / <strong><code>5.6e-8</code></strong> (WWU-6c) &mdash; <strong>7&ndash;8 identical digits</strong> at <strong>16.0&times; wall speedup</strong> (<code>104.5 s</code> vs <code>6.52 s</code>). On <code>LSUB2</code>, 4-sphere matches to <code>3.38e-8</code> and WWU-6c to <code>4.83e-6</code> median; a <code>0.67%&ndash;1.61%</code> max delta on 1&ndash;2 boundary dipoles traced to finite volume-quadrature truncation near the dipole singularity (now replaced by exact Gauss-curl adaptive surface quadrature).</td>
+                <td class="mono">C++ DUNEuro MEG (16-core CPU):<br>WWU-6c wall: <strong>162.73 s</strong> (48.32 s init + 114.41 s solve)<br>4-sphere wall: 7.90 s</td>
+                <td class="mono">Pure-Rust GPU MEG:<br>WWU-6c wall: <strong>6.75 s</strong> (4.76 s transfer, 4.19 s GPU)<br>4-sphere wall: <strong>1.86 s</strong></td>
+                <td><code>PI</code> med diff <strong><code>2.6e-8</code></strong> (4-sph) / <strong><code>5.6e-8</code></strong> (WWU-6c) &mdash; <strong>7&ndash;8 identical digits</strong> at <strong>24.1&times; speedup</strong> (<code>162.73 s</code> vs <code>6.75 s</code>). On <code>LSUB2</code>, 4-sphere matches to <code>3.29e-8</code> median (max total <code>0.009%</code>) and WWU-6c to <code>1.24e-7</code> median (max total <code>0.107%</code>, sec <code>0.054%</code>) after upgrading to exact Gauss-curl adaptive surface quadrature.</td>
               </tr>
               <tr>
                 <td><strong>5. Identical 1:10 Anisotropic Skull Mesh (EEG)</strong><br><span class="mono">1.86M-tet 1:10 aniso mesh (748 ch, identical file)</span></td>
@@ -429,9 +429,9 @@
               </tr>
               <tr>
                 <td><strong>Speed &amp; electricity (CPU vs GPU)</strong><span class="cmp-sub">5.34M head &amp; 90-dipole leadfield</span></td>
-                <td class="cmp-ref">16-core CPU: 181.5 s (EEG)<br>Full Sub apply: 264.1 s</td>
-                <td class="cmp-ours">Our Rust GPU: 10.8 s (16.8&times;)<br>LSUB2 apply: 0.257 s (1,029&times;)</td>
-                <td><b>Same physics to 8&ndash;11 digits,</b> 16.8&times;&ndash;1,029&times; faster and ~13&times;&ndash;900&times; less electricity (full N=30 lifespan UQ drops from ~1.5 yr CPU to 3.45 h GPU).<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">CPU 16c</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>181.5 s</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Our GPU</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:6%"></div></div><span>10.8 s</span></div></div></td>
+                <td class="cmp-ref">16-core CPU: 190.65 s (EEG)<br>Full Sub apply: 264.1 s</td>
+                <td class="cmp-ours">Our Rust GPU: 8.24 s (23.1&times;)<br>LSUB2 apply: 0.257 s (1,029&times;)</td>
+                <td><b>Same physics to 8&ndash;11 digits,</b> 23.1&times;&ndash;1,029&times; faster and ~15&times;&ndash;900&times; less electricity (full N=30 lifespan UQ drops from ~1.5 yr CPU to 3.45 h GPU).<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">CPU 16c</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>190.7 s</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Our GPU</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:4.3%"></div></div><span>8.24 s</span></div></div></td>
               </tr>
               <tr>
                 <td><strong>Deep brain stimulation (N=30)</strong><span class="cmp-sub">Beyond-Thesis Unit 5 &middot; ages 21&ndash;80</span></td>
@@ -499,9 +499,9 @@
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
             <div class="kpi-cell" style="padding:12px 14px">
-              <div class="kpi-value">17&times;&ndash;25&times; faster</div>
+              <div class="kpi-value">23&times;&ndash;24&times; faster</div>
               <div class="kpi-label">Single-Head 5.34M EEG / MEG</div>
-              <div class="kpi-note">CPU 181.5 s &rarr; 10.8 s (EEG) &middot; 104.5 s &rarr; 4.15 s GPU (MEG) &middot; ~13&ndash;16&times; less Wh</div>
+              <div class="kpi-note">CPU 190.7 s &rarr; 8.24 s (EEG) &middot; 162.7 s &rarr; 6.75 s (MEG) &middot; ~15&times; less Wh</div>
             </div>
             <div class="kpi-cell" style="padding:12px 14px">
               <div class="kpi-value">~3,700&times; faster</div>

@@ -629,7 +629,7 @@ mod tests {
             BREAKTHROUGHS_HTML.contains("/api/breakthroughs"),
             "embedded Breakthrough Atlas UI must fetch /api/breakthroughs"
         );
-        assert!(is_safe_run_id("rog_idle_baseline-01"));
+        assert!(is_safe_run_id("gpu_idle_baseline-01"));
         assert!(!is_safe_run_id("../etc/passwd"));
         assert!(!is_safe_run_id(""));
         assert!(!is_safe_run_id("run/sub"));

@@ -385,7 +385,7 @@ function buildPillars(d) {
   const u5 = r.unit5_cem_tdcs_ttis_lifespan || {};
 
   const leanThms = d.lean_theorems_verified || 186;
-  const leanMods = d.lean_modules_count || 25;
+  const leanMods = d.lean_modules_count || 26;
   const regStudies = d.registry_studies_count || 27;
 
   const wwuMeg = (mg.heads && mg.heads.wwu_6c) || {};
@@ -690,7 +690,7 @@ function buildPillars(d) {
       group: "shared",
       domain: "physics",
       modalities: ["EEG", "tES / TI"],
-      groupDiff: "Adult scalp PEM & tES baseline here; Tampere Complete Electrode Model (CEM) ablation queued in Roadmap Units 5–6.",
+      groupDiff: "Adult scalp PEM & tES baseline here; Tampere Complete Electrode Model (CEM) ablation completed in Units 5–6 below.",
       name: "22k-Head POD-ROM Sobol & Conformal UQ",
       badge: "134,000x ROM",
       desc: "9-tissue Malte-9c Saltelli Sobol, 5.34M WWU-6c Split-Conformal UQ, 2D Real SEP Skull Calibration.",
@@ -858,7 +858,7 @@ function buildPillars(d) {
         ["GPU & Compute Architecture", "RTX 5070 Ti (16,303 MiB GDDR7)", "Blackwell SM 12.0, 4th-gen RT Cores, FP64 AMGX"],
         ["Host OS & Drivers", "Omarchy 4.6.0-1 · Linux 7.3.6", "NVIDIA 620.73.04 · CUDA 13.5 · Vulkan 1.4.357"],
         ["Pure-Rust Native Engines", "duneuro-amgx · bioem-rt · subspace-skf · bioem-view", "44/44 Rust tests · 0 clippy warnings (-D warnings) · #![forbid(unsafe_code)] core"],
-        ["CPU vs. GPU: Single-Head 5.34M EEG / MEG", "17x–25x faster · ~13x–16x less Wh", "16-core CPU 181.5 s -> 10.8 s (EEG) · 104.5 s -> 4.15 s GPU (MEG)"],
+        ["CPU vs. GPU: Single-Head 5.34M EEG / MEG", "23x–24x faster · ~15x less Wh", "16-core CPU 190.7 s -> 8.24 s (EEG) · 162.7 s -> 6.75 s / 4.19 s GPU (MEG)"],
         ["CPU vs. GPU: N=30 Lifespan 330k Sobol UQ", "~3,700x faster · ~2,800x less Wh", "~1.5 yr (~1,600 kWh est.) on 16-core CPU -> 3.45 h (0.57 kWh NVML, 0 MiB swap)"],
         ["32 GB RAM OOM Barrier Broken (CEM & RTS)", "OOM -> 32.1 s / 5.0 MiB RAM", "5.34M 2 kHz CEM (<1 GiB VRAM) · 223k RTS (14.49 TiB -> 5.0 MiB) · Full table in Hardware & Thermals tab"],
       ]
@@ -869,7 +869,7 @@ function buildPillars(d) {
 function renderKpis(d) {
   const strip = document.getElementById("kpi-strip");
   const leanThms = d.lean_theorems_verified || 186;
-  const leanMods = d.lean_modules_count || 25;
+  const leanMods = d.lean_modules_count || 26;
   const nJson = Object.keys(d.reports || {}).length;
   const nFig = (d.figures || []).length;
   strip.innerHTML = `
@@ -891,7 +891,7 @@ function renderKpis(d) {
         <span class="ledger-val good">${leanThms} / ${leanThms}</span>
       </div>
       <div class="ledger-row">
-        <div class="ledger-label">Sealed reports &amp; dual-theme figures<span class="ledger-note">Every chart linked to raw JSON &amp; telemetry</span></div>
+        <div class="ledger-label">Sealed reports &amp; dual-theme figures<span class="ledger-note">Every chart backed by verified specs &amp; telemetry</span></div>
         <span class="ledger-val">${nJson} JSON &middot; ${nFig} SVGs</span>
       </div>
     </div>

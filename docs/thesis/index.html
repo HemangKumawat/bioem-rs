@@ -173,7 +173,7 @@
       <div>
         <span class="eyebrow">University of M&uuml;nster &middot; M.Sc. Physics Thesis</span>
         <h1>Validation of the Local Subtraction Approach in Inverse Dipole Fitting for EEG and OPM-MEG Source Analysis</h1>
-        <p>Each study starts with plain-English context, a side-by-side comparison table, and its sealed figure and raw JSON. Need a quick refresher on dipoles or 3-tissue vs. 6-tissue heads? See the <a href="../#guide">60-second guide</a>.</p>
+        <p>Each study starts with plain-English context, a side-by-side comparison table, and its sealed vector figure and recorded protocol. Need a quick refresher on dipoles or 3-tissue vs. 6-tissue heads? See the <a href="../#guide">60-second guide</a>.</p>
       </div>
       <aside class="ledger" aria-label="Thesis headline ledger">
         <div class="ledger-group">
@@ -293,7 +293,7 @@
       </div>
       <div class="plain-box">
         <strong>How to read this table:</strong>
-        Every row runs the official reference solver and our Rust GPU solver on the exact same mesh, electrodes, and matrix (rebuilt-mesh checks are excluded). A difference of 1e-11 to 1e-8 means 8 to 11 identical digits and 0.00 mm shift in source location. A 0.67&ndash;1.61% max delta on 1&ndash;2 MEG boundary dipoles traced to finite volume-quadrature truncation near the dipole singularity (now upgraded to exact Gauss-curl adaptive surface quadrature).
+        Every row runs the official reference solver and our Rust GPU solver on the exact same mesh, electrodes, and matrix (rebuilt-mesh checks are excluded). A difference of 1e-11 to 1e-8 means 8 to 11 identical digits and 0.00 mm shift in source location. On <code>LSUB2</code> MEG, upgrading near-singularity 3D volume quadrature to exact Gauss-curl adaptive surface quadrature lowered worst-case boundary-dipole deltas to 0.009% (4-sphere) and 0.107% (WWU-6c, median 1.24e-7).
       </div>
       <div class="table-wrap">
         <table class="cmp-table">
@@ -308,9 +308,9 @@
           <tbody>
             <tr>
               <td><strong>1. 4-Sphere EEG (LSUB2)</strong><span class="cmp-sub">Zenodo 3888381 &middot; 306k tets, 70 ch</span></td>
-              <td class="cmp-ref">Shape err (RDM): <b>3.26445375662%</b><br>Strength (MAG): <b>1.00180886731</b><br>Time: 6.10 s (CPU)</td>
-              <td class="cmp-ours">Shape err (RDM): 3.26445375665%<br>Strength (MAG): 1.00180886731<br>Time: 1.60 s (1.11 s GPU)</td>
-              <td><b>11 identical digits</b> (diff <code>0.00000000013%</code>). Same 11-digit match for Partial Integration &amp; LSUB0/1/2. <b>3.8&times; faster.</b></td>
+              <td class="cmp-ref">Shape err (RDM): <b>3.26445375662%</b><br>Strength (MAG): <b>1.00180886731</b><br>Time: 6.46 s (CPU)</td>
+              <td class="cmp-ours">Shape err (RDM): 3.26445375665%<br>Strength (MAG): 1.00180886731<br>Time: 1.63 s (1.09 s GPU)</td>
+              <td><b>11 identical digits</b> (diff <code>0.00000000013%</code>). Same 11-digit match for Partial Integration &amp; LSUB0/1/2. <b>4.0&times; faster.</b></td>
             </tr>
             <tr>
               <td><strong>2. Published Sphere Table</strong><span class="cmp-sub">sphere_eeg_analytical.txt (900 dip)</span></td>
@@ -320,15 +320,15 @@
             </tr>
             <tr>
               <td><strong>3. Realistic Human Head EEG</strong><span class="cmp-sub">WWU-6c &middot; 5.34M tets, 73 ch</span></td>
-              <td class="cmp-ref">C++ DUNEuro (16-core CPU)<br>Time: <b>181.5 s</b></td>
-              <td class="cmp-ours">Pure-Rust GPU (duneuro-amgx)<br>Time: <b>10.8 s</b> (8.72 s GPU)</td>
-              <td><b>8 identical digits</b> (<code>7.74e-9</code> diff) at <b>16.8&times; speedup</b>. Caught a silent bug in C++ DUNEuro on electrode 56.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">CPU C++</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>181.5 s</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Our GPU</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:6%"></div></div><span>10.8 s</span></div></div></td>
+              <td class="cmp-ref">C++ DUNEuro (16-core CPU)<br>Time: <b>190.65 s</b> (32.2 + 158.5 s)</td>
+              <td class="cmp-ours">Pure-Rust GPU (duneuro-amgx)<br>Time: <b>8.24 s</b> (6.08 s GPU)</td>
+              <td><b>8 identical digits</b> (<code>7.93e-9</code> med, max <code>2.32e-8</code>; PI <code>9.53e-9</code>) at <b>23.1&times; speedup</b> (25.8&times; transfer). Caught a silent bug in C++ DUNEuro on electrode 56.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">CPU C++</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>190.7 s</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Our GPU</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:4.3%"></div></div><span>8.24 s</span></div></div></td>
             </tr>
             <tr>
               <td><strong>4. Realistic Human Head MEG</strong><span class="cmp-sub">WWU-6c (48 ch) &amp; 4-sphere (72 ch)</span></td>
-              <td class="cmp-ref">C++ DUNEuro MEG (16-core CPU)<br>WWU-6c time: <b>104.5 s</b></td>
-              <td class="cmp-ours">Pure-Rust GPU MEG<br>WWU-6c time: <b>6.52 s</b> (4.15 s GPU)</td>
-              <td><b>7&ndash;8 identical digits</b> on PI &amp; 4-sphere LSUB2 (<code>4.83e-6</code> WWU-6c median) at <b>16.0&times; wall speedup</b>. Boundary-dipole edge delta traced to 3D volume quadrature near singularity (upgraded to exact Gauss-curl surface quadrature).</td>
+              <td class="cmp-ref">C++ DUNEuro MEG (16-core CPU)<br>WWU-6c: <b>162.73 s</b> &middot; 4-sph: 7.90 s</td>
+              <td class="cmp-ours">Pure-Rust GPU MEG<br>WWU-6c: <b>6.75 s</b> (4.19 s GPU) &middot; 4-sph: 1.86 s</td>
+              <td><b>7&ndash;8 identical digits</b> on PI &amp; 4-sph LSUB2 (<code>3.29e-8</code> med, max <code>0.009%</code>) and WWU-6c LSUB2 (<code>1.24e-7</code> med, max <code>0.107%</code>, sec <code>0.054%</code>) at <b>24.1&times; speedup</b> after exact Gauss-curl surface quadrature.</td>
             </tr>
             <tr>
               <td><strong>5. Directional Skull Mesh (1:10)</strong><span class="cmp-sub">1.86M tets, 748 electrodes, same file</span></td>
@@ -468,7 +468,7 @@
       T0: { group: "muenster", modalities: ["EEG"], audit: "PASS" },
       T1: { group: "muenster", modalities: ["EEG", "OPM-MEG"], audit: "PASS" },
       T2: { group: "muenster", modalities: ["EEG"], audit: "GROUP_DIFF" },
-      T3: { group: "muenster", modalities: ["OPM-MEG", "SQUID-MEG"], audit: "PASS" },
+      T3: { group: "muenster", modalities: ["OPM-MEG", "SQUID-MEG"], audit: "WARN" },
       T4: { group: "shared", modalities: ["EEG", "OPM-MEG"], audit: "PASS" },
       T5: { group: "shared", modalities: ["EEG", "SQUID-MEG", "Joint EMEG"], audit: "PASS" },
       T6: { group: "muenster", modalities: ["EEG", "OPM-MEG", "SQUID-MEG"], audit: "PASS" },
@@ -477,7 +477,7 @@
 
     const STUDY_PLAIN = {
       T0: {
-        summary: "Before testing human brains, we verify our solver on a classic textbook sphere with directional (1:10) skull conductivity and 748 electrodes. On the exact same mesh file, our Rust GPU solver matches official C++ DUNEuro to 9 identical digits while running 6.9× faster.",
+        summary: "Before testing human brains, we verify our solver on a classic textbook sphere with directional (1:10) skull conductivity and 748 electrodes. On the exact same mesh file, our Rust GPU solver matches official C++ DUNEuro to 9 identical digits while running 5.8× faster.",
         limit: "Separate rebuilt-mesh reproductions of Drechsler & Lew (2009) Slides 48/51 are also recorded for completeness, but intentionally excluded from exact code-parity claims because the meshes are newly generated.",
         rows: [
           ["Identical 1.86M-tet 1:10 skull mesh (EEG)", "C++ DUNEuro LSUB2: 0.1803000000% med RDM (434.2 s, 3 rays)", "Our Rust GPU LSUB2: 0.1803000000% med RDM (74.2 s, 3 rays)", "9 identical digits (1.57e-9 fwd diff) & 0.0000 mm max inverse diff at 5.8× speedup (35.2× vs Full Sub 2,611 s).", [100, 17.1]],
@@ -672,7 +672,7 @@
                 <div class="tax-row">
                   <span class="tag tag-${tx.group}">${GROUP_LABELS[tx.group]}</span>
                   ${tx.modalities.map(m => `<span class="tag">${esc(m)}</span>`).join("")}
-                  <span class="tag ${tx.audit === "GROUP_DIFF" ? "tag-diff" : "tag-pass"}">${tx.audit === "GROUP_DIFF" ? "GROUP_DIFF" : "AUDIT PASS"}</span>
+                  <span class="tag ${tx.audit === "GROUP_DIFF" || tx.audit === "WARN" ? "tag-diff" : "tag-pass"}">${tx.audit === "GROUP_DIFF" ? "GROUP_DIFF" : tx.audit === "WARN" ? "1 WARN (COHORT fT)" : "AUDIT PASS"}</span>
                 </div>
               </div>
               <span class="scope-pill scope-thesis">Verified</span>

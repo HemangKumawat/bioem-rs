@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-12T18:05:32Z",
+  "generated_utc": "2026-12-12T18:26:36Z",
   "lean_axiom_checked_theorems": 186,
   "lean_theorems_verified": 186,
   "lean_imported_modules_count": 26,
@@ -349,7 +349,7 @@
       {
         "path": "workbench/crates/bioem-view/src/main.rs",
         "bytes": 24701,
-        "sha256": "72890fef0aa7e4af22f1ee7e1aef03372e653b5627c265ed76e7d19696534bd7"
+        "sha256": "31cfb167e75e4a07ad25e942085931a1a1d00fea527457d804b246f56c3ee155"
       },
       {
         "path": "workbench/crates/bioem-view/web/breakthroughs.html",
@@ -649,8 +649,8 @@
       },
       {
         "path": "docs/bioem-results/THESIS_RUN_TIMESTAMPS.json",
-        "bytes": 12221,
-        "sha256": "f566e8cc878390823552d9f230585906fe611a1b193ccb8524921b44c423948c"
+        "bytes": 12291,
+        "sha256": "5e657dc54e2550b698b82f6721889678c92f95e4a290347202650cd826f59250"
       },
       {
         "path": "docs/bioem-results/adjoint_sigma_ernie35m.json",
@@ -784,8 +784,8 @@
       },
       {
         "path": "docs/bioem-results/thesis_queue/thesis_queue.json",
-        "bytes": 55283,
-        "sha256": "135962145abb57a88ab8501b676bdee0d836e4f40a91a0c06eb8daf0b9a3fab8"
+        "bytes": 54076,
+        "sha256": "7d16685fbfc587003af129097d3e4cd061d926913b1c0e4cd21bf513001da372"
       },
       {
         "path": "docs/bioem-results/thesis_queue/thesis_t1_sphere4_inverse.json",
@@ -819,8 +819,8 @@
       },
       {
         "path": "docs/bioem-results/thesis_queue/thesis_t7_audit_summary.json",
-        "bytes": 3209,
-        "sha256": "adec0335426c42a6e8652ec91eb03f6cf2800a5ca535087a3cca895c29336729"
+        "bytes": 3210,
+        "sha256": "497716ad537e7d4a9eef015fa538fd4a146a7a23b1afd85dd327d72ccc0ef77d"
       },
       {
         "path": "docs/bioem-results/ultrashallow_analytical_restrict_test.json",
@@ -1232,17 +1232,17 @@
         "sha256": "ee1e016db423765e9931cfba6e24f247522db0e69595b33f86c52fcc62b5c24f"
       },
       {
-        "path": "workbench/data/telemetry/rog_idle_baseline/hardware_spec.json",
+        "path": "workbench/data/telemetry/gpu_idle_baseline/hardware_spec.json",
         "bytes": 1724,
         "sha256": "1eaf83f742c3a47bce1e343d08c47837bac725433470aff10b8f2286918681c0"
       },
       {
-        "path": "workbench/data/telemetry/rog_idle_baseline/telemetry_raw.csv",
+        "path": "workbench/data/telemetry/gpu_idle_baseline/telemetry_raw.csv",
         "bytes": 1511,
         "sha256": "7d1eac37556f8291bd116b61433aabc27f0bff066d30eaa7fcc29f5f40f9ade1"
       },
       {
-        "path": "workbench/data/telemetry/rog_idle_baseline/telemetry_summary.json",
+        "path": "workbench/data/telemetry/gpu_idle_baseline/telemetry_summary.json",
         "bytes": 1595,
         "sha256": "051c600fd66a0866f9f65cc535cb0612181061677d7429dfdf14eef8b51f5e04"
       },

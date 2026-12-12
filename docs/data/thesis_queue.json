@@ -2,7 +2,7 @@
   "pipeline_title": "M.Sc. Physics Thesis Validation Queue \u2014 EEG & OPM-MEG Local Subtraction",
   "mode": "full",
   "created_utc": "2026-12-08T00:21:35Z",
-  "updated_utc": "2026-12-12T17:59:44Z",
+  "updated_utc": "2026-12-12T18:20:17Z",
   "gpu": {
     "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
     "vram_total_mib": 16303,
@@ -970,30 +970,30 @@
           "label": "1. Load & verify T1\u2013T6 JSON reports",
           "detail": "Read all 6 completed experiment summaries and verify gatekeep consistency",
           "status": "completed",
-          "started_utc": "2026-12-12T17:59:44Z",
-          "finished_utc": "2026-12-12T17:59:44Z",
-          "duration_s": 0.4,
-          "note": "Sealed Dec 12 (2026-12-12 18:59:44 CET; sha:adec0335426c)"
+          "started_utc": "2026-12-12T18:20:17Z",
+          "finished_utc": "2026-12-12T18:20:17Z",
+          "duration_s": 0.39,
+          "note": "Sealed Dec 12 (2026-12-12 19:20:17 CET; sha:497716ad537e)"
         },
         {
           "id": "t7_latex",
           "label": "2. Generate LaTeX macros (thesis_tables.tex)",
           "detail": "Emit compile-safe thesis macros directly from verified T1\u2013T6 numeric JSON fields",
           "status": "completed",
-          "started_utc": "2026-12-12T17:59:44Z",
-          "finished_utc": "2026-12-12T17:59:44Z",
-          "duration_s": 0.4,
-          "note": "Sealed Dec 12 (2026-12-12 18:59:44 CET; sha:adec0335426c)"
+          "started_utc": "2026-12-12T18:20:17Z",
+          "finished_utc": "2026-12-12T18:20:17Z",
+          "duration_s": 0.39,
+          "note": "Sealed Dec 12 (2026-12-12 19:20:17 CET; sha:497716ad537e)"
         },
         {
           "id": "t7_seal",
           "label": "3. Render unified overview figure & seal SHA-256 ledger",
           "detail": "Export 2-panel dark/light SVG and hash every artifact into thesis_t7_audit_summary.json",
           "status": "completed",
-          "started_utc": "2026-12-12T17:59:44Z",
-          "finished_utc": "2026-12-12T17:59:44Z",
-          "duration_s": 0.4,
-          "note": "Sealed Dec 12 (2026-12-12 18:59:44 CET; sha:adec0335426c)"
+          "started_utc": "2026-12-12T18:20:17Z",
+          "finished_utc": "2026-12-12T18:20:17Z",
+          "duration_s": 0.39,
+          "note": "Sealed Dec 12 (2026-12-12 19:20:17 CET; sha:497716ad537e)"
         }
       ],
       "live_details": {
@@ -1002,42 +1002,12 @@
       },
       "stage_history": [
         {
-          "utc": "2026-12-08T03:56:12Z",
+          "utc": "2026-12-12T18:20:17Z",
           "pct": 25.0,
           "stage": "Loading T1\u2013T6 verified JSON reports, generating complete thesis_tables.tex & sealing SHA-256 ledger"
         },
         {
-          "utc": "2026-12-08T03:56:12Z",
-          "pct": 100.0,
-          "stage": "LaTeX macros (thesis_tables.tex), T1\u2013T6 overview figure & SHA-256 ledger sealed"
-        },
-        {
-          "utc": "2026-12-12T17:29:51Z",
-          "pct": 25.0,
-          "stage": "Loading T1\u2013T6 verified JSON reports, generating complete thesis_tables.tex & sealing SHA-256 ledger"
-        },
-        {
-          "utc": "2026-12-12T17:29:52Z",
-          "pct": 100.0,
-          "stage": "LaTeX macros (thesis_tables.tex), T1\u2013T6 overview figure & SHA-256 ledger sealed"
-        },
-        {
-          "utc": "2026-12-12T17:30:32Z",
-          "pct": 25.0,
-          "stage": "Loading T1\u2013T6 verified JSON reports, generating complete thesis_tables.tex & sealing SHA-256 ledger"
-        },
-        {
-          "utc": "2026-12-12T17:30:33Z",
-          "pct": 100.0,
-          "stage": "LaTeX macros (thesis_tables.tex), T1\u2013T6 overview figure & SHA-256 ledger sealed"
-        },
-        {
-          "utc": "2026-12-12T17:59:44Z",
-          "pct": 25.0,
-          "stage": "Loading T1\u2013T6 verified JSON reports, generating complete thesis_tables.tex & sealing SHA-256 ledger"
-        },
-        {
-          "utc": "2026-12-12T17:59:44Z",
+          "utc": "2026-12-12T18:20:17Z",
           "pct": 100.0,
           "stage": "LaTeX macros (thesis_tables.tex), T1\u2013T6 overview figure & SHA-256 ledger sealed"
         }
@@ -1045,20 +1015,20 @@
       "status": "completed",
       "stage": "LaTeX macros (thesis_tables.tex), T1\u2013T6 overview figure & SHA-256 ledger sealed",
       "progress_pct": 100.0,
-      "started_utc": "2026-12-12T17:59:44Z",
-      "finished_utc": "2026-12-12T17:59:44Z",
-      "updated_utc": "2026-12-12T17:59:44Z",
-      "elapsed_s": 396212,
+      "started_utc": "2026-12-12T18:20:17Z",
+      "finished_utc": "2026-12-12T18:20:17Z",
+      "updated_utc": "2026-12-12T18:20:17Z",
+      "elapsed_s": 0.39,
       "metrics": {
         "Sealed thesis artifacts": "25 files (0 SHA-256 mismatches)",
         "Methodology audit": "15 PASS \u00b7 3 GROUP_DIFF \u00b7 1 WARN \u00b7 0 FAIL (overall_ok=True)",
         "LaTeX macros": "thesis_tables.tex (37 macros, T1-T6)",
-        "Wall time": "0.40 s"
+        "Wall time": "0.39 s"
       },
       "figure_stem": "fig_t7_thesis_overview",
       "report_name": "thesis_t7_audit_summary.json",
       "error": null,
-      "wall_s": 0.4
+      "wall_s": 0.39
     }
   ]
 }
