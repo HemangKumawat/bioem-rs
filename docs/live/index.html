@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Run Ledger &amp; Interactive Tables — BioEM-RS</title>
-  <meta name="description" content="Static record of verified GPU validation runs plus interactive view-only scientific tables." />
+  <title>Interactive Data Tables — BioEM-RS</title>
+  <meta name="description" content="Interactive view-only scientific tables from sealed BioEM-RS thesis and follow-on GPU runs." />
   <link rel="icon" href="../bioem.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -190,8 +190,8 @@
         <a href="../">Overview</a>
         <a href="../thesis/">M.Sc. Thesis</a>
         <a href="../results/">Beyond-Thesis</a>
-        <a class="active" href="./" aria-current="page">Run Ledger &amp; Data</a>
-        <a href="../explorer/">3D &amp; Hardware</a>
+        <a class="active" href="./" aria-current="page">Data Tables</a>
+        <a href="../explorer/">3D, Hardware &amp; Runs</a>
       </nav>
       <div class="topbar-actions">
         <a class="topbar-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
@@ -203,35 +203,17 @@
   <main class="shell">
     <section class="masthead">
       <div>
-        <span class="eyebrow"><span id="hostLabel">Dedicated CUDA GPU Workstation &middot; Static Run Snapshot</span></span>
-        <h1>Run ledger &amp; interactive tables</h1>
-        <p>Static snapshot of verified thesis and follow-on GPU runs (updated whenever a validation pass finishes &mdash; not a real-time stream). Filter rows and compute summary statistics interactively below from sealed view-only tables.</p>
+        <span class="eyebrow"><span id="hostLabel">Sealed View-Only Scientific Tables</span></span>
+        <h1>Interactive data tables</h1>
+        <p>Filter rows and compute medians, 95th percentiles, spreads, and pairwise column ratios directly in your browser from sealed study tables. Looking for exact run start times, durations, and GPU/CPU hardware telemetry? Those now live together in <a href="../explorer/#run-log">3D, Hardware &amp; Runs</a>.</p>
         <div class="masthead-actions">
           <a class="btn btn-primary" href="../thesis/">Updated M.Sc. Thesis Stack &rarr;</a>
-          <a class="btn" href="#data-heading">Jump to interactive tables</a>
+          <a class="btn" href="../explorer/#run-log">Run Log &amp; Hardware &rarr;</a>
         </div>
       </div>
-      <aside class="ledger" id="statusLedger" aria-label="Queue and export summary">
+      <aside class="ledger" id="statusLedger" aria-label="Export summary">
         <div class="ledger-group"><div class="skel" style="height:88px"></div></div>
       </aside>
-    </section>
-
-    <section aria-labelledby="queue-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="queue-heading">Validation run ledger (static snapshot)</h2>
-          <p>Priority #1 M.Sc. Thesis re-runs execute first, followed by Priority #2 Beyond-Thesis external validations. Updated when runs finish.</p>
-        </div>
-        <div class="pill-row" id="runFilters">
-          <button class="fpill active" data-filter="all" type="button">All</button>
-          <button class="fpill" data-filter="active" type="button">Active</button>
-          <button class="fpill" data-filter="queued" type="button">Queued</button>
-          <button class="fpill" data-filter="completed" type="button">Completed</button>
-        </div>
-      </div>
-      <div class="runs-list" id="runsList">
-        <div class="live-card"><div class="skel" style="height:22px;width:55%"></div><div class="skel" style="height:40px;width:100%"></div></div>
-      </div>
     </section>
 
     <section aria-labelledby="data-heading">
@@ -711,7 +693,7 @@
         const resp = await fetch("../data/live_runs.json" + suffix);
         manifest = await resp.json();
         renderSummary();
-        renderRuns();
+        if (el("runsList")) renderRuns();
         renderDatasetPicker();
         if (!currentDatasetMeta && manifest.finished_exports?.length) {
           await selectDataset("unit4_lifespan_n30_subjects");
@@ -720,14 +702,16 @@
         }
       }
 
-      el("runFilters").querySelectorAll("[data-filter]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          el("runFilters").querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeRunFilter = btn.getAttribute("data-filter");
-          renderRuns();
+      if (el("runFilters")) {
+        el("runFilters").querySelectorAll("[data-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            el("runFilters").querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeRunFilter = btn.getAttribute("data-filter");
+            renderRuns();
+          });
         });
-      });
+      }
 
       ["rowFilter", "statCol", "colA", "colB", "opSel"].forEach((id) => {
         el(id).addEventListener(id === "rowFilter" ? "input" : "change", recomputeAndRenderTable);

@@ -256,8 +256,8 @@ button, input, select { font: inherit; color: inherit; }
       <a href="../">Overview</a>
       <a href="../thesis/">M.Sc. Thesis</a>
       <a href="../results/">Beyond-Thesis</a>
-      <a href="../live/">Run Ledger &amp; Data</a>
-      <a class="active" href="./" aria-current="page">3D &amp; Hardware</a>
+      <a href="../live/">Data Tables</a>
+      <a class="active" href="./" aria-current="page">3D, Hardware &amp; Runs</a>
     </nav>
     <div class="topbar-actions">
       <a class="topbar-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
@@ -275,7 +275,7 @@ button, input, select { font: inherit; color: inherit; }
     </div>
     <div class="seg" role="tablist" aria-label="Explorer section">
       <button type="button" class="seg-btn active" id="view-brain-btn">3D Brain &amp; Real Signals</button>
-      <button type="button" class="seg-btn" id="view-hw-btn">Speed, Energy &amp; Thermals (CPU vs GPU)</button>
+      <button type="button" class="seg-btn" id="view-hw-btn">Hardware, Energy &amp; Run Log</button>
     </div>
   </div>
   <!-- Loading skeleton (replaced on fetch) -->
@@ -603,6 +603,131 @@ button, input, select { font: inherit; color: inherit; }
           </div>
         </div>
       </aside>
+    </section>
+
+    <!-- Run Log: Start Time, Finish Time, Duration & Hardware Provenance (Merged from Run Ledger) -->
+    <section class="panel" id="run-log" aria-label="Timestamped run log with durations and hardware info">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Run Log: Start Time, Finish Time, Duration &amp; Hardware</h2>
+          <span class="panel-sub">Exact Berlin (CET) timestamps, wall-clock duration, hardware specs (RTX 5070 Ti 16 GiB &middot; i7-13700 16-thread &middot; 31 GiB RAM), and SHA-256 verification prefixes for the Dec 12 thesis re-run and sealed GPU campaigns</span>
+        </div>
+        <span class="pill pill-teal tnum">Post-Audit Re-Run &middot; Static Record</span>
+      </div>
+      <div style="padding:14px">
+        <div class="cmp-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Run &amp; Scope</th>
+                <th>Status</th>
+                <th>Started (Berlin)</th>
+                <th>Finished (Berlin)</th>
+                <th>Duration</th>
+                <th>Hardware, Memory &amp; SHA-256</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GATEKEEP_EEG</strong><span class="cmp-sub">Thesis &middot; Rust GPU vs. C++ DUNEuro EEG parity</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">PASS</span></td>
+                <td class="tnum">2026-12-11 23:00:12 CET</td>
+                <td class="tnum">2026-12-11 23:04:29 CET</td>
+                <td class="tnum">4m 17s</td>
+                <td class="tnum">RTX 5070 Ti FP64 &middot; <code>sha:7bb73eac</code></td>
+              </tr>
+              <tr>
+                <td><strong>GATEKEEP_MEG</strong><span class="cmp-sub">Thesis &middot; Rust GPU vs. C++ DUNEuro MEG (20/20)</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">PASS</span></td>
+                <td class="tnum">2026-12-11 23:12:23 CET</td>
+                <td class="tnum">2026-12-11 23:17:24 CET</td>
+                <td class="tnum">5m 01s</td>
+                <td class="tnum">RTX 5070 Ti FP64 &middot; <code>sha:987ea94e</code></td>
+              </tr>
+              <tr>
+                <td><strong>T0 &middot; Slides 48 &amp; 51 Code Parity</strong><span class="cmp-sub">Thesis &middot; 1:10 aniso spheres, 0.0000 mm Rust vs. C++</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">PASS</span></td>
+                <td class="tnum">2026-12-11 23:17:24 CET</td>
+                <td class="tnum">2026-12-12 01:22:53 CET</td>
+                <td class="tnum">2h 05m 29s</td>
+                <td class="tnum">16-thr CPU + RTX 5070 Ti &middot; <code>sha:eb720438</code></td>
+              </tr>
+              <tr>
+                <td><strong>T1 &middot; 4-Layer Sphere EEG &amp; OPM</strong><span class="cmp-sub">Thesis &middot; 84 dipoles &times; 3 SNRs (0.085 / 0.087 mm)</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">PASS</span></td>
+                <td class="tnum">2026-12-12 01:22:53 CET</td>
+                <td class="tnum">2026-12-12 08:49:51 CET</td>
+                <td class="tnum">7h 26m 58s</td>
+                <td class="tnum">GPU AMGX res 1e-12 &middot; <code>sha:ea4ab00f</code></td>
+              </tr>
+              <tr>
+                <td><strong>T2 &middot; 5.34M WWU-6c EEG (6c vs. 3c)</strong><span class="cmp-sub">Thesis &middot; 90 dipoles &times; 3 SNRs (0.30 vs. 4.37 mm)</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">PASS</span></td>
+                <td class="tnum">2026-12-12 08:49:51 CET</td>
+                <td class="tnum">2026-12-12 11:20:54 CET</td>
+                <td class="tnum">2h 31m 03s</td>
+                <td class="tnum">GPU AMGX res 1e-12 &middot; <code>sha:b253f6cf</code></td>
+              </tr>
+              <tr>
+                <td><strong>T3 (1st attempt &mdash; superseded)</strong><span class="cmp-sub">Caught coarse 9.5/12.5 mm grid + clipped patches</span></td>
+                <td><span class="cmp-tag cmp-tag-coral">SUPERSEDED</span></td>
+                <td class="tnum">2026-12-12 11:20:54 CET</td>
+                <td class="tnum">2026-12-12 12:03:59 CET</td>
+                <td class="tnum">43m 05s</td>
+                <td class="tnum">Replaced by uniform 5.5 mm unclipped re-run</td>
+              </tr>
+              <tr>
+                <td><strong>T4 &middot; 3-Head Scaling (up to 34.66M)</strong><span class="cmp-sub">Thesis &middot; WWU-6c, Malte-9c, Ernie vs. N=4 truth</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">PASS</span></td>
+                <td class="tnum">2026-12-12 12:03:59 CET</td>
+                <td class="tnum">2026-12-12 13:06:15 CET</td>
+                <td class="tnum">1h 02m 16s</td>
+                <td class="tnum">Rust GPU AMGX + Vulkan RT &middot; <code>sha:439e3773</code></td>
+              </tr>
+              <tr>
+                <td><strong>T5 (1st attempt &mdash; blocked by gate)</strong><span class="cmp-sub">1.5 mm BEM outer skull Euler=&minus;28 auto-rejected</span></td>
+                <td><span class="cmp-tag cmp-tag-coral">SUPERSEDED</span></td>
+                <td class="tnum">2026-12-12 13:06:15 CET</td>
+                <td class="tnum">2026-12-12 13:07:34 CET</td>
+                <td class="tnum">1m 19s</td>
+                <td class="tnum">Restored closed 3.0 mm BEM (Euler 2/2/2)</td>
+              </tr>
+              <tr>
+                <td><strong>T3 (corrected) &rarr; T5 &rarr; T6 &rarr; T7 &rarr; R0</strong><span class="cmp-sub">Thesis continuation (same pinned binary SHA-256)</span></td>
+                <td><span class="cmp-tag cmp-tag-amber">IN PROGRESS</span></td>
+                <td class="tnum">2026-12-12 14:09:12 CET</td>
+                <td class="tnum">&mdash;</td>
+                <td class="tnum">Running</td>
+                <td class="tnum">16-thr CPU + RTX 5070 Ti &middot; pinned <code>b1ced5bd</code></td>
+              </tr>
+              <tr>
+                <td><strong>R0 &middot; H&ouml;ltershinken (2025) Official Mesh</strong><span class="cmp-sub">Thesis Cross-Check &middot; 4.88M tets, 200 EEG + 768 MEG</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">SEALED (Dec 11)</span></td>
+                <td class="tnum">2026-12-11 00:46:01 CET</td>
+                <td class="tnum">2026-12-11 03:59:03 CET</td>
+                <td class="tnum">3h 13m 02s</td>
+                <td class="tnum">1,012 MiB VRAM &middot; 35.67 Wh (4 Hz) &middot; 0 MiB swap</td>
+              </tr>
+              <tr>
+                <td><strong>Unit 4A &middot; N=30 Lifespan OPM &amp; 330k Sobol</strong><span class="cmp-sub">Beyond-Thesis &middot; 124.2M tets combined (ages 21&ndash;80)</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">SEALED</span></td>
+                <td class="tnum">Dec 10 campaign</td>
+                <td class="tnum">Dec 10 campaign</td>
+                <td class="tnum">3h 26m 47s</td>
+                <td class="tnum">2.29 GiB RSS &middot; 570 Wh NVML &middot; 0.0 MiB swap</td>
+              </tr>
+              <tr>
+                <td><strong>Unit 5+6 &middot; N=30 2 kHz CEM tDCS &amp; tTIS</strong><span class="cmp-sub">Beyond-Thesis &middot; 3 papers + 30 adult heads</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">SEALED</span></td>
+                <td class="tnum">Dec 10 campaign</td>
+                <td class="tnum">Dec 10 campaign</td>
+                <td class="tnum">23m 45s</td>
+                <td class="tnum">65.6 &deg;C peak &middot; 67.2 Wh NVML &middot; 0.0 MiB swap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- Before vs. Now: 16-Core CPU (32 GB RAM) vs. GPU & Subspace Engine -->
@@ -2710,7 +2835,7 @@ button, input, select { font: inherit; color: inherit; }
       jumpToPeak('P22_N25_GFP');
       drawCellChart();
       drawParetoChart();
-      if (['#hardware', '#hw', '#thermals'].includes(window.location.hash)) setMainView('hw');
+      if (['#hardware', '#hw', '#thermals', '#run-log', '#runs'].includes(window.location.hash)) setMainView('hw');
       requestAnimationFrame(tick);
     } catch (err) {
       document.getElementById('loading-skeleton').innerHTML =
