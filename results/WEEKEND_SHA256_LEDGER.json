@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-12T17:42:48Z",
+  "generated_utc": "2026-12-12T18:05:32Z",
   "lean_axiom_checked_theorems": 186,
   "lean_theorems_verified": 186,
   "lean_imported_modules_count": 26,
@@ -8,7 +8,7 @@
   "lean_custom_axiom_count": 0,
   "registry_studies_count": 28,
   "lean_sorry_count": 0,
-  "total_hashed_files": 297,
+  "total_hashed_files": 296,
   "missing_expected_files": {},
   "category_counts": {
     "binaries": 7,
@@ -16,7 +16,7 @@
     "rust_sources": 27,
     "registry": 38,
     "python_core": 15,
-    "reports": 55,
+    "reports": 54,
     "figures": 42,
     "telemetry": 81
   },
@@ -48,12 +48,12 @@
         "sha256": "983c46acd9eb411ec4815bcc6f09cd30a4d91d75aabcf45407a899f0e7575c73"
       },
       {
-        "path": "workbench/dist/wolters-web",
+        "path": "workbench/dist/bioem-view",
         "bytes": 1623544,
         "sha256": "89c8197f5fc2637dbfa0dd5aa658cd045f1c93c52b28b1cae7521ef36e140db8"
       },
       {
-        "path": "workbench/dist/wolters-workbench",
+        "path": "workbench/dist/bioem-ui",
         "bytes": 31595016,
         "sha256": "5801ac6b0f6d8f947689760a42961265fb35439e21f8c64682cfc5fc81176d7e"
       }
@@ -62,7 +62,7 @@
       {
         "path": "docs/open-problems/lean/AxiomCheck.lean",
         "bytes": 10851,
-        "sha256": "bdf8301b2e89ca2bcfe8c78638bf9b9da3818e8bc4d1e936403759ebf31825f0"
+        "sha256": "6948a7bf305eba90aa9612e2371bae8eb823c304d137fa9209827b83b6ced906"
       },
       {
         "path": "docs/open-problems/lean/EegOpenProblems/AdjointSensitivity.lean",
@@ -127,7 +127,7 @@
       {
         "path": "docs/open-problems/lean/EegOpenProblems/GeneratedKernels.lean",
         "bytes": 11798,
-        "sha256": "cec48ecf49f3f399e378b3e894d564f8aab34552358c60e2d71ea717e34c1c2f"
+        "sha256": "96ef8eaf5f5de82b4d3f7789de255b6405741e980f58420027b391f9e00c3496"
       },
       {
         "path": "docs/open-problems/lean/EegOpenProblems/HierarchicalBayes.lean",
@@ -233,8 +233,8 @@
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/amgx_ffi.rs",
-        "bytes": 43336,
-        "sha256": "fcab6417dfd33f32ea1471b73e809a76877f218ec8e74ec3f336ac2383d634a8"
+        "bytes": 43316,
+        "sha256": "c4778fd3402152cf025e31922e5fb5fe3ebb907e81fe0ca40d2b3ac0ef7d2dac"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/cem.rs",
@@ -249,7 +249,7 @@
       {
         "path": "workbench/crates/duneuro-amgx/src/generated_kernels.rs",
         "bytes": 13879,
-        "sha256": "06f8af716f99ae50cb9af74e576b247c5dc587f1fa7f0646d1488426061f98c2"
+        "sha256": "ae6fafb00ddb300d6471d5a79da94d96b3c6aebf1f2a48e05e5c0e011261081e"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/lib.rs",
@@ -297,62 +297,62 @@
         "sha256": "21e1d2769b797793d27e640a1a08975f11bc8650fecf6bf8163eb0398dbc0d30"
       },
       {
-        "path": "workbench/crates/wolters-cal-core/src/bin/opm_design_bounds.rs",
+        "path": "workbench/crates/bioem-cal/src/bin/opm_design_bounds.rs",
         "bytes": 8121,
         "sha256": "c98a44fb88a57a1b282160c64aeedcea951a750f838f838a0ba61e746844878f"
       },
       {
-        "path": "workbench/crates/wolters-cal-core/src/design.rs",
+        "path": "workbench/crates/bioem-cal/src/design.rs",
         "bytes": 28617,
         "sha256": "1f39e14aabb37d510f77fa49fb7d8f7da2b62ba0c8fec3e10553d7eefd3b7a27"
       },
       {
-        "path": "workbench/crates/wolters-cal-core/src/ellipsoid.rs",
+        "path": "workbench/crates/bioem-cal/src/ellipsoid.rs",
         "bytes": 7102,
         "sha256": "4f6ebb6047ae85becbea89d6a9fadaca94c6b39416f0f7d0642e1e63048ddfaa"
       },
       {
-        "path": "workbench/crates/wolters-cal-core/src/field_lab.rs",
+        "path": "workbench/crates/bioem-cal/src/field_lab.rs",
         "bytes": 15756,
         "sha256": "935484dcfdbdd22424d038724fb88ef3416799c9508388f9e01f4f7d9a689fed"
       },
       {
-        "path": "workbench/crates/wolters-cal-core/src/fisher.rs",
+        "path": "workbench/crates/bioem-cal/src/fisher.rs",
         "bytes": 22449,
         "sha256": "0fb1e5aaa50d94b1b863785faf22c1f7cb5be5eca36a44f4dc7453bcf6a88b2d"
       },
       {
-        "path": "workbench/crates/wolters-cal-core/src/lib.rs",
+        "path": "workbench/crates/bioem-cal/src/lib.rs",
         "bytes": 1540,
         "sha256": "fb4e12a547397136b4a8640fe6dc3b978af18d952cf77c9b3500b2aa597d8aac"
       },
       {
-        "path": "workbench/crates/wolters-cal-core/src/mixed_rank.rs",
+        "path": "workbench/crates/bioem-cal/src/mixed_rank.rs",
         "bytes": 7538,
         "sha256": "02050593e9a6627605476e3483d7bd533519489689554b66f686f9733b7c07a6"
       },
       {
-        "path": "workbench/crates/wolters-cal-core/src/model.rs",
+        "path": "workbench/crates/bioem-cal/src/model.rs",
         "bytes": 27852,
         "sha256": "600c59d1a8f68504e057a25463890d69104aa781b5f25aa70d6e84ba10849e14"
       },
       {
-        "path": "workbench/crates/wolters-cal-core/src/scenario.rs",
+        "path": "workbench/crates/bioem-cal/src/scenario.rs",
         "bytes": 41692,
         "sha256": "a7cee27aeb13fc772eb3ac0ec99952755b38649e20626b76da3db6e945ef5aba"
       },
       {
-        "path": "workbench/crates/wolters-web/src/api.rs",
+        "path": "workbench/crates/bioem-view/src/api.rs",
         "bytes": 26451,
         "sha256": "71aa9f8d72febdc747be42f2b36afd4405937b1821856ca2e90198ac3d2b69f9"
       },
       {
-        "path": "workbench/crates/wolters-web/src/main.rs",
+        "path": "workbench/crates/bioem-view/src/main.rs",
         "bytes": 24701,
         "sha256": "72890fef0aa7e4af22f1ee7e1aef03372e653b5627c265ed76e7d19696534bd7"
       },
       {
-        "path": "workbench/crates/wolters-web/web/breakthroughs.html",
+        "path": "workbench/crates/bioem-view/web/breakthroughs.html",
         "bytes": 43546,
         "sha256": "5a18fc5120e51745bcb0fcf554db1fd81352e8e20e99e39b553ac36140eaf854"
       }
@@ -551,77 +551,77 @@
     ],
     "python_core": [
       {
-        "path": "src/wolters_lab/duneuro_gpu/__init__.py",
+        "path": "src/bioem/__init__.py",
         "bytes": 455,
         "sha256": "3e2f07a009e90c9f132f08c73cc7dc64b64f958c76c91200405e4604cd2e82fb"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/amgx_backend.py",
+        "path": "src/bioem/amgx_backend.py",
         "bytes": 11211,
         "sha256": "072f25d82937b8e06d48aaa850a3013f40269528b56ad599f2d528dee4e2a695"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/benchmark_parity.py",
+        "path": "src/bioem/benchmark_parity.py",
         "bytes": 13842,
         "sha256": "083885f3aec8be9909daa3c7fd3f817507c248240d958662c4dc9bf06568e43d"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/certify_suite.py",
+        "path": "src/bioem/certify_suite.py",
         "bytes": 28781,
         "sha256": "bb3eb8a4f2b7a73c800499192f01466b53216e960a1183a18bc0f0af374f2cb2"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/conformal_uq.py",
+        "path": "src/bioem/conformal_uq.py",
         "bytes": 10792,
         "sha256": "057afd6fdd3d948104dea0539e3381d4af8c562214c08fa50d1db24a7e16cac6"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/continuous_refine.py",
+        "path": "src/bioem/continuous_refine.py",
         "bytes": 18822,
         "sha256": "f151ca05dcfdc2d8b172b8e38d2fb04ebbd94be5af67de2c679842e0a51bebe4"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/generated_laws.py",
+        "path": "src/bioem/generated_laws.py",
         "bytes": 8178,
-        "sha256": "f9975180a58d630df21d4a4a08eabf992466e900c4c771063c3cfa9771b8dd26"
+        "sha256": "e244786166077d225697ed78cb0ec36473043d29c213546f37b75c9e1f3fc50f"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/hw_telemetry.py",
+        "path": "src/bioem/hw_telemetry.py",
         "bytes": 49506,
         "sha256": "761c7610ca3082759713ec4cf660e5ddc46afa4009e366c264902bde7e60450c"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/mesh_gm_sampler.py",
+        "path": "src/bioem/mesh_gm_sampler.py",
         "bytes": 12643,
         "sha256": "8011ac100ed2cbc16d3f1280967fefe0ec031f7cfaffa66b5e600dec05d3d7bf"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/methodology.py",
-        "bytes": 83837,
-        "sha256": "fdfd1ae91194d1d16ef0505f86e42f9484f4cf13a85f9cb72016d3e491ae772e"
+        "path": "src/bioem/methodology.py",
+        "bytes": 83969,
+        "sha256": "ad1ee3d33f227117373873870b5481175dc69221e92b0b5bbc630e6ac7dc9640"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/openmeeg_bem.py",
+        "path": "src/bioem/openmeeg_bem.py",
         "bytes": 10285,
         "sha256": "d86f924679c9e24e7eb8fc1ffac1e6e915bd7bd8ce50d05d909aa7a073517e74"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/registry.py",
-        "bytes": 14991,
-        "sha256": "c99be9d0b8ca7acc194d6debaf976b626999fb471acdc6cc1337b6ae2d551b56"
+        "path": "src/bioem/registry.py",
+        "bytes": 14990,
+        "sha256": "5e48285d437dbbb4cd5615485e335df495636ba89df64a9362f7576c007761f7"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/source_models.py",
+        "path": "src/bioem/source_models.py",
         "bytes": 6330,
         "sha256": "8b8bb1f8ed2be94999a34450e96d88fa8ccef653c4c1e733b7aa50406441ce08"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/track_a_runner.py",
+        "path": "src/bioem/track_a_runner.py",
         "bytes": 28604,
         "sha256": "5b528ef0c71be49d43a0c6b539ffbc6a574a75e928f95140cfce75579f5402ff"
       },
       {
-        "path": "src/wolters_lab/duneuro_gpu/transfer.py",
+        "path": "src/bioem/transfer.py",
         "bytes": 3261,
         "sha256": "f4327b4c27a563b2e589bea3adeee848d3f5684e304ab9a83e23008866e866e2"
       }
@@ -633,484 +633,479 @@
         "sha256": "2800050f9da82cfb7463b548bae7765f5c183e30aab67797c35e2dd29c000568"
       },
       {
-        "path": "docs/wolters-lab/32-calibration-paper-numbers.json",
+        "path": "docs/bioem-results/32-calibration-paper-numbers.json",
         "bytes": 28546,
         "sha256": "845c1328c4c7912f0b36df47a503c002bf7bde17920a1fd95f15b731e791360c"
       },
       {
-        "path": "docs/wolters-lab/33-novelty-audit-data.json",
+        "path": "docs/bioem-results/33-novelty-audit-data.json",
         "bytes": 197832,
         "sha256": "27fb0bb149973b278865bf6ec2f6233c207f8f440ab049f42f0b9249d9fe2dd5"
       },
       {
-        "path": "docs/wolters-lab/43-weekend-autonomous-breakthrough-monograph.md",
+        "path": "docs/bioem-results/43-weekend-autonomous-breakthrough-monograph.md",
         "bytes": 32168,
         "sha256": "1d58fa0f1f80cdc8dae2ef81010bf1cfef3bba0f4e7a4efda100c29e4d2d4c7f"
       },
       {
-        "path": "docs/wolters-lab/THESIS_RUN_TIMESTAMPS.json",
-        "bytes": 12235,
-        "sha256": "2c59b4b25c5d5466a0972aaad9cfe28bd9ce519eb09012c2700e8d6d0215febd"
+        "path": "docs/bioem-results/THESIS_RUN_TIMESTAMPS.json",
+        "bytes": 12221,
+        "sha256": "f566e8cc878390823552d9f230585906fe611a1b193ccb8524921b44c423948c"
       },
       {
-        "path": "docs/wolters-lab/adjoint_sigma_ernie35m.json",
+        "path": "docs/bioem-results/adjoint_sigma_ernie35m.json",
         "bytes": 483,
         "sha256": "103ed20777ae38da62b204020f4e8d167dab1b36bda8ed75d8dc082f7e63e20c"
       },
       {
-        "path": "docs/wolters-lab/adjoint_sigma_malte9c.json",
+        "path": "docs/bioem-results/adjoint_sigma_malte9c.json",
         "bytes": 499,
         "sha256": "edc990b219c7f3a6b57480bc11b0dbc0d986cf3b61120c2f61702a9c3461b900"
       },
       {
-        "path": "docs/wolters-lab/campaign_f_opm_3head_adjoints.json",
+        "path": "docs/bioem-results/campaign_f_opm_3head_adjoints.json",
         "bytes": 19183,
         "sha256": "17a2183139ec56fc1487e0e7d40663d0751006ea30b5cb6720868ff821dc4dd9"
       },
       {
-        "path": "docs/wolters-lab/campaign_g1_joint_sep_sef_344ch_emeg_rts.json",
+        "path": "docs/bioem-results/campaign_g1_joint_sep_sef_344ch_emeg_rts.json",
         "bytes": 41759,
         "sha256": "fb1963fd995f1ab6f1c902f9c841ca0e5359e050fe234ca2c6e7ca3912738fe2"
       },
       {
-        "path": "docs/wolters-lab/campaign_g2_rts_nyhead_opm_bae.json",
+        "path": "docs/bioem-results/campaign_g2_rts_nyhead_opm_bae.json",
         "bytes": 9099,
         "sha256": "1aaaae0787246b00b6302afb096168cb0877efad29602a6c6abe7f7484782dbd"
       },
       {
-        "path": "docs/wolters-lab/campaign_h_external_zenodo_22042624_audit.json",
+        "path": "docs/bioem-results/campaign_h_external_zenodo_22042624_audit.json",
         "bytes": 1960,
         "sha256": "ac1e002452db0cdf6dcf9c45488b8c14b1741e28b429124959b07ccfd04d5952"
       },
       {
-        "path": "docs/wolters-lab/freshness_audit_unit5_cem_tes.json",
+        "path": "docs/bioem-results/freshness_audit_unit5_cem_tes.json",
         "bytes": 1518,
         "sha256": "0b3e9f4f2062ec35e5ef1217c97cf11c6738aec04c37cb8d8d53f4f209b12668"
       },
       {
-        "path": "docs/wolters-lab/freshness_audit_units2_to_5.json",
+        "path": "docs/bioem-results/freshness_audit_units2_to_5.json",
         "bytes": 2818,
         "sha256": "8e23f8a7887916000e509728ea38f8b11407efde3fb73dce29217c35401c8ad8"
       },
       {
-        "path": "docs/wolters-lab/gatekeep_rust_lsub_vs_duneuro.json",
+        "path": "docs/bioem-results/gatekeep_rust_lsub_vs_duneuro.json",
         "bytes": 11286,
         "sha256": "7bb73eac28a77cac93ed56fe9078d26d38e029f621a156a6e2c445e276313e46"
       },
       {
-        "path": "docs/wolters-lab/gatekeep_rust_meg_vs_duneuro.json",
+        "path": "docs/bioem-results/gatekeep_rust_meg_vs_duneuro.json",
         "bytes": 10519,
         "sha256": "987ea94ea8d77f878071f586a63c4d94ef1775a81f1103587a39d13f963ea2de"
       },
       {
-        "path": "docs/wolters-lab/malte9c_sobol_9tissue_report.json",
+        "path": "docs/bioem-results/malte9c_sobol_9tissue_report.json",
         "bytes": 4882,
         "sha256": "c771920cd75af4301b192880c73ff86b9531ffc3a76d68b37a39201f3fba10c4"
       },
       {
-        "path": "docs/wolters-lab/multiscale_lsub_report.json",
+        "path": "docs/bioem-results/multiscale_lsub_report.json",
         "bytes": 133443,
         "sha256": "7250e3e85b02ea31b0ae195e368853cc94f8f938ad1e056e609c50cbe6d96b4b"
       },
       {
-        "path": "docs/wolters-lab/nyhead_225k_skf_report.json",
+        "path": "docs/bioem-results/nyhead_225k_skf_report.json",
         "bytes": 1191,
         "sha256": "7860e0012d5f4222f318eec08ec018e39b278a6598a80b506993d1fac7447b39"
       },
       {
-        "path": "docs/wolters-lab/pod_rom_realistic_uq_report.json",
+        "path": "docs/bioem-results/pod_rom_realistic_uq_report.json",
         "bytes": 4669,
         "sha256": "7e96ba2d45962d8756314044575e93f0754cb7c614631b8805f40df79cb5dfdb"
       },
       {
-        "path": "docs/wolters-lab/real_opm_auditory_skf_report.json",
+        "path": "docs/bioem-results/real_opm_auditory_skf_report.json",
         "bytes": 4247,
         "sha256": "6aae8283773269aa20bc1000224a29941a267e1243eb94b0167706b94b845be7"
       },
       {
-        "path": "docs/wolters-lab/real_sep_skull_calibration_rom.json",
+        "path": "docs/bioem-results/real_sep_skull_calibration_rom.json",
         "bytes": 3578,
         "sha256": "5054dbdea7391c10226551c4bfc2366afbab97988a6dd509a6a39fc0322833f9"
       },
       {
-        "path": "docs/wolters-lab/real_sep_subspace_skf_report.json",
+        "path": "docs/bioem-results/real_sep_subspace_skf_report.json",
         "bytes": 76098,
         "sha256": "6b90e0c6b33aec01dfdbc473d7e094fd88fb1c4d68748494e10f480bfff14c80"
       },
       {
-        "path": "docs/wolters-lab/sphere4_analytical_patch_study.json",
+        "path": "docs/bioem-results/sphere4_analytical_patch_study.json",
         "bytes": 22140,
         "sha256": "e795ed03d91fb7b7b4d608eeb1f071df9b282361b31cb8fda2d7421aa4a0120e"
       },
       {
-        "path": "docs/wolters-lab/t0_methodology_audit.json",
+        "path": "docs/bioem-results/t0_methodology_audit.json",
         "bytes": 6076,
         "sha256": "f8a4ace2ceb870436e8106b1acb6b6767ca919846dc4e01485aecbd45547d279"
       },
       {
-        "path": "docs/wolters-lab/t0_slide48_51_drechsler_lew_validation.json",
+        "path": "docs/bioem-results/t0_slide48_51_drechsler_lew_validation.json",
         "bytes": 84506,
         "sha256": "eb7204381f7ec0c1d77fb886ecdaae61d9fff28714831ccea5b48517b50ec480"
       },
       {
-        "path": "docs/wolters-lab/telemetry_t0_slide48_51_summary.json",
+        "path": "docs/bioem-results/telemetry_t0_slide48_51_summary.json",
         "bytes": 2113,
         "sha256": "2ee602a49e23706b7ee96f43482d0aaa5323b7574eb74c7a4c22b52ac564e0a6"
       },
       {
-        "path": "docs/wolters-lab/telemetry_unit2b_wwu6c_clean_summary.json",
+        "path": "docs/bioem-results/telemetry_unit2b_wwu6c_clean_summary.json",
         "bytes": 2081,
         "sha256": "d39fa04511a1ffd1531438c80e4c8b721e8ae145a635a7d6e178c6d54d7feb05"
       },
       {
-        "path": "docs/wolters-lab/telemetry_unit3_tampere_clean_summary.json",
+        "path": "docs/bioem-results/telemetry_unit3_tampere_clean_summary.json",
         "bytes": 2060,
         "sha256": "58b5353b9bd38236cba4dbc338c76e5f5cd3f45fed536837ce43a97e4d1623c1"
       },
       {
-        "path": "docs/wolters-lab/telemetry_unit4_tetmesheads_n30_summary.json",
+        "path": "docs/bioem-results/telemetry_unit4_tetmesheads_n30_summary.json",
         "bytes": 2125,
         "sha256": "83615132bb481e7b788ab797b190d2a5f1d694fd474e441df4010bbf513a4e86"
       },
       {
-        "path": "docs/wolters-lab/telemetry_unit5_cem_tdcs_ttis_summary.json",
+        "path": "docs/bioem-results/telemetry_unit5_cem_tdcs_ttis_summary.json",
         "bytes": 2943,
         "sha256": "e7c9482994c413af58855aa897b8ae3a6a4f5f76b13c909b6ea59c707a27e5cc"
       },
       {
-        "path": "docs/wolters-lab/thesis_queue/methodology_audit.json",
-        "bytes": 42805,
-        "sha256": "39a37b6179e65b4fce657e1bedf2d81dcfe4d4f77ea2f36a5bc1d3e6ed79290b"
+        "path": "docs/bioem-results/thesis_queue/methodology_audit.json",
+        "bytes": 42923,
+        "sha256": "2aada8bccfcec5bf033ffb62eeec277cf08212a57cc4dff18de2055141aea9d8"
       },
       {
-        "path": "docs/wolters-lab/thesis_queue/thesis_queue.json",
-        "bytes": 54339,
-        "sha256": "a725ab42658c4dde6d5e6029b639dcf3eee2871ddc408adba841624ea0899bbe"
+        "path": "docs/bioem-results/thesis_queue/thesis_queue.json",
+        "bytes": 55283,
+        "sha256": "135962145abb57a88ab8501b676bdee0d836e4f40a91a0c06eb8daf0b9a3fab8"
       },
       {
-        "path": "docs/wolters-lab/thesis_queue/thesis_t1_sphere4_inverse.json",
+        "path": "docs/bioem-results/thesis_queue/thesis_t1_sphere4_inverse.json",
         "bytes": 312142,
         "sha256": "ea4ab00fd9e843e5f3a50423da58a4adcf8546660e4e779360b24c0678ca0906"
       },
       {
-        "path": "docs/wolters-lab/thesis_queue/thesis_t2_wwu6c_eeg_3c_vs_6c.json",
+        "path": "docs/bioem-results/thesis_queue/thesis_t2_wwu6c_eeg_3c_vs_6c.json",
         "bytes": 62113,
         "sha256": "b253f6cff05b136c68bd1d7f4b66148d1582eab97b47169900b7eb58cd622120"
       },
       {
-        "path": "docs/wolters-lab/thesis_queue/thesis_t3_wwu6c_opm_inverse.json",
+        "path": "docs/bioem-results/thesis_queue/thesis_t3_wwu6c_opm_inverse.json",
         "bytes": 156183,
         "sha256": "0b04cbcf51ab0576df737b8f4747dce89dae586ced576084a57f7fb3278f4c97"
       },
       {
-        "path": "docs/wolters-lab/thesis_queue/thesis_t4_multihead_convergence.json",
+        "path": "docs/bioem-results/thesis_queue/thesis_t4_multihead_convergence.json",
         "bytes": 32232,
         "sha256": "439e3773fa84a45e7121f3e955692b574f263388baede3907cae2089c14fa298"
       },
       {
-        "path": "docs/wolters-lab/thesis_queue/thesis_t5_audit_summary.json",
-        "bytes": 1995,
-        "sha256": "616c1fdac9db1c372f6a1f170f74637c098f94541d9ceef9e8d4f968250f80f9"
-      },
-      {
-        "path": "docs/wolters-lab/thesis_queue/thesis_t5_real_sep_sef_6c_3c_bem.json",
+        "path": "docs/bioem-results/thesis_queue/thesis_t5_real_sep_sef_6c_3c_bem.json",
         "bytes": 20884,
         "sha256": "f1c302ef83b4817c7cdab355d3051d93dc4dd6ee223d1b080333633d4556b95e"
       },
       {
-        "path": "docs/wolters-lab/thesis_queue/thesis_t6_cortical_normal_opm_bem.json",
+        "path": "docs/bioem-results/thesis_queue/thesis_t6_cortical_normal_opm_bem.json",
         "bytes": 194147,
         "sha256": "7994dc30dd0bfbb181c007dd402926fc6e410e75172727873104d513516d7175"
       },
       {
-        "path": "docs/wolters-lab/thesis_queue/thesis_t7_audit_summary.json",
-        "bytes": 3439,
-        "sha256": "1ed38a5979e9c91c3a5857e714fda7db52774ec44aed63319f73706112fbf527"
+        "path": "docs/bioem-results/thesis_queue/thesis_t7_audit_summary.json",
+        "bytes": 3209,
+        "sha256": "adec0335426c42a6e8652ec91eb03f6cf2800a5ca535087a3cca895c29336729"
       },
       {
-        "path": "docs/wolters-lab/ultrashallow_analytical_restrict_test.json",
+        "path": "docs/bioem-results/ultrashallow_analytical_restrict_test.json",
         "bytes": 12138,
         "sha256": "e89322a563db151c26cc389c9a214cef3a5b88771f31848ade4f12b8b39edd0f"
       },
       {
-        "path": "docs/wolters-lab/unit2_aniso_and_source_models.json",
+        "path": "docs/bioem-results/unit2_aniso_and_source_models.json",
         "bytes": 23779,
         "sha256": "887e37a317affba661ee8f06f03528db0a76e78712942c1a035a562b5467c39d"
       },
       {
-        "path": "docs/wolters-lab/unit2_methodology_audit.json",
+        "path": "docs/bioem-results/unit2_methodology_audit.json",
         "bytes": 7115,
         "sha256": "c69c7d75a375f4cd65ee3209578e79903eb7ca323ba4eb562ab1ccca271de666"
       },
       {
-        "path": "docs/wolters-lab/unit3_methodology_audit.json",
+        "path": "docs/bioem-results/unit3_methodology_audit.json",
         "bytes": 6360,
         "sha256": "958380cff8e8691692acf5bc164dc5bf65ee3793604d44b99c2023af80a65a0f"
       },
       {
-        "path": "docs/wolters-lab/unit3_tampere_factored_subcortical_emd.json",
+        "path": "docs/bioem-results/unit3_tampere_factored_subcortical_emd.json",
         "bytes": 6338,
         "sha256": "7448c6c685c676ea3369f4f72c031475014688fabe74524094b7a3e59d32479b"
       },
       {
-        "path": "docs/wolters-lab/unit4_methodology_audit.json",
+        "path": "docs/bioem-results/unit4_methodology_audit.json",
         "bytes": 8006,
         "sha256": "b51286297e2db0b36fdc300b16ee32ead9962aa55c26dee25d639d1eea3c8565"
       },
       {
-        "path": "docs/wolters-lab/unit4_tetmesheads_n30_population.json",
+        "path": "docs/bioem-results/unit4_tetmesheads_n30_population.json",
         "bytes": 252276,
         "sha256": "252547055ebca83d8ca5c566a5e740429b3db56bc346c308946ca8accac94150"
       },
       {
-        "path": "docs/wolters-lab/unit5_cem_tdcs_ttis_lifespan.json",
+        "path": "docs/bioem-results/unit5_cem_tdcs_ttis_lifespan.json",
         "bytes": 97783,
         "sha256": "60df9efce7af9b0398544fbd52eeb61177ac5e2ad28022e59340e973f5f3775a"
       },
       {
-        "path": "docs/wolters-lab/unit5_methodology_audit.json",
+        "path": "docs/bioem-results/unit5_methodology_audit.json",
         "bytes": 7641,
         "sha256": "5212313d31879bce8084c5039e978bef3472f0c0100cd2ddb944ef72c7491e52"
       },
       {
-        "path": "docs/wolters-lab/wave3a_real_human_emeg_skull_cal.json",
+        "path": "docs/bioem-results/wave3a_real_human_emeg_skull_cal.json",
         "bytes": 18904,
         "sha256": "34caa6b6863d609f4035be9265541640750128804a30b9283d5cbfcf157d5b05"
       },
       {
-        "path": "docs/wolters-lab/wave3b_stationary_ou_rts_cure.json",
+        "path": "docs/bioem-results/wave3b_stationary_ou_rts_cure.json",
         "bytes": 16550,
         "sha256": "98c0d0a006083a3daf4083144a9acbdca91ebc1b4d948c8a99dd9d78a410d82c"
       },
       {
-        "path": "docs/wolters-lab/wave3c_physical_hardware_phantoms.json",
+        "path": "docs/bioem-results/wave3c_physical_hardware_phantoms.json",
         "bytes": 57514,
         "sha256": "438b881c99539b185efbb43b8c7d17b3fc961b7d440d83d3d52cbd2fec0ef1ee"
       },
       {
-        "path": "docs/wolters-lab/wave3d_ernie35m_pod_rom_sobol_uq.json",
+        "path": "docs/bioem-results/wave3d_ernie35m_pod_rom_sobol_uq.json",
         "bytes": 5925,
         "sha256": "91b1819deb1fc7e44dc45f7afdc76783baea2abcb80c5b68d304ef0eba02f472"
       },
       {
-        "path": "docs/wolters-lab/wave3e_convex_opm_design_bounds.json",
+        "path": "docs/bioem-results/wave3e_convex_opm_design_bounds.json",
         "bytes": 30753,
         "sha256": "667ae80fbbc29804d41635815f63a46736087f6fd833cd13ec6707113c0236f3"
       },
       {
-        "path": "docs/wolters-lab/wave4a_tetmesheads_population.json",
+        "path": "docs/bioem-results/wave4a_tetmesheads_population.json",
         "bytes": 40314,
         "sha256": "6857bbdd24240d6c6ffaaeeffa9026b76ebe268bb983440a8887dd2b18ced32c"
       }
     ],
     "figures": [
       {
-        "path": "docs/wolters-lab/figures/fig10_population_tetmesheads_9c_dark.svg",
+        "path": "docs/bioem-results/figures/fig10_population_tetmesheads_9c_dark.svg",
         "bytes": 15643,
         "sha256": "334da0479d2f06b93549e9c22284caced2795cdbe732162e60d68cf1faef7f0a"
       },
       {
-        "path": "docs/wolters-lab/figures/fig10_population_tetmesheads_9c_pub.svg",
+        "path": "docs/bioem-results/figures/fig10_population_tetmesheads_9c_pub.svg",
         "bytes": 15643,
         "sha256": "0677ee9f551c02b1fc909a657f0dec80fe442c9d13e100b181d494d37584f044"
       },
       {
-        "path": "docs/wolters-lab/figures/fig11_unit2_aniso_and_6model_dark.svg",
+        "path": "docs/bioem-results/figures/fig11_unit2_aniso_and_6model_dark.svg",
         "bytes": 12028,
         "sha256": "7827495a7324e8c6ed9af7f8e146ef152a618c2840de39cf7d3dedcc756a7758"
       },
       {
-        "path": "docs/wolters-lab/figures/fig11_unit2_aniso_and_6model_pub.svg",
+        "path": "docs/bioem-results/figures/fig11_unit2_aniso_and_6model_pub.svg",
         "bytes": 12028,
         "sha256": "5310a7cd88265af5c776d50cde6473ef20e3e9015abd763160530997b5038075"
       },
       {
-        "path": "docs/wolters-lab/figures/fig12_unit3_tampere_factored_emd_dark.svg",
+        "path": "docs/bioem-results/figures/fig12_unit3_tampere_factored_emd_dark.svg",
         "bytes": 11524,
         "sha256": "687015e21cb936f73ba76f075c813c83d52e89915e806e235090a82e1b9fc3ab"
       },
       {
-        "path": "docs/wolters-lab/figures/fig12_unit3_tampere_factored_emd_pub.svg",
+        "path": "docs/bioem-results/figures/fig12_unit3_tampere_factored_emd_pub.svg",
         "bytes": 11524,
         "sha256": "be61a387f0dc6ae6d53d63746fa69a2c014dff22cef1414b05815cde4e0cb393"
       },
       {
-        "path": "docs/wolters-lab/figures/fig13_unit4_tetmesheads_n30_dark.svg",
+        "path": "docs/bioem-results/figures/fig13_unit4_tetmesheads_n30_dark.svg",
         "bytes": 103353,
         "sha256": "7a3127385f80433a9ee668148541aeb1cb3d4180d821073226878481700db562"
       },
       {
-        "path": "docs/wolters-lab/figures/fig13_unit4_tetmesheads_n30_pub.svg",
+        "path": "docs/bioem-results/figures/fig13_unit4_tetmesheads_n30_pub.svg",
         "bytes": 103353,
         "sha256": "6846880362e63cb4a5f2ac92ceb5f2ecea2c2e0088e9f2a821e4974e8b6a2972"
       },
       {
-        "path": "docs/wolters-lab/figures/fig14_unit5_cem_tdcs_ttis_n30_dark.svg",
+        "path": "docs/bioem-results/figures/fig14_unit5_cem_tdcs_ttis_n30_dark.svg",
         "bytes": 107798,
         "sha256": "79635dfc1d527801480096dd0345434edc75d25f608db6a91fce5deaec51a225"
       },
       {
-        "path": "docs/wolters-lab/figures/fig14_unit5_cem_tdcs_ttis_n30_pub.svg",
+        "path": "docs/bioem-results/figures/fig14_unit5_cem_tdcs_ttis_n30_pub.svg",
         "bytes": 107798,
         "sha256": "3dfd1e9ca309625f185965787eafbd6ec941b21fe2bcc8bd6f006574dc59bbcc"
       },
       {
-        "path": "docs/wolters-lab/figures/fig1_multiscale_lsub_rt_35m_dark.svg",
+        "path": "docs/bioem-results/figures/fig1_multiscale_lsub_rt_35m_dark.svg",
         "bytes": 8512,
         "sha256": "ed46e1a4a139455f6051740be6355d82cfc425ce7fccc2e9f047bc397d4522df"
       },
       {
-        "path": "docs/wolters-lab/figures/fig1_multiscale_lsub_rt_35m_pub.svg",
+        "path": "docs/bioem-results/figures/fig1_multiscale_lsub_rt_35m_pub.svg",
         "bytes": 8512,
         "sha256": "a88b00f62b5aec1e7a5660687a8f682786944be8e50c9331d2db0a418cef8972"
       },
       {
-        "path": "docs/wolters-lab/figures/fig2_pod_rom_sobol_conformal_uq_dark.svg",
+        "path": "docs/bioem-results/figures/fig2_pod_rom_sobol_conformal_uq_dark.svg",
         "bytes": 10370,
         "sha256": "8379e4bab7ef2b01910bf91ed62e864be73c082fbe45e39a6a1faee54fbb863f"
       },
       {
-        "path": "docs/wolters-lab/figures/fig2_pod_rom_sobol_conformal_uq_pub.svg",
+        "path": "docs/bioem-results/figures/fig2_pod_rom_sobol_conformal_uq_pub.svg",
         "bytes": 10370,
         "sha256": "9558ed4926a391e080d4ac6198e96f50152bc10b820a145d508cef1ea90e8365"
       },
       {
-        "path": "docs/wolters-lab/figures/fig3_meg_sarvas_and_3head_opm_adjoints_dark.svg",
+        "path": "docs/bioem-results/figures/fig3_meg_sarvas_and_3head_opm_adjoints_dark.svg",
         "bytes": 11221,
         "sha256": "205b79c600f3ab55e69cbad7a954665b9b6a9aeade6a835d25436c4651949289"
       },
       {
-        "path": "docs/wolters-lab/figures/fig3_meg_sarvas_and_3head_opm_adjoints_pub.svg",
+        "path": "docs/bioem-results/figures/fig3_meg_sarvas_and_3head_opm_adjoints_pub.svg",
         "bytes": 11221,
         "sha256": "0e9a6106db6a0cc1b555a8c0cfcb765d64f00dcd78ea2cffa520b4f48213cc20"
       },
       {
-        "path": "docs/wolters-lab/figures/fig4_joint_emeg_sep_sef_rts_smoother_dark.svg",
+        "path": "docs/bioem-results/figures/fig4_joint_emeg_sep_sef_rts_smoother_dark.svg",
         "bytes": 10123,
         "sha256": "b2c33965b9d17ba616fd9c52a69ba9fdeff73b7c50f5e1c7fb3cdc84c9361916"
       },
       {
-        "path": "docs/wolters-lab/figures/fig4_joint_emeg_sep_sef_rts_smoother_pub.svg",
+        "path": "docs/bioem-results/figures/fig4_joint_emeg_sep_sef_rts_smoother_pub.svg",
         "bytes": 10123,
         "sha256": "878f8fbbad28627e261ffcb0b86bc8449e9b8692413509397f425ca58b46bf30"
       },
       {
-        "path": "docs/wolters-lab/figures/fig5_nyhead_223k_and_opm_bae_skf_dark.svg",
+        "path": "docs/bioem-results/figures/fig5_nyhead_223k_and_opm_bae_skf_dark.svg",
         "bytes": 8170,
         "sha256": "f2cb6aba5286afc3b71846c1ebf5b7f6932bd2c6709f42d622a2f107cc9e6a43"
       },
       {
-        "path": "docs/wolters-lab/figures/fig5_nyhead_223k_and_opm_bae_skf_pub.svg",
+        "path": "docs/bioem-results/figures/fig5_nyhead_223k_and_opm_bae_skf_pub.svg",
         "bytes": 8170,
         "sha256": "3b070b59c841ed475b2d915a45194f65f60baeb252c0231a3a262947c1743daa"
       },
       {
-        "path": "docs/wolters-lab/figures/fig6_hardware_energy_and_lean_verification_dark.svg",
+        "path": "docs/bioem-results/figures/fig6_hardware_energy_and_lean_verification_dark.svg",
         "bytes": 8467,
         "sha256": "30f970b42e95c346bafefea72a5db5da162af5469d6aad79ce099a07d488ab13"
       },
       {
-        "path": "docs/wolters-lab/figures/fig6_hardware_energy_and_lean_verification_pub.svg",
+        "path": "docs/bioem-results/figures/fig6_hardware_energy_and_lean_verification_pub.svg",
         "bytes": 8467,
         "sha256": "5cd597d1538a8471223940071631728807d09e2dc422f88b135358127a35268d"
       },
       {
-        "path": "docs/wolters-lab/figures/fig7_wave3_emeg_cal_and_matern32_rts_dark.svg",
+        "path": "docs/bioem-results/figures/fig7_wave3_emeg_cal_and_matern32_rts_dark.svg",
         "bytes": 14077,
         "sha256": "bee10b584f8d755136a4ba2056a3b568d186bba277c82c95aeae8c52f5ce1706"
       },
       {
-        "path": "docs/wolters-lab/figures/fig7_wave3_emeg_cal_and_matern32_rts_pub.svg",
+        "path": "docs/bioem-results/figures/fig7_wave3_emeg_cal_and_matern32_rts_pub.svg",
         "bytes": 14077,
         "sha256": "0b6078c5ceeba1d961a558ec889dc36f1cdef117e8446978a1a763f0caf56169"
       },
       {
-        "path": "docs/wolters-lab/figures/fig8_wave3_ernie35m_rom_and_phantoms_dark.svg",
+        "path": "docs/bioem-results/figures/fig8_wave3_ernie35m_rom_and_phantoms_dark.svg",
         "bytes": 12552,
         "sha256": "66542bd81dceb07e35f4015bbb72975b4e8d3248d0067dc453b5f292bdcddb5c"
       },
       {
-        "path": "docs/wolters-lab/figures/fig8_wave3_ernie35m_rom_and_phantoms_pub.svg",
+        "path": "docs/bioem-results/figures/fig8_wave3_ernie35m_rom_and_phantoms_pub.svg",
         "bytes": 12552,
         "sha256": "81bd7b2cb9056b7e87523396fb03e4b73f2141b2bf6b6452b09493cbe1f0d9f4"
       },
       {
-        "path": "docs/wolters-lab/figures/fig9_convex_opm_design_bounds_dark.svg",
+        "path": "docs/bioem-results/figures/fig9_convex_opm_design_bounds_dark.svg",
         "bytes": 13266,
         "sha256": "81e60de35815e0b5871a6a7a28f5059e4d1d799fbc9be7657744214ac86c49f4"
       },
       {
-        "path": "docs/wolters-lab/figures/fig9_convex_opm_design_bounds_pub.svg",
+        "path": "docs/bioem-results/figures/fig9_convex_opm_design_bounds_pub.svg",
         "bytes": 13266,
         "sha256": "5d354687f37255c5376a6969f8c3594e86ac22d34ac1d98860431eb3e1f2f5b6"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t1_sphere4_slide48_inverse_dark.svg",
+        "path": "docs/bioem-results/figures/fig_t1_sphere4_slide48_inverse_dark.svg",
         "bytes": 97360,
         "sha256": "83f85596a77f08ab52fc1928f111793671b7200614707d7f0ff2c0673fef6fad"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t1_sphere4_slide48_inverse_pub.svg",
+        "path": "docs/bioem-results/figures/fig_t1_sphere4_slide48_inverse_pub.svg",
         "bytes": 97360,
         "sha256": "d7336f0b84df5342a901643495b664c4a61cd38b9059cef39c7a310ae8b963af"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t2_wwu6c_eeg_3c_vs_6c_tost_dark.svg",
+        "path": "docs/bioem-results/figures/fig_t2_wwu6c_eeg_3c_vs_6c_tost_dark.svg",
         "bytes": 61845,
         "sha256": "8fc563bb8ce2118706cf69d4629801b7dab70b6e30b7d016fae6f13c271e50e9"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t2_wwu6c_eeg_3c_vs_6c_tost_pub.svg",
+        "path": "docs/bioem-results/figures/fig_t2_wwu6c_eeg_3c_vs_6c_tost_pub.svg",
         "bytes": 61845,
         "sha256": "7c3770c170750947038532a290f6933887288c93ce913d500ffdcd6323471670"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t3_wwu6c_opm_inverse_radiality_dark.svg",
+        "path": "docs/bioem-results/figures/fig_t3_wwu6c_opm_inverse_radiality_dark.svg",
         "bytes": 68924,
         "sha256": "74b2dd2112633e9d5aab8e3e4d861cbde1038496d2a4f899aabf68bb86bb5edd"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t3_wwu6c_opm_inverse_radiality_pub.svg",
+        "path": "docs/bioem-results/figures/fig_t3_wwu6c_opm_inverse_radiality_pub.svg",
         "bytes": 68924,
         "sha256": "d7b42e3fcc24abb665dc52d4b618276ceca9bc93b0a4499844d8cb09002168fb"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t4_multihead_convergence_dark.svg",
+        "path": "docs/bioem-results/figures/fig_t4_multihead_convergence_dark.svg",
         "bytes": 68059,
         "sha256": "8cfa7d5f874033c44fba782f6477f0e0a7287c541420a7089881b648209a82a4"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t4_multihead_convergence_pub.svg",
+        "path": "docs/bioem-results/figures/fig_t4_multihead_convergence_pub.svg",
         "bytes": 68059,
         "sha256": "d3e7be5e320ecef5741cd2cf869abb6765a0c43dbbd804b83624bbac9af82aee"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t5_real_sep_sef_6c_3c_bem_dark.svg",
+        "path": "docs/bioem-results/figures/fig_t5_real_sep_sef_6c_3c_bem_dark.svg",
         "bytes": 78990,
         "sha256": "44e006d692e7fa62c39e8dc69808deaabda82b039968cfd6eaaf5e329018b32a"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t5_real_sep_sef_6c_3c_bem_pub.svg",
+        "path": "docs/bioem-results/figures/fig_t5_real_sep_sef_6c_3c_bem_pub.svg",
         "bytes": 78990,
         "sha256": "3ce53d1f8d6e57fb22bfb9df8696939418c203b940b364ec7500e7c1890aefc2"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t6_cortical_normal_opm_bem_dark.svg",
+        "path": "docs/bioem-results/figures/fig_t6_cortical_normal_opm_bem_dark.svg",
         "bytes": 76122,
         "sha256": "c454416f0d6f099ae326c05c65561c40d1e92bb8e757c3496eb0986c54e09acc"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t6_cortical_normal_opm_bem_pub.svg",
+        "path": "docs/bioem-results/figures/fig_t6_cortical_normal_opm_bem_pub.svg",
         "bytes": 76122,
         "sha256": "6e173dc7bb632479088c4bc8d65782868080210160ed95d800f8a945b116b674"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t7_thesis_overview_dark.svg",
+        "path": "docs/bioem-results/figures/fig_t7_thesis_overview_dark.svg",
         "bytes": 71426,
         "sha256": "50c1df72c724478c99e5f148efcc903b193037cd8d0ee154adb0720ac7808afc"
       },
       {
-        "path": "docs/wolters-lab/figures/fig_t7_thesis_overview_pub.svg",
+        "path": "docs/bioem-results/figures/fig_t7_thesis_overview_pub.svg",
         "bytes": 71426,
         "sha256": "9f669beae28ac6214fa3d3a91bfcecae84174a0db683495f88d06aa4fafc6abe"
       }

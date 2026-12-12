@@ -3,9 +3,9 @@
 
 Mechanically audits every claim against its repository artifacts (inspired by the
 ScientistTwo CoE Integrity Audit, extended with Lean 4 kernel verification):
-  1. lean_kernel             — 23 modules, 121 audited declarations, 0 `sorry` tokens
+  1. lean_kernel             — 26 modules, 186 audited declarations, 0 `sorry` tokens
                                (+ live `lake env lean AxiomCheck.lean` when cached/requested)
-  2. registry_and_uq         — 27 declarative studies validate with 0 errors, bioem.uq
+  2. registry_and_uq         — 28 declarative studies validate with 0 errors, bioem.uq
                                delta ellipsoid dominance holds (+ optional `cargo test --release`)
   3. citation_grounding      — every `@key` in papers/joss/paper.md resolves in paper.bib,
                                0 duplicate keys, every entry carries a DOI/PMID/URL/eprint
@@ -25,8 +25,8 @@ import subprocess
 import sys
 from typing import Any
 
-EXPECTED_LEAN_MODULES = 23
-EXPECTED_LEAN_THEOREMS = 121
+EXPECTED_LEAN_MODULES = 26
+EXPECTED_LEAN_THEOREMS = 186
 EXPECTED_SHIPPED_CRATES = (
     "duneuro-amgx",
     "bioem-rt",
@@ -39,6 +39,7 @@ FORBIDDEN_REGEXES = (
     (r"id_rsa|id_ed25519", "ssh_key"),
     (r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b", "tailscale_cgnat_ip"),
     (r"/(?:home|Users)/[A-Za-z0-9_.-]+/|/mnt/[A-Za-z0-9_.-]+/|/srv/[A-Za-z0-9_.-]+/", "local_workstation_path"),
+    (r"\.ts\.net\b", "tailscale_hostname"),
     (r"anomalyco/rune", "dead_rune_git_dep"),
     (r"<author placeholder", "placeholder_author"),
 )
