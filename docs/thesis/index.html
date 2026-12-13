@@ -338,10 +338,10 @@
               <td><b>9 identical digits</b> in direct solver-to-solver comparison (diff <code>1.57e-9</code>) when both solvers run on the exact same 1:10 directional skull file.</td>
             </tr>
             <tr>
-              <td><strong>6. Magnetic Formula &amp; Direct LU</strong><span class="cmp-sub">Sarvas (1987) &middot; SciPy direct LU</span></td>
+              <td><strong>6. Magnetic Formula &amp; Direct LU</strong><span class="cmp-sub">Sarvas (1987) &middot; SciPy direct <code>splu</code> ladder</span></td>
               <td class="cmp-ref"><code>lfpykit</code> Sarvas &middot; SciPy <code>splu</code></td>
               <td class="cmp-ours">Our Sarvas &middot; GPU Robin-CEM</td>
-              <td>Sarvas: <b>16 identical digits</b> (<code>1.40e-16</code>). GPU electrode model vs. exact direct matrix solver: <b>13 identical digits</b> (<code>1.14e-13</code>).</td>
+              <td>Sarvas: <b>16 identical digits</b> (<code>1.40e-16</code>). GPU electrode model vs. exact direct <code>splu</code>: <code>cube12</code> <code>6.15e-14</code> DC, <strong>54.8k sphere</strong> <code>1.28e-11</code> DC / <code>1.46e-11</code> 2 kHz.</td>
             </tr>
             <tr>
               <td><strong>7. R0 &middot; H&ouml;ltershinken (2025) Official Mesh</strong><span class="cmp-sub">Zenodo 12575552 &middot; 4.88M tets, 200 EEG + 768 MEG, N=2,000 (ecc 0.10&ndash;0.99)</span></td>

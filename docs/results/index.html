@@ -266,15 +266,15 @@ let GROUP_BY = "group";
 const PLAIN_BY_PILLAR = {
   clinical_schizophrenia_suite: {
     q: "Does coupled 370-ch EMEG + subspace-skf sharpen auditory MMN biomarkers in first-episode psychosis (ds004837, N=60), and should Meta's Universal Brain Model (UBM) be plugged into the physics inverse solver or kept strictly parallel?",
-    f: "On N=60/60 ds004837 (pure physics, 0 errors after fixing 60/60 T1w headers & 46/60 split-FIFs), coupled 370-ch EMEG beats MEG-only Fisher trace on 55/55 subjects (med 3.04x), tightens Pitch MMN spread -16.4% (p=0.0355), separates FESZ vs HC R_STG Pitch 3.6x stronger than dSPM (g=-0.689, MW p=0.0106, adj p=0.0446), and tracks early medication duration (MED2SCAN rho=+0.598, p=0.00061). Meanwhile, our 0 dB off-grid kill-switch blocked UBM-in-inverse (promoted=False, +66% wider rest conformal radius), while clean zero-shot UBM (N=276, 0% leak) outperformed spectral features on evoked tasks (ds004000 1-amp Responder AUC 0.693, 20x5 CV 0.641±0.037; within-device ASZED-153 0.744 / 0.896) but stayed near chance on eyes-open rest (ds003944 0.552).",
-    w: "Proves exact coupled Maxwell dynamics directly boost clinical psychosis biomarker power, prevents wasted months forcing foundation-model priors into block-sLORETA inverse solvers, and enforces strict pretraining-contamination and amplifier-stratification discipline backed by 13 standalone Lean 4 proofs.",
-    params: "N=336 across 4 open cohorts (ds004837 N=60, ds004000 N=43, ds003944 N=80, ASZED-153 N=153) · subspace-skf M32-RTS + facebook/universal-brain-base · 13/13 Lean 4 proofs (0 sorryAx) · Full breakdown in Clinical tab"
+    f: "On N=60/60 ds004837 (pure physics, 0 errors), coupled 370-ch EMEG beats MEG-only Fisher trace on 55/55 subjects (med 3.04x, min 1.05x) and tracks early medication duration (MED2SCAN rho=+0.598, M2=72 q_FDR=0.044, M80=0.049; adj rank-partial +0.654, p=0.0013). Under strict multi-test FDR, matched 24v24 R_STG Pitch (g=-0.689, M1=16 q=0.27; paired Δ|g| vs dSPM CI [-0.31, +1.18]), matched 31v24 Duration dSPM (g=-0.389, MW p=0.021, perm p=0.156), and Pitch spread (-16.4%, q_M2=0.071) are exploratory. Meanwhile, our 0 dB off-grid kill-switch blocked UBM-in-inverse (promoted=False, +66% wider rest conformal ball), ds004000 Responder is pilot-only (20x5 Ridge 0.621±0.042, paired Δp=0.243), and ASZED-153 UBM separates within-device only (200 Hz 0.672, 256 Hz 0.888) while collapsing on cross-device transfer (0.101 / 0.371).",
+    w: "Separates confirmed physics & within-FEP signals from exploratory group contrasts, blocks foundation-model inverse degradation via kill-switch, and exposes cross-amplifier generalization failure alongside 13 standalone Lean 4 proofs.",
+    params: "N=336 across 4 open cohorts (ds004837 N=60, ds004000 N=43, ds003944 N=80, ASZED-153 N=153) · B=10,000 perms + BCa CIs + BH-FDR/Holm + cross-device transfer · 13/13 Lean 4 proofs (0 sorryAx)"
   },
   cem_tdcs_ttis_unit5: {
     q: "Can a pure-Rust GPU Complete Electrode Model reproduce landmark EEG/tDCS/tTIS papers, protect clinical tDCS against drying electrode gel, and steer deep-brain temporal interference across aging (ages 21–80)?",
-    f: "Matches independent SciPy direct sparse LU to 1.14e-13 (real) and 1.45e-13 (complex128). On 5.34M WWU-6c, exact 2 kHz capacitive CEM converges in 5 Krylov steps (1.37e-11 vs 40.3% 1st-order error, 0.0 s re-setup), and Minimax CEM D-CMI keeps 10x dry-anode voltage at 24.4 V vs 93.7 V Bipolar / 46.3 V D-CMI. Across 30 adult heads (ages 21.6–80.2 y, 124.2M tets), multichannel mTI-D-CMI lifts deep-brain selectivity 2.17x over deep tDCS (median 1.04 vs 0.45, crossing >1.0 in 17/30 heads) and remains age-resilient.",
-    w: "Unifies Münster's clinical D-CMI tDCS optimization and Tampere's Complete Electrode Model + capacitive tTIS inside one zero-setup GPU engine backed by Lean 4 theorems (186/186 Mathlib total across 26 modules + 629 guards) and 5/5 audit PASS.",
-    params: "Schrader 4-sphere (Z in [1e-5, 50] Ohm·m^2, 3 skull regimes) + 5.34M WWU-6c (73 r=6 mm patches, real N20 S1, 2 kHz wt=0.628) + 30 TetMesHeads 9c heads (72 patches, 124.2M tets) · 67.2 Wh GPU · 0.0 MiB swap"
+    f: "Matches independent SciPy direct sparse LU across a 1.7k–54.8k ladder (cube12 6.15e-14 DC; 54.8k 4-sphere 10.9 s DC 1.28e-11 & 17.5 s 2 kHz 1.46e-11; 885k splu >90 s timeout, 1t Jacobi stalls at 2.75e-3). On 5.34M WWU-6c, exact 2 kHz capacitive CEM converges in 33.9 s (5 Krylov steps, 1.38e-11; 1st-order RC adds +37.8% terminal Vpp bias; high wt=10 takes 18 steps), and under 10x dry anode (Z=5.0) + 3x skull Minimax holds 28.7 V (<30 V, IEC 20 A/m² RMS pass) vs 98.4 V Bipolar / 30.1 V D-CMI. Across N=30 adult heads, mTI-D-CMI lifts deep-brain selectivity 2.17x over deep tDCS (median 1.04 vs 0.45).",
+    w: "Unifies Münster's clinical D-CMI tDCS optimization and Tampere's Complete Electrode Model + capacitive tTIS inside one zero-setup GPU engine verified with clinical fault & IEC 60601-2-10 density checks and 186 Lean 4 proofs.",
+    params: "Schrader 4-sphere + 5.34M WWU-6c (73 patches, clinical Z=0.05–5.0 Ω·m² + 3x skull, 2 kHz wt=0.628–10) + N=30 TetMesHeads (124.2M tets) · Exp 3 GPU: 11.73 Wh dedicated (14.30 Wh tot; CPU RAPL N/A)"
   },
   tetmesheads_n30_unit4a: {
     q: "Do wearable triaxial OPM helmets keep skull-calibration accuracy steady across adult aging (ages 21–80), and does a single universal helmet work for everyone?",
@@ -308,9 +308,9 @@ const PLAIN_BY_PILLAR = {
   },
   nyhead_bae: {
     q: "Can we run a full 223,146-variable brain-wave smoother on a normal workstation and fix wrong skull assumptions automatically?",
-    f: "Exact subspace algebra runs the full 223,146-DOF RTS smoother in ~15 s and 3.40 GiB peak RSS (5.0 MiB covariance state, 0 swap; 2.1e-14 dense parity at n=240 + Lean 4 proof). Low-rank Bayesian Approximation Error (BAE) whitening cuts skull-mismatch error by 32.1% on external Zenodo data.",
-    w: "Makes high-resolution whole-brain Kalman smoothing practical on ordinary hardware while protecting against real-world skull conductivity errors.",
-    params: "223k-DOF New York Head + UCL QuSpin OPM M100 (572 trials) + external Zenodo 22042624 (18,426 dipoles) · 3.40 GiB peak RSS · 0.0 MiB swap · 198× RW / 57.9× CR-RTS vs dense (n=240)"
+    f: "Isolated streaming Rust runs 223,146-DOF RTS in 19.9 s and 654 MiB net RSS (0 swap; OpenBLAS 8t: 8.39 s / 1.16 GiB) while peak 8-core dense RTS OOMs a 12 GiB cgroup at n=6,600 RW / 3,300 CR — with 499× RW / 264× CR same-backend OpenBLAS speedup (48.9× / 46.8× Rust; <=3.7e-10 rel L2 parity). Low-rank BAE whitening cuts skull-mismatch error by 32.1% on external Zenodo data.",
+    w: "Makes high-resolution whole-brain Kalman smoothing practical on ordinary hardware while flagging real-world motion/coupling sensitivity (Exp 1B: 10° motion drops frozen cov95 to 81%).",
+    params: "223k-DOF NYHead + 200-dipole off-grid falsifier + UCL OPM M100 + Zenodo 22042624 · 654 MiB net RSS (0 swap) · 499× RW @ n=3k / 264× CR @ n=1.5k · Dense OOM @ n=6.6k RW / 3.3k CR"
   },
   multiscale_lsub: {
     q: "If we make a 3D brain mesh super fine (34.66 million tetrahedra), can simple Partial Integration catch up to Local Subtraction?",
@@ -320,9 +320,9 @@ const PLAIN_BY_PILLAR = {
   },
   pod_rom_sobol: {
     q: "Which of the 9 head tissues actually matter for EEG accuracy, and can we build trustworthy 95% error bars for brain source locations?",
-    f: "A fast reduced-order model evaluates 22,000 9-tissue heads in 28 seconds (0.41% error): skull & scalp dominate, white matter shifts shape without amplitude, and blood/eyes/muscle contribute <0.15%. Split-conformal math raises real 95% coverage from 30.1% to 96.0%.",
-    w: "Tells researchers which tissues are worth calibrating (skip minor outer tissues) and provides honest, distribution-free confidence regions for dipole locations.",
-    params: "Malte-9c 22,000-head Saltelli Sobol + 5.34M WWU-6c split-conformal UQ + minimax robust tES (<= 2 mA, 500 held-out heads)"
+    f: "After a 435–544 s GPU offline build (break-even N*_GPU=53–56, same-HW CPU-ROM >=25), the POD-Galerkin ROM evaluates 22,000 9-tissue heads in 28 s (0.41% L2). On 5.34M WWU-6c, single-split conformal coverage is 94.0% [92.3–95.4%] at q95=28.6 mm (20-resplit med 95.1%, range 92.4–96.3%; worst mid-cortical tertile 89.4%), dropping to 72–79% under 5× OOD skull/CSF and 78.3% under unmodeled 1:10 skull anisotropy (20.4 mm).",
+    w: "Shows which tissues matter, gives exact offline+online break-even N*, and honestly marks where isotropic ROMs lose coverage under extreme OOD or skull anisotropy.",
+    params: "Malte-9c 22k Sobol (544 s offline, N*_GPU=56) + WWU-6c conformal/OOD/aniso (435 s offline, N*_GPU=53; 2.7e-12 parity) + Ernie-35M (1,456 s offline, N*_GPU=33)"
   },
   wave3_cal_m32: {
     q: "How do we break the scalp-vs-skull tradeoff in human calibration, and how do we stop Kalman smoothers from drifting over time?",
@@ -474,18 +474,18 @@ function buildPillars(d) {
         "CausalUbmSubspacePrior.kill_rule_blocks_non_improving_error"
       ],
       metrics: [
-        { k: "ds004837 Coupled EMEG Fisher", v: "55/55 > 1.0x (3.04x med)", n: "N=60/60 (0 errors) · Pitch dispersion 23.36 -> 19.53 mm (-16.4%, Wilcoxon p=0.0355)", cls: "teal" },
-        { k: "FESZ vs HC R_STG Pitch MMN", v: "g = -0.689 (p = 0.011)", n: "Coupled EMEG SKF SNR (age+sex adj p=0.0446) vs dSPM g=-0.192 (3.6x stronger) · MED2SCAN rho=+0.598 (p=0.00061)", cls: "teal" },
-        { k: "B2 Off-Grid Inverse Kill-Switch", v: "Blocked (promoted = False)", n: "0 dB 75K->2K real noise: LE invariant (7.01–8.56 mm, p=0.89–1.00); uncoupled rest 90% ball +66% worse (16.18->26.87 mm)", cls: "amber" },
-        { k: "Zero-Shot UBM Tasks (N=276, 0% leak)", v: "0.693 | 0.744 / 0.896", n: "ds004000 1-amp Responder 0.693 (20x5: 0.641±0.037) · within-device ASZED 0.744/0.896 · ds003944 rest 0.552 (chance)", cls: "teal" },
+        { k: "ds004837 Coupled EMEG Fisher", v: "55/55 > 1.0x (3.04x med)", n: "N=60/60 (0 errors) · Pitch spread -16.4% (p=0.0355, q_M2=0.071 exploratory; 65.5% improved)", cls: "teal" },
+        { k: "Matched R_STG & MED2SCAN", v: "g=-0.69 (expl.) · rho=+0.60", n: "Matched 24v24 R_STG Pitch M1=16 q=0.27 (Δ|g| vs dSPM CI crosses 0) · MED2SCAN q_M72=0.044 (M80=0.049; adj +0.654)", cls: "amber" },
+        { k: "B2 Off-Grid Inverse Kill-Switch", v: "Blocked (promoted = False)", n: "0 dB 75K->2K: 0.00 mm gain; rest 90% ball +66% wider (16.2->26.9 mm; CP 95% CI 78.9–99.9%)", cls: "amber" },
+        { k: "Zero-Shot UBM (N=276, 0% leak)", v: "Within only · Cross FAIL", n: "ds004000 pilot 0.621 (Δp=0.24) · ASZED within 0.672/0.888 · Cross-device COLLAPSE 0.101 / 0.371", cls: "amber" },
       ],
-      tableTitle: "Clinical Psychosis Suite (N=336) — Full Tables & Forensics in Clinical Tab",
+      tableTitle: "Clinical Psychosis Suite (N=336) — Full Hardened Tables in Clinical Tab",
       rows: [
-        ["Track A: ds004837 Coupled 370-ch EMEG (N=60/60)", "Fisher 3.04x · g=-0.689 · rho=+0.598", "Pure physics only (ds004837 in UBM meg.yaml:145); 60/60 T1w qform->sform fixed & 46/60 split-FIFs stitched"],
+        ["Track A: ds004837 Coupled 370-ch EMEG (N=60/60)", "Fisher 3.04x · MED2SCAN q_M72=0.044", "Pure physics only (ds004837 in UBM meg.yaml:145); matched 24v24 R_STG g=-0.689 (q_M16=0.27 expl.), 31v24 Dur dSPM g=-0.389 (perm p=0.156 expl.)"],
         ["Track A Reality Check: Template-BEM Skull Transfer", "median MEG->EEG r = 0.001", "Uniform fsaverage BEM fails cross-modality EEG transfer -> motivates individualized 6c FEM from intact 0.7 mm T1w MRIs"],
-        ["Track B2: Causal-UBM Inverse Prior Kill-Switch", "promoted = False (p = 0.89–1.00)", "Even at 91.7% causal hub decoding, 3x3 block-sLORETA makes peak LE invariant while rest conformal radius widens +66%"],
-        ["Track B3: Uncontaminated Zero-Shot UBM (N=276)", "ds004000 0.693 · ASZED 0.744/0.896", "Single-amp 128-ch Ultimatum Responder beats 128-ch spectral +0.134 across 100 folds; eyes-open rest ds003944 stays near chance (0.552)"],
-        ["Standalone Lean 4 Contracts & Dedicated Tab", "13/13 Init-only (0 sorryAx)", "Open the <a href=\"../clinical/\">dedicated Clinical tab &rarr;</a> for all 3 dual-theme SVGs (Fig 15–17), 7-cohort audit, and <a href=\"../clinical/CausalUbmSubspacePrior.lean\">CausalUbmSubspacePrior.lean</a>"],
+        ["Track B2: Causal-UBM Inverse Prior Kill-Switch", "promoted = False (0.00 mm gain)", "Even at 91.7% causal hub decoding, 3x3 block-sLORETA makes peak LE invariant while rest conformal radius widens +66%"],
+        ["Track B3: Uncontaminated Zero-Shot UBM (N=276)", "Within: 0.672 / 0.888 · Cross: 0.101 / 0.371", "ds004000 N=43 pilot (20x5 Ridge 0.621±0.042, Δp=0.243); ASZED UBM works within-device only and collapses across amplifiers"],
+        ["Standalone Lean 4 Contracts & Dedicated Tab", "13/13 Init-only (0 sorryAx)", "Open the <a href=\"../clinical/\">dedicated Clinical tab &rarr;</a> for regenerated Fig 15–16, 7-cohort audit, and <a href=\"../clinical/CausalUbmSubspacePrior.lean\">CausalUbmSubspacePrior.lean</a>"],
       ]
     },
     {
@@ -496,7 +496,7 @@ function buildPillars(d) {
       groupDiff: "Direct bridge between Tampere Complete Electrode Model & capacitive tTIS (Somersalo 1992; Pursiainen/Lew/Wolters 2017; Söderholm/Samavaki/Pursiainen BSPC 2026) and Münster clinical multichannel D-CMI tDCS (Muhle/Khan/Wolters JNER 2026) + Grossman (Cell 2017) scaled across N=30 adult lifespan heads.",
       name: "GPU Robin-CEM, Minimax D-CMI & N=30 Lifespan tTIS",
       badge: u5c.n_subjects ? `N=${u5c.n_subjects} · 2.17x Deep` : "Unit 5+6",
-      desc: "Pure-Rust FP64 GPU Robin-CEM + zero-setup (sigma, Z) adjoints + Shift-Invariant Real-Arnoldi exact complex capacitive CEM, reproducing 3 landmark papers alongside an N=30 adult lifespan tDCS & deep-brain tTIS aging study.",
+      desc: "Pure-Rust FP64 GPU Robin-CEM + zero-setup (sigma, Z) adjoints + Shift-Invariant Real-Arnoldi exact complex capacitive CEM, splu ladder (1.7k–54.8k), clinical IEC fault audit, and N=30 lifespan deep-brain tTIS.",
       fig: "fig14_unit5_cem_tdcs_ttis_n30",
       theorems: [
         "CompleteElectrodeModel.cem_shunting_monotone_in_impedance",
@@ -507,17 +507,17 @@ function buildPillars(d) {
         "TemporalInterference.ti_equal_amplitude_iff_tight"
       ],
       metrics: [
-        { k: "Independent SciPy LU Parity", v: `${u5gk.scipy_lu_dc_max_rel_err?.toExponential(2) ?? "1.14e-13"} / ${u5gk.scipy_lu_complex128_max_rel_err?.toExponential(2) ?? "1.45e-13"}`, n: `Real DC / Complex128 LU · Reciprocity ${u5gk.cem_helmholtz_reciprocity_rel_err?.toExponential(2) ?? "3.71e-12"} · Gen-CEM Euler ${u5gk.gpu_cem_euler_rel_err?.toExponential(2) ?? "5.80e-14"}`, cls: "teal" },
-        { k: "WWU-6c 2 kHz Capacitive CEM", v: `${(((u5cap.first_order_rc_perturbation_rel_err ?? u5cap.soderholm_lin_complex_rel_err ?? 0.4034)) * 100).toFixed(1)}% -> ${u5cap.exact_complex_rel_err?.toExponential(2) ?? "1.37e-11"}`, n: `1st-order RC perturbation baseline vs Shift-Invariant Real-Arnoldi exact parallel-RC solve (5 iters, 0.0 s re-setup); -30.2 deg terminal vs -0.02 deg brain`, cls: "teal" },
-        { k: "10x Dry-Anode Peak Voltage (GPU)", v: `${u5asym.bipolar_2elec?.compliance_vpp_V?.toFixed(1) ?? "93.7"} V -> ${u5asym.minimax_robust_cem_dcmi?.compliance_vpp_V?.toFixed(1) ?? "24.4"} V`, n: `Bipolar 93.7 V · D-CMI 46.3 V · Minimax CEM D-CMI 24.4 V (<30 V clinical limit) at 99.9% worst-case S1 E_dir`, cls: "amber" },
+        { k: "SciPy Direct splu Ladder", v: "6.15e-14 -> 1.28e-11", n: "cube12 6.15e-14 DC · 54.8k sphere 10.9 s DC (1.28e-11) & 17.5 s 2 kHz (1.46e-11) · 885k >90 s timeout; 1t Jacobi stalls 2.75e-3", cls: "teal" },
+        { k: "WWU-6c 2 kHz Capacitive CEM", v: "33.9 s · 1.38e-11", n: "5 Krylov iters (0.0 s re-setup); 1st-order RC adds +37.8% Vpp bias; high wt=10 takes 18 iters (11.73 Wh ded NVML)", cls: "teal" },
+        { k: "Clinical Fault & IEC 20 A/m²", v: "98.4 V -> 28.7 V (<30 V)", n: "Z=0.5->5.0 dry anode + 3x skull: Bipolar 98.4 V (FAIL), D-CMI 30.1 V, Minimax 28.7 V PASS (Jmean 8.25 < 20 A/m²)", cls: "amber" },
         { k: "N=30 Deep-to-Cortex Selectivity", v: `${u5d.deep_tdcs_selectivity?.median?.toFixed(2) ?? "0.45"} -> ${u5d.deep_4elec_ttis_selectivity?.median?.toFixed(2) ?? "0.61"} -> ${u5d.deep_mti_dcmi_selectivity?.median?.toFixed(2) ?? "1.04"}`, n: `2.17x median gain over deep tDCS (17/30 > 1.0, max 1.46); Age vs mTI sel r=${u5r.age_vs_deep_mti_selectivity?.pearson_r?.toFixed(2) ?? "+0.33"} · 67.2 Wh · 0.0 MiB swap`, cls: "teal" },
       ],
-      tableTitle: "Unit 5+6 Verification — 3 Landmark Paper Reproductions & N = 30 Lifespan Cohort",
+      tableTitle: "Unit 5+6 Verification — 3 Landmark Paper Reproductions, Clinical Faults & N = 30 Lifespan",
       rows: [
         ["5A. Somersalo (1992) & Pursiainen/Lew/Wolters (2017)", "Z in [1e-5, 50] Ohm·m^2 · 3 skulls", "Adult low-Z shunting -5.83% rad / -6.34% tan MAG; clinical Z=0.5 RDM=0.008%; neonatal fontanelle flips rad sign (+1.58%); FD(ln Z)=1.08e-9"],
-        ["5B. Muhle/Wolters (2026) WWU-6c S1 D-CMI & Minimax", "5.34M tets · 73 r=6 mm patches", "4x1 HD yields 0.0038 V/m on tangential S1; D-CMI raises focality 0.40 -> 0.60; Minimax CEM keeps 24.4 V under 10x anode drying + -40% skull"],
-        ["Observed Limits & Open Gaps (Unit 5+6)", "Universal M1: -13.9% to 110.9% · 17/30 <10 tris", "8/30 heads <50% eff under universal M1 template (needs individual MRI); 17/30 TetMesHeads have >=1 coarse patch (<10 scalp tris); N=30 is isotropic-only (no DTI)"],
-        ["5B. Parallel-RC 2 kHz Capacitive CEM (inspired by Söderholm et al. BSPC 2026)", "5 Krylov iters · 0.0 s re-setup", "1st-order RC perturbation baseline has 40.3% complex residual on WWU-6c (41–46% across 6 aging decades) vs Exact Real-Arnoldi <= 3.14e-11"],
+        ["5B. Muhle/Wolters (2026) WWU-6c S1 D-CMI & Clinical Faults", "5.34M tets · 73 r=6 mm patches", "Z=0.5->5.0 dry anode + 3x skull: Bipolar 98.4 V / D-CMI 30.1 V vs Minimax 28.7 V (<30 V PASS, Jmean 8.25 < 20 A/m² IEC RMS; CSR flux err 1.3e-15 DC / 1.5e-11 2 kHz)"],
+        ["Observed Limits & Open Gaps (Unit 5+6)", "Universal M1: -13.9% to 110.9% · +37.8% RC Vpp", "8/30 heads <50% eff under universal M1; uniform 5x dry gel pushes Minimax to 33.1 V (D-CMI 29.5 V); 17/30 heads <10 scalp tris; N=30 isotropic-only"],
+        ["5B. Parallel-RC 2 kHz Capacitive CEM (Söderholm et al. 2026)", "5–18 Krylov iters · 0.0 s re-setup", "WWU-6c @ 2 kHz: 33.9 s (1.38e-11; 1st-order RC +37.8% Vpp bias); high-wt falsifier: sphere wt=10 converges in 18 iters (8.77 s, 2.5e-11 vs 11,440% lin err)"],
         ["5C. Grossman (2017) + First N=30 Lifespan Aging Study", "124.2M tets · Ages 21.6–80.2 y", "30/30 monotonic win (tDCS < 4el-tTIS < mTI-D-CMI); Universal template: M1 E_dir drops to 70.7% (min -13.9%) vs Deep mTI sel 94.9%; Audit 5/5 PASS"],
       ]
     },
@@ -667,7 +667,7 @@ function buildPillars(d) {
         { k: "CTF MEG-271 N20m Scan GOF", v: fmt(g1Fals.meg_n20m?.gof_pct, "%"), n: `Colocalized ${fmt(g1Fals.eeg_to_meg_n20m_peak_colocalization_mm ?? g1Fals.eeg_to_meg_n20_colocalization_mm, " mm")} from EEG N20 (97.55% @ 22.5 ms)`, cls: "teal" },
         { k: "Joint EMEG-344 N20 Scan GOF", v: fmt(g1Fals.joint_emeg_n20?.gof_pct, "%"), n: "Real 1,198-trial human SEP + SEF (542 CTF coils in 91.7s)", cls: "teal" },
         { k: "N20 Peak Error (EEG -> Joint RTS)", v: g1Joint.cr_rts_block3?.dist_to_track_a_mm ? `${g1Eeg.cr_filt_block3?.dist_to_track_a_mm} -> ${g1Joint.cr_rts_block3.dist_to_track_a_mm} mm` : "Pending", n: "Distance to Track A full-sub (-48.9%)", cls: "amber" },
-        { k: "Dense vs Subspace RTS Parity", v: "2.1e-14 – 4.4e-13", n: "Measured at n=240 (198x RW / 57.9x CR-RTS), SI-whitened 1e-22 verified" },
+        { k: "Dense vs Subspace RTS Parity", v: "<= 3.7e-10 rel L2 (18/18)", n: "8t BLAS 499x RW @ n=3k / 264x CR @ n=1.5k (Rust 48.9x/46.8x) · Dense OOM 12 GiB @ 6.6k/3.3k" },
       ],
       tableTitle: "Real Human N20 & P22 Modality Complementarity",
       rows: [
@@ -684,7 +684,7 @@ function buildPillars(d) {
       groupDiff: "Tampere distributed Bayesian/Kalman solvers (Subspace SKF/RTS + BAE) vs. Münster focal dipole VarPro fitting.",
       name: "223k NYHead RTS & BAE-Whitened SKF",
       badge: "223k DOF · 0 swap",
-      desc: "223k-DOF NYHead RTS in 15 s / 3.40 GiB RSS, UCL OPM M100 RTS, WWU-6c & Zenodo 22042624 BAE.",
+      desc: "223k-DOF NYHead streaming Rust RTS (19.9 s · 654 MiB net RSS, 0 swap; OpenBLAS 8t 8.39 s / 1.16 GiB, 499x @ n=3k), OOM @ n=6.6k, Exp 1B falsifier, & Zenodo BAE.",
       fig: "fig5_nyhead_223k_and_opm_bae_skf",
       theorems: [
         "SubspaceKalman.subspace_rts_cov_in_subspace",
@@ -692,7 +692,7 @@ function buildPillars(d) {
         "SubspaceKalman.bdf2_noise_variance_and_cross_cov"
       ],
       metrics: [
-        { k: "NYHead 223k-DOF RTS Footprint", v: "15 s · 3.40 GiB RSS", n: "5.0 MiB RTS cov state · 0.0 MiB swap · 0.0 ms lag, r=0.9919 · 2.1e-14 dense parity (n=240)", cls: "teal" },
+        { k: "NYHead 223k-DOF RTS Footprint", v: "19.9 s · 654 MiB RSS", n: "Streaming Rust (0 swap) · OpenBLAS 8t: 8.39 s / 1.16 GiB (499x RW @ n=3k) · Dense OOM @ n=6.6k", cls: "teal" },
         { k: "WWU-6c 3x Skull BAE chi2/dof", v: bae.naive_skf ? `${bae.naive_skf.median_chi2_per_dof} -> ${bae.bae_whitened_skf.median_chi2_per_dof}` : "Pending", n: bae.local_bae_rank2_median_pct ? `6.17x better calibration · ${bae.local_bae_rank2_median_pct}% local rank-2 · 0.0 mm med LE` : "Zero extra runtime cost", cls: "teal" },
         { k: "External Zenodo 22042624 chi2/dof", v: extInv.naive_chi2_per_dof_median ? `${extInv.naive_chi2_per_dof_median} -> ${extInv.bae_chi2_per_dof_median}` : "Pending", n: extInv.bae_rts_median_mm ? `18,426 dipoles · BAE-RTS cuts LE ${extInv.naive_rts_median_mm} -> ${extInv.bae_rts_median_mm} mm (-32.1%)` : "18,426 cortical dipoles (Hybrid vs FEM)", cls: "amber" },
         { k: "UCL OPM M100 RAD Filt -> RTS", v: g2.g2_2_ucl_opm_auditory_rts ? `${g2.g2_2_ucl_opm_auditory_rts.subsets.RAD.methods.rw_filt_block3.top1pct_dispersion_mm} -> ${g2.g2_2_ucl_opm_auditory_rts.subsets.RAD.methods.rw_rts_block3.top1pct_dispersion_mm} mm` : "24.16 -> 14.18 mm", n: "Real 572-trial human wearable QuSpin OPM (-41.3% spread)" },
@@ -735,8 +735,8 @@ function buildPillars(d) {
       modalities: ["EEG", "tES / TI"],
       groupDiff: "Adult scalp PEM & tES baseline here; Tampere Complete Electrode Model (CEM) ablation completed in Units 5–6 below.",
       name: "22k-Head POD-ROM Sobol & Conformal UQ",
-      badge: "134,000x ROM",
-      desc: "9-tissue Malte-9c Saltelli Sobol, 5.34M WWU-6c Split-Conformal UQ, 2D Real SEP Skull Calibration.",
+      badge: "N*_GPU = 53–56",
+      desc: "9-tissue Malte-9c Saltelli Sobol (544 s offline), 5.34M WWU-6c Split-Conformal / OOD / 1:10 Aniso UQ (435 s offline), & 2D Real SEP Calibration.",
       fig: "fig2_pod_rom_sobol_conformal_uq",
       theorems: [
         "PodGalerkinRom.pod_cea_optimality",
@@ -745,9 +745,9 @@ function buildPillars(d) {
         "RobustStimulation.worstCase_convex"
       ],
       metrics: [
-        { k: "Malte-9c 22,000-Head Sobol", v: `${sb.sobol_9tissue?.eval_s ?? 28.18} s`, n: "1.28 ms/head (0.41% unseen FEM L2 error)", cls: "teal" },
-        { k: "WWU-6c Conformal 95% Coverage", v: `${Math.round(100 * (b1.smooth_spatial_centroid?.split_conformal_delta_95_coverage ?? 0.96))}% / ${Math.round(100 * (b1.dipole_moment_vector?.split_conformal_delta_95_coverage ?? 0.965))}%`, n: "Spatial (30.1%->96.0%) & Dipole Moment (1.3%->96.5%)", cls: "teal" },
-        { k: "Real SEP 2,500-Head 2D Calib", v: "264 ms (1D) / 2.8 s", n: "Full 5.34M GPU FEM gatekeep: 4.99e-4 rel L2", cls: "amber" },
+        { k: "Offline Build + Break-Even N*", v: "435–544 s · N*=53–56", n: "WWU-6c 435 s (N*_GPU=53, CPU-ROM >=25) · Malte-9c 544 s (N*_GPU=56) · 22k eval in 28.2 s (0.41% L2)", cls: "teal" },
+        { k: "WWU-6c Conformal 95% (20-Resplit)", v: "94.0% [92.3–95.4%]", n: "q95=28.6 mm (med 13.9 mm; 20-resplit med 95.1%; worst mid-cortical tertile 89.4%)", cls: "teal" },
+        { k: "OOD & 1:10 Skull Aniso Stress", v: "72–79% / 78.3% cov", n: "5x skull/CSF OOD: 19.5–21.7 mm · Unmodeled 1:10 aniso skull: 20.4 mm (ROM L2 83.4%)", cls: "amber" },
         { k: "Minimax Robust tES Gain", v: "+4.77% p05 / +9.44% min", n: "500 held-out heads, equal focality, <= 2 mA" },
       ],
       tableTitle: "Three Discovered 9-Tissue Sensitivity Laws",
@@ -902,8 +902,8 @@ function buildPillars(d) {
         ["Host OS & Drivers", "Omarchy 4.6.0-1 · Linux 7.3.6", "NVIDIA 620.73.04 · CUDA 13.5 · Vulkan 1.4.357"],
         ["Pure-Rust Native Engines", "duneuro-amgx · bioem-rt · subspace-skf · bioem-view", "44/44 Rust tests · 0 clippy warnings (-D warnings) · #![forbid(unsafe_code)] core"],
         ["CPU vs. GPU: Single-Head 5.34M EEG / MEG", "23.1x–24.1x faster (measured)", "Same host: 16-core CPU 190.7 s -> 8.24 s (EEG) · 162.7 s -> 6.75 s (MEG)"],
-        ["N=30 Lifespan 330k Sobol UQ (GPU ROM)", "3.45 h · 0.57 kWh NVML", "124.2M tets · 2.29 GiB peak RSS · 0.0 MiB swap (not run on CPU)"],
-        ["Large-Scale Memory Footprint (32 GB Host)", "32.1 s / 3.40 GiB RSS", "5.34M 2 kHz CEM (<1 GiB VRAM) · 223k NYHead RTS (15 s, 3.40 GiB RSS, 0 swap)"],
+        ["N=30 Lifespan 330k Sobol UQ (GPU ROM)", "3.45 h · 40.1x 9c anchor", "1:1 f22y165h64w 4.52M 9c: 235.3 s CPU -> 5.87 s GPU (2.27e-8) · ROM N*_GPU=35–41 · 0.57 kWh NVML"],
+        ["Large-Scale Memory Footprint (32 GB Host)", "33.9 s / 654 MiB RSS", "5.34M 2 kHz CEM (928 MiB proc VRAM, 11.73 Wh ded) · 223k NYHead RTS (19.9 s, 654 MiB net RSS, 0 swap; dense OOM @ n=6.6k)"],
       ]
     }
   ];
@@ -923,7 +923,7 @@ function renderKpis(d) {
         <span class="ledger-val">34.66M tets</span>
       </div>
       <div class="ledger-row">
-        <div class="ledger-label">223k-DOF cortical RTS smoother<span class="ledger-note">15 s/run · 3.40 GiB RSS (0 swap) · 2.1e-14 parity (n=240)</span></div>
+        <div class="ledger-label">223k-DOF cortical RTS smoother<span class="ledger-note">19.9 s · 654 MiB net RSS (0 swap) · 8t BLAS 499&times; @ n=3k</span></div>
         <span class="ledger-val accent">223k DOF · 0 swap</span>
       </div>
     </div>

@@ -1,0 +1,297 @@
+{
+  "experiment": "exp2b_wwu6c_conformal_uq_and_ood_aniso",
+  "head": "wwu_6c",
+  "seed": 1944307185,
+  "wall_s": 139.386,
+  "scope_note": "ROM-ensemble conductivity-misspecification coverage (paired with GPU full-FEM truth on held-out/OOD/anisotropic realizations; multi-point online PDE residual outside native binary scope)",
+  "elec_verts_reconstruction": {
+    "n_elec": 73,
+    "max_proj_dist_mm": 0.0,
+    "nominal_parity_rel_l2_vs_rom": 2.7128856670439944e-12,
+    "parity_gate_lt_1e2_passed": true
+  },
+  "rom_ensemble_conformal_uq": {
+    "n_cal": 1000,
+    "n_test": 1000,
+    "target_dipole_excluded_from_scan": true,
+    "loc_err_mm": {
+      "med": 13.8699,
+      "p95": 29.3787,
+      "max": 44.8508
+    },
+    "conformal_radius_mm": {
+      "q90": 24.1322,
+      "q95": 28.6091
+    },
+    "single_split_cov90": 0.881,
+    "single_split_cov90_cp_ci95": [
+      0.859302,
+      0.900424
+    ],
+    "single_split_cov95": 0.94,
+    "single_split_cov95_cp_ci95": [
+      0.92344,
+      0.953905
+    ],
+    "resplit20_cov90_med_range": [
+      0.894,
+      0.862,
+      0.917
+    ],
+    "resplit20_cov95_med_range": [
+      0.951,
+      0.924,
+      0.963
+    ],
+    "beta_binom_band90": [
+      0.873,
+      0.925
+    ],
+    "beta_binom_band95": [
+      0.93,
+      0.968
+    ],
+    "radial_depth_tertiles": {
+      "outer_shallow": {
+        "n_test": 322,
+        "depth_range_mm": [
+          11.78,
+          23.24
+        ],
+        "loc_err_mm": {
+          "med": 13.8284,
+          "p95": 28.0363,
+          "max": 44.8508
+        },
+        "cov95": 0.965839,
+        "cov95_cp_ci95": [
+          0.939699,
+          0.982826
+        ]
+      },
+      "mid_cortical": {
+        "n_test": 329,
+        "depth_range_mm": [
+          23.58,
+          37.62
+        ],
+        "loc_err_mm": {
+          "med": 14.0998,
+          "p95": 31.5822,
+          "max": 40.6499
+        },
+        "cov95": 0.893617,
+        "cov95_cp_ci95": [
+          0.85516,
+          0.924774
+        ]
+      },
+      "inner_deep": {
+        "n_test": 349,
+        "depth_range_mm": [
+          38.72,
+          71.01
+        ],
+        "loc_err_mm": {
+          "med": 13.7735,
+          "p95": 28.0695,
+          "max": 39.4696
+        },
+        "cov95": 0.959885,
+        "cov95_cp_ci95": [
+          0.93361,
+          0.977898
+        ]
+      }
+    }
+  },
+  "gpu_full_fem_ood_draws": [
+    {
+      "label": "inbox_heldout_1",
+      "sigma_vec": [
+        0.4816,
+        0.003024,
+        0.0189,
+        1.8616,
+        0.3102,
+        0.1512
+      ],
+      "rom_vs_gpu_truth": {
+        "rel_l2": 0.001508,
+        "rdm_med": 0.001065,
+        "rdm_p95": 0.002508,
+        "mag_err_med": 0.000372
+      },
+      "patient_loc_err_mm": {
+        "med": 14.0724,
+        "p95": 31.4632,
+        "max": 39.0315
+      },
+      "frozen_nom_conformal_cov95": 0.9,
+      "frozen_nom_conformal_cov90": 0.841667
+    },
+    {
+      "label": "ood_2x_skull_scalp_1",
+      "sigma_vec": [
+        0.86,
+        0.0021,
+        0.00756,
+        1.79,
+        0.33,
+        0.14
+      ],
+      "rom_vs_gpu_truth": {
+        "rel_l2": 0.010334,
+        "rdm_med": 0.005945,
+        "rdm_p95": 0.013752,
+        "mag_err_med": 0.002679
+      },
+      "patient_loc_err_mm": {
+        "med": 16.7871,
+        "p95": 32.7273,
+        "max": 38.435
+      },
+      "frozen_nom_conformal_cov95": 0.858333,
+      "frozen_nom_conformal_cov90": 0.75
+    },
+    {
+      "label": "ood_2x_skull_scalp_2",
+      "sigma_vec": [
+        0.215,
+        0.0084,
+        0.03024,
+        1.79,
+        0.33,
+        0.14
+      ],
+      "rom_vs_gpu_truth": {
+        "rel_l2": 0.017267,
+        "rdm_med": 0.012586,
+        "rdm_p95": 0.028759,
+        "mag_err_med": 0.004507
+      },
+      "patient_loc_err_mm": {
+        "med": 13.22,
+        "p95": 30.6311,
+        "max": 35.519
+      },
+      "frozen_nom_conformal_cov95": 0.933333,
+      "frozen_nom_conformal_cov90": 0.891667
+    },
+    {
+      "label": "ood_5x_skull_csf_1",
+      "sigma_vec": [
+        0.43,
+        0.00084,
+        0.003024,
+        1.79,
+        0.33,
+        0.14
+      ],
+      "rom_vs_gpu_truth": {
+        "rel_l2": 0.027991,
+        "rdm_med": 0.023725,
+        "rdm_p95": 0.049518,
+        "mag_err_med": 0.006385
+      },
+      "patient_loc_err_mm": {
+        "med": 19.5425,
+        "p95": 34.7316,
+        "max": 44.1558
+      },
+      "frozen_nom_conformal_cov95": 0.791667,
+      "frozen_nom_conformal_cov90": 0.683333
+    },
+    {
+      "label": "ood_5x_skull_csf_2",
+      "sigma_vec": [
+        0.645,
+        0.00084,
+        0.004536,
+        2.148,
+        0.297,
+        0.14
+      ],
+      "rom_vs_gpu_truth": {
+        "rel_l2": 0.037036,
+        "rdm_med": 0.03191,
+        "rdm_p95": 0.071932,
+        "mag_err_med": 0.007946
+      },
+      "patient_loc_err_mm": {
+        "med": 21.7095,
+        "p95": 39.6476,
+        "max": 64.1829
+      },
+      "frozen_nom_conformal_cov95": 0.716667,
+      "frozen_nom_conformal_cov90": 0.616667
+    }
+  ],
+  "ood_per_draw_cov95_range": {
+    "ood_2x": [
+      0.858333,
+      0.933333
+    ],
+    "ood_5x": [
+      0.716667,
+      0.791667
+    ]
+  },
+  "gpu_full_fem_aniso_1to10_skull": {
+    "skipped": false,
+    "preset_used": "pcg_classical",
+    "aniso_tag": 1,
+    "lam_par_radial_sm": 0.00090486,
+    "lam_perp_tangential_sm": 0.00904863,
+    "volume_constraint_check": 0.0,
+    "transfer_s": 72.033,
+    "eval_lsub_s": 1.652,
+    "aniso_meta": {
+      "mode": "aniso-adjoint-sigma",
+      "mesh": "datasets/wwu-3888381/realistic_tet_mesh_6c.msh",
+      "n_nodes": 885214,
+      "n_tets": 5335615,
+      "aniso_tag": 1,
+      "lam_par": 0.000905,
+      "lam_perp": 0.009049,
+      "aniso_ratio": 0.1,
+      "n_rhs": 72,
+      "preset": "pcg_classical",
+      "load_s": 0.93,
+      "assemble_s": 0.316,
+      "amg_setup_s": 0.0569,
+      "adjoint_re_setup_s": 0.0,
+      "base_gpu_s": 7.113,
+      "adjoint_all_modes_gpu_s": 52.45,
+      "adjoint_spmv_s": 6.846,
+      "max_true_rel": 1.469e-12,
+      "max_euler_rel_err": 2.353e-12,
+      "max_fd_lam_par_rel_err": -1.0,
+      "max_fd_lam_perp_rel_err": -1.0
+    },
+    "eval": {
+      "label": "aniso_1to10_skull_compacta",
+      "sigma_vec": [
+        0.43,
+        0.0042,
+        0.01512,
+        1.79,
+        0.33,
+        0.14
+      ],
+      "rom_vs_gpu_truth": {
+        "rel_l2": 0.833878,
+        "rdm_med": 0.17323,
+        "rdm_p95": 0.38882,
+        "mag_err_med": 0.814534
+      },
+      "patient_loc_err_mm": {
+        "med": 20.4137,
+        "p95": 36.5441,
+        "max": 49.5242
+      },
+      "frozen_nom_conformal_cov95": 0.783333,
+      "frozen_nom_conformal_cov90": 0.666667
+    }
+  }
+}

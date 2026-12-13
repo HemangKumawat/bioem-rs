@@ -1,0 +1,70 @@
+{
+  "experiment": "exp2a_tetmeshead_9c_factorization",
+  "head": "f22y165h64w",
+  "n_nodes": 804927,
+  "n_tets": 4515441,
+  "n_elec": 64,
+  "n_dip_locs": 100,
+  "n_dip_3dof": 300,
+  "wall_s": 260.463,
+  "gpu_full_fem": {
+    "wall_s": 5.8703,
+    "meta": {
+      "mode": "leadfield-msh",
+      "mesh": "datasets/tetmesheads/f22y165h64w_v22_mm.msh",
+      "model": "lsub2",
+      "preset": "pcg_classical",
+      "n_nodes": 804927,
+      "n_tets": 4515441,
+      "n_elec": 64,
+      "n_dip": 300,
+      "load_s": 0.151,
+      "assemble_s": 0.342,
+      "amg_setup_s": 0.0553,
+      "transfer_gpu_s": 4.487,
+      "adj_s": 0.093,
+      "rhs_and_lf_s": 0.044,
+      "us_per_dip": 147.7,
+      "avg_rhs_nnz": 301.0,
+      "max_charge_conservation_err": 4.907e-16,
+      "max_transfer_true_rel": 9.954e-13
+    }
+  },
+  "cpu_duneuro_full_fem": {
+    "skipped": false,
+    "threads": 16,
+    "cond_file_lines": 10,
+    "dummy_tag4_guarded": true,
+    "init_s": 82.6438,
+    "transfer_s": 152.4012,
+    "apply_lsub2_s": 0.2663,
+    "total_cold_s": 235.3114,
+    "warm_update_api_methods": [
+      "volumeConductorVTKWriter"
+    ],
+    "warm_supported": true,
+    "parity_vs_gpu_rel_l2_unscaled": 2.2668781560067164e-08,
+    "parity_vs_gpu_alpha_opt": 1.0000000010485883,
+    "parity_vs_gpu_rel_l2_scaled": 2.2644516303058568e-08,
+    "parity_lt_1e7": true,
+    "factorization": {
+      "S_HW_total_cold": 40.085,
+      "S_HW_transfer_vs_gpu": 33.965,
+      "sealed_unit4_rom": {
+        "wall_s": 247.94,
+        "sobol_eval_s": 13.388,
+        "ms_per_eval": 13.458,
+        "heldout_med_rel_l2_pct": 0.584,
+        "heldout_max_rel_l2_pct": 5.238,
+        "t_offline_net_upper_s": 234.552,
+        "t_offline_net_lower_s": 199.33,
+        "N_star_GPU_interval": [
+          35,
+          41
+        ],
+        "cpu_trained_rom_offline_lower_s": 5647.47,
+        "N_star_CPU_same_hw_lower": 25
+      }
+    }
+  }
+}

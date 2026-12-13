@@ -1,0 +1,38 @@
+{
+  "earned_claims_summary.json": {
+    "bytes": 605,
+    "sha256": "398b05091aa7a9c92cf297c11a5e362734208e27b2ed40fa8bb2a378aeaab7c2"
+  },
+  "exp1_subspace_skf.json": {
+    "bytes": 108866,
+    "sha256": "9afed62adee6598b0ce8c7cc47a6412643102781b91350690f49c6e74b597090"
+  },
+  "exp1b_patient_impact_falsifier.json": {
+    "bytes": 33180,
+    "sha256": "f6bdacf3c7cbd7f753c5fd62eb1930326264e4a1af74cd6e45bba2c874f30bc5"
+  },
+  "exp2a_tetmeshead_9c.json": {
+    "bytes": 1907,
+    "sha256": "20d2f40d893d19ed2873bd8417d230e46f1950cc54f72c88b6e1a35287ea4969"
+  },
+  "exp2b_wwu6c_rom_ood_aniso.json": {
+    "bytes": 6674,
+    "sha256": "d4e87fd80cbd935af78aea4f4ff4f5f3a7482ac990917881af71a726dc65c807"
+  },
+  "exp3_cem_lu_and_safety.json": {
+    "bytes": 46756,
+    "sha256": "5d5091aee27f41d144f633e19bc3c84397f6d6c17a2d738f60feb040c3a54e42"
+  },
+  "exp4_clinical_psychosis_med_audit.json": {
+    "bytes": 41311,
+    "sha256": "3ce16bc5ddd082b788300eaa03ef8ce946c070764aeca6ba527eda9cd358facc"
+  },
+  "hardware_spec.json": {
+    "bytes": 1666,
+    "sha256": "846c8b23d76a634bffc0c52f7727b2037cbdbaf1502ff9fff11d1e2f7926e5b2"
+  },
+  "telemetry_summary.json": {
+    "bytes": 4331,
+    "sha256": "bca7042dfae696d18b111b1c4b1bec76d0d948ad265fa11adacca336aeccc2f9"
+  }
+}

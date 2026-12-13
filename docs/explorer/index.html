@@ -491,7 +491,7 @@ button, input, select { font: inherit; color: inherit; }
         <div class="panel-head">
           <div>
             <h2 class="panel-title">Speed vs. Accuracy Side by Side (CPU &rarr; GPU)</h2>
-            <span class="panel-sub">Why a multi-day CPU grind now finishes in minutes on RTX 5070 Ti</span>
+            <span class="panel-sub">Measured 1:1 C++ DUNEuro (16-core CPU) vs. Rust AMGX GPU on the same host</span>
           </div>
           <div class="seg" id="pareto-y-seg">
             <button type="button" class="seg-btn active" data-py="le">Gyral LE (mm)</button>
@@ -504,21 +504,21 @@ button, input, select { font: inherit; color: inherit; }
           </div>
 
           <div class="speed-bars">
-            <div class="sub-label" style="margin-bottom:0">Full 5.34M-tet 6c benchmark wall-clock (log visual scale)</div>
+            <div class="sub-label" style="margin-bottom:0">Measured 1:1 single-head transfer wall-clock (same host, 16t CPU vs. GPU)</div>
             <div class="speed-row">
-              <span style="color:var(--muted)">Old cropped 80k 3c CPU</span>
-              <div class="speed-track"><div class="speed-fill" style="width:76%;background:var(--amber)"></div></div>
-              <span class="speed-val" style="color:var(--amber)">Days (4/9 inc.)</span>
+              <span style="color:var(--muted)">C++ DUNEuro 5.34M 6c (16t CPU)</span>
+              <div class="speed-track"><div class="speed-fill" style="width:81%;background:var(--amber)"></div></div>
+              <span class="speed-val" style="color:var(--amber)">190.7 s</span>
             </div>
             <div class="speed-row">
-              <span style="color:var(--muted)">Full 5.34M 6c CPU est.</span>
+              <span style="color:var(--muted)">C++ DUNEuro 4.52M 9c (16t CPU)</span>
               <div class="speed-track"><div class="speed-fill" style="width:100%;background:var(--coral)"></div></div>
-              <span class="speed-val" style="color:var(--coral)">~1&ndash;2 weeks</span>
+              <span class="speed-val" style="color:var(--coral)">235.3 s</span>
             </div>
             <div class="speed-row">
-              <span style="color:var(--ink);font-weight:600">Rust AMGX GPU + LSUB</span>
-              <div class="speed-track"><div class="speed-fill" style="width:11%;background:var(--teal)"></div></div>
-              <span class="speed-val" style="color:var(--teal)">45 min done</span>
+              <span style="color:var(--ink);font-weight:600">Rust AMGX GPU + LSUB2</span>
+              <div class="speed-track"><div class="speed-fill" style="width:4%;background:var(--teal)"></div></div>
+              <span class="speed-val" style="color:var(--teal)">8.24 s / 5.87 s</span>
             </div>
           </div>
 
@@ -785,8 +785,8 @@ button, input, select { font: inherit; color: inherit; }
           </div>
           <div class="metric-tile" style="background:var(--well)">
             <span class="metric-label">223k-DOF NYHead RTS Smoother</span>
-            <span class="metric-val" style="color:var(--violet)">15 s &middot; 3.40 GiB RSS</span>
-            <span class="metric-note">5.0 MiB cov state &middot; 0.0 MiB swap &middot; 2.1e-14 dense parity (n=240)</span>
+            <span class="metric-val" style="color:var(--violet)">19.9 s &middot; 654 MiB RSS</span>
+            <span class="metric-note">Streaming Rust (0 swap; 8t BLAS: 8.39 s, 499&times; @ n=3k, &le;3.7e-10)</span>
           </div>
         </div>
 
@@ -845,11 +845,11 @@ button, input, select { font: inherit; color: inherit; }
               <tr>
                 <td>
                   <strong>N = 30 Lifespan 9-Tissue Sobol UQ (330,000 ROM heads)</strong>
-                  <span class="cmp-sub">124.2M tets total &middot; GPU POD-ROM campaign (not run on CPU)</span>
+                  <span class="cmp-sub">124.2M tets &middot; 1:1 9c anchor (<code>f22y165h64w</code>, 4.52M tets): 235.3 s CPU vs. 5.87 s GPU (2.27e-8)</span>
                 </td>
-                <td class="tnum">Not run on CPU<span class="cmp-sub">GPU-only campaign</span></td>
-                <td class="tnum" style="color:var(--teal);font-weight:650">3.45 hours<span class="cmp-sub">12,407 s &middot; 2.29 GiB RSS &middot; 0 MiB swap</span></td>
-                <td><span class="cmp-tag cmp-tag-amber">Measured GPU only</span></td>
+                <td class="tnum">235.3 s / 9c head<span class="cmp-sub">16t C++ DUNEuro (ROM N*<sub>GPU</sub>=35&ndash;41)</span></td>
+                <td class="tnum" style="color:var(--teal);font-weight:650">3.45 hours<span class="cmp-sub">12,407 s &middot; 2.29 GiB RSS &middot; 0.58% med L2</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">40.1&times; 1:1 9c GPU</span></td>
                 <td class="tnum"><strong style="color:var(--teal)">0.57 kWh NVML</strong><span class="cmp-sub">570.1 Wh measured 4 Hz</span></td>
               </tr>
               <tr>
@@ -857,20 +857,20 @@ button, input, select { font: inherit; color: inherit; }
                   <strong>5.34M-tet WWU-6c 2 kHz Capacitive CEM (73 patches)</strong>
                   <span class="cmp-sub">Complex impedance tTIS &middot; Shift-Invariant Real-Arnoldi GPU</span>
                 </td>
-                <td class="tnum" style="color:var(--coral)">Direct LU OOM (32 GB)<span class="cmp-sub">SciPy LU verified on 55k sphere (1.45e-13)</span></td>
-                <td class="tnum" style="color:var(--teal);font-weight:650">32.1 s<span class="cmp-sub">5 Krylov steps &middot; 943 MiB VRAM &middot; 1.37e-11 res</span></td>
-                <td><span class="cmp-tag cmp-tag-coral">&lt;1 GiB VRAM</span></td>
-                <td class="tnum">Included in Unit 5+6<span class="cmp-sub">0.0 s re-setup across freqs</span></td>
+                <td class="tnum" style="color:var(--coral)">splu &gt;90 s timeout<span class="cmp-sub">2.69 GiB partial &middot; 54.8k sphere splu: 10.9 s DC (1.28e-11), 17.5 s 2 kHz (1.46e-11) &middot; 1t Jacobi stalls 2.75e-3</span></td>
+                <td class="tnum" style="color:var(--teal);font-weight:650">33.9 s (5 iters)<span class="cmp-sub">1.38e-11 res &middot; 928 MiB proc VRAM &middot; 10&times; dry anode 28.7 V &lt;30 V</span></td>
+                <td><span class="cmp-tag cmp-tag-coral">&lt;1 GiB proc VRAM</span></td>
+                <td class="tnum">11.73 Wh dedicated<span class="cmp-sub">Exp 3 GPU block (14.30 Wh tot; CPU RAPL N/A)</span></td>
               </tr>
               <tr>
                 <td>
                   <strong>223k-DOF NYHead Dynamic RTS Kalman Smoother</strong>
-                  <span class="cmp-sub">74,382 cortical sources &times; 3, 128 ch, 40 steps (pure-Rust CPU)</span>
+                  <span class="cmp-sub">74,382 cortical sources &times; 3, 128 ch, 40 steps (isolated cgroup, 0 swap)</span>
                 </td>
-                <td class="tnum">Not run at 223k<span class="cmp-sub">Dense 1:1 parity at n=240: 198&times; RW / 57.9&times; CR</span></td>
-                <td class="tnum" style="color:var(--teal);font-weight:650">15 s/RTS &middot; 3.40 GiB RSS<span class="cmp-sub">90 s all 6 &middot; 5.0 MiB cov state &middot; 0 swap</span></td>
-                <td><span class="cmp-tag cmp-tag-violet">2.1e-14 parity (n=240)</span></td>
-                <td class="tnum">1.26 Wh (idle GPU)<span class="cmp-sub">CPU-only Rust run</span></td>
+                <td class="tnum" style="color:var(--coral)">Dense OOM @ n=6.6k<span class="cmp-sub">12 GiB cgroup (n=3.3k CR) &middot; n=3k RW: 91.1 s / 3.44 GiB</span></td>
+                <td class="tnum" style="color:var(--teal);font-weight:650">19.9 s &middot; 654 MiB RSS<span class="cmp-sub">Streaming Rust (0 swap) &middot; OpenBLAS 8t: 8.39 s / 1.16 GiB</span></td>
+                <td><span class="cmp-tag cmp-tag-violet">499&times; 8t BLAS (49&times; Rust)</span></td>
+                <td class="tnum">CPU-only (0 swap)<span class="cmp-sub">&le;3.7e-10 rel L2 parity</span></td>
               </tr>
               <tr>
                 <td>

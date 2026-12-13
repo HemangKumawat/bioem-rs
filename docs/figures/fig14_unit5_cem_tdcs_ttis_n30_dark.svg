@@ -898,8 +898,8 @@ Q 319.043309 216.106284 321.779309 216.106284
 z
 " style="fill: #0b1120; opacity: 0.94; stroke: #38bdf8; stroke-linejoin: miter"/>
     </g>
-    <text style="font-size: 7.6px; font-family: 'DejaVu Sans'; fill: #f1f5f9" transform="translate(334.407184 183.417526)">SciPy-LU DC parity: 1.1e-13</text>
-    <text style="font-size: 7.6px; font-family: 'DejaVu Sans'; fill: #f1f5f9" transform="translate(321.779309 192.539604)">SciPy-LU Complex128: 1.4e-13</text>
+    <text style="font-size: 7.6px; font-family: 'DejaVu Sans'; fill: #f1f5f9" transform="translate(334.407184 183.417526)">splu cube12 DC: 6.15e-14</text>
+    <text style="font-size: 7.6px; font-family: 'DejaVu Sans'; fill: #f1f5f9" transform="translate(325.0 192.539604)">54.8k sph: 1.3e-11 / 1.5e-11</text>
     <text style="font-size: 7.6px; font-family: 'DejaVu Sans'; fill: #f1f5f9" transform="translate(362.708871 201.661682)">Reciprocity: 3.7e-12</text>
     <text style="font-size: 7.6px; font-family: 'DejaVu Sans'; fill: #f1f5f9" transform="translate(347.658497 210.78376)">Gen-CEM Euler: 5.8e-14</text>
    </g>
@@ -1224,7 +1224,7 @@ Q 756.09505 149.683723 758.79505 149.683723
 z
 " style="fill: #0b1120; opacity: 0.94; stroke: #34d399; stroke-linejoin: miter"/>
     </g>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #f1f5f9" transform="translate(793.679425 126.427131)">10× Dry-Anode Peak V_pp (GPU):</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #f1f5f9" transform="translate(763.0 126.427131)">10× Dry (−40% / +3×: 98.4/30.1/28.7 V)</text>
     <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #f1f5f9" transform="translate(758.79505 135.429182)">Bip 93.7 V · D-CMI 46.3 V · Minimax 24.4 V</text>
     <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #f1f5f9" transform="translate(764.386065 144.431233)">(Only Minimax stays &lt; 30 V clinical limit)</text>
    </g>

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-12T18:36:58Z",
+  "generated_utc": "2026-12-13T14:18:29Z",
   "lean_axiom_checked_theorems": 186,
   "lean_theorems_verified": 186,
   "lean_imported_modules_count": 26,
@@ -8,7 +8,7 @@
   "lean_custom_axiom_count": 0,
   "registry_studies_count": 28,
   "lean_sorry_count": 0,
-  "total_hashed_files": 296,
+  "total_hashed_files": 306,
   "missing_expected_files": {},
   "category_counts": {
     "binaries": 7,
@@ -16,9 +16,9 @@
     "rust_sources": 27,
     "registry": 38,
     "python_core": 15,
-    "reports": 54,
+    "reports": 62,
     "figures": 42,
-    "telemetry": 81
+    "telemetry": 83
   },
   "artifacts": {
     "binaries": [
@@ -223,28 +223,28 @@
     "rust_sources": [
       {
         "path": "workbench/crates/bioem-rt/src/lib.rs",
-        "bytes": 26140,
-        "sha256": "4203530e61d92bf6480c6c640982c2ce89f7e5dcc0c86316a9ae8bc9cd2880d5"
+        "bytes": 15898,
+        "sha256": "4446fb1d1ba21cc16a2b95a1a5e965351b745f8b3014990286054fe2d6d2ea5f"
       },
       {
         "path": "workbench/crates/bioem-rt/src/main.rs",
-        "bytes": 31465,
-        "sha256": "a253877c9e86195a49e7a6f1ebec7b964a73b31464c8a06da7f8a33285ecad92"
+        "bytes": 21507,
+        "sha256": "209041dad059f4653043af08f63c7de581e2450b14cab50c665f66b64bdf1686"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/amgx_ffi.rs",
-        "bytes": 43316,
-        "sha256": "c4778fd3402152cf025e31922e5fb5fe3ebb907e81fe0ca40d2b3ac0ef7d2dac"
+        "bytes": 43256,
+        "sha256": "fe03591bd626224a8d7566e501d39949bb9e8e35ccdf4ec5561b4055a6a40413"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/cem.rs",
-        "bytes": 24743,
-        "sha256": "396a6f792a54c7f3a7c40f824ce598f3835047b330d7a35f09bbff4ed3dad731"
+        "bytes": 23974,
+        "sha256": "339221b1c3e1ae4c2c5e25a3730fa77e5689a5d3648679bbbe437353774a911b"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/csr.rs",
-        "bytes": 12713,
-        "sha256": "aece730e5f02c261e119082f8d47abd9bdcb98e21aea06fbe37fed59eed5cada"
+        "bytes": 11191,
+        "sha256": "39eba55ff38bb86b8d41fb529cf833f030970d5faf1b06ff2c59c16186f5b3ae"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/generated_kernels.rs",
@@ -253,28 +253,28 @@
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/lib.rs",
-        "bytes": 16945,
-        "sha256": "8dd161b1e3ffd3c353c97d5e09ca9a0592cccc863276f870e397aa2cd563f1e7"
+        "bytes": 16568,
+        "sha256": "c7a2b0c46782b0246b961706703c564a394ede1cf4bd4f18678f43c285fdf8cf"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/main.rs",
-        "bytes": 166287,
-        "sha256": "44aac5b7a3e3112b69200f6742b53cf52c49dfdeccd713b5f4e1f93d85ee8367"
+        "bytes": 158143,
+        "sha256": "d422a119d479996d9cc6382d29f14cde356dc9d1700d1e40c6548806e735508e"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/meg.rs",
-        "bytes": 51100,
-        "sha256": "2d24c4867e86cd0d34297161b3aaca0585a16dea84c8051580bf46e9e5a35665"
+        "bytes": 43925,
+        "sha256": "fad30a5d9b23beebc758c681812200ca3082da6701c8f9f7edabf82a81b84d08"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/p1_fem.rs",
-        "bytes": 69311,
-        "sha256": "2e4019dd8ad0e2ac4fd1d514eef3089ca0ccf7376082b9d5c970ae76156fafa9"
+        "bytes": 67830,
+        "sha256": "1bd03921bb446d16ca7ea4339884f9f4222428efb080c79c53b86b07af0ac09b"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/pod_rom.rs",
-        "bytes": 8800,
-        "sha256": "c36664da888ce661a350476da2d1a8ce5fb131ffba97b81add1bdf0b79e63047"
+        "bytes": 8537,
+        "sha256": "52b13ce65a942a9786d9e8d55739ab532b34073d2696711c6dac97f73a1ff067"
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/resourced.rs",
@@ -283,33 +283,33 @@
       },
       {
         "path": "workbench/crates/duneuro-amgx/src/source_models.rs",
-        "bytes": 51211,
-        "sha256": "8e41662ffd205a9a824da59de4194da06fa80edd9aa0a9183447e9f1fae038b1"
+        "bytes": 38713,
+        "sha256": "1bd22c779fe7f2ec2d9006156c89974f63d36c8cd328842631a9500e332e0be6"
       },
       {
         "path": "workbench/crates/subspace-skf/src/lib.rs",
-        "bytes": 137794,
-        "sha256": "44488ea8d75eb473fbafd758bce30c4d4e3a3725fcd9cbd89ef9721498a91965"
+        "bytes": 112147,
+        "sha256": "98211436fbb22942aae3c076fd1bbc58fe013041fc4a0312eb85ac2e7afe076b"
       },
       {
         "path": "workbench/crates/subspace-skf/src/main.rs",
-        "bytes": 44696,
-        "sha256": "21e1d2769b797793d27e640a1a08975f11bc8650fecf6bf8163eb0398dbc0d30"
+        "bytes": 38662,
+        "sha256": "005dc7e5cda129913c3e63af7a9427cbeb6f66c86539e60c4d0b6be97455663c"
       },
       {
         "path": "workbench/crates/bioem-cal/src/bin/opm_design_bounds.rs",
-        "bytes": 8121,
-        "sha256": "c98a44fb88a57a1b282160c64aeedcea951a750f838f838a0ba61e746844878f"
+        "bytes": 8091,
+        "sha256": "856657b357cdb6b8d50e916d9803cf8711904bfa98578f3f5ed053a6367857bf"
       },
       {
         "path": "workbench/crates/bioem-cal/src/design.rs",
-        "bytes": 28617,
-        "sha256": "1f39e14aabb37d510f77fa49fb7d8f7da2b62ba0c8fec3e10553d7eefd3b7a27"
+        "bytes": 26259,
+        "sha256": "f9dfa33a8a85169f0fbbe588c3c7d4aeb27344e114b606aaea4a9eaaa560e04c"
       },
       {
         "path": "workbench/crates/bioem-cal/src/ellipsoid.rs",
-        "bytes": 7102,
-        "sha256": "4f6ebb6047ae85becbea89d6a9fadaca94c6b39416f0f7d0642e1e63048ddfaa"
+        "bytes": 7096,
+        "sha256": "5e1f35aae76124a3ce60c024498eda89cce1e8688da030ab1e58362191dc0765"
       },
       {
         "path": "workbench/crates/bioem-cal/src/field_lab.rs",
@@ -318,8 +318,8 @@
       },
       {
         "path": "workbench/crates/bioem-cal/src/fisher.rs",
-        "bytes": 22449,
-        "sha256": "0fb1e5aaa50d94b1b863785faf22c1f7cb5be5eca36a44f4dc7453bcf6a88b2d"
+        "bytes": 22057,
+        "sha256": "6471a3024869268dc0e3e6b6a4024f836e488a76b515d3844a65901956b2d388"
       },
       {
         "path": "workbench/crates/bioem-cal/src/lib.rs",
@@ -333,28 +333,28 @@
       },
       {
         "path": "workbench/crates/bioem-cal/src/model.rs",
-        "bytes": 27852,
-        "sha256": "600c59d1a8f68504e057a25463890d69104aa781b5f25aa70d6e84ba10849e14"
+        "bytes": 27840,
+        "sha256": "b347fab85bafb9d0ee9c17387c48cf5eb1ebc2a9e6c8c6186fa9103135a8183e"
       },
       {
         "path": "workbench/crates/bioem-cal/src/scenario.rs",
-        "bytes": 41692,
-        "sha256": "a7cee27aeb13fc772eb3ac0ec99952755b38649e20626b76da3db6e945ef5aba"
+        "bytes": 41694,
+        "sha256": "c62756dde7aeebd4e9b182e40c3b3171f65110249ca4a7c2be0c8352e8a9417a"
       },
       {
         "path": "workbench/crates/bioem-view/src/api.rs",
-        "bytes": 26451,
-        "sha256": "71aa9f8d72febdc747be42f2b36afd4405937b1821856ca2e90198ac3d2b69f9"
+        "bytes": 26385,
+        "sha256": "9a7ce836ebfe996167ddf16aedca02762790162bc0d3adcba50a8a4f5ac00db9"
       },
       {
         "path": "workbench/crates/bioem-view/src/main.rs",
-        "bytes": 24701,
-        "sha256": "31cfb167e75e4a07ad25e942085931a1a1d00fea527457d804b246f56c3ee155"
+        "bytes": 23998,
+        "sha256": "2afdfbcb949ae2a18f74bca0af4c2d874f46da0d1d9ef59ea969691ec5e109a8"
       },
       {
         "path": "workbench/crates/bioem-view/web/breakthroughs.html",
-        "bytes": 43546,
-        "sha256": "5a18fc5120e51745bcb0fcf554db1fd81352e8e20e99e39b553ac36140eaf854"
+        "bytes": 43538,
+        "sha256": "5336ba83f132dffed9f020d3f38ce38927ce333dc2a34bd2c6b9c4b75fcc3ffa"
       }
     ],
     "registry": [
@@ -365,8 +365,8 @@
       },
       {
         "path": "registry/heads/malte_9c.toml",
-        "bytes": 1180,
-        "sha256": "f13b02f4d31c65b0ed238b5453c8287deaccd4dceff20cc6fb4261f86b27a9a4"
+        "bytes": 1177,
+        "sha256": "77f093716356a7671f5e32b2a5e0cc62ff1d87f2d20918df9f8bef8fb8723620"
       },
       {
         "path": "registry/heads/schrader_4sphere.toml",
@@ -376,7 +376,7 @@
       {
         "path": "registry/heads/wwu_6c.toml",
         "bytes": 906,
-        "sha256": "9ae1933239fc2f6e24b0175c683c0c891249781de7a9a5221c41f0d5f69cf647"
+        "sha256": "0e90aa6448b217513a6855e674a0f02dbcc8760dda6522bb0c6beb372398a1bf"
       },
       {
         "path": "registry/hosts/default.toml",
@@ -896,6 +896,46 @@
         "path": "docs/bioem-results/wave4a_tetmesheads_population.json",
         "bytes": 40314,
         "sha256": "6857bbdd24240d6c6ffaaeeffa9026b76ebe268bb983440a8887dd2b18ced32c"
+      },
+      {
+        "path": "results/earned_claims/earned_claims_summary.json",
+        "bytes": 605,
+        "sha256": "398b05091aa7a9c92cf297c11a5e362734208e27b2ed40fa8bb2a378aeaab7c2"
+      },
+      {
+        "path": "results/earned_claims/exp1_subspace_skf.json",
+        "bytes": 108866,
+        "sha256": "9afed62adee6598b0ce8c7cc47a6412643102781b91350690f49c6e74b597090"
+      },
+      {
+        "path": "results/earned_claims/exp1b_patient_impact_falsifier.json",
+        "bytes": 33180,
+        "sha256": "f6bdacf3c7cbd7f753c5fd62eb1930326264e4a1af74cd6e45bba2c874f30bc5"
+      },
+      {
+        "path": "results/earned_claims/exp2a_tetmeshead_9c.json",
+        "bytes": 1907,
+        "sha256": "20d2f40d893d19ed2873bd8417d230e46f1950cc54f72c88b6e1a35287ea4969"
+      },
+      {
+        "path": "results/earned_claims/exp2b_wwu6c_rom_ood_aniso.json",
+        "bytes": 6674,
+        "sha256": "d4e87fd80cbd935af78aea4f4ff4f5f3a7482ac990917881af71a726dc65c807"
+      },
+      {
+        "path": "results/earned_claims/exp3_cem_lu_and_safety.json",
+        "bytes": 46756,
+        "sha256": "5d5091aee27f41d144f633e19bc3c84397f6d6c17a2d738f60feb040c3a54e42"
+      },
+      {
+        "path": "results/earned_claims/exp4_clinical_psychosis_med_audit.json",
+        "bytes": 41311,
+        "sha256": "3ce16bc5ddd082b788300eaa03ef8ce946c070764aeca6ba527eda9cd358facc"
+      },
+      {
+        "path": "results/earned_claims/MANIFEST_SHA256.json",
+        "bytes": 1266,
+        "sha256": "a2c236903bdcd0109acc956a3221f568b5a73257fa44d089cbebabf1ac7a6ea5"
       }
     ],
     "figures": [
@@ -941,13 +981,13 @@
       },
       {
         "path": "docs/bioem-results/figures/fig14_unit5_cem_tdcs_ttis_n30_dark.svg",
-        "bytes": 107798,
-        "sha256": "79635dfc1d527801480096dd0345434edc75d25f608db6a91fce5deaec51a225"
+        "bytes": 107796,
+        "sha256": "08b09f70f2b9d02e1b8ed33ef55766aea54c50e18074e5b1818f65dd6877f13a"
       },
       {
         "path": "docs/bioem-results/figures/fig14_unit5_cem_tdcs_ttis_n30_pub.svg",
-        "bytes": 107798,
-        "sha256": "3dfd1e9ca309625f185965787eafbd6ec941b21fe2bcc8bd6f006574dc59bbcc"
+        "bytes": 107796,
+        "sha256": "4625d2d65574ec91fc338362f990faf1975a1effbd812da86babd66cf93d1322"
       },
       {
         "path": "docs/bioem-results/figures/fig1_multiscale_lsub_rt_35m_dark.svg",
@@ -961,13 +1001,13 @@
       },
       {
         "path": "docs/bioem-results/figures/fig2_pod_rom_sobol_conformal_uq_dark.svg",
-        "bytes": 10370,
-        "sha256": "8379e4bab7ef2b01910bf91ed62e864be73c082fbe45e39a6a1faee54fbb863f"
+        "bytes": 10384,
+        "sha256": "51cb8a456e02d917d5e8226b3ffd22387d781cc8f0c5719080b6d4d693bd141d"
       },
       {
         "path": "docs/bioem-results/figures/fig2_pod_rom_sobol_conformal_uq_pub.svg",
-        "bytes": 10370,
-        "sha256": "9558ed4926a391e080d4ac6198e96f50152bc10b820a145d508cef1ea90e8365"
+        "bytes": 10384,
+        "sha256": "37d59123f44531cdc9a0ae8922835dee370ce70afdf8d63a6819ce0fc4909134"
       },
       {
         "path": "docs/bioem-results/figures/fig3_meg_sarvas_and_3head_opm_adjoints_dark.svg",
@@ -991,23 +1031,23 @@
       },
       {
         "path": "docs/bioem-results/figures/fig5_nyhead_223k_and_opm_bae_skf_dark.svg",
-        "bytes": 8170,
-        "sha256": "f2cb6aba5286afc3b71846c1ebf5b7f6932bd2c6709f42d622a2f107cc9e6a43"
+        "bytes": 8164,
+        "sha256": "9520d4242f8033078be6d30cf07a33949166e2cc98f2ba770f492ab0f426cf4e"
       },
       {
         "path": "docs/bioem-results/figures/fig5_nyhead_223k_and_opm_bae_skf_pub.svg",
-        "bytes": 8170,
-        "sha256": "3b070b59c841ed475b2d915a45194f65f60baeb252c0231a3a262947c1743daa"
+        "bytes": 8164,
+        "sha256": "c4d76d03dc8a6b9942e8b7fda678b47f1339606b4c86b919abd5bd4a8c653d84"
       },
       {
         "path": "docs/bioem-results/figures/fig6_hardware_energy_and_lean_verification_dark.svg",
-        "bytes": 8467,
-        "sha256": "30f970b42e95c346bafefea72a5db5da162af5469d6aad79ce099a07d488ab13"
+        "bytes": 8512,
+        "sha256": "f00c6346e7a04eb08c49fd69cbcc1d8c2de68ee307ece0118342ba8473631ec6"
       },
       {
         "path": "docs/bioem-results/figures/fig6_hardware_energy_and_lean_verification_pub.svg",
-        "bytes": 8467,
-        "sha256": "5cd597d1538a8471223940071631728807d09e2dc422f88b135358127a35268d"
+        "bytes": 8512,
+        "sha256": "b972e13be0504f8328fa28f2991dbf6b6f154d74ce2540223bc636b34460700d"
       },
       {
         "path": "docs/bioem-results/figures/fig7_wave3_emeg_cal_and_matern32_rts_dark.svg",
@@ -1021,13 +1061,13 @@
       },
       {
         "path": "docs/bioem-results/figures/fig8_wave3_ernie35m_rom_and_phantoms_dark.svg",
-        "bytes": 12552,
-        "sha256": "66542bd81dceb07e35f4015bbb72975b4e8d3248d0067dc453b5f292bdcddb5c"
+        "bytes": 12562,
+        "sha256": "0d68175032cd24b732bc1cdf214ea7a60deec154e5f4e41ffcd7fa1cd6f4e419"
       },
       {
         "path": "docs/bioem-results/figures/fig8_wave3_ernie35m_rom_and_phantoms_pub.svg",
-        "bytes": 12552,
-        "sha256": "81bd7b2cb9056b7e87523396fb03e4b73f2141b2bf6b6452b09493cbe1f0d9f4"
+        "bytes": 12562,
+        "sha256": "27a4cea02378882df690c533116430c8e5ec283734981805413a43814efd742d"
       },
       {
         "path": "docs/bioem-results/figures/fig9_convex_opm_design_bounds_dark.svg",
@@ -1102,12 +1142,12 @@
       {
         "path": "docs/bioem-results/figures/fig_t7_thesis_overview_dark.svg",
         "bytes": 71426,
-        "sha256": "50c1df72c724478c99e5f148efcc903b193037cd8d0ee154adb0720ac7808afc"
+        "sha256": "2d13ac3f088176328bf05b78afc3a2c6fbeac0cb36662298ffd46e32b565e5ac"
       },
       {
         "path": "docs/bioem-results/figures/fig_t7_thesis_overview_pub.svg",
         "bytes": 71426,
-        "sha256": "9f669beae28ac6214fa3d3a91bfcecae84174a0db683495f88d06aa4fafc6abe"
+        "sha256": "0c66f8d9e08e445d848754e787be8792b8db70a527b61f032f472aeb300f8764"
       }
     ],
     "telemetry": [
@@ -1515,6 +1555,16 @@
         "path": "workbench/data/telemetry/wave4a_tetmesheads_population/telemetry_summary.json",
         "bytes": 2124,
         "sha256": "8bd203fe1c5c9d106927248beb79c6b4b0b88e91144ce8f3a31438e3733e1bb2"
+      },
+      {
+        "path": "results/earned_claims/hardware_spec.json",
+        "bytes": 1666,
+        "sha256": "846c8b23d76a634bffc0c52f7727b2037cbdbaf1502ff9fff11d1e2f7926e5b2"
+      },
+      {
+        "path": "results/earned_claims/telemetry_summary.json",
+        "bytes": 4331,
+        "sha256": "bca7042dfae696d18b111b1c4b1bec76d0d948ad265fa11adacca336aeccc2f9"
       }
     ]
   }

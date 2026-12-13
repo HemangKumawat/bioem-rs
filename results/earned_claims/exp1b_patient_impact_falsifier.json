@@ -1,0 +1,1424 @@
+{
+  "experiment": "exp1b_patient_impact_falsifier",
+  "seed": 2517188604,
+  "wall_s": 17.762,
+  "cohort": {
+    "n_test_dipoles_total": 200,
+    "n_shallow": 100,
+    "n_deep": 100,
+    "n_cal": 100,
+    "n_test_eval": 100,
+    "strictly_disjoint_from_inverse_grid": true,
+    "inv_roi_dipoles": 250,
+    "inv_roi_dofs": 750,
+    "shallow_roi_nn_spacing_mm": 3.537,
+    "deep_roi_nn_spacing_mm": 3.42,
+    "shallow_test_offgrid_med_mm": 2.057,
+    "deep_test_offgrid_med_mm": 2.021,
+    "snr_db": 15.0
+  },
+  "nominal_burst_baseline": {
+    "loc_err_mm": {
+      "med": 5.8157,
+      "p95": 11.7654,
+      "max": 14.942
+    },
+    "recalibrated": {
+      "conformal_radius_mm": {
+        "q90": 10.1221,
+        "q95": 10.5917
+      },
+      "single_split_cov90": 0.77,
+      "single_split_cov90_cp_ci95": [
+        0.675141,
+        0.848268
+      ],
+      "single_split_cov95": 0.81,
+      "single_split_cov95_cp_ci95": [
+        0.719302,
+        0.881557
+      ],
+      "resplit20_cov90_med_range": [
+        0.91,
+        0.84,
+        0.96
+      ],
+      "resplit20_cov95_med_range": [
+        0.95,
+        0.88,
+        0.99
+      ],
+      "beta_binom_band90": [
+        0.81,
+        0.97
+      ],
+      "beta_binom_band95": [
+        0.88,
+        1.0
+      ]
+    }
+  },
+  "regime1_offdiag_3dof_coupling": [
+    {
+      "eps": 0.0,
+      "rho_A": 0.94,
+      "max_abs_dz_vs_coupled_oracle": 0.0,
+      "subspace_err_mm": {
+        "med": 4.4262,
+        "p95": 14.1636,
+        "max": 21.7603
+      },
+      "oracle_err_mm": {
+        "med": 4.4262,
+        "p95": 14.1636,
+        "max": 21.7603
+      },
+      "shift_vs_oracle_mm": {
+        "med": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "depth_bias_shallow_med_mm": 0.2195,
+      "depth_bias_deep_med_mm": 0.1349,
+      "conformal": {
+        "loc_err_mm": {
+          "med": 4.4262,
+          "p95": 14.1636,
+          "max": 21.7603
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.7204,
+            "q95": 13.753
+          },
+          "single_split_cov90": 0.87,
+          "single_split_cov90_cp_ci95": [
+            0.787959,
+            0.928927
+          ],
+          "single_split_cov95": 0.92,
+          "single_split_cov95_cp_ci95": [
+            0.848442,
+            0.964828
+          ],
+          "resplit20_cov90_med_range": [
+            0.905,
+            0.77,
+            0.97
+          ],
+          "resplit20_cov95_med_range": [
+            0.945,
+            0.87,
+            0.99
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "eps": 0.05,
+      "rho_A": 0.94,
+      "max_abs_dz_vs_coupled_oracle": 1.915157,
+      "subspace_err_mm": {
+        "med": 4.6196,
+        "p95": 13.99,
+        "max": 21.7603
+      },
+      "oracle_err_mm": {
+        "med": 5.0587,
+        "p95": 14.6752,
+        "max": 25.5992
+      },
+      "shift_vs_oracle_mm": {
+        "med": 0.5165,
+        "p95": 7.1883,
+        "max": 12.4272
+      },
+      "depth_bias_shallow_med_mm": 0.1887,
+      "depth_bias_deep_med_mm": 0.0591,
+      "conformal": {
+        "loc_err_mm": {
+          "med": 4.6196,
+          "p95": 13.99,
+          "max": 21.7603
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 11.3345,
+            "q95": 13.989
+          },
+          "single_split_cov90": 0.93,
+          "single_split_cov90_cp_ci95": [
+            0.86108,
+            0.971395
+          ],
+          "single_split_cov95": 0.94,
+          "single_split_cov95_cp_ci95": [
+            0.87397,
+            0.977665
+          ],
+          "resplit20_cov90_med_range": [
+            0.92,
+            0.85,
+            0.97
+          ],
+          "resplit20_cov95_med_range": [
+            0.955,
+            0.92,
+            0.99
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 10.7204,
+            "q95": 13.753
+          },
+          "shifted_cov90": 0.93,
+          "shifted_cov90_cp_ci95": [
+            0.86108,
+            0.971395
+          ],
+          "shifted_cov95": 0.94,
+          "shifted_cov95_cp_ci95": [
+            0.87397,
+            0.977665
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": false
+        }
+      }
+    },
+    {
+      "eps": 0.15,
+      "rho_A": 0.94,
+      "max_abs_dz_vs_coupled_oracle": 3.510396,
+      "subspace_err_mm": {
+        "med": 4.8416,
+        "p95": 13.7553,
+        "max": 21.7603
+      },
+      "oracle_err_mm": {
+        "med": 5.4836,
+        "p95": 15.5837,
+        "max": 25.5992
+      },
+      "shift_vs_oracle_mm": {
+        "med": 1.6502,
+        "p95": 8.5815,
+        "max": 13.0674
+      },
+      "depth_bias_shallow_med_mm": 0.1023,
+      "depth_bias_deep_med_mm": 0.0591,
+      "conformal": {
+        "loc_err_mm": {
+          "med": 4.8416,
+          "p95": 13.7553,
+          "max": 21.7603
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 12.0791,
+            "q95": 13.989
+          },
+          "single_split_cov90": 0.94,
+          "single_split_cov90_cp_ci95": [
+            0.87397,
+            0.977665
+          ],
+          "single_split_cov95": 0.96,
+          "single_split_cov95_cp_ci95": [
+            0.900743,
+            0.988996
+          ],
+          "resplit20_cov90_med_range": [
+            0.93,
+            0.78,
+            0.99
+          ],
+          "resplit20_cov95_med_range": [
+            0.975,
+            0.89,
+            1.0
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 10.7204,
+            "q95": 13.753
+          },
+          "shifted_cov90": 0.93,
+          "shifted_cov90_cp_ci95": [
+            0.86108,
+            0.971395
+          ],
+          "shifted_cov95": 0.95,
+          "shifted_cov95_cp_ci95": [
+            0.887165,
+            0.983568
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": false
+        }
+      }
+    },
+    {
+      "eps": 0.3,
+      "rho_A": 0.94,
+      "max_abs_dz_vs_coupled_oracle": 4.498231,
+      "subspace_err_mm": {
+        "med": 5.219,
+        "p95": 13.3199,
+        "max": 27.4906
+      },
+      "oracle_err_mm": {
+        "med": 6.0906,
+        "p95": 16.5001,
+        "max": 31.2774
+      },
+      "shift_vs_oracle_mm": {
+        "med": 2.4757,
+        "p95": 9.8764,
+        "max": 13.6389
+      },
+      "depth_bias_shallow_med_mm": 0.0988,
+      "depth_bias_deep_med_mm": 0.0786,
+      "conformal": {
+        "loc_err_mm": {
+          "med": 5.219,
+          "p95": 13.3199,
+          "max": 27.4906
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.7204,
+            "q95": 13.2963
+          },
+          "single_split_cov90": 0.85,
+          "single_split_cov90_cp_ci95": [
+            0.764692,
+            0.913546
+          ],
+          "single_split_cov95": 0.94,
+          "single_split_cov95_cp_ci95": [
+            0.87397,
+            0.977665
+          ],
+          "resplit20_cov90_med_range": [
+            0.92,
+            0.73,
+            0.95
+          ],
+          "resplit20_cov95_med_range": [
+            0.96,
+            0.84,
+            1.0
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 10.7204,
+            "q95": 13.753
+          },
+          "shifted_cov90": 0.85,
+          "shifted_cov90_cp_ci95": [
+            0.764692,
+            0.913546
+          ],
+          "shifted_cov95": 0.94,
+          "shifted_cov95_cp_ci95": [
+            0.87397,
+            0.977665
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": false
+        }
+      }
+    }
+  ],
+  "regime2_noncommuting_Q_and_diag_A": [
+    {
+      "type": "non_commuting_Q",
+      "kappa": 1.0,
+      "max_abs_dz_vs_oracle": 0.0,
+      "shift_vs_oracle_mm": {
+        "med": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "oracle_err_mm": {
+        "med": 5.8157,
+        "p95": 11.7654,
+        "max": 14.942
+      },
+      "conformal": {
+        "loc_err_mm": {
+          "med": 5.8157,
+          "p95": 11.7654,
+          "max": 14.942
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.6089,
+            "q95": 11.4531
+          },
+          "single_split_cov90": 0.87,
+          "single_split_cov90_cp_ci95": [
+            0.787959,
+            0.928927
+          ],
+          "single_split_cov95": 0.93,
+          "single_split_cov95_cp_ci95": [
+            0.86108,
+            0.971395
+          ],
+          "resplit20_cov90_med_range": [
+            0.905,
+            0.79,
+            0.98
+          ],
+          "resplit20_cov95_med_range": [
+            0.96,
+            0.9,
+            1.0
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 10.1221,
+            "q95": 10.5917
+          },
+          "shifted_cov90": 0.83,
+          "shifted_cov90_cp_ci95": [
+            0.741825,
+            0.897735
+          ],
+          "shifted_cov95": 0.87,
+          "shifted_cov95_cp_ci95": [
+            0.787959,
+            0.928927
+          ],
+          "silent_undercoverage_90": true,
+          "silent_undercoverage_95": true
+        }
+      }
+    },
+    {
+      "type": "non_commuting_Q",
+      "kappa": 2.0,
+      "max_abs_dz_vs_oracle": 2.022061,
+      "shift_vs_oracle_mm": {
+        "med": 0.0,
+        "p95": 3.6071,
+        "max": 7.9906
+      },
+      "oracle_err_mm": {
+        "med": 5.7612,
+        "p95": 11.5386,
+        "max": 14.942
+      },
+      "conformal": {
+        "loc_err_mm": {
+          "med": 5.8157,
+          "p95": 11.7654,
+          "max": 14.942
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 11.2994,
+            "q95": 12.4225
+          },
+          "single_split_cov90": 0.95,
+          "single_split_cov90_cp_ci95": [
+            0.887165,
+            0.983568
+          ],
+          "single_split_cov95": 0.98,
+          "single_split_cov95_cp_ci95": [
+            0.929616,
+            0.997569
+          ],
+          "resplit20_cov90_med_range": [
+            0.9,
+            0.73,
+            0.96
+          ],
+          "resplit20_cov95_med_range": [
+            0.94,
+            0.79,
+            1.0
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 10.1221,
+            "q95": 10.5917
+          },
+          "shifted_cov90": 0.85,
+          "shifted_cov90_cp_ci95": [
+            0.764692,
+            0.913546
+          ],
+          "shifted_cov95": 0.89,
+          "shifted_cov95_cp_ci95": [
+            0.811699,
+            0.943793
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": true
+        }
+      }
+    },
+    {
+      "type": "non_commuting_Q",
+      "kappa": 10.0,
+      "max_abs_dz_vs_oracle": 6.229023,
+      "shift_vs_oracle_mm": {
+        "med": 0.1054,
+        "p95": 6.5468,
+        "max": 50.9669
+      },
+      "oracle_err_mm": {
+        "med": 5.5225,
+        "p95": 13.5209,
+        "max": 61.089
+      },
+      "conformal": {
+        "loc_err_mm": {
+          "med": 5.8157,
+          "p95": 11.7654,
+          "max": 14.942
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.9753,
+            "q95": 11.8958
+          },
+          "single_split_cov90": 0.92,
+          "single_split_cov90_cp_ci95": [
+            0.848442,
+            0.964828
+          ],
+          "single_split_cov95": 0.95,
+          "single_split_cov95_cp_ci95": [
+            0.887165,
+            0.983568
+          ],
+          "resplit20_cov90_med_range": [
+            0.925,
+            0.83,
+            0.97
+          ],
+          "resplit20_cov95_med_range": [
+            0.95,
+            0.92,
+            1.0
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 10.1221,
+            "q95": 10.5917
+          },
+          "shifted_cov90": 0.86,
+          "shifted_cov90_cp_ci95": [
+            0.776272,
+            0.921295
+          ],
+          "shifted_cov95": 0.89,
+          "shifted_cov95_cp_ci95": [
+            0.811699,
+            0.943793
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": true
+        }
+      }
+    },
+    {
+      "type": "non_commuting_Q",
+      "kappa": 100.0,
+      "max_abs_dz_vs_oracle": 8.899611,
+      "shift_vs_oracle_mm": {
+        "med": 3.6888,
+        "p95": 62.0165,
+        "max": 70.2202
+      },
+      "oracle_err_mm": {
+        "med": 8.8896,
+        "p95": 67.7584,
+        "max": 78.83
+      },
+      "conformal": {
+        "loc_err_mm": {
+          "med": 5.8157,
+          "p95": 11.7654,
+          "max": 14.942
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.6089,
+            "q95": 11.7586
+          },
+          "single_split_cov90": 0.87,
+          "single_split_cov90_cp_ci95": [
+            0.787959,
+            0.928927
+          ],
+          "single_split_cov95": 0.94,
+          "single_split_cov95_cp_ci95": [
+            0.87397,
+            0.977665
+          ],
+          "resplit20_cov90_med_range": [
+            0.915,
+            0.85,
+            0.94
+          ],
+          "resplit20_cov95_med_range": [
+            0.95,
+            0.93,
+            0.99
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 10.1221,
+            "q95": 10.5917
+          },
+          "shifted_cov90": 0.81,
+          "shifted_cov90_cp_ci95": [
+            0.719302,
+            0.881557
+          ],
+          "shifted_cov95": 0.87,
+          "shifted_cov95_cp_ci95": [
+            0.787959,
+            0.928927
+          ],
+          "silent_undercoverage_90": true,
+          "silent_undercoverage_95": true
+        }
+      }
+    },
+    {
+      "type": "heterogeneous_diag_A",
+      "a_cort": 0.95,
+      "a_deep": 0.7,
+      "max_abs_dz_vs_oracle": 14.62773,
+      "shift_vs_oracle_mm": {
+        "med": 1.6882,
+        "p95": 50.442,
+        "max": 59.6986
+      },
+      "oracle_err_mm": {
+        "med": 4.7944,
+        "p95": 59.4495,
+        "max": 67.5449
+      }
+    }
+  ],
+  "regime2_shared_factor_restoration": {
+    "kappa": 10.0,
+    "weights_arg": "sqrt(w_i)",
+    "rust_symbol": "LeadfieldSubspace::from_diagonal_prior_truncated",
+    "max_abs_dx": 4.2223169405275485e-15,
+    "max_abs_dz": 5.613287612504791e-13,
+    "max_abs_dblock3": 1.8441355109644064e-09,
+    "loc_shift_mm": 0.0,
+    "parity_lt_1e9_real_nyhead": true,
+    "rel_err_x": 6.238471379948962e-14,
+    "rel_err_z": 8.495539426696346e-14,
+    "rust_rank": 64
+  },
+  "regime3_svd_gd_truncation": [
+    {
+      "sv_rel_tol": "0.0",
+      "retained_rank": 127,
+      "shallow_err_mm": {
+        "med": 5.9929,
+        "p95": 14.9802,
+        "max": 18.1614
+      },
+      "deep_err_mm": {
+        "med": 4.0696,
+        "p95": 10.7296,
+        "max": 17.0358
+      },
+      "depth_bias_deep_med_mm": -0.7146,
+      "conformal": {
+        "loc_err_mm": {
+          "med": 4.9981,
+          "p95": 13.2975,
+          "max": 18.1614
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 11.4035,
+            "q95": 13.472
+          },
+          "single_split_cov90": 0.91,
+          "single_split_cov90_cp_ci95": [
+            0.836018,
+            0.958016
+          ],
+          "single_split_cov95": 0.95,
+          "single_split_cov95_cp_ci95": [
+            0.887165,
+            0.983568
+          ],
+          "resplit20_cov90_med_range": [
+            0.9,
+            0.81,
+            0.95
+          ],
+          "resplit20_cov95_med_range": [
+            0.965,
+            0.92,
+            1.0
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "sv_rel_tol": "1e-4",
+      "retained_rank": 95,
+      "shallow_err_mm": {
+        "med": 5.9929,
+        "p95": 14.9802,
+        "max": 18.1614
+      },
+      "deep_err_mm": {
+        "med": 4.0696,
+        "p95": 10.7296,
+        "max": 17.0358
+      },
+      "depth_bias_deep_med_mm": -0.7084,
+      "conformal": {
+        "loc_err_mm": {
+          "med": 4.9981,
+          "p95": 13.2975,
+          "max": 18.1614
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.7359,
+            "q95": 11.9746
+          },
+          "single_split_cov90": 0.85,
+          "single_split_cov90_cp_ci95": [
+            0.764692,
+            0.913546
+          ],
+          "single_split_cov95": 0.92,
+          "single_split_cov95_cp_ci95": [
+            0.848442,
+            0.964828
+          ],
+          "resplit20_cov90_med_range": [
+            0.905,
+            0.82,
+            0.95
+          ],
+          "resplit20_cov95_med_range": [
+            0.96,
+            0.87,
+            1.0
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 11.4035,
+            "q95": 13.472
+          },
+          "shifted_cov90": 0.89,
+          "shifted_cov90_cp_ci95": [
+            0.811699,
+            0.943793
+          ],
+          "shifted_cov95": 0.94,
+          "shifted_cov95_cp_ci95": [
+            0.87397,
+            0.977665
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": false
+        }
+      }
+    },
+    {
+      "sv_rel_tol": "1e-3",
+      "retained_rank": 85,
+      "shallow_err_mm": {
+        "med": 6.0509,
+        "p95": 14.9802,
+        "max": 18.1614
+      },
+      "deep_err_mm": {
+        "med": 3.8835,
+        "p95": 9.8715,
+        "max": 13.7024
+      },
+      "depth_bias_deep_med_mm": -0.6197,
+      "conformal": {
+        "loc_err_mm": {
+          "med": 4.9812,
+          "p95": 13.1071,
+          "max": 18.1614
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.7399,
+            "q95": 11.6273
+          },
+          "single_split_cov90": 0.87,
+          "single_split_cov90_cp_ci95": [
+            0.787959,
+            0.928927
+          ],
+          "single_split_cov95": 0.91,
+          "single_split_cov95_cp_ci95": [
+            0.836018,
+            0.958016
+          ],
+          "resplit20_cov90_med_range": [
+            0.885,
+            0.8,
+            0.96
+          ],
+          "resplit20_cov95_med_range": [
+            0.94,
+            0.87,
+            0.99
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 11.4035,
+            "q95": 13.472
+          },
+          "shifted_cov90": 0.91,
+          "shifted_cov90_cp_ci95": [
+            0.836018,
+            0.958016
+          ],
+          "shifted_cov95": 0.94,
+          "shifted_cov95_cp_ci95": [
+            0.87397,
+            0.977665
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": false
+        }
+      }
+    },
+    {
+      "sv_rel_tol": "1e-2",
+      "retained_rank": 51,
+      "shallow_err_mm": {
+        "med": 6.1476,
+        "p95": 14.835,
+        "max": 18.1614
+      },
+      "deep_err_mm": {
+        "med": 3.6905,
+        "p95": 9.6216,
+        "max": 13.472
+      },
+      "depth_bias_deep_med_mm": -0.626,
+      "conformal": {
+        "loc_err_mm": {
+          "med": 4.1913,
+          "p95": 12.4655,
+          "max": 18.1614
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.9287,
+            "q95": 13.2883
+          },
+          "single_split_cov90": 0.89,
+          "single_split_cov90_cp_ci95": [
+            0.811699,
+            0.943793
+          ],
+          "single_split_cov95": 0.97,
+          "single_split_cov95_cp_ci95": [
+            0.914824,
+            0.99377
+          ],
+          "resplit20_cov90_med_range": [
+            0.905,
+            0.82,
+            0.98
+          ],
+          "resplit20_cov95_med_range": [
+            0.95,
+            0.87,
+            1.0
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 11.4035,
+            "q95": 13.472
+          },
+          "shifted_cov90": 0.91,
+          "shifted_cov90_cp_ci95": [
+            0.836018,
+            0.958016
+          ],
+          "shifted_cov95": 0.97,
+          "shifted_cov95_cp_ci95": [
+            0.914824,
+            0.99377
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": false
+        }
+      }
+    },
+    {
+      "sv_rel_tol": "5e-2",
+      "retained_rank": 21,
+      "shallow_err_mm": {
+        "med": 2.4885,
+        "p95": 6.3711,
+        "max": 11.9746
+      },
+      "deep_err_mm": {
+        "med": 2.6567,
+        "p95": 7.232,
+        "max": 12.4262
+      },
+      "depth_bias_deep_med_mm": -0.1624,
+      "conformal": {
+        "loc_err_mm": {
+          "med": 2.5471,
+          "p95": 7.1923,
+          "max": 12.4262
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 6.0943,
+            "q95": 7.3209
+          },
+          "single_split_cov90": 0.94,
+          "single_split_cov90_cp_ci95": [
+            0.87397,
+            0.977665
+          ],
+          "single_split_cov95": 0.96,
+          "single_split_cov95_cp_ci95": [
+            0.900743,
+            0.988996
+          ],
+          "resplit20_cov90_med_range": [
+            0.905,
+            0.8,
+            0.98
+          ],
+          "resplit20_cov95_med_range": [
+            0.955,
+            0.87,
+            1.0
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 11.4035,
+            "q95": 13.472
+          },
+          "shifted_cov90": 0.99,
+          "shifted_cov90_cp_ci95": [
+            0.945541,
+            0.999747
+          ],
+          "shifted_cov95": 1.0,
+          "shifted_cov95_cp_ci95": [
+            0.963783,
+            1.0
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": false
+        }
+      }
+    },
+    {
+      "sv_rel_tol": "auto(GD)",
+      "retained_rank": 32,
+      "shallow_err_mm": {
+        "med": 3.708,
+        "p95": 11.8173,
+        "max": 14.969
+      },
+      "deep_err_mm": {
+        "med": 3.0248,
+        "p95": 6.5859,
+        "max": 8.4033
+      },
+      "depth_bias_deep_med_mm": -0.0106,
+      "conformal": {
+        "loc_err_mm": {
+          "med": 3.1617,
+          "p95": 10.7368,
+          "max": 14.969
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 7.9282,
+            "q95": 11.6273
+          },
+          "single_split_cov90": 0.89,
+          "single_split_cov90_cp_ci95": [
+            0.811699,
+            0.943793
+          ],
+          "single_split_cov95": 0.98,
+          "single_split_cov95_cp_ci95": [
+            0.929616,
+            0.997569
+          ],
+          "resplit20_cov90_med_range": [
+            0.905,
+            0.79,
+            0.97
+          ],
+          "resplit20_cov95_med_range": [
+            0.95,
+            0.88,
+            0.99
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 11.4035,
+            "q95": 13.472
+          },
+          "shifted_cov90": 0.98,
+          "shifted_cov90_cp_ci95": [
+            0.929616,
+            0.997569
+          ],
+          "shifted_cov95": 1.0,
+          "shifted_cov95_cp_ci95": [
+            0.963783,
+            1.0
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": false
+        }
+      }
+    }
+  ],
+  "regime4_rigid_helmet_motion_proxy": [
+    {
+      "delta_theta_deg": 0.0,
+      "proxy_label": "rigid-helmet MEG/OPM head-motion proxy",
+      "max_abs_dz_vs_tv_oracle": 0.0,
+      "frozen_L0_err_mm": {
+        "med": 5.2129,
+        "p95": 11.2055,
+        "max": 14.1535
+      },
+      "tv_oracle_err_mm": {
+        "med": 5.2129,
+        "p95": 11.2055,
+        "max": 14.1535
+      },
+      "shift_vs_oracle_mm": {
+        "med": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "conformal": {
+        "loc_err_mm": {
+          "med": 5.2129,
+          "p95": 11.2055,
+          "max": 14.1535
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.4934,
+            "q95": 11.1634
+          },
+          "single_split_cov90": 0.92,
+          "single_split_cov90_cp_ci95": [
+            0.848442,
+            0.964828
+          ],
+          "single_split_cov95": 0.94,
+          "single_split_cov95_cp_ci95": [
+            0.87397,
+            0.977665
+          ],
+          "resplit20_cov90_med_range": [
+            0.92,
+            0.87,
+            0.96
+          ],
+          "resplit20_cov95_med_range": [
+            0.95,
+            0.93,
+            0.99
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "delta_theta_deg": 2.0,
+      "proxy_label": "rigid-helmet MEG/OPM head-motion proxy",
+      "max_abs_dz_vs_tv_oracle": 0.271902,
+      "frozen_L0_err_mm": {
+        "med": 5.229,
+        "p95": 12.0063,
+        "max": 14.1535
+      },
+      "tv_oracle_err_mm": {
+        "med": 5.2348,
+        "p95": 11.0979,
+        "max": 14.1535
+      },
+      "shift_vs_oracle_mm": {
+        "med": 0.0,
+        "p95": 2.9288,
+        "max": 7.2182
+      },
+      "conformal": {
+        "loc_err_mm": {
+          "med": 5.229,
+          "p95": 12.0063,
+          "max": 14.1535
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.2292,
+            "q95": 11.0235
+          },
+          "single_split_cov90": 0.86,
+          "single_split_cov90_cp_ci95": [
+            0.776272,
+            0.921295
+          ],
+          "single_split_cov95": 0.9,
+          "single_split_cov95_cp_ci95": [
+            0.823777,
+            0.950995
+          ],
+          "resplit20_cov90_med_range": [
+            0.9,
+            0.81,
+            1.0
+          ],
+          "resplit20_cov95_med_range": [
+            0.955,
+            0.87,
+            1.0
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 10.4934,
+            "q95": 11.1634
+          },
+          "shifted_cov90": 0.88,
+          "shifted_cov90_cp_ci95": [
+            0.799764,
+            0.936431
+          ],
+          "shifted_cov95": 0.91,
+          "shifted_cov95_cp_ci95": [
+            0.836018,
+            0.958016
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": false
+        }
+      }
+    },
+    {
+      "delta_theta_deg": 5.0,
+      "proxy_label": "rigid-helmet MEG/OPM head-motion proxy",
+      "max_abs_dz_vs_tv_oracle": 1.606531,
+      "frozen_L0_err_mm": {
+        "med": 5.4021,
+        "p95": 12.0914,
+        "max": 20.8983
+      },
+      "tv_oracle_err_mm": {
+        "med": 5.2348,
+        "p95": 11.4164,
+        "max": 24.4217
+      },
+      "shift_vs_oracle_mm": {
+        "med": 0.0,
+        "p95": 5.9877,
+        "max": 17.1375
+      },
+      "conformal": {
+        "loc_err_mm": {
+          "med": 5.4021,
+          "p95": 12.0914,
+          "max": 20.8983
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 10.2424,
+            "q95": 10.8264
+          },
+          "single_split_cov90": 0.86,
+          "single_split_cov90_cp_ci95": [
+            0.776272,
+            0.921295
+          ],
+          "single_split_cov95": 0.86,
+          "single_split_cov95_cp_ci95": [
+            0.776272,
+            0.921295
+          ],
+          "resplit20_cov90_med_range": [
+            0.9,
+            0.81,
+            0.95
+          ],
+          "resplit20_cov95_med_range": [
+            0.96,
+            0.92,
+            0.99
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 10.4934,
+            "q95": 11.1634
+          },
+          "shifted_cov90": 0.86,
+          "shifted_cov90_cp_ci95": [
+            0.776272,
+            0.921295
+          ],
+          "shifted_cov95": 0.89,
+          "shifted_cov95_cp_ci95": [
+            0.811699,
+            0.943793
+          ],
+          "silent_undercoverage_90": false,
+          "silent_undercoverage_95": true
+        }
+      }
+    },
+    {
+      "delta_theta_deg": 10.0,
+      "proxy_label": "rigid-helmet MEG/OPM head-motion proxy",
+      "max_abs_dz_vs_tv_oracle": 5.590684,
+      "frozen_L0_err_mm": {
+        "med": 6.4934,
+        "p95": 14.3115,
+        "max": 24.4542
+      },
+      "tv_oracle_err_mm": {
+        "med": 5.7023,
+        "p95": 12.0531,
+        "max": 27.2799
+      },
+      "shift_vs_oracle_mm": {
+        "med": 1.6951,
+        "p95": 8.8634,
+        "max": 17.8567
+      },
+      "conformal": {
+        "loc_err_mm": {
+          "med": 6.4934,
+          "p95": 14.3115,
+          "max": 24.4542
+        },
+        "recalibrated": {
+          "conformal_radius_mm": {
+            "q90": 12.6269,
+            "q95": 14.502
+          },
+          "single_split_cov90": 0.9,
+          "single_split_cov90_cp_ci95": [
+            0.823777,
+            0.950995
+          ],
+          "single_split_cov95": 0.95,
+          "single_split_cov95_cp_ci95": [
+            0.887165,
+            0.983568
+          ],
+          "resplit20_cov90_med_range": [
+            0.905,
+            0.8,
+            0.97
+          ],
+          "resplit20_cov95_med_range": [
+            0.955,
+            0.87,
+            0.98
+          ],
+          "beta_binom_band90": [
+            0.81,
+            0.97
+          ],
+          "beta_binom_band95": [
+            0.88,
+            1.0
+          ]
+        },
+        "nominal_frozen_shift_audit": {
+          "frozen_radius_mm": {
+            "q90": 10.4934,
+            "q95": 11.1634
+          },
+          "shifted_cov90": 0.73,
+          "shifted_cov90_cp_ci95": [
+            0.631984,
+            0.813934
+          ],
+          "shifted_cov95": 0.81,
+          "shifted_cov95_cp_ci95": [
+            0.719302,
+            0.881557
+          ],
+          "silent_undercoverage_90": true,
+          "silent_undercoverage_95": true
+        }
+      }
+    }
+  ]
+}

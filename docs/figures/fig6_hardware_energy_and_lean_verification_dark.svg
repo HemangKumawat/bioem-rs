@@ -5,23 +5,23 @@
   <rect x="24" y="68" width="520" height="360" rx="6" fill="#101822" stroke="#1E2D3E"/>
   <text x="38.0" y="92.0" fill="#EAF0F6" font-size="12.2" font-weight="650" text-anchor="start">A. Gatekept Wall-Clock Speedups Over Established Baselines (Log Scale)</text>
   <text x="239.0" y="144.0" fill="#EAF0F6" font-size="10.5" font-weight="550" text-anchor="end">EEG 5.34M Transfer (vs C++ DUNEuro)</text>
-  <rect x="249" y="130.0" width="61.1" height="20" rx="3" fill="#38BDF8"/>
-  <text x="316.1" y="144.0" fill="#EAF0F6" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">17.0x xfer / 16.8x wall</text>
+  <rect x="249" y="130.0" width="108.5" height="20" rx="3" fill="#38BDF8"/>
+  <text x="363.5" y="144.0" fill="#EAF0F6" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">17.0x xfer / 16.8x wall</text>
   <text x="239.0" y="191.0" fill="#EAF0F6" font-size="10.5" font-weight="550" text-anchor="end">MEG 5.34M Transfer (vs C++ DUNEuro)</text>
-  <rect x="249" y="177.0" width="67.4" height="20" rx="3" fill="#2DD4BF"/>
-  <text x="322.4" y="191.0" fill="#EAF0F6" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">22.8x (4.6s vs 104.5s)</text>
+  <rect x="249" y="177.0" width="119.8" height="20" rx="3" fill="#2DD4BF"/>
+  <text x="374.8" y="191.0" fill="#EAF0F6" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">22.8x (4.6s vs 104.5s)</text>
   <text x="239.0" y="238.0" fill="#EAF0F6" font-size="10.5" font-weight="550" text-anchor="end">LSUB2 Apply (vs C++ DUNEuro)</text>
-  <rect x="249" y="224.0" width="74.2" height="20" rx="3" fill="#2DD4BF"/>
-  <text x="329.2" y="238.0" fill="#EAF0F6" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">31.2x</text>
-  <text x="239.0" y="285.0" fill="#EAF0F6" font-size="10.5" font-weight="550" text-anchor="end">Subspace BDF2-CR RTS (vs Dense n=240)</text>
-  <rect x="249" y="271.0" width="87.5" height="20" rx="3" fill="#A78BFA"/>
-  <text x="342.5" y="285.0" fill="#EAF0F6" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">57.9x (2.9e-13 parity)</text>
-  <text x="239.0" y="332.0" fill="#EAF0F6" font-size="10.5" font-weight="550" text-anchor="end">34.66M Ernie POD-ROM (vs GPU FEM)</text>
-  <rect x="249" y="318.0" width="197.4" height="20" rx="3" fill="#F59E0B"/>
-  <text x="257.0" y="332.0" fill="#0A1017" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">9,485x (4.66 ms/head)</text>
-  <text x="239.0" y="379.0" fill="#EAF0F6" font-size="10.5" font-weight="550" text-anchor="end">5.34M WWU-6c POD-ROM (vs DUNEuro)</text>
-  <rect x="249" y="365.0" width="254.5" height="20" rx="3" fill="#F59E0B"/>
-  <text x="257.0" y="379.0" fill="#0A1017" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">134,000x (1.12 ms/head)</text>
+  <rect x="249" y="224.0" width="131.8" height="20" rx="3" fill="#2DD4BF"/>
+  <text x="386.8" y="238.0" fill="#EAF0F6" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">31.2x</text>
+  <text x="239.0" y="285.0" fill="#EAF0F6" font-size="10.5" font-weight="550" text-anchor="end">TetMesHead 4.52M 9c (vs C++ DUNEuro)</text>
+  <rect x="249" y="271.0" width="141.4" height="20" rx="3" fill="#A78BFA"/>
+  <text x="396.4" y="285.0" fill="#EAF0F6" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">40.1x (2.3e-8 parity)</text>
+  <text x="239.0" y="332.0" fill="#EAF0F6" font-size="10.5" font-weight="550" text-anchor="end">Subspace CR-RTS (vs Dense n=1,500, 8t)</text>
+  <rect x="249" y="318.0" width="213.6" height="20" rx="3" fill="#F59E0B"/>
+  <text x="257.0" y="332.0" fill="#0A1017" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">264x (99.0s vs 0.37s; &lt;=3.7e-10)</text>
+  <text x="239.0" y="379.0" fill="#EAF0F6" font-size="10.5" font-weight="550" text-anchor="end">Subspace RW-RTS (vs Dense n=3,000, 8t)</text>
+  <rect x="249" y="365.0" width="238.0" height="20" rx="3" fill="#F59E0B"/>
+  <text x="257.0" y="379.0" fill="#0A1017" font-size="9.8" font-weight="700" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">499x (91.1s vs 0.18s; &lt;=3.7e-10)</text>
   <rect x="562" y="68" width="494" height="360" rx="6" fill="#101822" stroke="#1E2D3E"/>
   <text x="576.0" y="92.0" fill="#EAF0F6" font-size="12.0" font-weight="650" text-anchor="start">B. Lean 4 Formal Proof Suite: 85 / 85 Theorems (18 Modules, 0 sorryAx)</text>
   <rect x="576" y="114.0" width="466" height="27" rx="4" fill="#0A1017" stroke="#1E2D3E"/>

@@ -4,7 +4,7 @@
   <text x="24.0" y="48.0" fill="#93A7BC" font-size="11.5" font-weight="500" text-anchor="start">Exact invariant-subspace RTS eliminates causal phase lag · Empirical BAE covariance improves calibration under 3x skull &amp; Hybrid mismatch</text>
   <rect x="24" y="68" width="505" height="365" rx="6" fill="#101822" stroke="#1E2D3E"/>
   <text x="38.0" y="92.0" fill="#EAF0F6" font-size="12.2" font-weight="650" text-anchor="start">A. 223,146-DOF New York Head: Filter vs Exact Subspace RTS</text>
-  <text x="38.0" y="113.0" fill="#2DD4BF" font-size="10" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">Measured: 15 s/RTS · 3.40 GiB peak RSS (5.0 MiB cov state, 0 swap)</text>
+  <text x="38.0" y="113.0" fill="#2DD4BF" font-size="10" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">223k Rust: 19.9 s · 654 MiB RSS (0 swap) · OpenBLAS 8t: 8.39 s · 499x @ n=3k</text>
   <rect x="38" y="132" width="477" height="44" rx="5" fill="#0A1017" stroke="#1E2D3E"/>
   <text x="48.0" y="150.0" fill="#EAF0F6" font-size="11.5" font-weight="650" text-anchor="start">RW Scalar Filter</text>
   <text x="48.0" y="167.0" fill="#93A7BC" font-size="9.5" font-weight="600" text-anchor="start" font-family="ui-monospace, JetBrains Mono, Menlo, monospace">10 dB: 21.28 mm (lag +4.0 ms, r=0.781)</text>

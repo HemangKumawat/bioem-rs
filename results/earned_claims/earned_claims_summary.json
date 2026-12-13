@@ -1,0 +1,20 @@
+{
+  "suite": "bioem_earned_claims_production",
+  "experiments": [
+    "exp1_subspace_skf",
+    "exp1b_patient_impact_falsifier",
+    "exp2a_tetmeshead_9c",
+    "exp2b_wwu6c_rom_ood_aniso",
+    "exp3_cem_lu_and_safety",
+    "exp4_clinical_psychosis_med_audit"
+  ],
+  "zero_nan_check": {
+    "exp1_subspace_skf.json": true,
+    "exp1b_patient_impact_falsifier.json": true,
+    "exp2a_tetmeshead_9c.json": true,
+    "exp2b_wwu6c_rom_ood_aniso.json": true,
+    "exp3_cem_lu_and_safety.json": true,
+    "exp4_clinical_psychosis_med_audit.json": true
+  },
+  "telemetry_summary_file": "telemetry_summary.json"
+}

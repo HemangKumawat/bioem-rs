@@ -1,0 +1,66 @@
+{
+  "captured_utc": "2026-12-13T12:13:03+00:00",
+  "hostname": "workstation_rtx5070ti",
+  "os": {
+    "system": "Linux",
+    "distro": "Omarchy",
+    "version_id": "4.6.0",
+    "build_id": "4.6.0",
+    "omarchy_pkg": "4.6.0-1",
+    "kernel_pkg": "1:7.3.6-11",
+    "release": "7.3.6-11-omarchy",
+    "version": "#1 SMP PREEMPT_DYNAMIC Wed, 02 Dec 2026 19:36:26 +0000"
+  },
+  "cpu": {
+    "logical_cpus": 24,
+    "architecture": "x86_64",
+    "model": "13th Gen Intel(R) Core(TM) i7-13700",
+    "cores_per_socket": 16,
+    "sockets": 1,
+    "max_mhz": 5200.0,
+    "l3_cache": "30 MiB (1 instance)"
+  },
+  "memory": {
+    "ram_total_mib": 31794.77,
+    "swap_total_mib": 111669.96,
+    "baseline_ram_used_mib": 12252.7,
+    "baseline_swap_used_mib": 7644.23
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "vram_total_mib": 16303.0,
+    "driver_version": "620.73.04",
+    "pcie_gen_max": 5,
+    "pcie_width_max": 16,
+    "power_limit_w": 300.0,
+    "vbios_version": "98.03.58.00.E6"
+  },
+  "cpu_rapl_readable": false,
+  "drivers_and_packages": {
+    "omarchy": "4.6.0-1",
+    "linux-omarchy": "1:7.3.6-11",
+    "nvidia-utils": "620.73.04-1",
+    "cuda": "13.5.0-1"
+  },
+  "storage": [
+    {
+      "raw": "zram0                               8G"
+    },
+    {
+      "raw": "nvme0n1 Samsung SSD 980 PRO 1TB 931.5G nvme"
+    },
+    {
+      "raw": "nvme1n1 WD_BLACK SN770M 2TB       1.8T nvme"
+    }
+  ],
+  "software": {
+    "python": "3.12.14",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "glibc": "ldd (GNU libc) 2.44",
+    "git_sha": null
+  },
+  "extra": {
+    "run_name": "earned_claims_exp2_exp3"
+  }
+}
