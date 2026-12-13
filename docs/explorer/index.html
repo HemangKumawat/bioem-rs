@@ -757,36 +757,36 @@ button, input, select { font: inherit; color: inherit; }
     </section>
 
     <!-- Before vs. Now: 16-Core CPU (32 GB RAM) vs. GPU & Subspace Engine -->
-    <section class="panel" id="cpu-vs-gpu" aria-label="16-Core CPU versus GPU compute time, memory, and electricity comparison">
+    <section class="panel" id="cpu-vs-gpu" aria-label="Measured 16-Core CPU versus GPU compute time, memory, and NVML energy">
       <div class="panel-head">
         <div>
-          <h2 class="panel-title">Before vs. Now: 16-Core CPU (32 GB RAM) vs. Our GPU &amp; Subspace Engine</h2>
-          <span class="panel-sub">Plain-English wall-clock, memory, and electricity comparison &mdash; measured single-run C++ CPU timings on the same i7-13700 / 32 GB RAM host (~125 W CPU est.) vs. measured 4 Hz RTX 5070 Ti telemetry (~195 W median, 0.0 MiB swap)</span>
+          <h2 class="panel-title">Measured Hardware Benchmarks: 16-Core CPU vs. GPU &amp; Subspace Engine</h2>
+          <span class="panel-sub">Directly timed C++ CPU vs. Rust GPU runs on the same i7-13700 / 32 GB RAM host, plus measured 4 Hz RTX 5070 Ti telemetry (NVML Wh, RSS, 0.0 MiB swap). No extrapolated CPU runtimes.</span>
         </div>
-        <span class="pill pill-teal tnum">Same Host &middot; Measured + Linear Single-Run Scaling</span>
+        <span class="pill pill-teal tnum">Same Host &middot; Measured Only</span>
       </div>
 
       <div style="padding:14px;display:flex;flex-direction:column;gap:14px">
         <div class="ribbon">
           <div class="metric-tile" style="background:var(--well)">
             <span class="metric-label">Single-Head FEM / MEG Speedup</span>
-            <span class="metric-val" style="color:var(--teal)">23&times;&ndash;24&times; faster</span>
-            <span class="metric-note">5.34M EEG: 190.7 s &rarr; 8.24 s &middot; MEG: 162.7 s &rarr; 6.75 s (4.19 s GPU)</span>
+            <span class="metric-val" style="color:var(--teal)">23.1&times;&ndash;24.1&times; faster</span>
+            <span class="metric-note">Measured 1:1 &middot; 5.34M EEG: 190.7 s &rarr; 8.24 s &middot; MEG: 162.7 s &rarr; 6.75 s</span>
           </div>
           <div class="metric-tile" style="background:var(--well)">
-            <span class="metric-label">N=30 Lifespan Sobol UQ (330k Heads)</span>
-            <span class="metric-val" style="color:var(--cyan)">~3,700&times; faster</span>
-            <span class="metric-note">~1.5 years on 16-core CPU &rarr; 3.45 h on GPU POD-ROM</span>
+            <span class="metric-label">N=30 Lifespan Sobol (330k ROM)</span>
+            <span class="metric-val" style="color:var(--cyan)">3.45 h &middot; 0.57 kWh</span>
+            <span class="metric-note">124.2M tets &middot; 2.29 GiB RSS &middot; 0.0 MiB swap (NVML measured)</span>
           </div>
           <div class="metric-tile" style="background:var(--well)">
-            <span class="metric-label">Electricity Saved (CPU Est. vs. GPU)</span>
-            <span class="metric-val" style="color:var(--amber)">13&times;&ndash;2,800&times; less Wh</span>
-            <span class="metric-note">~1,600 kWh est. &rarr; 0.57 kWh NVML &middot; Unit 5+6: 67.2 Wh (~&euro;0.02)</span>
+            <span class="metric-label">Unit 5+6 Full Campaign</span>
+            <span class="metric-val" style="color:var(--amber)">23m 45s &middot; 67.2 Wh</span>
+            <span class="metric-note">3 papers + N=30 CEM tDCS &amp; tTIS &middot; 7.16 GiB RSS &middot; 0.0 MiB swap</span>
           </div>
           <div class="metric-tile" style="background:var(--well)">
-            <span class="metric-label">Memory Footprint (Dense vs. Subspace)</span>
-            <span class="metric-val" style="color:var(--violet)">2.9M&times; less RAM</span>
-            <span class="metric-note">14.49 TiB OOM on 32 GB CPU &rarr; 5.0 MiB &middot; 0.0 MiB swap</span>
+            <span class="metric-label">223k-DOF NYHead RTS Smoother</span>
+            <span class="metric-val" style="color:var(--violet)">15 s &middot; 3.40 GiB RSS</span>
+            <span class="metric-note">5.0 MiB cov state &middot; 0.0 MiB swap &middot; 2.1e-14 dense parity (n=240)</span>
           </div>
         </div>
 
@@ -795,99 +795,99 @@ button, input, select { font: inherit; color: inherit; }
             <thead>
               <tr>
                 <th>Workload</th>
-                <th>16-Core CPU (32 GB RAM)</th>
-                <th>Our Engine (RTX 5070 Ti)</th>
-                <th>Speedup / RAM</th>
-                <th>Electricity (Est. CPU vs. Measured GPU)</th>
+                <th>16-Core CPU / Dense Baseline</th>
+                <th>Our Engine (32 GB / RTX 5070 Ti)</th>
+                <th>Measured Comparison</th>
+                <th>Measured NVML GPU Energy</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>
                   <strong>5.34M-tet WWU-6c EEG Transfer (73 ch)</strong>
-                  <span class="cmp-sub">Directly measured on same host (C++ DUNEuro vs. Rust AMGX, Dec 12)</span>
+                  <span class="cmp-sub">Directly measured 1:1 on same host (C++ DUNEuro vs. Rust AMGX)</span>
                 </td>
                 <td class="tnum">190.65 s<span class="cmp-sub">32.20 s init + 158.45 s solve</span></td>
                 <td class="tnum" style="color:var(--teal);font-weight:650">8.24 s<span class="cmp-sub">6.08 s GPU solve</span></td>
-                <td><span class="cmp-tag cmp-tag-teal">23.1&times; faster (25.8&times; tr)</span></td>
-                <td class="tnum">~6.6 Wh est. &rarr; <strong style="color:var(--teal)">~0.45 Wh</strong><span class="cmp-sub">~15&times; less energy</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">23.1&times; wall (25.8&times; tr)</span></td>
+                <td class="tnum">CPU RAPL N/A<span class="cmp-sub">Single-solve slice</span></td>
               </tr>
               <tr>
                 <td>
                   <strong>5.34M-tet WWU-6c MEG Transfer (48 ch)</strong>
-                  <span class="cmp-sub">Directly measured on same host (C++ DUNEuro vs. Rust AMGX, Dec 12)</span>
+                  <span class="cmp-sub">Directly measured 1:1 on same host (C++ DUNEuro vs. Rust AMGX)</span>
                 </td>
                 <td class="tnum">162.73 s<span class="cmp-sub">48.32 s init + 114.41 s solve</span></td>
                 <td class="tnum" style="color:var(--teal);font-weight:650">6.75 s wall<span class="cmp-sub">4.76 s transfer &middot; 4.19 s GPU</span></td>
-                <td><span class="cmp-tag cmp-tag-teal">24.1&times; (27.3&times; GPU)</span></td>
-                <td class="tnum">~5.6 Wh est. &rarr; <strong style="color:var(--teal)">~0.37 Wh</strong><span class="cmp-sub">~15&times; less energy</span></td>
+                <td><span class="cmp-tag cmp-tag-teal">24.1&times; wall (27.3&times; GPU)</span></td>
+                <td class="tnum">CPU RAPL N/A<span class="cmp-sub">Single-solve slice</span></td>
               </tr>
               <tr>
                 <td>
                   <strong>1.86M-tet Slide 48 Aniso Validation (748 ch, 84 dipoles, 3 rays)</strong>
-                  <span class="cmp-sub">Directly measured on same host (T0 Drechsler &amp; Lew 1:10 skull)</span>
+                  <span class="cmp-sub">Directly measured 1:1 on same host (T0 Drechsler &amp; Lew 1:10 skull)</span>
                 </td>
                 <td class="tnum">434.2 s C++ LSUB2<span class="cmp-sub">2,611 s Full Sub</span></td>
                 <td class="tnum" style="color:var(--teal);font-weight:650">74.2 s<span class="cmp-sub">Rust GPU LSUB2 (0.0000 mm diff)</span></td>
                 <td><span class="cmp-tag cmp-tag-teal">5.8&times; vs C++ (35.2&times; vs Sub)</span></td>
-                <td class="tnum">~15.1 Wh est. &rarr; <strong style="color:var(--teal)">~3.5 Wh</strong><span class="cmp-sub">~4&times; less energy</span></td>
+                <td class="tnum">CPU RAPL N/A<span class="cmp-sub">Measured wall times</span></td>
               </tr>
               <tr>
                 <td>
                   <strong>5.34M-tet WWU-6c 90-Dipole Leadfield</strong>
-                  <span class="cmp-sub">Algorithmic speedup: Full Subtraction vs. Local Subtraction N=2</span>
+                  <span class="cmp-sub">Directly measured: Full Subtraction vs. Local Subtraction N=2</span>
                 </td>
                 <td class="tnum">264.1 s<span class="cmp-sub">Full Subtraction (all 5.34M tets)</span></td>
                 <td class="tnum" style="color:var(--teal);font-weight:650">0.257 s<span class="cmp-sub">LSUB N=2 (0.71% med RDM)</span></td>
                 <td><span class="cmp-tag cmp-tag-teal">1,029&times; faster</span></td>
-                <td class="tnum">~9.2 Wh est. &rarr; <strong style="color:var(--teal)">~0.01 Wh</strong><span class="cmp-sub">~900&times; less energy</span></td>
+                <td class="tnum">CPU RAPL N/A<span class="cmp-sub">Measured wall times</span></td>
               </tr>
               <tr>
                 <td>
-                  <strong>N = 30 Lifespan 9-Tissue Sobol UQ (330,000 heads)</strong>
-                  <span class="cmp-sub">124.2M tets total &middot; CPU estimate scaled from ~140 s/head measured solve</span>
+                  <strong>N = 30 Lifespan 9-Tissue Sobol UQ (330,000 ROM heads)</strong>
+                  <span class="cmp-sub">124.2M tets total &middot; GPU POD-ROM campaign (not run on CPU)</span>
                 </td>
-                <td class="tnum" style="color:var(--coral)">~1.5 years<span class="cmp-sub">~12,800 h continuous 16-core CPU</span></td>
+                <td class="tnum">Not run on CPU<span class="cmp-sub">GPU-only campaign</span></td>
                 <td class="tnum" style="color:var(--teal);font-weight:650">3.45 hours<span class="cmp-sub">12,407 s &middot; 2.29 GiB RSS &middot; 0 MiB swap</span></td>
-                <td><span class="cmp-tag cmp-tag-amber">~3,700&times; faster</span></td>
-                <td class="tnum">~1,600 kWh est. &rarr; <strong style="color:var(--teal)">0.57 kWh NVML</strong><span class="cmp-sub">~2,800&times; less (~0.5 yr home power saved)</span></td>
+                <td><span class="cmp-tag cmp-tag-amber">Measured GPU only</span></td>
+                <td class="tnum"><strong style="color:var(--teal)">0.57 kWh NVML</strong><span class="cmp-sub">570.1 Wh measured 4 Hz</span></td>
               </tr>
               <tr>
                 <td>
                   <strong>5.34M-tet WWU-6c 2 kHz Capacitive CEM (73 patches)</strong>
-                  <span class="cmp-sub">Complex impedance tTIS &middot; Direct Sparse-LU vs. Shift-Invariant Real-Arnoldi GPU</span>
+                  <span class="cmp-sub">Complex impedance tTIS &middot; Shift-Invariant Real-Arnoldi GPU</span>
                 </td>
-                <td class="tnum" style="color:var(--coral)">OOM / Infeasible<span class="cmp-sub">&gt;10.5 min even on a 55k-node sphere</span></td>
+                <td class="tnum" style="color:var(--coral)">Direct LU OOM (32 GB)<span class="cmp-sub">SciPy LU verified on 55k sphere (1.45e-13)</span></td>
                 <td class="tnum" style="color:var(--teal);font-weight:650">32.1 s<span class="cmp-sub">5 Krylov steps &middot; 943 MiB VRAM &middot; 1.37e-11 res</span></td>
-                <td><span class="cmp-tag cmp-tag-coral">OOM &rarr; 32 s</span></td>
-                <td class="tnum">Unrunnable (32 GB) &rarr; <strong style="color:var(--teal)">~1.7 Wh</strong><span class="cmp-sub">0.0 s re-setup across frequencies</span></td>
+                <td><span class="cmp-tag cmp-tag-coral">&lt;1 GiB VRAM</span></td>
+                <td class="tnum">Included in Unit 5+6<span class="cmp-sub">0.0 s re-setup across freqs</span></td>
               </tr>
               <tr>
                 <td>
                   <strong>223k-DOF NYHead Dynamic RTS Kalman Smoother</strong>
-                  <span class="cmp-sub">Exact FP64 dense RTS memory formula (8 &times; N&sup2; &times; T) vs. subspace-skf</span>
+                  <span class="cmp-sub">74,382 cortical sources &times; 3, 128 ch, 40 steps (pure-Rust CPU)</span>
                 </td>
-                <td class="tnum" style="color:var(--coral)">OOM (14.49 TiB)<span class="cmp-sub">464&times; larger than 32 GB RAM (CR: 58 TiB)</span></td>
-                <td class="tnum" style="color:var(--teal);font-weight:650">90 s &middot; 5.0 MiB<span class="cmp-sub">1e-13 exact dense parity</span></td>
-                <td><span class="cmp-tag cmp-tag-violet">2,900,000&times; RAM</span></td>
-                <td class="tnum">Unrunnable (32 GB) &rarr; <strong style="color:var(--teal)">~3.0 Wh</strong><span class="cmp-sub">Fits in L2/L3 cache</span></td>
+                <td class="tnum">Not run at 223k<span class="cmp-sub">Dense 1:1 parity at n=240: 198&times; RW / 57.9&times; CR</span></td>
+                <td class="tnum" style="color:var(--teal);font-weight:650">15 s/RTS &middot; 3.40 GiB RSS<span class="cmp-sub">90 s all 6 &middot; 5.0 MiB cov state &middot; 0 swap</span></td>
+                <td><span class="cmp-tag cmp-tag-violet">2.1e-14 parity (n=240)</span></td>
+                <td class="tnum">1.26 Wh (idle GPU)<span class="cmp-sub">CPU-only Rust run</span></td>
               </tr>
               <tr>
                 <td>
                   <strong>Full Unit 5+6 Campaign (3 Papers + N=30 tDCS &amp; tTIS)</strong>
                   <span class="cmp-sub">End-to-end campaign &middot; select <code>unit5_cem_tdcs_ttis</code> above for 4 Hz trace</span>
                 </td>
-                <td class="tnum" style="color:var(--coral)">~15+ hours + OOM<span class="cmp-sub">~15 h DC-only scaling + OOM on 5.34M tTIS</span></td>
-                <td class="tnum" style="color:var(--teal);font-weight:650">23m 45s<span class="cmp-sub">1,425 s &middot; 65.6 &deg;C peak &middot; 0 MiB swap</span></td>
-                <td><span class="cmp-tag cmp-tag-amber">~38&times;+ faster</span></td>
-                <td class="tnum">~1.9+ kWh est. &rarr; <strong style="color:var(--teal)">67.2 Wh NVML</strong><span class="cmp-sub">~28&times; less energy (~&euro;0.02 electricity)</span></td>
+                <td class="tnum">Not run on CPU<span class="cmp-sub">GPU-only campaign</span></td>
+                <td class="tnum" style="color:var(--teal);font-weight:650">23m 45s<span class="cmp-sub">1,425 s &middot; 7.16 GiB RSS &middot; 0 MiB swap</span></td>
+                <td><span class="cmp-tag cmp-tag-amber">Measured GPU only</span></td>
+                <td class="tnum"><strong style="color:var(--teal)">67.2 Wh NVML</strong><span class="cmp-sub">Peak 65.6 &deg;C, 4 Hz logged</span></td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="callout-box">
-          <strong>Estimation basis (no hidden assumptions):</strong> Single-head CPU timings (rows 1&ndash;4) were measured directly on the same 16-core Intel i7-13700 / 32 GB RAM workstation running official C++ DUNEuro. Population wall-clock estimates (rows 5 &amp; 8) scale linearly from those measured single-head runs; OOM memory figures (rows 6 &amp; 7) come from exact FP64 matrix sizing and failed 32 GB direct-LU attempts. CPU electricity uses a conservative ~125 W sustained 16-thread package power reference (<code>W &times; hours</code>), while GPU electricity uses measured 4 Hz NVML board watt-hours (and measured ~195 W median power for single-solve slices).
+          <strong>Measurement basis:</strong> Rows 1&ndash;4 are directly timed 1:1 runs on the same 16-core Intel i7-13700 / 32 GB RAM workstation. Rows 5&ndash;8 were not executed end-to-end on CPU or dense baselines, so only directly measured wall time, peak RSS/VRAM, swap, and 4 Hz NVML GPU energy are reported (CPU RAPL sensors were unreadable on this host).
         </div>
       </div>
     </section>

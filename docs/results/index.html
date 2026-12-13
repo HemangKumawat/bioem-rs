@@ -308,9 +308,9 @@ const PLAIN_BY_PILLAR = {
   },
   nyhead_bae: {
     q: "Can we run a full 223,146-variable brain-wave smoother on a normal workstation and fix wrong skull assumptions automatically?",
-    f: "Exact subspace algebra shrinks RAM from 14.49 terabytes to 5.0 megabytes (2.9 million× smaller) at machine precision. Low-rank Bayesian Approximation Error (BAE) whitening cuts skull-mismatch error by 32.1% on external Zenodo data.",
+    f: "Exact subspace algebra runs the full 223,146-DOF RTS smoother in ~15 s and 3.40 GiB peak RSS (5.0 MiB covariance state, 0 swap; 2.1e-14 dense parity at n=240 + Lean 4 proof). Low-rank Bayesian Approximation Error (BAE) whitening cuts skull-mismatch error by 32.1% on external Zenodo data.",
     w: "Makes high-resolution whole-brain Kalman smoothing practical on ordinary hardware while protecting against real-world skull conductivity errors.",
-    params: "223k-DOF New York Head + UCL QuSpin OPM M100 (572 trials) + external Zenodo 22042624 (18,426 dipoles) · 0.0 MiB swap · 380.1× faster than dense"
+    params: "223k-DOF New York Head + UCL QuSpin OPM M100 (572 trials) + external Zenodo 22042624 (18,426 dipoles) · 3.40 GiB peak RSS · 0.0 MiB swap · 198× RW / 57.9× CR-RTS vs dense (n=240)"
   },
   multiscale_lsub: {
     q: "If we make a 3D brain mesh super fine (34.66 million tetrahedra), can simple Partial Integration catch up to Local Subtraction?",
@@ -667,7 +667,7 @@ function buildPillars(d) {
         { k: "CTF MEG-271 N20m Scan GOF", v: fmt(g1Fals.meg_n20m?.gof_pct, "%"), n: `Colocalized ${fmt(g1Fals.eeg_to_meg_n20m_peak_colocalization_mm ?? g1Fals.eeg_to_meg_n20_colocalization_mm, " mm")} from EEG N20 (97.55% @ 22.5 ms)`, cls: "teal" },
         { k: "Joint EMEG-344 N20 Scan GOF", v: fmt(g1Fals.joint_emeg_n20?.gof_pct, "%"), n: "Real 1,198-trial human SEP + SEF (542 CTF coils in 91.7s)", cls: "teal" },
         { k: "N20 Peak Error (EEG -> Joint RTS)", v: g1Joint.cr_rts_block3?.dist_to_track_a_mm ? `${g1Eeg.cr_filt_block3?.dist_to_track_a_mm} -> ${g1Joint.cr_rts_block3.dist_to_track_a_mm} mm` : "Pending", n: "Distance to Track A full-sub (-48.9%)", cls: "amber" },
-        { k: "Dense vs Subspace CR-RTS Parity", v: "9.45e-14", n: "380.1x speedup at n=600, SI-whitened 1e-22 verified" },
+        { k: "Dense vs Subspace RTS Parity", v: "2.1e-14 – 4.4e-13", n: "Measured at n=240 (198x RW / 57.9x CR-RTS), SI-whitened 1e-22 verified" },
       ],
       tableTitle: "Real Human N20 & P22 Modality Complementarity",
       rows: [
@@ -683,8 +683,8 @@ function buildPillars(d) {
       modalities: ["EEG", "OPM-MEG"],
       groupDiff: "Tampere distributed Bayesian/Kalman solvers (Subspace SKF/RTS + BAE) vs. Münster focal dipole VarPro fitting.",
       name: "223k NYHead RTS & BAE-Whitened SKF",
-      badge: ny.avoided_dense_rw_rts_tib ? `${ny.avoided_dense_rw_rts_tib} TiB cut` : "Campaign G2+H",
-      desc: "5.0 MiB vs 14.49 TiB dense RTS smoother, UCL OPM M100 RTS, WWU-6c & Zenodo 22042624 BAE.",
+      badge: "223k DOF · 0 swap",
+      desc: "223k-DOF NYHead RTS in 15 s / 3.40 GiB RSS, UCL OPM M100 RTS, WWU-6c & Zenodo 22042624 BAE.",
       fig: "fig5_nyhead_223k_and_opm_bae_skf",
       theorems: [
         "SubspaceKalman.subspace_rts_cov_in_subspace",
@@ -692,7 +692,7 @@ function buildPillars(d) {
         "SubspaceKalman.bdf2_noise_variance_and_cross_cov"
       ],
       metrics: [
-        { k: "NYHead 223k RTS RAM Saved", v: ny.avoided_dense_rw_rts_tib ? `${ny.subspace_rts_storage_mib} MiB vs ${ny.avoided_dense_rw_rts_tib} TiB` : "5.0 MiB vs 14.49 TiB", n: "2,900,000x RAM reduction (57.97 TiB CR-RTS); 0.0 ms lag, r=0.9919", cls: "teal" },
+        { k: "NYHead 223k-DOF RTS Footprint", v: "15 s · 3.40 GiB RSS", n: "5.0 MiB RTS cov state · 0.0 MiB swap · 0.0 ms lag, r=0.9919 · 2.1e-14 dense parity (n=240)", cls: "teal" },
         { k: "WWU-6c 3x Skull BAE chi2/dof", v: bae.naive_skf ? `${bae.naive_skf.median_chi2_per_dof} -> ${bae.bae_whitened_skf.median_chi2_per_dof}` : "Pending", n: bae.local_bae_rank2_median_pct ? `6.17x better calibration · ${bae.local_bae_rank2_median_pct}% local rank-2 · 0.0 mm med LE` : "Zero extra runtime cost", cls: "teal" },
         { k: "External Zenodo 22042624 chi2/dof", v: extInv.naive_chi2_per_dof_median ? `${extInv.naive_chi2_per_dof_median} -> ${extInv.bae_chi2_per_dof_median}` : "Pending", n: extInv.bae_rts_median_mm ? `18,426 dipoles · BAE-RTS cuts LE ${extInv.naive_rts_median_mm} -> ${extInv.bae_rts_median_mm} mm (-32.1%)` : "18,426 cortical dipoles (Hybrid vs FEM)", cls: "amber" },
         { k: "UCL OPM M100 RAD Filt -> RTS", v: g2.g2_2_ucl_opm_auditory_rts ? `${g2.g2_2_ucl_opm_auditory_rts.subsets.RAD.methods.rw_filt_block3.top1pct_dispersion_mm} -> ${g2.g2_2_ucl_opm_auditory_rts.subsets.RAD.methods.rw_rts_block3.top1pct_dispersion_mm} mm` : "24.16 -> 14.18 mm", n: "Real 572-trial human wearable QuSpin OPM (-41.3% spread)" },
@@ -901,9 +901,9 @@ function buildPillars(d) {
         ["GPU & Compute Architecture", "RTX 5070 Ti (16,303 MiB GDDR7)", "Blackwell SM 12.0, 4th-gen RT Cores, FP64 AMGX"],
         ["Host OS & Drivers", "Omarchy 4.6.0-1 · Linux 7.3.6", "NVIDIA 620.73.04 · CUDA 13.5 · Vulkan 1.4.357"],
         ["Pure-Rust Native Engines", "duneuro-amgx · bioem-rt · subspace-skf · bioem-view", "44/44 Rust tests · 0 clippy warnings (-D warnings) · #![forbid(unsafe_code)] core"],
-        ["CPU vs. GPU: Single-Head 5.34M EEG / MEG", "23x–24x faster · ~15x less Wh", "16-core CPU 190.7 s -> 8.24 s (EEG) · 162.7 s -> 6.75 s / 4.19 s GPU (MEG)"],
-        ["CPU vs. GPU: N=30 Lifespan 330k Sobol UQ", "~3,700x faster · ~2,800x less Wh", "~1.5 yr (~1,600 kWh est.) on 16-core CPU -> 3.45 h (0.57 kWh NVML, 0 MiB swap)"],
-        ["32 GB RAM OOM Barrier Broken (CEM & RTS)", "OOM -> 32.1 s / 5.0 MiB RAM", "5.34M 2 kHz CEM (<1 GiB VRAM) · 223k RTS (14.49 TiB -> 5.0 MiB) · Full table in Hardware & Thermals tab"],
+        ["CPU vs. GPU: Single-Head 5.34M EEG / MEG", "23.1x–24.1x faster (measured)", "Same host: 16-core CPU 190.7 s -> 8.24 s (EEG) · 162.7 s -> 6.75 s (MEG)"],
+        ["N=30 Lifespan 330k Sobol UQ (GPU ROM)", "3.45 h · 0.57 kWh NVML", "124.2M tets · 2.29 GiB peak RSS · 0.0 MiB swap (not run on CPU)"],
+        ["Large-Scale Memory Footprint (32 GB Host)", "32.1 s / 3.40 GiB RSS", "5.34M 2 kHz CEM (<1 GiB VRAM) · 223k NYHead RTS (15 s, 3.40 GiB RSS, 0 swap)"],
       ]
     }
   ];
@@ -923,8 +923,8 @@ function renderKpis(d) {
         <span class="ledger-val">34.66M tets</span>
       </div>
       <div class="ledger-row">
-        <div class="ledger-label">223k-DOF RTS RAM reduction<span class="ledger-note">5.0 MiB vs. 14.49 TiB dense (14-digit parity)</span></div>
-        <span class="ledger-val accent">2.9M&times; less RAM</span>
+        <div class="ledger-label">223k-DOF cortical RTS smoother<span class="ledger-note">15 s/run · 3.40 GiB RSS (0 swap) · 2.1e-14 parity (n=240)</span></div>
+        <span class="ledger-val accent">223k DOF · 0 swap</span>
       </div>
     </div>
     <div class="ledger-group">

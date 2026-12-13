@@ -324,9 +324,9 @@
               </tr>
               <tr>
                 <td><strong>7. Exact Dense Kalman / RTS vs. Subspace SKF</strong><br><span class="mono">Identical leadfield &amp; data (m=32, n=240, T=12)</span></td>
-                <td class="mono">Full-rank dense FP64 RW-SKF, BDF2-CR-RTS, OU-RTS, Mat&eacute;rn-3/2 RTS<br>RW wall: 1.35 s (14.49 TiB at 223k DOF)</td>
-                <td class="mono">Pure-Rust <code>subspace-skf</code><br>RW wall: <strong>0.0068 s</strong> (<strong>5.0 MiB</strong> at 223k DOF)</td>
-                <td><strong>13&ndash;14 identical digits</strong> across every smoother (<code>RW-RTS</code> state diff <code>2.13e-14</code>, <code>M32-RTS</code> <code>3.32e-14</code>, <code>CR-RTS</code> <code>4.39e-13</code>), <strong>198&times; faster</strong> &amp; <strong>2.9M&times; less RAM</strong>.</td>
+                <td class="mono">Full-rank dense FP64 RW-SKF, BDF2-CR-RTS, OU-RTS, Mat&eacute;rn-3/2 RTS<br>RW wall: 1.35 s (CR-RTS: 0.572 s)</td>
+                <td class="mono">Pure-Rust <code>subspace-skf</code><br>RW wall: <strong>0.0068 s</strong> (CR-RTS: <strong>0.0099 s</strong>)</td>
+                <td><strong>13&ndash;14 identical digits</strong> across every smoother (<code>RW-RTS</code> <code>2.13e-14</code>, <code>M32-RTS</code> <code>3.32e-14</code>, <code>CR-RTS</code> <code>4.39e-13</code>), <strong>198&times;</strong> RW / <strong>57.9&times;</strong> CR-RTS faster; scales to 223k DOFs in <strong>3.40 GiB peak RSS</strong> (0 swap).</td>
               </tr>
             </tbody>
           </table>
@@ -370,7 +370,7 @@
             </p>
             <ul class="track-bullets">
               <li><strong>IBB M&uuml;nster Track:</strong> 3&times;3 anisotropic tensor FEM (10:1 skull &amp; 6CA white matter), 6-model source comparison, coupled EMEG calibration, convex OPM helmet design.</li>
-              <li><strong>Tampere Collaboration Track:</strong> Factored spatial priors (P<sub>0</sub> = BB<sup>T</sup>), Earth Mover's Distance (EMD) for deep brain sources, 223k-DOF Kalman RTS compression (14.49 TiB &rarr; 5.0 MiB).</li>
+              <li><strong>Tampere Collaboration Track:</strong> Factored spatial priors (P<sub>0</sub> = BB<sup>T</sup>), Earth Mover's Distance (EMD) for deep brain sources, 223k-DOF exact subspace Kalman RTS (3.40 GiB peak RSS, 0 swap).</li>
               <li><strong>Joint Lifespan &amp; Verification:</strong> 30-subject adult lifespan cohort (ages 21.6&ndash;80.2 y, 124.2M tets) for both OPM helmets (330k Sobol heads) and GPU Robin-CEM tDCS / deep-brain capacitive tTIS, physical SQUID + OPM phantoms, and 186 Lean 4 proofs (+ 629 software guards).</li>
               <li><strong>Clinical Psychosis Extension (N=336):</strong> Full N=60 coupled 370-ch EMEG MMN cohort (<code>ds004837</code>: 55/55 Fisher gain med 3.04&times;, <code>R_STG</code> Pitch g=&minus;0.69 p=0.011, <code>MED2SCAN</code> &rho;=+0.60 p=0.0006), 0 dB off-grid UBM inverse kill-switch (<code>promoted=False</code>), N=276 zero-shot UBM benchmarks, and 13 standalone Lean 4 proofs.</li>
             </ul>
@@ -431,10 +431,10 @@
                 <td><b>23.3&times; lower error</b> after discovering and fixing two upstream MEG Local Subtraction bugs in C++ DUNEuro.<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">Unpatched</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>6.16 mm</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Patched</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:4%"></div></div><span>0.26 mm</span></div></div></td>
               </tr>
               <tr>
-                <td><strong>Speed &amp; electricity (CPU vs GPU)</strong><span class="cmp-sub">5.34M head &amp; 90-dipole leadfield</span></td>
+                <td><strong>Speed &amp; scale (CPU vs GPU)</strong><span class="cmp-sub">5.34M head &amp; 90-dipole leadfield</span></td>
                 <td class="cmp-ref">16-core CPU: 190.65 s (EEG)<br>Full Sub apply: 264.1 s</td>
                 <td class="cmp-ours">Our Rust GPU: 8.24 s (23.1&times;)<br>LSUB2 apply: 0.257 s (1,029&times;)</td>
-                <td><b>Same physics to 8&ndash;11 digits,</b> 23.1&times;&ndash;1,029&times; faster and ~15&times;&ndash;900&times; less electricity (full N=30 lifespan UQ drops from ~1.5 yr CPU to 3.45 h GPU).<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">CPU 16c</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>190.7 s</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Our GPU</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:4.3%"></div></div><span>8.24 s</span></div></div></td>
+                <td><b>Same physics to 8&ndash;11 digits,</b> measured 23.1&times;&ndash;1,029&times; faster on identical inputs; full N=30 lifespan UQ (330k ROM heads) completed in 3.45 h (0.57 kWh NVML).<div class="cmp-meter"><div class="cmp-meter-row"><span class="cmp-meter-lbl">CPU 16c</span><div class="cmp-track"><div class="cmp-fill-ref" style="width:100%"></div></div><span>190.7 s</span></div><div class="cmp-meter-row"><span class="cmp-meter-lbl">Our GPU</span><div class="cmp-track"><div class="cmp-fill-ours" style="width:4.3%"></div></div><span>8.24 s</span></div></div></td>
               </tr>
               <tr>
                 <td><strong>Deep brain stimulation (N=30)</strong><span class="cmp-sub">Beyond-Thesis Unit 5 &middot; ages 21&ndash;80</span></td>
@@ -493,39 +493,39 @@
           <div class="guide-card">
             <span class="guide-num">6 &middot; Speed, Energy &amp; Trust</span>
             <h3>CPU vs. GPU Speedup, Lean 4 &amp; 4 Hz Telemetry</h3>
-            <p><strong>Lean 4</strong> checks 186 mathematical theorems &amp; lemmas across 26 modules (+ 629 software-contract guards, including 19 single-AST <code>bioem-spec</code> proofs) with zero shortcuts. Every GPU run is also logged 4&times;/s for RAM, temperature, and exact energy (Wh) &mdash; turning weeks-to-years of 16-core / 32 GB CPU compute into minutes while using <strong>13&ndash;2,800&times; less electricity</strong>.</p>
+            <p><strong>Lean 4</strong> checks 186 mathematical theorems &amp; lemmas across 26 modules (+ 629 software-contract guards, including 19 single-AST <code>bioem-spec</code> proofs) with zero shortcuts. Every GPU run is also logged 4&times;/s for RAM, temperature, swap, and measured NVML energy (Wh), alongside directly timed 5.8&times;&ndash;24.1&times; speedups over 16-core C++ DUNEuro.</p>
           </div>
         </div>
 
         <div class="callout-strip" style="margin-top:18px;padding:18px 20px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
             <div>
-              <span class="guide-num">Before vs. Now &middot; Same 32 GB Workstation</span>
-              <h3 style="margin:3px 0 2px;font-size:1.06rem">16-Core CPU (32 GB RAM) vs. Our GPU &amp; Subspace Engine</h3>
-              <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary)">Rough energy (~125 W CPU est. vs. measured 4 Hz RTX 5070 Ti Wh) and wall-clock speedups anchored to measured single-head C++ DUNEuro timings on the same machine.</p>
+              <span class="guide-num">Measured Hardware Benchmarks &middot; Same 32 GB Workstation</span>
+              <h3 style="margin:3px 0 2px;font-size:1.06rem">Directly Timed 16-Core CPU vs. GPU Runs &amp; 4 Hz Telemetry</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary)">Only measured wall times, peak RAM/VRAM, swap, and 4 Hz NVML GPU energy &mdash; no extrapolated CPU runtimes.</p>
             </div>
-            <a class="btn btn-primary" href="explorer/#hardware">Open 4 Hz Thermals &amp; Full CPU vs. GPU Table &rarr;</a>
+            <a class="btn btn-primary" href="explorer/#hardware">Open 4 Hz Thermals &amp; Hardware Table &rarr;</a>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
             <div class="kpi-cell" style="padding:12px 14px">
-              <div class="kpi-value">23&times;&ndash;24&times; faster</div>
+              <div class="kpi-value">23.1&times;&ndash;24.1&times; faster</div>
               <div class="kpi-label">Single-Head 5.34M EEG / MEG</div>
-              <div class="kpi-note">CPU 190.7 s &rarr; 8.24 s (EEG) &middot; 162.7 s &rarr; 6.75 s (MEG) &middot; ~15&times; less Wh</div>
+              <div class="kpi-note">Measured 1:1: CPU 190.7 s &rarr; 8.24 s (EEG) &middot; 162.7 s &rarr; 6.75 s (MEG)</div>
             </div>
             <div class="kpi-cell" style="padding:12px 14px">
-              <div class="kpi-value">~3,700&times; faster</div>
-              <div class="kpi-label">N=30 Lifespan Sobol (330k Heads)</div>
-              <div class="kpi-note">~1.5 years (~1,600 kWh est.) on 16-core CPU &rarr; 3.45 h (0.57 kWh NVML)</div>
+              <div class="kpi-value">3.45 h &middot; 0.57 kWh</div>
+              <div class="kpi-label">N=30 Lifespan Sobol (330k ROM)</div>
+              <div class="kpi-note">124.2M tets &middot; 2.29 GiB peak RSS &middot; 0.0 MiB swap (NVML measured)</div>
             </div>
             <div class="kpi-cell" style="padding:12px 14px">
-              <div class="kpi-value">OOM &rarr; 32 s / 5 MiB</div>
-              <div class="kpi-label">Memory Footprint (32 GB Limit)</div>
-              <div class="kpi-note">5.34M 2 kHz CEM (32.1 s, &lt;1 GiB VRAM) &middot; 223k RTS (14.49 TiB &rarr; 5.0 MiB)</div>
+              <div class="kpi-value">15 s / 32.1 s</div>
+              <div class="kpi-label">223k RTS &amp; 5.34M 2 kHz CEM</div>
+              <div class="kpi-note">223k RTS: 3.40 GiB RSS (0 swap) &middot; 5.34M 2 kHz CEM: 943 MiB VRAM</div>
             </div>
             <div class="kpi-cell" style="padding:12px 14px">
-              <div class="kpi-value">67.2 Wh (~&euro;0.02)</div>
+              <div class="kpi-value">67.2 Wh (NVML)</div>
               <div class="kpi-label">Full Unit 5+6 Campaign (23m 45s)</div>
-              <div class="kpi-note">3 papers + N=30 CEM tDCS &amp; tTIS (~15+ h + OOM on CPU) &middot; 0.0 MiB swap</div>
+              <div class="kpi-note">3 papers + N=30 CEM tDCS &amp; tTIS &middot; 7.16 GiB RSS &middot; 0.0 MiB swap</div>
             </div>
           </div>
         </div>
@@ -632,7 +632,7 @@
               </tr>
               <tr>
                 <td><strong>Unit 3 Deep Sources</strong><br><span class="mono">Part 2 · Tampere</span></td>
-                <td>Exact 1e-13 subspace parity with 2.9M&times; RAM reduction (14.49 TiB &rarr; 5.0 MiB); factored priors and EMD verified.</td>
+                <td>Exact 1e-13 dense parity (n=240) and 223k-DOF RTS in 3.40 GiB peak RSS (0 swap); factored priors and EMD verified.</td>
                 <td>In distributed Mat&eacute;rn-3/2 RTS on deep subcortical targets, median LE remains <strong>4.7&ndash;6.8 mm</strong> with <strong>9.8&ndash;11.4 mm EMD</strong> and <strong>&minus;2.6 to &minus;4.3 mm</strong> outward depth bias; Gaussian smoothing flips bias to +2.3 mm while worsening cortical LE (5.5 &rarr; 7.1 mm).</td>
                 <td>Test depth-adaptive / cortical+subcortical hybrid priors and multi-modality EMEG for subcortical targets.</td>
               </tr>
@@ -809,7 +809,7 @@
               <tr>
                 <td><span class="scope-pill scope-tampere">Tampere</span></td>
                 <td><strong>Campaign G2+H: 223k NYHead Compression &amp; Error Whitening</strong></td>
-                <td>Exact subspace math shrinks a 14.49 TB brain-smoother problem to 5.0 MB RAM (2.9 million&times; smaller) with zero approximation error, and fixes 3&times; skull-model errors via BAE whitening.</td>
+                <td>Exact subspace math runs 223k-DOF cortical RTS in 15 s and 3.40 GiB peak RSS (0 swap; 2.1e-14 dense parity at n=240) and cuts 3&times; skull-mismatch error via BAE whitening.</td>
                 <td><a href="results/#nyhead_bae">View &rarr;</a></td>
               </tr>
               <tr>
@@ -1312,11 +1312,11 @@
         short: "Fig 5: 223k NYHead & BAE",
         title: "223k-DOF Brain Smoother Compression & Skull-Error Whitening",
         base: "fig5_nyhead_223k_and_opm_bae_skf",
-        plain: "A dense brain smoother on 223,000 brain locations would normally need 14.5 terabytes of RAM — impossible on any workstation. Exact subspace algebra shrinks it to 5 megabytes with machine-precision agreement.",
-        summary: "Exact invariant-subspace state compression reduces 223,146-DOF RTS memory from 14.49 TiB to 5.0 MiB while low-rank Bayesian Approximation Error whitening corrects 3x skull misspecification.",
+        plain: "Exact subspace algebra runs a 223,146-DOF cortical RTS smoother in ~15 seconds and 3.40 GiB peak RSS (5.0 MiB covariance state, 0 swap), with 14-digit dense parity verified at n=240 and proved in Lean 4.",
+        summary: "Exact invariant-subspace RTS on the 223,146-DOF New York Head (128 ch, 40 steps) paired with low-rank Bayesian Approximation Error whitening on 5.34M WWU-6c and external Zenodo 22042624.",
         facts: [
-          ["Memory drop", "14.49 TiB (RW) / 57.97 TiB (CR) -> 5.0 MiB (2.9M x smaller)"],
-          ["Dense parity", "3.2e-14 – 1.05e-13 vs dense reference (380.1x faster)"],
+          ["223k NYHead RTS", "15 s/smoother · 3.40 GiB peak RSS (5.0 MiB cov state, 0 swap)"],
+          ["Dense parity", "2.13e-14 (RW-RTS) to 4.39e-13 (CR-RTS) at n=240 (198x RW / 57.9x CR)"],
           ["Zenodo BAE", "Hybrid-vs-FEM chi2/dof 2.07 -> 1.28, median LE 1.96 -> 1.33 mm"],
           ["Lean proofs", "SubspaceKalman, FactoredSubspacePrior"]
         ],
