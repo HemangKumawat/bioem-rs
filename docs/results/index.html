@@ -199,6 +199,7 @@
       <a href="../">Overview</a>
       <a href="../thesis/">M.Sc. Thesis</a>
       <a class="active" href="./" aria-current="page">Beyond-Thesis</a>
+      <a href="../clinical/">Clinical</a>
       <a href="../live/">Data Tables</a>
       <a href="../explorer/#3d">3D Brain</a>
       <a href="../explorer/#hardware">Hardware &amp; Runs</a>
@@ -214,9 +215,12 @@
   <div class="scope-banner" aria-label="Beyond-thesis scope notice">
     <div>
       <span class="scope-kicker">Part 2 &middot; Follow-on Lab Research (Outside M.Sc. Thesis Scope)</span>
-      <span class="scope-text">14 studies built for IBB M&uuml;nster and Tampere University, kept strictly separate from the official M.Sc. thesis (Part 1).</span>
+      <span class="scope-text">15 studies built for IBB M&uuml;nster, Tampere University, and our clinical psychosis extension (N=336), kept strictly separate from the official M.Sc. thesis (Part 1).</span>
     </div>
-    <a class="btn" href="../thesis/">M.Sc. Thesis (T0&ndash;T7) &rarr;</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-beyond" href="../clinical/">Clinical Suite Tab (N=336) &rarr;</a>
+      <a class="btn" href="../thesis/">M.Sc. Thesis (T0&ndash;T7) &rarr;</a>
+    </div>
   </div>
 
   <section class="masthead">
@@ -260,6 +264,12 @@ let FILTER_MOD = "all";
 let GROUP_BY = "group";
 
 const PLAIN_BY_PILLAR = {
+  clinical_schizophrenia_suite: {
+    q: "Does coupled 370-ch EMEG + subspace-skf sharpen auditory MMN biomarkers in first-episode psychosis (ds004837, N=60), and should Meta's Universal Brain Model (UBM) be plugged into the physics inverse solver or kept strictly parallel?",
+    f: "On N=60/60 ds004837 (pure physics, 0 errors after fixing 60/60 T1w headers & 46/60 split-FIFs), coupled 370-ch EMEG beats MEG-only Fisher trace on 55/55 subjects (med 3.04x), tightens Pitch MMN spread -16.4% (p=0.0355), separates FESZ vs HC R_STG Pitch 3.6x stronger than dSPM (g=-0.689, MW p=0.0106, adj p=0.0446), and tracks early medication duration (MED2SCAN rho=+0.598, p=0.00061). Meanwhile, our 0 dB off-grid kill-switch blocked UBM-in-inverse (promoted=False, +66% wider rest conformal radius), while clean zero-shot UBM (N=276, 0% leak) outperformed spectral features on evoked tasks (ds004000 1-amp Responder AUC 0.693, 20x5 CV 0.641±0.037; within-device ASZED-153 0.744 / 0.896) but stayed near chance on eyes-open rest (ds003944 0.552).",
+    w: "Proves exact coupled Maxwell dynamics directly boost clinical psychosis biomarker power, prevents wasted months forcing foundation-model priors into block-sLORETA inverse solvers, and enforces strict pretraining-contamination and amplifier-stratification discipline backed by 13 standalone Lean 4 proofs.",
+    params: "N=336 across 4 open cohorts (ds004837 N=60, ds004000 N=43, ds003944 N=80, ASZED-153 N=153) · subspace-skf M32-RTS + facebook/universal-brain-base · 13/13 Lean 4 proofs (0 sorryAx) · Full breakdown in Clinical tab"
+  },
   cem_tdcs_ttis_unit5: {
     q: "Can a pure-Rust GPU Complete Electrode Model reproduce landmark EEG/tDCS/tTIS papers, protect clinical tDCS against drying electrode gel, and steer deep-brain temporal interference across aging (ages 21–80)?",
     f: "Matches independent SciPy direct sparse LU to 1.14e-13 (real) and 1.45e-13 (complex128). On 5.34M WWU-6c, exact 2 kHz capacitive CEM converges in 5 Krylov steps (1.37e-11 vs 40.3% 1st-order error, 0.0 s re-setup), and Minimax CEM D-CMI keeps 10x dry-anode voltage at 24.4 V vs 93.7 V Bipolar / 46.3 V D-CMI. Across 30 adult heads (ages 21.6–80.2 y, 124.2M tets), multichannel mTI-D-CMI lifts deep-brain selectivity 2.17x over deep tDCS (median 1.04 vs 0.45, crossing >1.0 in 17/30 heads) and remains age-resilient.",
@@ -445,6 +455,39 @@ function buildPillars(d) {
   const u5r = u5c.lifespan_correlations || {};
 
   return [
+    {
+      id: "clinical_schizophrenia_suite",
+      group: "shared",
+      domain: "brain",
+      modalities: ["Joint EMEG", "EEG", "SQUID-MEG"],
+      groupDiff: "Clinical extension bridging Münster coupled EMEG Maxwell physics, Tampere subspace-skf Matérn-3/2 smoothing, and audited zero-shot Meta UBM benchmarks across N=336 subjects (dedicated full view in the Clinical tab).",
+      name: "Clinical Psychosis Suite (N=336 · EMEG & UBM Gate)",
+      badge: "N=336 · 4 cohorts",
+      desc: "Full N=60 coupled 370-ch EMEG MMN cohort (ds004837), 0 dB off-grid UBM inverse kill-switch (promoted=False), N=276 zero-shot benchmarks (ds003944, ds004000, ASZED-153), and 13 standalone Lean 4 proofs. Open the dedicated Clinical tab for all 3 figures and full forensics.",
+      fig: "fig15_clinical_schizophrenia_full60",
+      theorems: [
+        "CausalUbmSubspacePrior.causal_window_disjoint",
+        "CausalUbmSubspacePrior.factored_quad_loewner_sandwich",
+        "CausalUbmSubspacePrior.ablation_identity",
+        "CausalUbmSubspacePrior.coupled_emeg_strictly_dominates_meg",
+        "CausalUbmSubspacePrior.ds004837_fails_zero_shot_gate",
+        "CausalUbmSubspacePrior.kill_rule_blocks_non_improving_error"
+      ],
+      metrics: [
+        { k: "ds004837 Coupled EMEG Fisher", v: "55/55 > 1.0x (3.04x med)", n: "N=60/60 (0 errors) · Pitch dispersion 23.36 -> 19.53 mm (-16.4%, Wilcoxon p=0.0355)", cls: "teal" },
+        { k: "FESZ vs HC R_STG Pitch MMN", v: "g = -0.689 (p = 0.011)", n: "Coupled EMEG SKF SNR (age+sex adj p=0.0446) vs dSPM g=-0.192 (3.6x stronger) · MED2SCAN rho=+0.598 (p=0.00061)", cls: "teal" },
+        { k: "B2 Off-Grid Inverse Kill-Switch", v: "Blocked (promoted = False)", n: "0 dB 75K->2K real noise: LE invariant (7.01–8.56 mm, p=0.89–1.00); uncoupled rest 90% ball +66% worse (16.18->26.87 mm)", cls: "amber" },
+        { k: "Zero-Shot UBM Tasks (N=276, 0% leak)", v: "0.693 | 0.744 / 0.896", n: "ds004000 1-amp Responder 0.693 (20x5: 0.641±0.037) · within-device ASZED 0.744/0.896 · ds003944 rest 0.552 (chance)", cls: "teal" },
+      ],
+      tableTitle: "Clinical Psychosis Suite (N=336) — Full Tables & Forensics in Clinical Tab",
+      rows: [
+        ["Track A: ds004837 Coupled 370-ch EMEG (N=60/60)", "Fisher 3.04x · g=-0.689 · rho=+0.598", "Pure physics only (ds004837 in UBM meg.yaml:145); 60/60 T1w qform->sform fixed & 46/60 split-FIFs stitched"],
+        ["Track A Reality Check: Template-BEM Skull Transfer", "median MEG->EEG r = 0.001", "Uniform fsaverage BEM fails cross-modality EEG transfer -> motivates individualized 6c FEM from intact 0.7 mm T1w MRIs"],
+        ["Track B2: Causal-UBM Inverse Prior Kill-Switch", "promoted = False (p = 0.89–1.00)", "Even at 91.7% causal hub decoding, 3x3 block-sLORETA makes peak LE invariant while rest conformal radius widens +66%"],
+        ["Track B3: Uncontaminated Zero-Shot UBM (N=276)", "ds004000 0.693 · ASZED 0.744/0.896", "Single-amp 128-ch Ultimatum Responder beats 128-ch spectral +0.134 across 100 folds; eyes-open rest ds003944 stays near chance (0.552)"],
+        ["Standalone Lean 4 Contracts & Dedicated Tab", "13/13 Init-only (0 sorryAx)", "Open the <a href=\"../clinical/\">dedicated Clinical tab &rarr;</a> for all 3 dual-theme SVGs (Fig 15–17), 7-cohort audit, and <a href=\"../clinical/CausalUbmSubspacePrior.lean\">CausalUbmSubspacePrior.lean</a>"],
+      ]
+    },
     {
       id: "cem_tdcs_ttis_unit5",
       group: "shared",

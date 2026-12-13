@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clinical Psychosis Suite (N=336) — BioEM-RS Beyond-Thesis Research</title>
+  <meta name="description" content="Beyond-thesis clinical extension applying BioEM-RS coupled EMEG Maxwell physics, subspace-skf smoothers, and audited zero-shot Meta UBM benchmarks across N=336 subjects in 4 open schizophrenia and first-episode psychosis cohorts, backed by 13 Lean 4 proofs." />
+  <link rel="icon" href="../bioem.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script src="../theme.js"></script>
+  <style>
+    .shell { max-width: var(--max-w); margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 36px; }
+
+    .masthead {
+      display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.95fr); gap: 32px;
+      padding: 4px 0 28px; border-bottom: 1px solid var(--border); align-items: start;
+    }
+    .eyebrow {
+      display: block; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 400;
+      color: var(--ink-muted); margin-bottom: 10px;
+    }
+    .masthead h1 {
+      margin: 0 0 14px; font-size: clamp(1.65rem, 2.7vw, 2.2rem);
+      font-weight: 500; letter-spacing: -0.02em; line-height: 1.16; max-width: 24ch;
+    }
+    .masthead p {
+      margin: 0 0 18px; color: var(--ink-secondary); max-width: 60ch;
+      font-size: 0.95rem; line-height: 1.62;
+    }
+    .masthead-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .section-head h2 { margin: 0; font-size: 1.32rem; line-height: 1.25; letter-spacing: -0.015em; font-weight: 500; }
+    .section-head p { margin: 6px 0 0; color: var(--ink-secondary); max-width: 76ch; font-size: 0.9rem; line-height: 1.56; }
+    .section-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
+
+    .verdict-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .verdict-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 20px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .verdict-num { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); }
+    .verdict-num.good { color: var(--thesis); }
+    .verdict-num.warn { color: var(--warn); }
+    .verdict-num.accent { color: var(--brand); }
+    .verdict-card h3 { margin: 0; font-size: 1rem; line-height: 1.35; font-weight: 500; }
+    .verdict-card p { margin: 0; font-size: 0.87rem; color: var(--ink-secondary); line-height: 1.56; }
+
+    /* Interactive Figure Stage */
+    .fig-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .fig-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fig-tab {
+      height: 32px; padding: 0 12px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary);
+      font-size: 0.84rem; font-weight: 400;
+      transition: background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease);
+    }
+    .fig-tab:hover { border-color: var(--border-strong); color: var(--ink); }
+    .fig-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--canvas); font-weight: 500; }
+
+    .theme-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2px; gap: 2px; }
+    .theme-btn { border: 0; background: transparent; color: var(--ink-secondary); padding: 4px 10px; border-radius: 4px; font-size: 0.78rem; font-weight: 500; }
+    .theme-btn.active { background: var(--surface-subtle); color: var(--ink); }
+
+    .explorer-shell { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr); gap: 20px; align-items: start; }
+    .figure-stage { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .figure-stage-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface-subtle); font-size: 0.84rem;
+    }
+    .figure-stage-links { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 0.78rem; }
+    .figure-canvas { padding: 14px; background: var(--surface); }
+    .figure-canvas img { display: block; width: 100%; height: auto; border-radius: 4px; }
+
+    .evidence-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .evidence-panel h3 { margin: 0; font-size: 1.02rem; line-height: 1.35; font-weight: 500; }
+    .evidence-summary { margin: 0; font-size: 0.87rem; color: var(--ink-secondary); line-height: 1.55; }
+    .fact-list { display: grid; gap: 8px; margin: 0; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .fact-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; font-size: 0.83rem; align-items: baseline; }
+    .fact-row dt { color: var(--ink-muted); font-weight: 400; }
+    .fact-row dd { margin: 0; color: var(--ink); font-family: var(--font-mono); font-size: 0.79rem; word-break: break-word; }
+
+    .sub-band { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 72px; }
+    .sub-title { font-size: 1rem; font-weight: 500; margin: 4px 0 0; color: var(--ink); }
+
+    .ledger-val.warn { color: var(--warn); }
+    .status-pass { font-family: var(--font-mono); font-size: 0.78rem; color: var(--thesis); font-weight: 500; }
+    .status-block { font-family: var(--font-mono); font-size: 0.78rem; color: var(--warn); font-weight: 500; }
+    .status-park { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); font-weight: 500; }
+
+    @media (max-width: 980px) {
+      .masthead, .verdict-grid, .explorer-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 16px 16px 48px; }
+      .fact-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="../">
+        <img src="../bioem.svg" alt="" width="20" height="20" />
+        <span>BioEM-RS</span>
+        <span class="brand-version">v0.1</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary pages">
+        <a href="https://hemang.science/">&larr; hemang.science</a>
+        <a href="../">Overview</a>
+        <a href="../thesis/">M.Sc. Thesis</a>
+        <a href="../results/">Beyond-Thesis</a>
+        <a class="active" href="./" aria-current="page">Clinical</a>
+        <a href="../live/">Data Tables</a>
+        <a href="../explorer/#3d">3D Brain</a>
+        <a href="../explorer/#hardware">Hardware &amp; Runs</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="topbar-link" href="https://github.com/HemangKumawat/bioem-rs" rel="noopener noreferrer">GitHub</a>
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="scope-banner" aria-label="Clinical beyond-thesis scope notice">
+      <div>
+        <span class="scope-kicker">Part 2 &middot; Beyond-Thesis Clinical Extension (Strictly Separate from M.Sc. Thesis T0&ndash;T7)</span>
+        <span class="scope-text">Independent clinical psychosis research testing pure-Rust BioEM-RS Maxwell physics + <code>subspace-skf</code> smoothers against audited zero-shot Meta Universal Brain Model (UBM) representations across <strong>336 real human subjects</strong> (4 open cohorts) and <strong>13 standalone Lean 4 proofs</strong>.</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" href="../results/#clinical_schizophrenia_suite">In Beyond-Thesis Explorer &rarr;</a>
+        <a class="btn" href="../thesis/">M.Sc. Thesis (T0&ndash;T7)</a>
+      </div>
+    </div>
+
+    <section class="masthead">
+      <div>
+        <span class="eyebrow">Extra Research &middot; Schizophrenia &amp; First-Episode Psychosis &middot; N = 336 Subjects</span>
+        <h1>Coupled EMEG physics &amp; audited foundation-model gates in psychosis</h1>
+        <p>
+          Can exact Maxwell electrodynamics and <code>subspace-skf</code> state-space smoothing sharpen auditory mismatch negativity (MMN) biomarkers in first-episode psychosis &mdash; and does injecting Meta&rsquo;s <code>facebook/universal-brain-base</code> into the inverse prior actually help localization, or should physics stay pure? We ran the full <code>N=336</code> suite with pre-registered contamination audits, off-grid kill-switches, and machine-checked Lean 4 invariants.
+        </p>
+        <div class="masthead-actions">
+          <a class="btn btn-primary" href="#figures">Inspect 3 Figures</a>
+          <a class="btn" href="#track-a">Track A: N=60 EMEG</a>
+          <a class="btn" href="#track-b">Track B: Kill-Switch &amp; UBM</a>
+          <a class="btn" href="#lean-clinical">13 Lean 4 Proofs</a>
+        </div>
+      </div>
+
+      <aside class="ledger" aria-label="Clinical psychosis research ledger">
+        <div class="ledger-group">
+          <p class="ledger-head">Track A &middot; Pure-Physics Coupled 370-ch EMEG (ds004837, N = 60 / 60)</p>
+          <div class="ledger-row">
+            <div class="ledger-label">Coupled EMEG / MEG-only Fisher gain<span class="ledger-note">55/55 simultaneous EEG subjects &gt; 1.0&times; (min 1.05&times;, max 22.43&times;)</span></div>
+            <span class="ledger-val good">3.04&times; median</span>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">R_STG Pitch MMN (FESZ vs. HC)<span class="ledger-note">EMEG SKF SNR: age+sex adj p=0.045 (3.6&times; stronger than dSPM)</span></div>
+            <span class="ledger-val good">g = &minus;0.689 (p=0.011)</span>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Early antipsychotic tracking (MED2SCAN)<span class="ledger-note">Coupled EMEG SKF L_STG Pitch SNR (n=29 FEP, Bonferroni-clean)</span></div>
+            <span class="ledger-val accent">&rho; = +0.598 (p=0.0006)</span>
+          </div>
+        </div>
+        <div class="ledger-group">
+          <p class="ledger-head">Track B &middot; Off-Grid Kill-Switch &amp; Clean Zero-Shot UBM (N = 276, 0% Leak)</p>
+          <div class="ledger-row">
+            <div class="ledger-label">B2 inverse prior gate (0 dB, 75K&rarr;2K)<span class="ledger-note">Peak LE invariant (p=0.89&ndash;1.00); rest conformal radius +66% worse</span></div>
+            <span class="ledger-val warn">Blocked (False)</span>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">ds004000 128-ch single-amp task (N=43)<span class="ledger-note">Ultimatum Responder: 20&times;5 CV 0.641&plusmn;0.037 (+0.134 vs spectral)</span></div>
+            <span class="ledger-val accent">AUC 0.693</span>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">ASZED-153 within-device zero-shot (N=153)<span class="ledger-note">Contec 200 Hz (0.744 vs 0.502) &middot; Discovery-24E 256 Hz (0.896 vs 0.826)</span></div>
+            <span class="ledger-val good">0.744 / 0.896</span>
+          </div>
+        </div>
+        <div class="ledger-group">
+          <p class="ledger-head">Formal contracts &amp; provenance</p>
+          <div class="ledger-row">
+            <div class="ledger-label">Standalone Lean 4 contracts &amp; telemetry<span class="ledger-note">Init-only, 0 sorryAx &middot; 4 Hz NVML logs + SHA-256 ledger</span></div>
+            <span class="ledger-val good">13 / 13 proofs</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Three-card plain-English verdict -->
+    <section class="sub-band" aria-label="Three core scientific takeaways">
+      <div class="verdict-grid">
+        <article class="verdict-card">
+          <span class="verdict-num warn">01 &middot; Kill-Switch Verdict: Keep Inverse Physics Pure</span>
+          <h3>Do not inject UBM priors into <code>subspace-skf</code></h3>
+          <p>
+            On hard <code>0 dB</code> off-grid dipole localization inside real continuous <code>ds003944</code> EEG noise, even when strictly causal <code>UBM-Base</code> decodes a primed hub at <strong>91.7%</strong> (vs. 16.7% chance), exact 3&times;3 block-sLORETA standardization makes peak localization invariant (<code>7.01&ndash;8.56 mm</code>, <code>p = 0.89&ndash;1.00</code>), while uncoupled rest priors widen the conformal 90% error ball by <strong>+66%</strong> (<code>16.18 &rarr; 26.87 mm</code>).
+          </p>
+        </article>
+        <article class="verdict-card">
+          <span class="verdict-num good">02 &middot; Track A (N=60): Coupled 370-ch EMEG Sharpens MMN</span>
+          <h3>Simultaneous EEG + MEG separates FESZ 3.6&times; cleaner</h3>
+          <p>
+            Across all <code>60/60</code> subjects in <code>OpenNeuro ds004837</code> (0 errors after fixing Brainstorm T1 headers and 46/60 split-FIFs), fusing simultaneous 63-ch EEG + 306-ch MEG beats MEG-only Fisher trace on <strong>55/55</strong> subjects (<code>med 3.04&times;</code>), tightens Pitch focal spread <strong>&minus;16.4%</strong> (<code>p = 0.0355</code>), lifts <code>FESZ vs. HC</code> <code>R_STG</code> Pitch separation to <code>g = &minus;0.689</code> (<code>MW p = 0.0106</code>, <code>adj p = 0.0446</code>), and tracks early medication duration (<code>&rho; = +0.598, p = 0.00061</code>).
+          </p>
+        </article>
+        <article class="verdict-card">
+          <span class="verdict-num accent">03 &middot; Track B (N=276): Zero-Shot UBM Works on Tasks, Not Rest</span>
+          <h3>Pretraining audit prevents leakage; task regimes drive gains</h3>
+          <p>
+            Source inspection caught <code>ds004837</code> inside UBM&rsquo;s pretraining config (<code>meg.yaml:145</code>, zero holdout), so zero UBM claims are made on Track A. Across <code>N=276</code> strictly unseen subjects (0% leak), eyes-open rest (<code>ds003944</code>) stays near chance for every model (<code>0.44&ndash;0.55</code>), while evoked single-amplifier tasks (<code>ds004000</code> Responder <code>AUC 0.693</code>, <code>20&times;5</code> <code>0.641&plusmn;0.037</code>) and within-device <code>ASZED-153</code> (<code>0.744 / 0.896</code>) show genuine zero-shot gains.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Figure Gallery -->
+    <section class="sub-band" id="figures">
+      <div class="section-head">
+        <div>
+          <h2>Publication vector figures (dual Light &amp; Dark themes)</h2>
+          <p>All three charts render directly from the sealed <code>N=336</code> JSON reports and match the page color theme automatically.</p>
+        </div>
+        <span class="section-meta">3 sealed multi-panel SVGs</span>
+      </div>
+
+      <div class="fig-toolbar">
+        <div class="fig-tabs" role="tablist" aria-label="Select clinical publication figure" id="clinFigTabs">
+          <button class="fig-tab" role="tab" aria-selected="true" data-fig="full60" type="button">Fig 15: Track A Full N=60 EMEG</button>
+          <button class="fig-tab" role="tab" aria-selected="false" data-fig="trackb" type="button">Fig 16: Track B Kill-Switch &amp; UBM (N=276)</button>
+          <button class="fig-tab" role="tab" aria-selected="false" data-fig="pilot" type="button">Fig 17: Track A 3-Subject Pilot</button>
+        </div>
+        <div class="theme-toggle" role="group" aria-label="Figure background">
+          <button type="button" class="theme-btn active" id="clinFigLight">Light SVG</button>
+          <button type="button" class="theme-btn" id="clinFigDark">Dark SVG</button>
+        </div>
+      </div>
+
+      <div class="explorer-shell">
+        <div class="figure-stage">
+          <div class="figure-stage-bar">
+            <strong id="clinStageTitle">Fig 15 &middot; Track A Full N=60 Coupled 370-ch EMEG Physics &amp; Psychosis MMN</strong>
+            <div class="figure-stage-links">
+              <a id="clinOpenSvg" href="../figures/fig15_clinical_schizophrenia_full60_pub.svg" target="_blank" rel="noopener noreferrer">Open SVG</a>
+            </div>
+          </div>
+          <div class="figure-canvas">
+            <img id="clinStageImg" src="../figures/fig15_clinical_schizophrenia_full60_pub.svg" alt="Clinical Schizophrenia BioEM and Meta UBM publication figure" />
+          </div>
+        </div>
+
+        <aside class="evidence-panel" aria-live="polite">
+          <span class="scope-pill scope-beyond" id="clinScopePill">Track A &middot; Pure Physics Only (0 UBM Claims)</span>
+          <h3 id="clinPanelTitle">Full N = 60 / 60 Coupled 370-ch EMEG Cohort (OpenNeuro ds004837)</h3>
+          <div class="plain-box" id="clinPanelPlain"></div>
+          <p class="evidence-summary" id="clinPanelSummary"></p>
+          <dl class="fact-list" id="clinPanelFacts"></dl>
+          <div class="plain-box limit" id="clinPanelLimit"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Track A Section -->
+    <section class="sub-band" id="track-a">
+      <div class="section-head">
+        <div>
+          <h2>Track A &mdash; Full N = 60 / 60 Coupled 370-ch EMEG MMN Cohort (<code>OpenNeuro ds004837</code>)</h2>
+          <p>Pure Maxwell physics and <code>subspace-skf</code> Mat&eacute;rn-3/2 RTS smoothing across 26 Healthy Controls (<code>HC</code>), 26 First-Episode Schizophrenia (<code>FESZ</code>), and 8 First-Episode Affective Psychosis (<code>FEAFF</code>) participants. Zero UBM claims are made on this cohort because <code>ds004837</code> appears in UBM&rsquo;s pretraining manifest (<code>meg.yaml:145</code>).</p>
+        </div>
+        <span class="scope-pill scope-thesis">60 / 60 COMPLETE &middot; 0 ERRORS</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th style="width:265px">Benchmark / Clinical Contrast</th>
+              <th style="width:120px">Sample Size</th>
+              <th>Measured Result</th>
+              <th>Statistical Test &amp; Plain-English Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>T1w 0.7 mm Header Repair &amp; Split-FIF Recovery</strong></td>
+              <td class="mono">60 / 60</td>
+              <td class="cmp-ours">60/60 intact vaults &middot; 46/60 split-FIFs stitched</td>
+              <td>Repaired Brainstorm&rsquo;s <code>qform=1, sform=0</code> header bug on all 60 T1w scans, overrode Pittsburgh <code>line_freq=50&rarr;60 Hz</code>, and recovered live simultaneous digitized EEG (57&ndash;64 clean ch) in 55/60 subjects (5 genuinely MEG-only).</td>
+            </tr>
+            <tr>
+              <td><strong>Coupled EMEG-370 / MEG-306 Fisher Trace</strong></td>
+              <td class="mono">55 / 55 paired</td>
+              <td class="cmp-ours">median 3.043&times; (min 1.051&times;, max 22.435&times;)</td>
+              <td><strong>55/55 &gt; 1.0&times;</strong> &mdash; empirically confirms Lean theorem <code>coupled_emeg_strictly_dominates_meg</code> across every simultaneous subject.</td>
+            </tr>
+            <tr>
+              <td><strong>Pitch MMN Focal Dispersion (Top-1% Spread)</strong></td>
+              <td class="mono">n = 55 paired</td>
+              <td class="cmp-ours">19.53 vs. 23.36 mm (&minus;16.4%, &Delta; &minus;2.89 mm)</td>
+              <td><strong>Wilcoxon p = 0.0355</strong> &mdash; adding simultaneous scalp EEG tightens auditory cortical source spread over 306-ch MEG alone.</td>
+            </tr>
+            <tr>
+              <td><strong>Duration MMN Focal Dispersion (Top-1%)</strong></td>
+              <td class="mono">n = 55 paired</td>
+              <td class="cmp-ours">16.66 vs. 21.75 mm (&minus;23.4%, &Delta; &minus;1.30 mm)</td>
+              <td>Wilcoxon <code>p = 0.120</code> &mdash; consistent tightening direction across duration deviants with higher inter-subject variance.</td>
+            </tr>
+            <tr>
+              <td><strong>Pitch R_STG &mdash; Standard MNE dSPM (FESZ vs. HC)</strong></td>
+              <td class="mono">26 vs. 26</td>
+              <td class="cmp-ref">med 2.17 vs. 2.32 &middot; g = &minus;0.192</td>
+              <td>Mann&ndash;Whitney <code>p = 0.437</code>, age+sex adj OLS <code>p = 0.152</code> &mdash; baseline static inverse misses the FESZ Pitch MMN reduction.</td>
+            </tr>
+            <tr>
+              <td><strong>Pitch R_STG &mdash; MEG-only <code>subspace-skf</code> SNR</strong></td>
+              <td class="mono">26 vs. 26</td>
+              <td class="cmp-ref">med 15.26 vs. 18.21 &middot; g = &minus;0.379</td>
+              <td>Mann&ndash;Whitney <code>p = 0.0774</code>, age+sex adj OLS <code>p = 0.163</code> &mdash; dynamical Mat&eacute;rn-3/2 smoothing doubles effect size over dSPM.</td>
+            </tr>
+            <tr>
+              <td><strong>Pitch R_STG &mdash; Coupled EMEG <code>subspace-skf</code> SNR</strong></td>
+              <td class="mono">24 vs. 24</td>
+              <td class="cmp-ours">med 15.18 vs. 19.08 &middot; g = &minus;0.689</td>
+              <td><strong>MW p = 0.01056, age+sex adj OLS p = 0.04460</strong> &mdash; <strong>1.8&times;</strong> stronger than MEG-only SKF and <strong>3.6&times;</strong> stronger than dSPM; selective to schizophrenia (<code>FESZ</code>) over affective psychosis (<code>FEAFF</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Duration R_STG &mdash; Coupled EMEG dSPM (FEP vs. HC)</strong></td>
+              <td class="mono">34 vs. 26</td>
+              <td class="cmp-ours">med 2.30 vs. 2.93 &middot; g = &minus;0.437</td>
+              <td><strong>MW p = 0.00605, age+sex adj OLS p = 0.02590</strong> (<code>FESZ vs. HC</code>: <code>g = &minus;0.378, MW p = 0.00714, adj p = 0.0578</code>) &mdash; complementary broad psychosis marker.</td>
+            </tr>
+            <tr>
+              <td><strong>Early Antipsychotic Duration (MED2SCAN)</strong></td>
+              <td class="mono">n = 29 FEP</td>
+              <td class="cmp-ours">Spearman &rho; = +0.598 (L_STG Pitch SKF SNR)</td>
+              <td><strong>p = 0.00061</strong> &mdash; survives Bonferroni correction across all 8 clinical covariates (tracks early days on antipsychotic medication prior to scan).</td>
+            </tr>
+            <tr>
+              <td><strong>Template-BEM Skull Calibration Reality Check</strong></td>
+              <td class="mono">n = 55 paired</td>
+              <td class="cmp-bad">median MEG&rarr;EEG r = 0.001</td>
+              <td>IQR <code>[&minus;0.198, +0.271]</code> &mdash; uniform-scaled <code>fsaverage</code> BEM fails cross-modality EEG topography transfer, proving individualized 6-compartment FEM from the subjects&rsquo; own intact <code>0.7 mm</code> T1w MRIs is required for patient-specific <code>&sigma;<sub>skull</sub></code> calibration.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Track B Section -->
+    <section class="sub-band" id="track-b">
+      <div class="section-head">
+        <div>
+          <h2>Track B &mdash; Causal-UBM Kill-Switch Gate (B2) &amp; Zero-Shot Generalization (B3, N = 276)</h2>
+          <p>Every dataset below was verified absent from Meta UBM&rsquo;s pretraining YAML configs (<code>0%</code> leakage), with subject <code>sub-2221A</code> excluded from <code>ds003944</code> due to cross-cohort overlap with <code>ds004837</code>.</p>
+        </div>
+        <span class="scope-pill scope-beyond">0% UBM LEAKAGE &middot; N = 276</span>
+      </div>
+
+      <h3 class="sub-title">Experiment B2 &mdash; Off-Grid Inverse Prior Kill-Switch (<code>0 dB</code> SNR, <code>75K &rarr; 2K</code> Zero Inverse Crime, Real <code>ds003944</code> Noise)</h3>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Regime (n<sub>cal</sub>=19, n<sub>test</sub>=24)</th>
+              <th>Causal UBM Hub Acc (Chance 16.7%)</th>
+              <th><code>iso</code> / <code>depth:0.5</code> M32-RTS</th>
+              <th><code>causal_ubm</code> M32-RTS</th>
+              <th>Conformal 90% Radius (Base &rarr; UBM)</th>
+              <th>Wilcoxon p</th>
+              <th>Promoted?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Uncoupled Rest</strong><span class="cmp-sub">Past 8 s context &Delta;=100 ms disjoint</span></td>
+              <td class="mono">25.0%</td>
+              <td class="cmp-ours">8.56 mm<span class="cmp-sub">wave r = 0.991</span></td>
+              <td class="mono">8.56 mm<span class="cmp-sub">wave r = 0.991</span></td>
+              <td class="cmp-bad">16.18 &rarr; 26.87 mm<span class="cmp-sub">+66% wider (worse)</span></td>
+              <td class="mono">0.893</td>
+              <td><span class="status-block">NO (False)</span></td>
+            </tr>
+            <tr>
+              <td><strong>State-Coupled Priming</strong><span class="cmp-sub">Strong causal hub memory in past 8 s</span></td>
+              <td class="cmp-ours">91.7%</td>
+              <td class="cmp-ours">7.01 mm<span class="cmp-sub">wave r = 0.790&ndash;0.793</span></td>
+              <td class="mono">7.01 mm<span class="cmp-sub">wave r = 0.814</span></td>
+              <td class="mono">117.15 &rarr; 117.16 mm<span class="cmp-sub">no tightening</span></td>
+              <td class="mono">1.000</td>
+              <td><span class="status-block">NO (False)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">Experiment B3 &mdash; Strictly Uncontaminated Zero-Shot Psychosis Classification (<code>N = 276</code>)</h3>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th style="width:245px">Cohort &amp; Stratum</th>
+              <th style="width:110px">N (HC / Case)</th>
+              <th>Sensor Welch Spectral AUC</th>
+              <th><code>subspace-skf</code> Source ROI AUC</th>
+              <th>Frozen <code>UBM-Base</code> Zero-Shot AUC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>OpenNeuro ds003944</code></strong><span class="cmp-sub">61-ch Eyes-Open Rest (sub-2221A excl.)</span></td>
+              <td class="mono">80 (30 / 50)</td>
+              <td class="cmp-ref">0.465<span class="cmp-sub">95% CI [0.328, 0.593]</span></td>
+              <td class="cmp-ref">0.439<span class="cmp-sub">95% CI [0.309, 0.576]</span></td>
+              <td class="cmp-ref">0.552 (Fused: 0.533)<span class="cmp-sub">95% CI [0.418, 0.674] &middot; near chance</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>OpenNeuro ds004000</code> &mdash; Pooled</strong><span class="cmp-sub">128-ch BioSemi 2048 Hz (1 amplifier)</span></td>
+              <td class="mono">43 (24 / 19)</td>
+              <td class="cmp-ref">0.583 [0.410, 0.770]<span class="cmp-sub">20&times;5 CV: 0.507 &plusmn; 0.058</span></td>
+              <td class="cmp-ref">0.353 [0.193, 0.528]<span class="cmp-sub">20&times;5 CV: 0.386 &plusmn; 0.048</span></td>
+              <td class="cmp-ours">0.623 [0.437, 0.783]<span class="cmp-sub">20&times;5 CV: 0.591 &plusmn; 0.030</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>OpenNeuro ds004000</code> &mdash; Responder</strong><span class="cmp-sub">Ultimatum Game unfair-offer task (1 amp)</span></td>
+              <td class="mono">43 (24 / 19)</td>
+              <td class="cmp-ref">0.583 [0.410, 0.770]<span class="cmp-sub">20&times;5 CV: 0.507 &plusmn; 0.058</span></td>
+              <td class="cmp-ref">0.353 [0.193, 0.528]<span class="cmp-sub">20&times;5 CV: 0.386 &plusmn; 0.048</span></td>
+              <td class="cmp-ours">0.693 [0.524, 0.847]<span class="cmp-sub">20&times;5 CV: 0.641 &plusmn; 0.037 (+0.134)</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>ASZED-153</code> &mdash; Pooled</strong><span class="cmp-sub">Device-confounded (reported for audit)</span></td>
+              <td class="mono">153 (77 / 76)</td>
+              <td class="cmp-bad">0.695 [0.608, 0.781]<span class="cmp-sub">Confounded: 200 vs 256 Hz</span></td>
+              <td class="mono">&mdash;<span class="cmp-sub">16&ndash;19 ch (no FEM)</span></td>
+              <td class="cmp-bad">0.786 [0.707, 0.860]<span class="cmp-sub">Do not cite pooled</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>ASZED-153</code> &mdash; Contec 200 Hz only</strong><span class="cmp-sub">Single-device stratum (rest/arith/MMN)</span></td>
+              <td class="mono">76 (24 / 52)</td>
+              <td class="cmp-ref">0.502 [0.365, 0.632]<span class="cmp-sub">bal acc 54.0%</span></td>
+              <td class="mono">&mdash;</td>
+              <td class="cmp-ours">0.744 [0.623, 0.847]<span class="cmp-sub">+0.242 AUC over spectral</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>ASZED-153</code> &mdash; Discovery-24E 256 Hz</strong><span class="cmp-sub">Single-device stratum (incl. 40-Hz ASSR)</span></td>
+              <td class="mono">77 (53 / 24)</td>
+              <td class="cmp-ref">0.826 [0.711, 0.929]<span class="cmp-sub">bal acc 76.6%</span></td>
+              <td class="mono">&mdash;</td>
+              <td class="cmp-ours">0.896 [0.806, 0.966]<span class="cmp-sub">bal acc 89.2% (+0.070 AUC)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Primary-Source 7-Dataset Audit & Forensics -->
+    <section class="sub-band" id="forensics">
+      <div class="section-head">
+        <div>
+          <h2>Primary-source dataset audit &amp; engineering forensics (7 cohorts)</h2>
+          <p>Before running compute, every candidate dataset was audited against Meta UBM&rsquo;s pretraining configs, raw binary headers, amplifier metadata, and epoch durations.</p>
+        </div>
+        <span class="section-meta">Zero hallucinated or unverified datasets</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th style="width:175px">Cohort / Source</th>
+              <th style="width:110px">UBM Zero-Shot?</th>
+              <th style="width:125px">Track Status</th>
+              <th>Primary-Source Audit Findings &amp; Repairs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>OpenNeuro ds004837</code></strong><span class="cmp-sub">CC0 &middot; N=60 &middot; MEG+EEG+T1w</span></td>
+              <td><span class="status-block">NO (Pretrained)</span></td>
+              <td><span class="status-pass">Track A Done</span></td>
+              <td>Found in <code>universal_brain/configs/meg.yaml:144-145</code> with 0 NeuralBench test holdout &rarr; strictly pure physics only. Repaired <code>60/60</code> Brainstorm <code>qform&rarr;sform</code> T1w headers, <code>50&rarr;60 Hz</code> line freq, <code>55/60</code> live EEG inside <code>meg.fif</code>, and <code>46/60</code> renamed Elekta 2 GiB split-FIFs.</td>
+            </tr>
+            <tr>
+              <td><strong><code>OpenNeuro ds004000</code></strong><span class="cmp-sub">CC0 &middot; N=43 &middot; 128-ch EEG</span></td>
+              <td><span class="status-pass">YES (0% Leak)</span></td>
+              <td><span class="status-pass">Track B Done</span></td>
+              <td>Single uniform BioSemi ActiveTwo <code>2048 Hz</code> amplifier (zero device confound). Repaired <code>sub-042</code>&rsquo;s BIDS-conversion stale <code>.vhdr</code> (<code>DataFile=019_P1.dat</code>), trailing whitespace in <code>participants.tsv</code>, and mislabeled <code>TaskName</code> JSON metadata.</td>
+            </tr>
+            <tr>
+              <td><strong><code>OpenNeuro ds003944</code></strong><span class="cmp-sub">CC0 &middot; N=82 &middot; 61-ch EEG</span></td>
+              <td><span class="status-pass">YES (0% Leak)</span></td>
+              <td><span class="status-pass">Track B Done</span></td>
+              <td>Verified eyes-<strong>open</strong> fixation rest (not eyes-closed or MMN as prior LLM summaries claimed); excluded <code>sub-2221A</code> overlap with <code>ds004837</code> &rarr; <code>N=80</code> clean unseen subjects + real noise bed for B2 kill-switch.</td>
+            </tr>
+            <tr>
+              <td><strong><code>Zenodo ASZED-153</code></strong><span class="cmp-sub">CC-BY-4.0 &middot; N=153 &middot; 16-ch</span></td>
+              <td><span class="status-pass">YES (0% Leak)</span></td>
+              <td><span class="status-pass">Track B Done</span></td>
+              <td>Public expanded release of NSzED (<code>doi:10.5281/zenodo.14178398</code>). Caught major hardware/class skew (<code>200 Hz</code> Contec <code>24 HC / 52 SZ</code> vs. <code>256 Hz</code> Discovery-24E <code>53 HC / 24 SZ</code>); excluded from FEM and reported strictly within-device.</td>
+            </tr>
+            <tr>
+              <td><strong><code>OpenNeuro ds003947</code></strong><span class="cmp-sub">CC0 &middot; N=61 &middot; 61-ch EEG</span></td>
+              <td><span class="status-pass">YES (0% Leak)</span></td>
+              <td><span class="status-park">Replication Reserve</span></td>
+              <td>Independent Salisbury eyes-open rest replication cohort; audited clean and reserved as external rest replication if needed.</td>
+            </tr>
+            <tr>
+              <td><strong><code>GIN Localize-MI</code></strong><span class="cmp-sub">N=7 &middot; 256-ch + sEEG truth</span></td>
+              <td><span class="status-block">Incompatible</span></td>
+              <td><span class="status-park">Physics Only</span></td>
+              <td>Ships only <code>0.26 s</code> (<code>52</code> samples at <code>200 Hz</code>) stimulation epochs &mdash; formally proved in Lean (<code>localize_mi_zero_full_ubm_patches</code>) to hold zero full <code>0.5 s</code> UBM patches; reserved for pure-physics ground truth only.</td>
+            </tr>
+            <tr>
+              <td><strong><code>NIMH NDA HCP-EP (#2914)</code></strong><span class="cmp-sub">Controlled DUC &middot; N=183 MRI</span></td>
+              <td><span class="status-park">N/A (Structural)</span></td>
+              <td><span class="status-park">Track C Parked</span></td>
+              <td>Intact <code>0.8 mm</code> T1w+T2w + <code>1.5 mm</code> multi-shell dMRI for deep-hub <code>mTI-D-CMI</code> neuromodulation (insula, hippocampus, ACC); explicitly parked awaiting PI institutional NDA Data Use Certification.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Lean 4 Proofs & Telemetry -->
+    <section class="sub-band" id="lean-clinical">
+      <div class="section-head">
+        <div>
+          <h2>Standalone Lean 4 clinical contracts (13 / 13 theorems, 0 <code>sorryAx</code>)</h2>
+          <p>Compiled standalone with <code>leanprover/lean4:v4.36.0-rc2</code> (<code>Init</code>-only, zero external imports) alongside BioEM-RS&rsquo;s 186 core Mathlib theorems. Inspect source directly: <a href="CausalUbmSubspacePrior.lean">CausalUbmSubspacePrior.lean</a>.</p>
+        </div>
+        <span class="status-pass">13 / 13 PASS &middot; 0 sorryAx</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th style="width:185px">Contract Group</th>
+              <th style="width:76px">Count</th>
+              <th>Machine-Checked Theorems (<code>CausalUbmSubspacePrior.lean</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Causal Window &amp; Patch Gate</strong></td>
+              <td class="mono">3</td>
+              <td><code>causal_window_disjoint</code>, <code>bidirectional_mae_overlaps_epoch</code>, <code>localize_mi_zero_full_ubm_patches</code> &mdash; rules out Bayesian double-dipping and proves <code>Localize-MI</code> cannot feed a 0.5 s UBM patch.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Factored UBM Prior Bounds</strong></td>
+              <td class="mono">4</td>
+              <td><code>factored_quad_nonneg</code>, <code>factored_quad_pos_of_nonzero</code>, <code>factored_quad_loewner_sandwich</code>, <code>ablation_identity</code> &mdash; guarantees PSD prior geometry, bounded Loewner sandwich, and exact recovery of pure-physics baseline at <code>&phi;=0</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Coupled EMEG Dominance</strong></td>
+              <td class="mono">2</td>
+              <td><code>coupled_emeg_dominates_meg</code>, <code>coupled_emeg_strictly_dominates_meg</code> &mdash; proves additive Fisher dominance whenever simultaneous scalp EEG carries positive radial/skull information (verified 55/55 on <code>ds004837</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Pretraining Leak Gate</strong></td>
+              <td class="mono">2</td>
+              <td><code>ds004837_fails_zero_shot_gate</code>, <code>track_b_cohorts_pass_zero_shot_gate</code> &mdash; mechanizes the zero-shot eligibility firewall between Track A and Track B cohorts.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Kill-Switch Promotion Rule</strong></td>
+              <td class="mono">2</td>
+              <td><code>kill_rule_blocks_non_improving_error</code>, <code>kill_rule_blocks_undercoverage</code> &mdash; blocks inverse-prior promotion unless localization strictly improves without conformal undercoverage.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="metric-strip" aria-label="4 Hz hardware telemetry summary">
+        <div class="metric-item"><span class="metric-k">Hardware</span><span class="metric-v">RTX 5070 Ti (16.3 GiB)</span></div>
+        <div class="metric-item"><span class="metric-k">Track A Pilot (N=3)</span><span class="metric-v">3,289 s &middot; 20.7 Wh</span></div>
+        <div class="metric-item"><span class="metric-k">Track B B2+B3 (N=233)</span><span class="metric-v">7,873 s &middot; 57.9 Wh</span></div>
+        <div class="metric-item"><span class="metric-k">Track B ds004000 (N=43)</span><span class="metric-v">10,759 s &middot; 72.6 Wh</span></div>
+        <div class="metric-item"><span class="metric-k">Track A ds004837 (N=60)</span><span class="metric-v good">14,249 s &middot; 125.9 Wh</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>BioEM-RS v0.1.0 &mdash; Part 2 Beyond-Thesis Clinical Extension &middot; Strictly separate from official M.Sc. Thesis (T0&ndash;T7).</span>
+      <span><a href="../">Overview</a> &middot; <a href="../results/">Beyond-Thesis</a> &middot; <a href="../thesis/">M.Sc. Thesis</a> &middot; <a href="CausalUbmSubspacePrior.lean">Lean Proofs</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const CLIN_FIGS = {
+      full60: {
+        base: "fig15_clinical_schizophrenia_full60",
+        barTitle: "Fig 15 · Track A Full N=60 Coupled 370-ch EMEG Physics & Psychosis MMN",
+        scope: "Track A · Pure Physics Only (0 UBM Claims)",
+        title: "Full N = 60 / 60 Coupled 370-ch EMEG Cohort (OpenNeuro ds004837)",
+        plain: "<strong>In plain words:</strong> Combining simultaneous scalp EEG with 306-channel MEG sharpens brain localization on every single subject (55/55) and reveals a 3.6&times; stronger schizophrenia Pitch MMN deficit in right auditory cortex than standard static MEG imaging.",
+        summary: "Full-cohort N=60/60 (26 HC, 26 FESZ, 8 FEAFF) pure-physics coupled EMEG MMN benchmark using pure-Rust subspace-skf Matérn-3/2 RTS with pre-stimulus baseline SNR normalization and age+sex adjusted OLS verification.",
+        facts: [
+          ["Fisher Gain", "55/55 > 1.0x (med 3.043x, min 1.051x, max 22.435x)"],
+          ["Pitch Spread", "19.53 vs 23.36 mm (-16.4%, Wilcoxon p = 0.0355)"],
+          ["R_STG Pitch", "FESZ vs HC: g = -0.689, MW p = 0.0106, adj p = 0.0446"],
+          ["MED2SCAN", "L_STG Pitch SNR vs med days: Spearman rho = +0.598 (p = 0.00061)"],
+          ["Telemetry", "48,298 samples (4 Hz) · 14,249 s · 125.9 Wh · 0 errors"]
+        ],
+        limit: "<strong>Honest limit:</strong> Uniform-scaled fsaverage BEM yields median MEG&rarr;EEG r = 0.001 (IQR [&minus;0.198, +0.271]), proving individualized 6-compartment FEM meshes from the subjects&rsquo; own intact 0.7 mm T1w MRIs are needed for patient-specific skull-conductivity calibration."
+      },
+      trackb: {
+        base: "fig16_clinical_ubm_killswitch_zeroshot",
+        barTitle: "Fig 16 · Track B Off-Grid Kill-Switch (B2) & Clean Zero-Shot UBM (N=276)",
+        scope: "Track B · 0% UBM Pretraining Leakage (N = 276)",
+        title: "Causal-UBM Kill-Switch Gate & 3-Cohort Zero-Shot Psychosis Benchmarks",
+        plain: "<strong>In plain words:</strong> Putting Meta&rsquo;s brain foundation model inside the physics localization solver failed our pre-registered kill-switch (it widened uncertainty +66% without moving error). Run cleanly in parallel, however, frozen zero-shot UBM strongly beats spectral baselines on evoked tasks &mdash; but not eyes-open rest.",
+        summary: "Experiment B2 (0 dB off-grid 75K→2K localization in real ds003944 EEG noise) paired with Experiment B3 zero-shot classification across ds003944 (N=80), single-amplifier 128-ch ds004000 (N=43, 20×5 CV), and device-stratified ASZED-153 (N=153).",
+        facts: [
+          ["B2 Gate", "promoted = False (rest p=0.893, priming p=1.000; 91.7% hub decode)"],
+          ["Conformal 90%", "Rest radius 16.18 -> 26.87 mm (+66% worse with uncoupled UBM)"],
+          ["ds003944 Rest", "N=80 unseen: Spectral 0.465 · SKF 0.439 · UBM 0.552 (chance)"],
+          ["ds004000 Task", "N=43 1-amp Responder: UBM 0.693 [0.524, 0.847] (20x5: 0.641+/-0.037)"],
+          ["ASZED-153", "Within-device: 200 Hz 0.502->0.744 · 256 Hz 0.826->0.896 (89.2% bacc)"]
+        ],
+        limit: "<strong>Honest limit:</strong> Pooled ASZED-153 metrics are severely confounded by amplifier/diagnosis skew (200 Hz 24 HC/52 SZ vs. 256 Hz 53 HC/24 SZ) and must never be reported unstratified; ds004000 N=43 has wide bootstrap CIs requiring larger single-amplifier replication."
+      },
+      pilot: {
+        base: "fig17_clinical_ds004837_pilot",
+        barTitle: "Fig 17 · Track A 3-Subject Coupled EMEG MMN Pilot & Forensics",
+        scope: "Track A · Initial 3-Subject Feasibility Gate",
+        title: "3-Subject Coupled 370-ch EMEG Pilot (sub-2218A, sub-2266A, sub-2361A)",
+        plain: "<strong>In plain words:</strong> Before streaming all 60 subjects, we ran a 3-subject pilot that uncovered hidden live 63-ch EEG inside the MEG files, proved the Brainstorm T1w header repair, and verified 2.5&ndash;4.6&times; Fisher information gains across early psychosis and control subjects.",
+        summary: "End-to-end feasibility gate verifying Elekta 306-ch MEG + simultaneous digitized 63-ch EEG fusion, STI101 oddball decoding (standard, pitch, duration), and pure-Rust subspace-skf Matérn-3/2 RTS execution before scaling to full N=60.",
+        facts: [
+          ["Subjects", "sub-2218A (FESZ), sub-2266A (HC), sub-2361A (FEAFF)"],
+          ["Sensors", "306 Elekta MEG (204 grad + 102 mag) + 63 live EEG in meg.fif"],
+          ["T1w Scans", "0.7 mm isotropic [260x311x260], qform->sform repaired, vaults intact"],
+          ["Telemetry", "9,795 samples (4 Hz) · 3,289 s · 20.7 Wh"]
+        ],
+        limit: "<strong>Scope note:</strong> Superseded in statistical power by Fig 15 (full N=60/60 cohort), retained here as the reproducible pilot baseline."
+      }
+    };
+
+    let activeKey = "full60";
+    let figTheme = window.BioemTheme && window.BioemTheme.get() === "dark" ? "dark" : "pub";
+
+    function renderClinFig() {
+      const f = CLIN_FIGS[activeKey];
+      const src = `../figures/${f.base}_${figTheme}.svg`;
+      document.getElementById("clinStageTitle").textContent = f.barTitle;
+      document.getElementById("clinOpenSvg").href = src;
+      const img = document.getElementById("clinStageImg");
+      img.src = src;
+      img.alt = f.title;
+      document.getElementById("clinScopePill").textContent = f.scope;
+      document.getElementById("clinPanelTitle").textContent = f.title;
+      document.getElementById("clinPanelPlain").innerHTML = f.plain;
+      document.getElementById("clinPanelSummary").textContent = f.summary;
+      document.getElementById("clinPanelLimit").innerHTML = f.limit;
+
+      const dl = document.getElementById("clinPanelFacts");
+      dl.innerHTML = "";
+      f.facts.forEach(([k, v]) => {
+        const row = document.createElement("div");
+        row.className = "fact-row";
+        const dt = document.createElement("dt"); dt.textContent = k;
+        const dd = document.createElement("dd"); dd.textContent = v;
+        row.append(dt, dd);
+        dl.appendChild(row);
+      });
+
+      document.querySelectorAll("#clinFigTabs .fig-tab").forEach((b) => {
+        b.setAttribute("aria-selected", String(b.dataset.fig === activeKey));
+      });
+      document.getElementById("clinFigLight").classList.toggle("active", figTheme === "pub");
+      document.getElementById("clinFigDark").classList.toggle("active", figTheme === "dark");
+    }
+
+    document.querySelectorAll("#clinFigTabs .fig-tab").forEach((b) => {
+      b.addEventListener("click", () => { activeKey = b.dataset.fig; renderClinFig(); });
+    });
+    document.getElementById("clinFigLight").addEventListener("click", () => { figTheme = "pub"; renderClinFig(); });
+    document.getElementById("clinFigDark").addEventListener("click", () => { figTheme = "dark"; renderClinFig(); });
+    window.addEventListener("bioem-theme-change", (ev) => {
+      figTheme = ev.detail.theme === "dark" ? "dark" : "pub";
+      renderClinFig();
+    });
+
+    renderClinFig();
+  </script>
+</body>
+</html>

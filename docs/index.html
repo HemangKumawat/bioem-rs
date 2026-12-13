@@ -189,6 +189,7 @@
         <a class="active" href="./" aria-current="page">Overview</a>
         <a href="thesis/">M.Sc. Thesis</a>
         <a href="results/">Beyond-Thesis</a>
+        <a href="clinical/">Clinical</a>
         <a href="live/">Data Tables</a>
         <a href="explorer/#3d">3D Brain</a>
         <a href="explorer/#hardware">Hardware &amp; Runs</a>
@@ -250,8 +251,8 @@
           <div class="ledger-group">
             <p class="ledger-head">Scope &amp; formal checks</p>
             <div class="ledger-row">
-              <div class="ledger-label">Sealed studies &amp; Lean 4 theorems<span class="ledger-note">8 thesis + 14 follow-on &middot; 0 unproven gaps</span></div>
-              <span class="ledger-val">22 runs &middot; 186 proofs</span>
+              <div class="ledger-label">Sealed studies &amp; Lean 4 theorems<span class="ledger-note">8 thesis + 15 follow-on (incl. N=336 clinical) &middot; 0 unproven gaps</span></div>
+              <span class="ledger-val">23 runs &middot; 186 + 13 proofs</span>
             </div>
           </div>
         </aside>
@@ -371,9 +372,11 @@
               <li><strong>IBB M&uuml;nster Track:</strong> 3&times;3 anisotropic tensor FEM (10:1 skull &amp; 6CA white matter), 6-model source comparison, coupled EMEG calibration, convex OPM helmet design.</li>
               <li><strong>Tampere Collaboration Track:</strong> Factored spatial priors (P<sub>0</sub> = BB<sup>T</sup>), Earth Mover's Distance (EMD) for deep brain sources, 223k-DOF Kalman RTS compression (14.49 TiB &rarr; 5.0 MiB).</li>
               <li><strong>Joint Lifespan &amp; Verification:</strong> 30-subject adult lifespan cohort (ages 21.6&ndash;80.2 y, 124.2M tets) for both OPM helmets (330k Sobol heads) and GPU Robin-CEM tDCS / deep-brain capacitive tTIS, physical SQUID + OPM phantoms, and 186 Lean 4 proofs (+ 629 software guards).</li>
+              <li><strong>Clinical Psychosis Extension (N=336):</strong> Full N=60 coupled 370-ch EMEG MMN cohort (<code>ds004837</code>: 55/55 Fisher gain med 3.04&times;, <code>R_STG</code> Pitch g=&minus;0.69 p=0.011, <code>MED2SCAN</code> &rho;=+0.60 p=0.0006), 0 dB off-grid UBM inverse kill-switch (<code>promoted=False</code>), N=276 zero-shot UBM benchmarks, and 13 standalone Lean 4 proofs.</li>
             </ul>
             <div class="track-actions">
-              <a class="btn btn-beyond" href="results/">Open Beyond-Thesis Explorer (14 Studies) &rarr;</a>
+              <a class="btn btn-beyond" href="results/">Open Beyond-Thesis Explorer (15 Studies) &rarr;</a>
+              <a class="btn" href="clinical/">Clinical Psychosis Suite (N=336) &rarr;</a>
               <a class="btn" href="#map">View Sorted Master Table</a>
             </div>
           </article>
@@ -438,6 +441,12 @@
                 <td class="cmp-ref">Deep tDCS: 0.45&times; selectivity<br>4-elec 2 kHz tTIS: 0.61&times;</td>
                 <td class="cmp-ours">Multi-ch mTI-D-CMI: 1.04&times;<span class="cmp-sub">13-digit match vs direct LU</span></td>
                 <td><b>2.17&times; better deep-vs-surface focus</b> than tDCS across 30 adult MRI heads (beats 1.0&times; in 17/30 heads); honest limit: universal M1 templates fail on 8/30 heads.</td>
+              </tr>
+              <tr>
+                <td><strong>Psychosis EMEG &amp; AI prior gate (N=336)</strong><span class="cmp-sub">Beyond-Thesis Clinical &middot; 4 open cohorts</span></td>
+                <td class="cmp-ref">MNE dSPM Pitch: g=&minus;0.19 (p=0.44)<br>AI-in-inverse rest 90% ball: 26.87 mm</td>
+                <td class="cmp-ours">Coupled EMEG SKF: g=&minus;0.69 (p=0.011)<br>Pure physics 90% ball: 16.18 mm</td>
+                <td><b>3.6&times; stronger FESZ R_STG separation</b> (adj p=0.045, <code>MED2SCAN</code> &rho;=+0.60) &amp; 55/55 Fisher gain (med 3.04&times;); off-grid kill-switch blocked UBM-in-inverse (+66% wider conformal ball) while clean zero-shot UBM shines on evoked tasks (<code>ds004000</code> 0.693, <code>ASZED</code> 0.744/0.896). <a href="clinical/">Open Clinical tab &rarr;</a></td>
               </tr>
             </tbody>
           </table>
@@ -645,6 +654,12 @@
                 <td><strong>Universal M1 D-CMI fails on 8/30 heads</strong> (&lt;50% eff; worst <strong>&minus;13.9%</strong> and <strong>&minus;1.5%</strong> polarity flip); 4&times;1 HD ring yields only 0.0038 V/m on tangential S1; <strong>17/30</strong> TetMesHeads have &ge;1 coarse patch (&lt;10 tris, min=1); N=30 run is isotropic-only (no DTI).</td>
                 <td>Require individual MRI targeting for focal superficial D-CMI, locally refine scalp mesh under CEM patches, and add DTI anisotropy.</td>
               </tr>
+              <tr>
+                <td><strong>Clinical Psychosis (N=336)</strong><br><span class="mono">Part 2 · Clinical</span></td>
+                <td>Full N=60/60 <code>ds004837</code> coupled EMEG (55/55 Fisher gain med 3.04&times;, Pitch spread &minus;16.4% p=0.036, <code>R_STG</code> g=&minus;0.689 p=0.011, <code>MED2SCAN</code> &rho;=+0.598 p=0.0006); N=276 zero-shot UBM task gains (<code>ds004000</code> 0.693, <code>ASZED</code> 0.744/0.896); 13/13 Lean proofs.</td>
+                <td><strong>B2 kill-switch blocked UBM-in-inverse</strong> (<code>promoted=False</code>, rest conformal radius +66%); <code>ds004837</code> is in UBM pretraining (<code>meg.yaml:145</code>, 0 holdout); <code>ds003944</code> eyes-open rest is near chance (0.44&ndash;0.55); uniform <code>fsaverage</code> BEM yields <strong>med MEG&rarr;EEG r=0.001</strong>.</td>
+                <td>Build individualized 6c FEM meshes from <code>ds004837</code>&rsquo;s intact 0.7 mm T1w scans for patient-specific skull calibration, and add Track C deep-hub tTIS on <code>HCP-EP</code> once NDA access is cleared.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -744,6 +759,12 @@
             </thead>
             <tbody>
               <tr>
+                <td><span class="scope-pill scope-beyond">Clinical N=336</span></td>
+                <td><strong>Clinical Extension: Schizophrenia BioEM + Audited Meta UBM (4 Open Cohorts &amp; 13 Lean Proofs)</strong></td>
+                <td>Full N=60 coupled 370-ch EMEG MMN (<code>ds004837</code>: 55/55 Fisher dominance med 3.04&times;, <code>R_STG</code> Pitch g=&minus;0.689 p=0.011, <code>MED2SCAN</code> &rho;=+0.598), off-grid 0 dB UBM inverse kill-switch (<code>promoted=False</code>), and N=276 strictly unseen zero-shot benchmarks (<code>ds003944</code>, <code>ds004000</code> 1-amp 128-ch, device-stratified <code>ASZED-153</code>).</td>
+                <td><a href="clinical/">Open Tab &rarr;</a></td>
+              </tr>
+              <tr>
                 <td><span class="scope-pill scope-joint">Joint M+T</span></td>
                 <td><strong>Unit 5+6: GPU Complete Electrode Model, D-CMI &amp; N=30 Deep-Brain tTIS</strong></td>
                 <td>Reproduces Somersalo (1992), Pursiainen (2017), Muhle/Wolters (2026), Grossman (2017) &amp; S&ouml;derholm (2026); exact 2 kHz complex capacitive CEM in 5 Krylov steps (0.0 s re-setup), Minimax CEM D-CMI cuts dry-anode voltage 93.7 &rarr; 24.4 V, and multichannel mTI-D-CMI lifts deep-brain selectivity 2.17&times; across all 30 adult heads.</td>
@@ -809,20 +830,21 @@
         <div class="section-head">
           <div>
             <h2>Visual figure gallery (plain-English captions + exact numbers)</h2>
-            <p>Browse our dual-theme publication charts below &mdash; spanning <strong>T0 Code Validation</strong> (Part 1 Thesis) plus all 14 <strong>Beyond-Thesis</strong> figures (see the <a href="thesis/">M.Sc. Thesis Hub</a> for the full T0&ndash;T7 thesis series).</p>
+            <p>Browse our dual-theme publication charts below &mdash; spanning <strong>T0 Code Validation</strong> (Part 1 Thesis) plus all 16 <strong>Beyond-Thesis &amp; Clinical</strong> figures (see the <a href="thesis/">M.Sc. Thesis Hub</a> for T0&ndash;T7 and the <a href="clinical/">Clinical tab</a> for full N=336 tables).</p>
           </div>
         </div>
 
         <div class="filter-bar">
           <div class="tab-row" role="tablist" aria-label="Filter results by domain" id="domainTabs">
-            <button class="tab-btn" role="tab" aria-selected="true" data-domain="all" type="button">All (15)</button>
+            <button class="tab-btn" role="tab" aria-selected="true" data-domain="all" type="button">All (17)</button>
             <button class="tab-btn" role="tab" aria-selected="false" data-domain="forward" type="button">3D Head Physics &amp; FEM (7)</button>
             <button class="tab-btn" role="tab" aria-selected="false" data-domain="inverse" type="button">Brain Source Imaging &amp; Phantoms (4)</button>
             <button class="tab-btn" role="tab" aria-selected="false" data-domain="uq" type="button">Wearable OPM, Lifespan &amp; UQ (4)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-domain="clinical" type="button">Clinical Psychosis (2)</button>
           </div>
           <div class="nav-controls">
             <button class="btn" id="prevFig" type="button">Previous</button>
-            <span class="counter-mono" id="figCounter">1 / 15</span>
+            <span class="counter-mono" id="figCounter">1 / 17</span>
             <button class="btn" id="nextFig" type="button">Next</button>
           </div>
         </div>
@@ -1081,6 +1103,44 @@
           ["Recorded specs", "Full parameter manifest in T0_exact_parameters_manifest.csv (4/4 audit PASS, 5.8x Rust GPU speedup)"]
         ],
         limit: "Single outermost boundary depth (1 mm below CSF) on coarse-brain tet360k reaches 1.35 mm tang / 0.75 mm rad for LSUB2 (collapsing to 0.36 mm tang under LSUB3; Full Sub 0.55 mm tang / 1.24 mm rad), while Rust GPU and C++ DUNEuro LSUB2 agree to 0.0000 mm on both meshes."
+      },
+      {
+        slug: "clinical-ds004837-full60",
+        scope: "beyond",
+        scopeLabel: "Beyond-Thesis · Clinical Psychosis Track A (N=60)",
+        domain: "clinical",
+        short: "Fig 15: Psychosis N=60 EMEG",
+        title: "Full N = 60 / 60 Coupled 370-ch EMEG MMN Cohort (OpenNeuro ds004837)",
+        base: "fig15_clinical_schizophrenia_full60",
+        plain: "Combining simultaneous 63-ch scalp EEG with 306-ch MEG beats MEG-only Fisher information on every subject (55/55, median 3.04x), tightens Pitch MMN source spread by 16.4%, lifts right-STG schizophrenia separation 3.6x over standard dSPM (g=-0.689, p=0.011), and tracks early antipsychotic medication days (rho=+0.598, p=0.0006).",
+        summary: "Pure-physics full-cohort (26 HC, 26 FESZ, 8 FEAFF) coupled EMEG MMN validation with pure-Rust subspace-skf Matérn-3/2 RTS, baseline-SNR normalization, age+sex OLS adjustment, and complete BIDS/split-FIF/T1w forensic recovery.",
+        facts: [
+          ["Fisher Gain", "55/55 > 1.0x (med 3.043x, min 1.051x, max 22.435x)"],
+          ["Pitch Spread", "19.53 vs 23.36 mm (-16.4%, Wilcoxon p = 0.0355)"],
+          ["R_STG Pitch", "FESZ vs HC: g = -0.689, MW p = 0.0106, adj p = 0.0446"],
+          ["MED2SCAN", "L_STG Pitch SKF SNR vs med days: Spearman rho = +0.598 (p = 0.00061)"],
+          ["Lean Proofs", "CausalUbmSubspacePrior.lean (13/13 Init-only, 0 sorryAx)"]
+        ],
+        limit: "Zero UBM claims on ds004837 (in UBM pretraining meg.yaml:145); uniform-scaled fsaverage BEM yields median MEG->EEG r=0.001, confirming individualized 6c FEM meshes from the intact 0.7 mm T1w scans are needed for patient-specific skull calibration."
+      },
+      {
+        slug: "clinical-ubm-killswitch-zeroshot",
+        scope: "beyond",
+        scopeLabel: "Beyond-Thesis · Clinical Psychosis Track B (N=276)",
+        domain: "clinical",
+        short: "Fig 16: UBM Kill-Switch & N=276",
+        title: "Causal-UBM Inverse Kill-Switch (B2) & Clean Zero-Shot Psychosis Benchmarks (N=276)",
+        base: "fig16_clinical_ubm_killswitch_zeroshot",
+        plain: "Injecting Meta's brain foundation model inside the physics inverse solver failed our pre-registered off-grid kill-switch (promoted=False; conformal 90% error ball widened +66% without cutting error). Used cleanly in parallel across 276 unseen subjects (0% pretraining overlap), frozen zero-shot UBM beats spectral baselines on evoked tasks (ds004000 0.693, ASZED-153 0.744/0.896) but stays near chance on eyes-open rest (ds003944).",
+        summary: "Strict 0 dB off-grid (75K->2K) kill-switch in real ds003944 EEG noise paired with 3 strictly uncontaminated zero-shot psychosis cohorts: ds003944 (N=80), single-amplifier 128-ch ds004000 (N=43, nested + 20x5 CV), and device-stratified ASZED-153 (N=153).",
+        facts: [
+          ["B2 Gate", "promoted = False (rest p=0.893, priming p=1.000; 91.7% hub decode)"],
+          ["Conformal 90%", "Uncoupled rest radius 16.18 -> 26.87 mm (+66% worse with UBM prior)"],
+          ["ds003944 Rest", "N=80 unseen: Spectral 0.465 · SKF 0.439 · UBM 0.552 (near chance)"],
+          ["ds004000 Task", "N=43 1-amp Responder: UBM 0.693 [0.524, 0.847] (20x5: 0.641+/-0.037)"],
+          ["ASZED-153", "Within-device: Contec 200 Hz 0.502->0.744 · Disc-24E 256 Hz 0.826->0.896"]
+        ],
+        limit: "Pooled ASZED-153 suffers severe amplifier/class skew (200 Hz 24 HC/52 SZ vs 256 Hz 53 HC/24 SZ) and must always be stratified by device; ds004000 N=43 bootstrap CIs remain wide."
       },
       {
         slug: "cem-tdcs-ttis-n30",
